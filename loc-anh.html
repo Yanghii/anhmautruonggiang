@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lọc Ảnh AI – Trường Giang</title>
+<meta name="description" content="Lọc ảnh tự động miễn phí: loại ảnh mờ, tối, cháy sáng, người nhắm mắt, ảnh chụp trùng. Đọc cả file RAW và ảnh iPhone. Ảnh xử lý ngay trên máy, không tải lên mạng.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
+<meta property="og:title" content="Lọc Ảnh AI – lọc 500 tấm ảnh trong vài phút, miễn phí">
+<meta property="og:description" content="Tự loại ảnh mờ, tối, cháy sáng, người nhắm mắt, ảnh trùng. Đọc cả RAW & ảnh iPhone. Ảnh không tải lên mạng.">
+<meta property="og:url" content="https://anhmautruonggiang.vercel.app/loc-anh.html">
+<meta property="og:image" content="https://anhmautruonggiang.vercel.app/loc-anh-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131418">
 <style>
   :root{
     --bg:#131418; --panel:#1b1c21; --card:#22232a; --line:#2f3038; --text:#ececf1; --muted:#9a9ba6;
@@ -11,6 +23,7 @@
     --keep:#3fb950; --review:#e3b341; --reject:#f85149; --info:#58a6ff;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
   button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
   button:hover:not(:disabled){border-color:var(--gold)}
@@ -64,7 +77,8 @@
   #empty .lead{color:var(--muted);font-size:15px;line-height:1.6}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0;text-align:left}
   .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .step b{color:var(--gold2);display:block;margin-bottom:4px}
+  .step>b{color:var(--gold2);display:block;margin-bottom:4px}
+  .step span b{color:var(--text)}
   .step span{color:var(--muted);font-size:13px;line-height:1.5}
   .fmt{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
   .slogan{margin-top:26px;color:var(--gold);font-style:italic}
@@ -111,6 +125,22 @@
   .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
   #expMsg{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
 
+  a.btn{display:inline-block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+  a.btn:hover{border-color:var(--gold)}
+  #cta{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 18px 0;padding:12px 16px;border-radius:12px;
+    background:linear-gradient(90deg,#2b2618,#1f1c14);border:1px solid #5a4a24}
+  #cta.on{display:flex}
+  #cta .t{flex:1;min-width:220px;line-height:1.5}
+  #cta b{color:var(--gold2)}
+  .shopinfo{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
+  .shopinfo a{color:var(--gold2)}
+  @media (max-width:600px){
+    header{padding:8px 12px}
+    .actions{gap:6px}
+    .actions button,.actions a.btn{padding:7px 10px;font-size:13px}
+    #btnCsv{display:none}
+    .bar{padding:8px 12px}
+  }
   @media (max-width:900px){
     body.panel-open #wrap,body.panel-open header{margin-right:0}
     #panel{width:100%}
@@ -131,9 +161,12 @@
   </div>
   <div class="actions">
     <button id="btnOpen" class="primary">📁 Chọn thư mục ảnh</button>
+    <button id="btnFiles">🖼 Chọn ảnh lẻ</button>
     <input type="file" id="dirInput" webkitdirectory multiple hidden>
+    <input type="file" id="fileInput" multiple hidden accept="image/*,.heic,.heif,.arw,.srf,.sr2,.cr2,.cr3,.crw,.nef,.nrw,.raf,.dng,.orf,.rw2,.pef,.srw,.rwl,.3fr,.iiq,.raw">
     <button id="btnExport" disabled>⬇ Xuất ảnh đã chọn</button>
     <button id="btnCsv" disabled>Tải danh sách (CSV)</button>
+    <a class="btn" id="btnFeedback" href="https://zalo.me/0888191504" target="_blank" rel="noopener">💬 Góp ý</a>
   </div>
 </header>
 
@@ -162,6 +195,11 @@
     <span id="status"></span><span class="grow"></span><span id="aiStatus"></span>
   </div>
   <div class="progress"><div id="prog"></div></div>
+  <div id="cta">
+    <span class="t">📸 Ưng tấm nào thì mang ra <b>Tiệm in ảnh Trường Giang</b> in liền: ảnh 10x15 chỉ <b>2.500đ</b>, in từ 100 tấm còn <b>2.000đ</b>. Có ép gỗ, khung viền, in bạt quảng cáo.</span>
+    <a class="btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="background:var(--gold);color:#1b1406;border:none;font-weight:600">Nhắn Zalo 0888 191 504</a>
+    <button id="ctaClose" title="Ẩn">✕</button>
+  </div>
 
   <section id="empty">
     <div class="logo" style="width:64px;height:64px;font-size:26px;margin:0 auto">TG</div>
@@ -174,13 +212,16 @@
       <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
     </div>
     <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
+    <button id="btnFiles2" style="padding:12px 22px;font-size:15px">🖼 Chọn ảnh lẻ (điện thoại)</button>
     <p class="fmt">
-      <b>Định dạng:</b> JPEG, PNG, WebP và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.<br>
+      <b>Định dạng:</b> JPEG, PNG, WebP, ảnh iPhone (HEIC) và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.<br>
       File RAW được phân tích qua ảnh xem trước gắn sẵn trong file; file gốc <b>không bị sửa</b>. Có cả RAW lẫn JPEG cùng tên thì app gộp thành một ảnh.<br>
       🔒 Ảnh được xử lý ngay trên máy, <b>không tải lên mạng</b>. Mạng chỉ dùng lần đầu để tải bộ AI nhận diện mắt.<br>
-      Nên dùng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> trên máy tính để xuất ảnh được.
+      Trên máy tính dùng <b>Chrome / Edge</b> để chép ảnh thẳng vào thư mục; trình duyệt khác và điện thoại thì tải về file <b>.zip</b>.
     </p>
     <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
+    <p class="shopinfo">Tiệm in ảnh Trường Giang · gần Quầy thuốc tây Yến Vy 1 · Mở cửa Thứ 2 – Thứ 7, 6h – 18h<br>
+      Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a> · Góp ý cho app cũng nhắn Zalo nhé 🫶</p>
   </section>
 
   <main id="grid" data-filter="all"></main>
@@ -216,13 +257,14 @@
 <div class="modal" id="expModal">
   <div class="box">
     <h3>Xuất ảnh đã chọn</h3>
-    <label><input type="checkbox" id="optReview"> Gồm cả ảnh <b>Cân nhắc</b></label>
-    <label><input type="checkbox" id="optXmp" checked> Ghi file <b>.xmp</b> cho ảnh RAW (sao + nhãn màu để mở bằng Lightroom)</label>
+    <label><input type="checkbox" id="optReview"><span>Gồm cả ảnh <b>Cân nhắc</b></span></label>
+    <label><input type="checkbox" id="optXmp" checked><span>Ghi file <b>.xmp</b> cho ảnh RAW (sao + nhãn màu để mở bằng Lightroom)</span></label>
     <div class="hint" id="expSummary"></div>
     <div id="expMsg"></div>
-    <div class="row">
+    <div class="row" style="flex-wrap:wrap">
       <button id="expCancel">Đóng</button>
-      <button class="primary" id="expGo">Chọn thư mục lưu & xuất</button>
+      <button id="expZip">📦 Tải về file .zip</button>
+      <button class="primary" id="expGo">📁 Chép vào thư mục</button>
     </div>
   </div>
 </div>
@@ -230,7 +272,7 @@
 <script type="module">
 /* ================== Cấu hình ================== */
 const RAW_EXT = new Set(['arw','srf','sr2','cr2','cr3','crw','nef','nrw','raf','dng','orf','rw2','pef','srw','rwl','3fr','iiq','raw']);
-const IMG_EXT = new Set(['jpg','jpeg','png','webp']);
+const IMG_EXT = new Set(['jpg','jpeg','png','webp','heic','heif']);
 const LABEL_TEXT = {keep:'Giữ', review:'Cân nhắc', reject:'Loại'};
 const SENS = {low:0.7, mid:1, high:1.35};
 const ANALYZE_SIDE = 1280;
@@ -382,7 +424,8 @@ async function loadCanvas(it, maxSide) {
     if (!info.time && it.raw) { // lấy ngày từ RAW nếu JPEG không có
       const rf = await it.raw.getFile(); const hb = new Uint8Array(await rf.slice(0, 262144).arrayBuffer()); info.time = parseDate(readRawMeta(hb).date);
     }
-    const bmp = await toBitmap(f); info.previewW = Math.max(bmp.width, bmp.height);
+    const bmp = /^hei[cf]$/.test(extOf(it.img.name)) ? await heicBitmap(f) : await toBitmap(f);
+    info.previewW = Math.max(bmp.width, bmp.height);
     const c = drawOriented(bmp, maxSide, 1); bmp.close && bmp.close(); return { c, info };
   }
   const f = await it.raw.getFile();
@@ -400,6 +443,23 @@ async function loadCanvas(it, maxSide) {
   info.previewSmall = info.previewW < 1000;
   const c = drawOriented(bmp, maxSide, orient); bmp.close && bmp.close();
   return { c, info };
+}
+/* Ảnh iPhone HEIC: Safari tự đọc được; Chrome/Edge thì dùng thư viện heic2any (tải khi cần) */
+let heicLib = null;
+function loadHeicLib() {
+  if (!heicLib) heicLib = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'lib/heic2any.min.js';
+    sc.onload = () => res(window.heic2any); sc.onerror = () => { heicLib = null; rej(new Error('Không tải được bộ đọc ảnh HEIC')); };
+    document.head.appendChild(sc);
+  });
+  return heicLib;
+}
+async function heicBitmap(f) {
+  try { return await createImageBitmap(f); } catch (e) { /* trình duyệt không đọc được HEIC */ }
+  const h2a = await loadHeicLib();
+  let out = await h2a({ blob: f, toType: 'image/jpeg', quality: 0.92 });
+  if (Array.isArray(out)) out = out[0];
+  return await toBitmap(out);
 }
 const canvasUrl = (c, q = .85) => new Promise(res => c.toBlob(b => res(URL.createObjectURL(b)), 'image/jpeg', q));
 function scaled(c, side) {
@@ -629,6 +689,11 @@ $('#dirInput').addEventListener('change', e => {
   e.target.value = '';
 });
 
+$('#fileInput').addEventListener('change', e => {
+  const fs = [...e.target.files]; if (!fs.length) return;
+  load(fs.map(f => ({ name: f.name, path: f.name, getFile: async () => f })), 'Ảnh đã chọn');
+  e.target.value = '';
+});
 function load(entries, dirName) {
   state.items.forEach(it => { it.thumb && URL.revokeObjectURL(it.thumb); (it.eyeCrops || []).forEach(e => URL.revokeObjectURL(e.url)); });
   const map = new Map();
@@ -649,7 +714,7 @@ function load(entries, dirName) {
     it.kind = it.raw && it.img ? 'RAW+JPG' : it.raw ? extOf(it.raw.name).toUpperCase() : extOf(it.img.name).toUpperCase();
     try { it.manual = localStorage.getItem('tg-cull:' + dirName + ':' + it.key) || null; } catch (e) { it.manual = null; }
   });
-  state.items = items; state.dir = dirName; state.sel = -1; closePanel();
+  state.items = items; state.dir = dirName; state.sel = -1; closePanel(); $('#cta').classList.remove('on');
   $('#empty').hidden = items.length > 0; $('#bar').hidden = false; $('#bar2').hidden = false;
   if (!items.length) { $('#empty').hidden = false; $('#status').textContent = 'Không thấy ảnh nào trong thư mục này.'; return; }
   buildGrid(); updateCounts(); run();
@@ -679,7 +744,10 @@ async function run() {
   $('#status').textContent = `Xong ${items.length} ảnh trong ${el} giây – thư mục “${state.dir}”. Bấm vào ảnh để xem lý do, sửa bằng phím A / S / D.`;
   setTimeout(() => $('#prog').style.width = '0', 800);
   $('#btnExport').disabled = false; $('#btnCsv').disabled = false;
+  if (!ctaHidden) $('#cta').classList.add('on');
 }
+let ctaHidden = false;
+$('#ctaClose').onclick = () => { ctaHidden = true; $('#cta').classList.remove('on'); };
 
 /* ================== Giao diện lưới ================== */
 function buildGrid() {
@@ -812,7 +880,7 @@ document.addEventListener('keydown', e => {
 function chosen() { const rv = $('#optReview').checked; return state.items.filter(it => { const l = labelOf(it); return l === 'keep' || (rv && l === 'review'); }); }
 function expSummary() {
   const c = chosen(), nf = c.reduce((s, it) => s + it.files.length, 0);
-  $('#expSummary').textContent = `Sẽ chép ${c.length} ảnh (${nf} file gốc). File gốc trong thư mục cũ không bị sửa hay xoá.`;
+  $('#expSummary').textContent = `Sẽ xuất ${c.length} ảnh (${nf} file gốc). File gốc của bạn không bị sửa hay xoá.`;
 }
 $('#btnExport').onclick = () => { $('#expMsg').textContent = ''; expSummary(); $('#expModal').classList.add('on'); };
 $('#optReview').onchange = expSummary;
@@ -829,7 +897,7 @@ function xmpFor(l) {
 }
 $('#expGo').onclick = async () => {
   if (!window.showDirectoryPicker || window.self !== window.top) {
-    $('#expMsg').innerHTML = '⚠️ Trình duyệt này chưa cho phép ghi vào thư mục. Hãy mở file app bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính.'; return;
+    $('#expMsg').innerHTML = '⚠️ Trình duyệt này không cho chép thẳng vào thư mục. Bấm <b>📦 Tải về file .zip</b> nhé.'; return;
   }
   let out;
   try { out = await window.showDirectoryPicker({ id: 'tg-xuat-anh', mode: 'readwrite' }); } catch (e) { return; }
@@ -852,7 +920,64 @@ $('#expGo').onclick = async () => {
     done++; $('#expMsg').textContent = `Đang chép ${done}/${list.length}…`;
   }
   $('#expGo').disabled = false;
-  $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '');
+  $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
+};
+const PRINT_NOTE = '<br>📸 Muốn in? Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> – 10x15 chỉ 2.500đ.';
+
+/* ===== Tải về .zip (chạy trên mọi trình duyệt, kể cả điện thoại) ===== */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d) { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC_T[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function dosTime(ms) {
+  const d = new Date(ms || Date.now()), y = Math.max(1980, d.getFullYear());
+  return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date: ((y - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() };
+}
+function buildZip(entries) { // entries: [{name, data: Uint8Array, mtime}]
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const e of entries) {
+    const nm = enc.encode(e.name), crc = crc32(e.data), sz = e.data.length, t = dosTime(e.mtime);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, t.time, true); h.setUint16(12, t.date, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true);
+    h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(h.buffer, nm, e.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, t.time, true); c.setUint16(14, t.date, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true);
+    c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, nm);
+    off += 30 + nm.length + sz;
+  }
+  const cdSize = central.reduce((s, b) => s + (b.byteLength), 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+}
+$('#expZip').onclick = async () => {
+  const list = chosen(), xmp = $('#optXmp').checked;
+  if (!list.length) { $('#expMsg').textContent = 'Chưa có ảnh nào được chọn.'; return; }
+  let total = 0;
+  for (const it of list) for (const f of it.files) total += (await f.getFile()).size;
+  if (total > 1.8e9) { $('#expMsg').innerHTML = `⚠️ Tổng ${(total / 1e9).toFixed(1)} GB – quá lớn để nén một lần. Hãy dùng <b>📁 Chép vào thư mục</b> trên Chrome/Edge máy tính, hoặc lọc bớt.`; return; }
+  $('#expZip').disabled = true; $('#expGo').disabled = true;
+  const used = new Set(), entries = [], enc = new TextEncoder(); let done = 0;
+  const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
+  try {
+    for (const it of list) {
+      const base = uniqBase(it.files[0].name.replace(/\.[^.]+$/, ''));
+      for (const f of it.files) {
+        const file = await f.getFile();
+        entries.push({ name: base + '.' + f.name.split('.').pop(), data: new Uint8Array(await file.arrayBuffer()), mtime: file.lastModified });
+      }
+      if (xmp && it.raw) entries.push({ name: base + '.xmp', data: enc.encode(xmpFor(labelOf(it))), mtime: Date.now() });
+      done++; $('#expMsg').textContent = `Đang gom ${done}/${list.length} ảnh vào file .zip…`; await sleep(0);
+    }
+    const blob = buildZip(entries), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `anh-da-chon-${(state.dir || 'TG').replace(/[\\/:*?"<>|]/g, '')}.zip`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $('#expMsg').innerHTML = `✅ Đã tạo file .zip gồm ${list.length} ảnh (${(blob.size / 1e6).toFixed(0)} MB).` + PRINT_NOTE;
+  } catch (e) { console.warn(e); $('#expMsg').textContent = '⚠️ Không tạo được file .zip (có thể máy hết bộ nhớ). Hãy lọc bớt ảnh rồi thử lại.'; }
+  $('#expZip').disabled = false; $('#expGo').disabled = false;
 };
 
 /* CSV */
@@ -867,6 +992,7 @@ $('#btnCsv').onclick = () => {
 };
 
 $('#btnOpen').onclick = openFolder; $('#btnOpen2').onclick = openFolder;
+$('#btnFiles').onclick = $('#btnFiles2').onclick = () => $('#fileInput').click();
 window.__tg = state; // để kiểm tra
 </script>
 </body>

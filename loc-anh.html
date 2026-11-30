@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lọc Ảnh AI – Trường Giang</title>
+<style>
+  :root{
+    --bg:#131418; --panel:#1b1c21; --card:#22232a; --line:#2f3038; --text:#ececf1; --muted:#9a9ba6;
+    --gold:#d6a84e; --gold2:#f1cf7f;
+    --keep:#3fb950; --review:#e3b341; --reject:#f85149; --info:#58a6ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+  button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--gold)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1406;border:none;font-weight:600}
+  select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:10px 18px;background:rgba(19,20,24,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-1px;
+    color:#1b1406;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#a77a26)}
+  .brand b{display:block;font-size:16px}
+  .brand small{color:var(--gold);font-size:11px;letter-spacing:.5px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .bar .grow{flex:1}
+  .chip{padding:6px 12px;border-radius:999px;font-size:13px}
+  .chip.on{border-color:var(--gold);background:#2b2618;color:var(--gold2)}
+  .chip .n{opacity:.75;margin-left:4px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  #status{color:var(--muted);font-size:13px}
+  #aiStatus{font-size:12px;color:var(--muted)}
+  .progress{height:3px;background:var(--line)}
+  .progress>div{height:100%;width:0;background:var(--gold);transition:width .2s}
+
+  #wrap{transition:margin-right .2s}
+  body.panel-open #wrap,body.panel-open header{margin-right:440px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:16px 18px 80px}
+  #grid[data-filter="keep"] .card:not([data-label="keep"]),
+  #grid[data-filter="review"] .card:not([data-label="review"]),
+  #grid[data-filter="reject"] .card:not([data-label="reject"]){display:none}
+  .card{background:var(--card);border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+  .card.sel{border-color:var(--gold)}
+  .card .ph{aspect-ratio:3/2;background:#0d0d10;display:grid;place-items:center;position:relative;overflow:hidden}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .card .meta{padding:7px 9px}
+  .card .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .why{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;min-height:14px}
+  .badge{position:absolute;top:7px;left:7px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;color:#111}
+  .badge.keep{background:var(--keep)} .badge.review{background:var(--review)} .badge.reject{background:var(--reject);color:#fff}
+  .badge.pending{background:#444;color:#ddd}
+  .tag{position:absolute;top:7px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.65);color:#ddd}
+  .grp{position:absolute;bottom:52px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(214,168,78,.9);color:#1b1406;font-weight:700}
+  .spin{width:22px;height:22px;border:3px solid #333;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  #empty{max-width:760px;margin:40px auto;padding:0 20px;text-align:center}
+  #empty h1{font-size:28px;margin:10px 0 6px}
+  #empty .lead{color:var(--muted);font-size:15px;line-height:1.6}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0;text-align:left}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .step b{color:var(--gold2);display:block;margin-bottom:4px}
+  .step span{color:var(--muted);font-size:13px;line-height:1.5}
+  .fmt{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px}
+  .slogan{margin-top:26px;color:var(--gold);font-style:italic}
+
+  #panel{position:fixed;top:0;right:0;bottom:0;width:440px;background:var(--panel);border-left:1px solid var(--line);z-index:30;
+    transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+  body.panel-open #panel{transform:none}
+  #panel .top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  #panel .top .t{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #panel .body{overflow:auto;padding:12px;flex:1}
+  #pv{width:100%;aspect-ratio:3/2;background:#0d0d10;border-radius:8px;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;position:relative}
+  #pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .lbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .lbtns button{padding:10px 6px;font-weight:600}
+  .lbtns button.keep.on{background:var(--keep);color:#111;border-color:var(--keep)}
+  .lbtns button.review.on{background:var(--review);color:#111;border-color:var(--review)}
+  .lbtns button.reject.on{background:var(--reject);color:#fff;border-color:var(--reject)}
+  .lbtns kbd{opacity:.6;font-size:11px;margin-left:4px}
+  h4{margin:16px 0 8px;font-size:13px;color:var(--gold2);text-transform:uppercase;letter-spacing:.5px}
+  .reasons{list-style:none;margin:0;padding:0}
+  .reasons li{padding:7px 10px;border-radius:7px;margin-bottom:6px;background:var(--card);border-left:3px solid var(--line);line-height:1.45}
+  .reasons li.bad{border-color:var(--reject)} .reasons li.warn{border-color:var(--review)}
+  .reasons li.good{border-color:var(--keep)} .reasons li.info{border-color:var(--info)}
+  .eyes{display:flex;gap:8px;flex-wrap:wrap}
+  .eyes figure{margin:0;background:var(--card);border-radius:7px;overflow:hidden;width:calc(50% - 4px)}
+  .eyes img{width:100%;display:block}
+  .eyes figcaption{font-size:11px;padding:4px 7px;color:var(--muted)}
+  .eyes figcaption.closed{color:var(--reject);font-weight:600}
+  table.m{width:100%;border-collapse:collapse;font-size:13px}
+  table.m td{padding:5px 4px;border-bottom:1px solid var(--line)}
+  table.m td:last-child{text-align:right;color:var(--muted)}
+  .manual{font-size:12px;color:var(--gold2);margin-top:-4px}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6}
+
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;place-items:center;cursor:zoom-out}
+  #lightbox.on{display:grid}
+  #lightbox img{max-width:98vw;max-height:96vh;object-fit:contain}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:none;place-items:center}
+  .modal.on{display:grid}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(460px,92vw)}
+  .modal h3{margin:0 0 12px}
+  .modal label{display:flex;gap:8px;align-items:flex-start;margin:10px 0;line-height:1.45;cursor:pointer}
+  .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  #expMsg{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+
+  @media (max-width:900px){
+    body.panel-open #wrap,body.panel-open header{margin-right:0}
+    #panel{width:100%}
+    .steps{grid-template-columns:1fr}
+    #grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">TG</div>
+    <div><b>Lọc Ảnh AI</b><small>TRƯỜNG GIANG – ZION PRINT</small></div>
+  </div>
+  <div class="actions">
+    <button id="btnOpen" class="primary">📁 Chọn thư mục ảnh</button>
+    <input type="file" id="dirInput" webkitdirectory multiple hidden>
+    <button id="btnExport" disabled>⬇ Xuất ảnh đã chọn</button>
+    <button id="btnCsv" disabled>Tải danh sách (CSV)</button>
+  </div>
+</header>
+
+<div id="wrap">
+  <div class="bar" id="bar" hidden>
+    <button class="chip on" data-f="all">Tất cả<span class="n" id="cAll">0</span></button>
+    <button class="chip" data-f="keep"><span class="dot" style="background:var(--keep)"></span>Giữ<span class="n" id="cKeep">0</span></button>
+    <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
+    <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
+    <span class="grow"></span>
+    <label style="color:var(--muted);font-size:13px">Mức lọc
+      <select id="sens">
+        <option value="low">Nhẹ tay</option>
+        <option value="mid" selected>Vừa</option>
+        <option value="high">Khắt khe</option>
+      </select>
+    </label>
+  </div>
+  <div class="bar" style="padding:6px 18px" id="bar2" hidden>
+    <span id="status"></span><span class="grow"></span><span id="aiStatus"></span>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+
+  <section id="empty">
+    <div class="logo" style="width:64px;height:64px;font-size:26px;margin:0 auto">TG</div>
+    <h1>Lọc ảnh tự động: Giữ · Cân nhắc · Loại</h1>
+    <p class="lead">Chọn thư mục ảnh sự kiện, đám cưới, ảnh khách gửi… App tự tìm ảnh <b>mờ, rung tay</b>, ảnh <b>quá tối / cháy sáng</b>,
+      người <b>nhắm mắt</b>, và gom các <b>tấm chụp liên tiếp</b> để giữ lại tấm đẹp nhất. Mỗi đề xuất đều ghi rõ lý do.</p>
+    <div class="steps">
+      <div class="step"><b>1. Chọn thư mục</b><span>Thẻ nhớ hoặc thư mục ảnh trên máy. Đọc được cả thư mục con (DCIM…).</span></div>
+      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng.</span></div>
+      <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
+    </div>
+    <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
+    <p class="fmt">
+      <b>Định dạng:</b> JPEG, PNG, WebP và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.<br>
+      File RAW được phân tích qua ảnh xem trước gắn sẵn trong file; file gốc <b>không bị sửa</b>. Có cả RAW lẫn JPEG cùng tên thì app gộp thành một ảnh.<br>
+      🔒 Ảnh được xử lý ngay trên máy, <b>không tải lên mạng</b>. Mạng chỉ dùng lần đầu để tải bộ AI nhận diện mắt.<br>
+      Nên dùng <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> trên máy tính để xuất ảnh được.
+    </p>
+    <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
+  </section>
+
+  <main id="grid" data-filter="all"></main>
+</div>
+
+<aside id="panel">
+  <div class="top">
+    <button id="pPrev" title="Ảnh trước (←)">←</button>
+    <span class="t" id="pTitle"></span>
+    <button id="pNext" title="Ảnh sau (→)">→</button>
+    <button id="pClose" title="Đóng (Esc)">✕</button>
+  </div>
+  <div class="body">
+    <div id="pv"></div>
+    <div class="lbtns">
+      <button class="keep" data-l="keep">Giữ<kbd>A</kbd></button>
+      <button class="review" data-l="review">Cân nhắc<kbd>S</kbd></button>
+      <button class="reject" data-l="reject">Loại<kbd>D</kbd></button>
+    </div>
+    <div class="manual" id="pManual"></div>
+    <h4>Lý do</h4>
+    <ul class="reasons" id="pReasons"></ul>
+    <div id="pEyesWrap"><h4>Mắt (phóng to)</h4><div class="eyes" id="pEyes"></div></div>
+    <h4>Số đo</h4>
+    <table class="m" id="pMetrics"></table>
+    <h4>File</h4>
+    <div class="hint" id="pFiles"></div>
+  </div>
+</aside>
+
+<div id="lightbox"><img alt=""></div>
+
+<div class="modal" id="expModal">
+  <div class="box">
+    <h3>Xuất ảnh đã chọn</h3>
+    <label><input type="checkbox" id="optReview"> Gồm cả ảnh <b>Cân nhắc</b></label>
+    <label><input type="checkbox" id="optXmp" checked> Ghi file <b>.xmp</b> cho ảnh RAW (sao + nhãn màu để mở bằng Lightroom)</label>
+    <div class="hint" id="expSummary"></div>
+    <div id="expMsg"></div>
+    <div class="row">
+      <button id="expCancel">Đóng</button>
+      <button class="primary" id="expGo">Chọn thư mục lưu & xuất</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* ================== Cấu hình ================== */
+const RAW_EXT = new Set(['arw','srf','sr2','cr2','cr3','crw','nef','nrw','raf','dng','orf','rw2','pef','srw','rwl','3fr','iiq','raw']);
+const IMG_EXT = new Set(['jpg','jpeg','png','webp']);
+const LABEL_TEXT = {keep:'Giữ', review:'Cân nhắc', reject:'Loại'};
+const SENS = {low:0.7, mid:1, high:1.35};
+const ANALYZE_SIDE = 1280;
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const EYE_IDX = [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398];
+
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const extOf = n => (n.includes('.') ? n.split('.').pop() : '').toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = v => (v*100).toFixed(1).replace('.', ',') + '%';
+
+const state = { items: [], filter: 'all', sel: -1, sens: 'mid', dir: '', running: false, runId: 0 };
+
+/* ================== AI nhận diện khuôn mặt / mắt ================== */
+let face = null, faceState = 'loading';
+const faceReady = (async () => {
+  try {
+    const { FilesetResolver, FaceLandmarker } = await import(MP + '/vision_bundle.mjs');
+    const fs = await FilesetResolver.forVisionTasks(MP + '/wasm');
+    const opt = d => ({ baseOptions: { modelAssetPath: FACE_MODEL, delegate: d }, runningMode: 'IMAGE',
+      numFaces: 8, outputFaceBlendshapes: true, minFaceDetectionConfidence: 0.5 });
+    try { face = await FaceLandmarker.createFromOptions(fs, opt('GPU')); }
+    catch (e) { face = await FaceLandmarker.createFromOptions(fs, opt('CPU')); }
+    faceState = 'ready';
+  } catch (e) { console.warn('Không tải được AI khuôn mặt', e); faceState = 'failed'; }
+  renderAi();
+})();
+function renderAi() {
+  $('#aiStatus').textContent = faceState === 'ready' ? '🟢 AI nhận diện mắt: sẵn sàng'
+    : faceState === 'failed' ? '🔴 AI nhận diện mắt: không tải được (cần mạng lần đầu) – vẫn lọc mờ/sáng/trùng'
+    : '🟡 Đang tải AI nhận diện mắt…';
+}
+renderAi();
+
+/* ================== Đọc file RAW: lấy JPEG xem trước ================== */
+function parseJpeg(b, s) {
+  const n = b.length; let p = s + 2, w = 0, h = 0, ok = false, sos = false;
+  while (p < n - 1) {
+    if (b[p] !== 0xFF) return null;
+    const m = b[p + 1];
+    if (m === 0xFF) { p++; continue; }
+    if (m === 0xD9) return (ok && sos) ? { start: s, end: p + 2, w, h, px: w * h } : null;
+    if ((m >= 0xD0 && m <= 0xD7) || m === 0x01) { p += 2; continue; }
+    if (p + 3 >= n) return null;
+    const len = (b[p + 2] << 8) | b[p + 3];
+    if (len < 2) return null;
+    if (m === 0xC0 || m === 0xC1 || m === 0xC2) { h = (b[p + 5] << 8) | b[p + 6]; w = (b[p + 7] << 8) | b[p + 8]; ok = true; }
+    else if (m >= 0xC3 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return null; // JPEG không nén mất dữ liệu (dữ liệu RAW) → bỏ
+    p += 2 + len;
+    if (m === 0xDA) {
+      sos = true;
+      for (;;) {
+        p = b.indexOf(0xFF, p);
+        if (p < 0 || p >= n - 1) return null;
+        const x = b[p + 1];
+        if (x === 0x00 || (x >= 0xD0 && x <= 0xD7)) { p += 2; continue; }
+        if (x === 0xFF) { p += 1; continue; }
+        break;
+      }
+    }
+  }
+  return null;
+}
+function extractJpeg(b) {
+  let best = null, i = 0; const n = b.length;
+  while (i < n - 3) {
+    i = b.indexOf(0xFF, i);
+    if (i < 0 || i >= n - 3) break;
+    if (b[i + 1] === 0xD8 && b[i + 2] === 0xFF) {
+      const r = parseJpeg(b, i);
+      if (r) { if (!best || r.px > best.px || (r.px === best.px && r.end - r.start > best.end - best.start)) best = r; i = r.end; continue; }
+    }
+    i++;
+  }
+  return best;
+}
+/* Đọc thẻ TIFF (hướng xoay + ngày chụp) */
+function readTiff(b, off) {
+  try {
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    const a = b[off], c = b[off + 1];
+    let le; if (a === 0x49 && c === 0x49) le = true; else if (a === 0x4D && c === 0x4D) le = false; else return null;
+    const ifd = off + dv.getUint32(off + 4, le);
+    const cnt = dv.getUint16(ifd, le); if (cnt > 500) return null;
+    const out = {};
+    for (let k = 0; k < cnt; k++) {
+      const e = ifd + 2 + k * 12, tag = dv.getUint16(e, le);
+      if (tag === 0x0112) out.orientation = dv.getUint16(e + 8, le);
+      if (tag === 0x0132) {
+        const o = off + dv.getUint32(e + 8, le); let s = '';
+        for (let j = 0; j < 19; j++) s += String.fromCharCode(b[o + j]);
+        out.date = s;
+      }
+    }
+    return out;
+  } catch (e) { return null; }
+}
+function readJpegExif(b) {
+  let p = 2; const n = b.length;
+  while (p < n - 4 && b[p] === 0xFF) {
+    const m = b[p + 1], len = (b[p + 2] << 8) | b[p + 3];
+    if (m === 0xDA || m === 0xD9) break;
+    if (m === 0xE1 && b[p + 4] === 0x45 && b[p + 5] === 0x78 && b[p + 6] === 0x69 && b[p + 7] === 0x66) return readTiff(b, p + 10);
+    p += 2 + len;
+  }
+  return null;
+}
+function readRawMeta(b) {
+  let t = readTiff(b, 0);
+  if (t) return t;
+  // Canon CR3: thông tin nằm trong hộp CMT1
+  if (b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+    const lim = Math.min(b.length, 200000);
+    for (let i = 8; i < lim - 8; i++) if (b[i] === 0x43 && b[i + 1] === 0x4D && b[i + 2] === 0x54 && b[i + 3] === 0x31) { t = readTiff(b, i + 4); if (t) return t; }
+  }
+  return {};
+}
+const parseDate = s => { const m = s && s.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() : null; };
+
+/* ================== Giải mã ảnh ================== */
+async function toBitmap(blob) {
+  try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); }
+  catch (e) { return await createImageBitmap(blob); }
+}
+function drawOriented(bmp, maxSide, orient) {
+  const rot = orient >= 5 && orient <= 8;
+  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * s)), h = Math.max(1, Math.round(bmp.height * s));
+  const c = document.createElement('canvas'); c.width = rot ? h : w; c.height = rot ? w : h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  if (orient === 3 || orient === 4) { x.translate(w, h); x.rotate(Math.PI); }
+  else if (orient === 6 || orient === 5) { x.translate(h, 0); x.rotate(Math.PI / 2); }
+  else if (orient === 8 || orient === 7) { x.translate(0, w); x.rotate(-Math.PI / 2); }
+  x.drawImage(bmp, 0, 0, w, h);
+  return c;
+}
+/* Trả về canvas ảnh (đã xoay đúng) + thông tin */
+async function loadCanvas(it, maxSide) {
+  const info = { previewSmall: false, time: null, previewW: 0 };
+  if (it.img) {
+    const f = await it.img.getFile();
+    if (/jpe?g/.test(extOf(it.img.name))) {
+      const head = new Uint8Array(await f.slice(0, 262144).arrayBuffer());
+      const ex = readJpegExif(head); info.time = parseDate(ex && ex.date);
+    }
+    if (!info.time && it.raw) { // lấy ngày từ RAW nếu JPEG không có
+      const rf = await it.raw.getFile(); const hb = new Uint8Array(await rf.slice(0, 262144).arrayBuffer()); info.time = parseDate(readRawMeta(hb).date);
+    }
+    const bmp = await toBitmap(f); info.previewW = Math.max(bmp.width, bmp.height);
+    const c = drawOriented(bmp, maxSide, 1); bmp.close && bmp.close(); return { c, info };
+  }
+  const f = await it.raw.getFile();
+  const buf = new Uint8Array(await f.arrayBuffer());
+  const r = extractJpeg(buf);
+  if (!r) throw new Error('Không tìm thấy ảnh xem trước trong file RAW');
+  const jpg = buf.slice(r.start, r.end);
+  const meta = readRawMeta(buf);
+  const own = readJpegExif(jpg);
+  info.time = parseDate((own && own.date) || meta.date);
+  let orient = 1;
+  if (!(own && own.orientation && own.orientation !== 1)) orient = meta.orientation || 1;
+  const bmp = await toBitmap(new Blob([jpg], { type: 'image/jpeg' }));
+  info.previewW = Math.max(bmp.width, bmp.height);
+  info.previewSmall = info.previewW < 1000;
+  const c = drawOriented(bmp, maxSide, orient); bmp.close && bmp.close();
+  return { c, info };
+}
+const canvasUrl = (c, q = .85) => new Promise(res => c.toBlob(b => res(URL.createObjectURL(b)), 'image/jpeg', q));
+function scaled(c, side) {
+  const s = Math.min(1, side / Math.max(c.width, c.height));
+  const o = document.createElement('canvas'); o.width = Math.round(c.width * s); o.height = Math.round(c.height * s);
+  const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); return o;
+}
+
+/* ================== Đo đạc ================== */
+function grayOf(c) {
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+  const g = new Float32Array(c.width * c.height);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+  return g;
+}
+function lapVar(g, w, x0, y0, x1, y1) {
+  x0 = Math.max(1, x0 | 0); y0 = Math.max(1, y0 | 0);
+  const H = g.length / w; x1 = Math.min(w - 1, x1 | 0); y1 = Math.min(H - 1, y1 | 0);
+  let s = 0, s2 = 0, n = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const i = y * w + x, v = 4 * g[i] - g[i - 1] - g[i + 1] - g[i - w] - g[i + w];
+    s += v; s2 += v * v; n++;
+  }
+  if (!n) return 0; const m = s / n; return s2 / n - m * m;
+}
+function meanBox(g, w, x0, y0, x1, y1) {
+  let s = 0, n = 0;
+  for (let y = Math.max(0, y0 | 0); y < Math.min(g.length / w, y1); y++) for (let x = Math.max(0, x0 | 0); x < Math.min(w, x1); x++) { s += g[y * w + x]; n++; }
+  return n ? s / n : 0;
+}
+function dhash(c) {
+  const t = document.createElement('canvas'); t.width = 9; t.height = 8;
+  const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, 9, 8);
+  const d = x.getImageData(0, 0, 9, 8).data, bits = new Uint8Array(64);
+  for (let y = 0; y < 8; y++) for (let k = 0; k < 8; k++) {
+    const a = (y * 9 + k) * 4, b = a + 4;
+    bits[y * 8 + k] = (d[a] + d[a + 1] + d[a + 2]) < (d[b] + d[b + 1] + d[b + 2]) ? 1 : 0;
+  }
+  return bits;
+}
+const hamming = (a, b) => { let n = 0; for (let i = 0; i < 64; i++) n += a[i] !== b[i]; return n; };
+
+async function analyze(it) {
+  const { c, info } = await loadCanvas(it, ANALYZE_SIDE);
+  const w = c.width, h = c.height, g = grayOf(c), N = g.length;
+  const m = { w, h, previewSmall: info.previewSmall, previewW: info.previewW };
+  it.time = info.time;
+  // Độ sáng
+  let s = 0, hi = 0, lo = 0;
+  for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; }
+  m.mean = s / N; m.hi = hi / N; m.lo = lo / N;
+  // Độ nét: trung bình 3 ô nét nhất trong lưới 4x4 (chịu được nền xoá phông)
+  const T = 4, tv = [];
+  for (let ty = 0; ty < T; ty++) for (let tx = 0; tx < T; tx++)
+    tv.push(lapVar(g, w, tx * w / T, ty * h / T, (tx + 1) * w / T, (ty + 1) * h / T));
+  tv.sort((a, b) => b - a); m.sharp = (tv[0] + tv[1] + tv[2]) / 3;
+  // Khuôn mặt + mắt
+  m.faces = null; it.eyeCrops = [];
+  if (face) {
+    try {
+      const r = face.detect(c); const fs = [];
+      (r.faceLandmarks || []).forEach((lm, i) => {
+        let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+        for (const p of lm) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+        const cat = (r.faceBlendshapes && r.faceBlendshapes[i]) ? r.faceBlendshapes[i].categories : [];
+        const sc = n => (cat.find(q => q.categoryName === n) || { score: 0 }).score;
+        let ex0 = 1, ey0 = 1, ex1 = 0, ey1 = 0;
+        for (const k of EYE_IDX) { const p = lm[k]; if (!p) continue; ex0 = Math.min(ex0, p.x); ey0 = Math.min(ey0, p.y); ex1 = Math.max(ex1, p.x); ey1 = Math.max(ey1, p.y); }
+        fs.push({ box: [x0 * w, y0 * h, x1 * w, y1 * h], fw: (x1 - x0), bl: sc('eyeBlinkLeft'), br: sc('eyeBlinkRight'), eye: [ex0 * w, ey0 * h, ex1 * w, ey1 * h] });
+      });
+      fs.sort((a, b) => b.fw - a.fw);
+      const big = fs.length ? fs[0].fw : 0;
+      m.faces = fs.filter(f => f.fw >= 0.045 && f.fw >= big * 0.3);
+      if (m.faces.length) {
+        const f = m.faces[0], [a, b2, cc, d] = f.box, px = (cc - a) * 0.12, py = (d - b2) * 0.12;
+        m.faceSharp = lapVar(g, w, a + px, b2 + py, cc - px, d - py);
+        m.faceMean = meanBox(g, w, a + px, b2 + py, cc - px, d - py);
+        for (const f2 of m.faces.slice(0, 4)) {
+          const [e0, e1, e2, e3] = f2.eye, ew = e2 - e0, eh = e3 - e1;
+          const cx0 = e0 - ew * 0.12, cy0 = e1 - eh * 0.9, cw = ew * 1.24, ch = eh * 2.8;
+          const k = document.createElement('canvas'); k.width = 320; k.height = Math.max(60, Math.round(320 * ch / cw));
+          k.getContext('2d').drawImage(c, cx0, cy0, cw, ch, 0, 0, k.width, k.height);
+          it.eyeCrops.push({ url: await canvasUrl(k, .9), bl: f2.bl, br: f2.br });
+        }
+      }
+    } catch (e) { console.warn('detect lỗi', e); m.faces = null; }
+  }
+  m.hash = dhash(c);
+  it.thumb = await canvasUrl(scaled(c, 440), .82);
+  it.m = m;
+}
+
+/* ================== Ra quyết định ================== */
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+function baseDecide(it, medS, medF, k, n) {
+  const m = it.m, R = []; let lv = 0, pen = 0;
+  const add = (c, t) => { R.push({ c, t }); if (c === 'bad') lv = 2; else if (c === 'warn') lv = Math.max(lv, 1); };
+  // 1. Độ nét
+  const useFace = m.faceSharp != null && medF;
+  let rel = null;
+  if (useFace) rel = m.faceSharp / medF; else if (medS && n >= 5) rel = m.sharp / medS;
+  const where = m.faceSharp != null ? 'Khuôn mặt' : 'Ảnh';
+  const Lx = m.faceMean != null ? m.faceMean : m.mean;
+  if (Lx < 28 * k) R.push({ c: 'info', t: 'Ảnh quá tối nên khó đánh giá độ nét.' });
+  else if (m.sharp < 12 * k || (m.faceSharp != null && m.faceSharp < 3 * k)) add('bad', `${where} bị mờ hoặc rung tay rõ.`);
+  else if (rel != null && rel < 0.3 * k) add('bad', `${where} bị mờ / rung tay: độ nét chỉ bằng ${Math.round(rel * 100)}% so với các ảnh khác.`);
+  else if (rel != null && rel < 0.55 * k) { add('warn', `${where} hơi mờ: độ nét bằng ${Math.round(rel * 100)}% so với các ảnh khác.`); pen += .3; }
+  else if (rel == null && m.sharp < 35 * k) { add('warn', 'Ảnh có thể hơi mờ.'); pen += .3; }
+  else add('good', m.faceSharp != null ? 'Khuôn mặt nét.' : 'Ảnh nét.');
+  // 2. Độ sáng
+  const L = m.faceMean != null ? m.faceMean : m.mean;
+  let expoOk = true;
+  if (L < 28 * k) { add('bad', m.faceMean != null ? 'Khuôn mặt quá tối.' : 'Ảnh quá tối (thiếu sáng nặng).'); expoOk = false; }
+  else if (L < 50 * k) { add('warn', m.faceMean != null ? 'Khuôn mặt hơi tối, cần chỉnh sáng khi in.' : 'Ảnh hơi tối, cần chỉnh sáng khi in.'); pen += .2; expoOk = false; }
+  if (m.hi > 0.25 / k || (m.faceMean != null && m.faceMean > 238)) { add('bad', `Cháy sáng: ${pct(m.hi)} diện tích ảnh bị trắng xoá.`); expoOk = false; }
+  else if (m.hi > 0.1 / k || L > 215) { add('warn', `Hơi cháy sáng (${pct(m.hi)} vùng trắng xoá).`); pen += .2; expoOk = false; }
+  if (expoOk) add('good', 'Độ sáng ổn.');
+  // 3. Mắt
+  const thr = 0.55 - (k - 1) * 0.15;
+  let closed = 0;
+  if (m.faces === null) R.push({ c: 'info', t: faceState === 'failed' ? 'Chưa kiểm tra mắt (không tải được AI).' : 'Chưa kiểm tra mắt.' });
+  else if (m.faces.length) {
+    m.faces.forEach((f, i) => { f.closed = Math.min(f.bl, f.br) >= thr; if (f.closed) closed++; });
+    if (m.faces[0].closed) add('bad', m.faces.length > 1 ? 'Người chính (mặt to nhất) đang nhắm mắt.' : 'Người trong ảnh đang nhắm mắt.');
+    else if (closed) add('warn', `${closed} người đang nhắm mắt.`);
+    else add('good', `Mắt mở (${m.faces.length} người).`);
+  }
+  if (m.previewSmall) R.push({ c: 'info', t: 'File RAW này chỉ có ảnh xem trước nhỏ, kết quả kém chính xác hơn.' });
+  it.reasons = R; it.auto = lv === 2 ? 'reject' : lv === 1 ? 'review' : 'keep';
+  it.q = Math.min(rel == null ? 1 : rel, 2) - closed * 0.8 - pen - (lv === 2 ? 1 : 0);
+}
+function decideAll() {
+  const done = state.items.filter(i => i.m);
+  const k = SENS[state.sens];
+  const medS = median(done.map(i => i.m.sharp));
+  const fa = done.filter(i => i.m.faceSharp != null).map(i => i.m.faceSharp);
+  const medF = fa.length >= 4 ? median(fa) : null;
+  for (const it of done) baseDecide(it, medS, medF, k, done.length);
+  // Nhóm ảnh chụp liên tiếp / gần giống nhau
+  let gid = 0, prev = null, groups = [];
+  for (const it of done) {
+    const same = prev && hamming(prev.m.hash, it.m.hash) <= 12 && (!(prev.time && it.time) || Math.abs(prev.time - it.time) <= 30000);
+    if (!same) { groups.push([]); gid++; }
+    it.group = gid; groups[groups.length - 1].push(it); prev = it;
+  }
+  for (const g of groups) {
+    for (const it of g) it.groupSize = g.length;
+    if (g.length < 2) continue;
+    const cand = g.filter(i => i.auto !== 'reject');
+    if (!cand.length) { g.forEach(i => i.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau.` })); continue; }
+    const best = cand.reduce((a, b) => b.q > a.q ? b : a);
+    for (const it of g) {
+      it.groupBest = it === best;
+      if (it === best) it.reasons.unshift({ c: 'good', t: `Tấm đẹp nhất trong nhóm ${g.length} ảnh chụp giống nhau.` });
+      else if (it.auto === 'keep') { it.auto = 'review'; it.reasons.unshift({ c: 'warn', t: `Giống ảnh “${best.name}” – tấm đó đẹp hơn.` }); }
+      else it.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau (tấm đẹp nhất: ${best.name}).` });
+    }
+  }
+  state.items.forEach(updateCard); updateCounts();
+  if (state.sel >= 0) renderPanel(false);
+}
+const labelOf = it => it.manual || it.auto || null;
+
+/* ================== Nạp thư mục ================== */
+async function walk(dir, prefix, out, depth) {
+  for await (const [name, h] of dir.entries()) {
+    if (name.startsWith('.')) continue;
+    if (h.kind === 'file') out.push({ name, path: prefix + name, getFile: () => h.getFile() });
+    else if (depth < 4) await walk(h, prefix + name + '/', out, depth + 1);
+  }
+}
+async function openFolder() {
+  const inFrame = window.self !== window.top;
+  if (window.showDirectoryPicker && !inFrame) {
+    try {
+      const d = await window.showDirectoryPicker({ id: 'tg-loc-anh', mode: 'read' });
+      $('#status').textContent = 'Đang đọc danh sách file…'; $('#bar2').hidden = false;
+      const out = []; await walk(d, '', out, 0); load(out, d.name);
+    } catch (e) { if (e.name !== 'AbortError') { console.warn(e); $('#dirInput').click(); } }
+  } else $('#dirInput').click();
+}
+$('#dirInput').addEventListener('change', e => {
+  const fs = [...e.target.files]; if (!fs.length) return;
+  const out = fs.map(f => ({ name: f.name, path: f.webkitRelativePath || f.name, getFile: async () => f }));
+  const root = (fs[0].webkitRelativePath || '').split('/')[0] || 'Thư mục';
+  load(out.map(o => ({ ...o, path: o.path.split('/').slice(1).join('/') || o.name })), root);
+  e.target.value = '';
+});
+
+function load(entries, dirName) {
+  state.items.forEach(it => { it.thumb && URL.revokeObjectURL(it.thumb); (it.eyeCrops || []).forEach(e => URL.revokeObjectURL(e.url)); });
+  const map = new Map();
+  for (const e of entries) {
+    const x = extOf(e.name), isRaw = RAW_EXT.has(x), isImg = IMG_EXT.has(x);
+    if (!isRaw && !isImg) continue;
+    const key = e.path.slice(0, e.path.length - x.length - 1).toLowerCase();
+    if (!map.has(key)) map.set(key, { key });
+    const it = map.get(key);
+    if (isRaw && !it.raw) it.raw = e; else if (isImg && !it.img) it.img = e;
+  }
+  const items = [...map.values()];
+  items.sort((a, b) => a.key.localeCompare(b.key, 'vi', { numeric: true }));
+  items.forEach((it, i) => {
+    it.id = i; const main = it.raw || it.img;
+    it.name = main.name; it.path = main.path;
+    it.files = [it.raw, it.img].filter(Boolean);
+    it.kind = it.raw && it.img ? 'RAW+JPG' : it.raw ? extOf(it.raw.name).toUpperCase() : extOf(it.img.name).toUpperCase();
+    try { it.manual = localStorage.getItem('tg-cull:' + dirName + ':' + it.key) || null; } catch (e) { it.manual = null; }
+  });
+  state.items = items; state.dir = dirName; state.sel = -1; closePanel();
+  $('#empty').hidden = items.length > 0; $('#bar').hidden = false; $('#bar2').hidden = false;
+  if (!items.length) { $('#empty').hidden = false; $('#status').textContent = 'Không thấy ảnh nào trong thư mục này.'; return; }
+  buildGrid(); updateCounts(); run();
+}
+
+async function run() {
+  const my = ++state.runId; state.running = true;
+  $('#btnExport').disabled = true; $('#btnCsv').disabled = true;
+  if (faceState === 'loading') {
+    $('#status').textContent = 'Đang tải AI nhận diện mắt…';
+    await Promise.race([faceReady, sleep(30000)]);
+  }
+  const items = state.items, t0 = performance.now(); let n = 0;
+  for (const it of items) {
+    if (my !== state.runId) return;
+    try { await analyze(it); } catch (e) { console.warn(it.name, e); it.error = e.message || 'Lỗi đọc ảnh'; }
+    n++;
+    const el = (performance.now() - t0) / 1000, left = Math.round(el / n * (items.length - n));
+    $('#status').textContent = `Đang phân tích ${n}/${items.length} ảnh · ${(n / el).toFixed(1)} ảnh/giây` + (left > 5 ? ` · còn khoảng ${left >= 60 ? Math.round(left / 60) + ' phút' : left + ' giây'}` : '');
+    $('#prog').style.width = (n / items.length * 100) + '%';
+    if (n % 8 === 0 || n === items.length) decideAll(); else updateCard(it);
+    await sleep(0);
+  }
+  decideAll();
+  state.running = false;
+  const el = ((performance.now() - t0) / 1000).toFixed(0);
+  $('#status').textContent = `Xong ${items.length} ảnh trong ${el} giây – thư mục “${state.dir}”. Bấm vào ảnh để xem lý do, sửa bằng phím A / S / D.`;
+  setTimeout(() => $('#prog').style.width = '0', 800);
+  $('#btnExport').disabled = false; $('#btnCsv').disabled = false;
+}
+
+/* ================== Giao diện lưới ================== */
+function buildGrid() {
+  const g = $('#grid'); g.innerHTML = '';
+  for (const it of state.items) {
+    const d = document.createElement('div'); d.className = 'card'; d.dataset.id = it.id;
+    d.innerHTML = `<div class="ph"><div class="spin"></div></div><span class="badge pending">…</span><span class="tag">${esc(it.kind)}</span>
+      <div class="meta"><div class="nm">${esc(it.name)}</div><div class="why"></div></div>`;
+    d.addEventListener('click', () => select(it.id, true));
+    it.el = d; g.appendChild(d);
+  }
+}
+function updateCard(it) {
+  const d = it.el; if (!d) return;
+  if (it.thumb && !d.querySelector('img')) d.querySelector('.ph').innerHTML = `<img src="${it.thumb}" alt="" loading="lazy">`;
+  const L = labelOf(it), b = d.querySelector('.badge');
+  if (it.error) { b.className = 'badge reject'; b.textContent = 'Lỗi'; d.querySelector('.ph').innerHTML = '⚠️'; d.querySelector('.why').textContent = it.error; d.dataset.label = 'review'; return; }
+  if (!L) return;
+  b.className = 'badge ' + L; b.textContent = LABEL_TEXT[L] + (it.manual ? ' ✋' : '');
+  d.dataset.label = L;
+  const r = (it.reasons || []).find(x => x.c === 'bad') || (it.reasons || []).find(x => x.c === 'warn') || (it.reasons || [])[0];
+  d.querySelector('.why').textContent = it.manual ? 'Bạn đã chọn' : (r ? r.t : '');
+  let gr = d.querySelector('.grp');
+  if (it.groupSize > 1) { if (!gr) { gr = document.createElement('span'); gr.className = 'grp'; d.appendChild(gr); } gr.textContent = (it.groupBest ? '★ ' : '') + 'Nhóm ' + it.groupSize; }
+  else if (gr) gr.remove();
+}
+function updateCounts() {
+  const c = { keep: 0, review: 0, reject: 0 };
+  state.items.forEach(it => { const l = it.error ? 'review' : labelOf(it); if (l) c[l]++; });
+  $('#cAll').textContent = state.items.length; $('#cKeep').textContent = c.keep; $('#cReview').textContent = c.review; $('#cReject').textContent = c.reject;
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  state.filter = b.dataset.f; $('#grid').dataset.filter = state.filter;
+}));
+$('#sens').addEventListener('change', e => { state.sens = e.target.value; decideAll(); });
+const visible = () => state.items.filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
+
+/* ================== Bảng chi tiết ================== */
+let pvUrl = null, pvToken = 0;
+function select(id, open) {
+  const prev = state.items[state.sel]; if (prev && prev.el) prev.el.classList.remove('sel');
+  state.sel = id; const it = state.items[id]; if (!it) return;
+  it.el.classList.add('sel'); it.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (open) document.body.classList.add('panel-open');
+  renderPanel(true);
+}
+function closePanel() { document.body.classList.remove('panel-open'); }
+async function renderPanel(reloadImg) {
+  const it = state.items[state.sel]; if (!it) return;
+  $('#pTitle').textContent = it.name;
+  const L = labelOf(it);
+  document.querySelectorAll('.lbtns button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  $('#pManual').textContent = it.manual ? `✋ Bạn đã chọn “${LABEL_TEXT[it.manual]}”. AI đề xuất: “${LABEL_TEXT[it.auto] || '…'}”.` : '';
+  $('#pReasons').innerHTML = it.error ? `<li class="bad">${esc(it.error)}</li>` : (it.reasons || []).map(r => `<li class="${r.c}">${esc(r.t)}</li>`).join('') || '<li class="info">Đang phân tích…</li>';
+  const ec = it.eyeCrops || [];
+  $('#pEyesWrap').hidden = !ec.length;
+  const thr = 0.55 - (SENS[state.sens] - 1) * 0.15;
+  $('#pEyes').innerHTML = ec.map((e, i) => {
+    const cl = Math.min(e.bl, e.br) >= thr;
+    return `<figure><img src="${e.url}" alt=""><figcaption class="${cl ? 'closed' : ''}">Người ${i + 1}: ${cl ? 'nhắm mắt' : 'mắt mở'} · ${Math.round(Math.max(e.bl, e.br) * 100)}%</figcaption></figure>`;
+  }).join('');
+  const m = it.m;
+  $('#pMetrics').innerHTML = m ? [
+    ['Độ nét (vùng nét nhất)', Math.round(m.sharp)],
+    ['Độ nét khuôn mặt', m.faceSharp != null ? Math.round(m.faceSharp) : '—'],
+    ['Độ sáng trung bình (0–255)', Math.round(m.mean)],
+    ['Độ sáng khuôn mặt', m.faceMean != null ? Math.round(m.faceMean) : '—'],
+    ['Vùng cháy sáng', pct(m.hi)],
+    ['Vùng đen kịt', pct(m.lo)],
+    ['Số khuôn mặt chính', m.faces ? m.faces.length : 'chưa kiểm tra'],
+    ['Nhóm ảnh giống nhau', it.groupSize > 1 ? `${it.groupSize} ảnh` + (it.groupBest ? ' (tấm đẹp nhất)' : '') : 'không'],
+    ['Ngày chụp', it.time ? new Date(it.time).toLocaleString('vi-VN') : '—'],
+    ['Ảnh dùng để phân tích', m.previewW ? m.previewW + ' px' : '—'],
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') : '';
+  $('#pFiles').innerHTML = it.files.map(f => esc(f.path)).join('<br>');
+  if (!reloadImg) return;
+  const tok = ++pvToken;
+  $('#pv').innerHTML = it.thumb ? `<img src="${it.thumb}" alt="">` : '<div class="spin"></div>';
+  try {
+    const { c } = await loadCanvas(it, 2000);
+    if (tok !== pvToken) return;
+    const u = await canvasUrl(c, .9);
+    if (tok !== pvToken) { URL.revokeObjectURL(u); return; }
+    if (pvUrl) URL.revokeObjectURL(pvUrl); pvUrl = u;
+    $('#pv').innerHTML = `<img src="${u}" alt="">`;
+  } catch (e) { if (!it.thumb) $('#pv').textContent = '⚠️ Không mở được ảnh'; }
+}
+function setLabel(l) {
+  const it = state.items[state.sel]; if (!it) return;
+  it.manual = (l === it.auto) ? null : l;
+  if (it.manual === null && !it.auto) it.manual = l;
+  try { const k = 'tg-cull:' + state.dir + ':' + it.key; it.manual ? localStorage.setItem(k, it.manual) : localStorage.removeItem(k); } catch (e) {}
+  updateCard(it); updateCounts();
+  // tự sang ảnh kế tiếp
+  const v = state.items.filter(x => state.filter === 'all' || x === it || labelOf(x) === state.filter);
+  const i = v.indexOf(it); const nx = v[i + 1];
+  if (nx) select(nx.id, document.body.classList.contains('panel-open')); else renderPanel(false);
+}
+function move(dir) {
+  const v = visible(); if (!v.length) return;
+  let i = v.findIndex(x => x.id === state.sel);
+  i = i < 0 ? 0 : Math.max(0, Math.min(v.length - 1, i + dir));
+  select(v[i].id, document.body.classList.contains('panel-open'));
+}
+document.querySelectorAll('.lbtns button').forEach(b => b.addEventListener('click', () => setLabel(b.dataset.l)));
+$('#pPrev').onclick = () => move(-1); $('#pNext').onclick = () => move(1); $('#pClose').onclick = closePanel;
+$('#pv').onclick = () => { const im = $('#pv img'); if (!im) return; $('#lightbox img').src = im.src; $('#lightbox').classList.add('on'); };
+$('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
+
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'escape') { if ($('#lightbox').classList.contains('on')) $('#lightbox').classList.remove('on'); else closePanel(); return; }
+  if (!state.items.length) return;
+  if (k === 'arrowright' || k === 'arrowdown') { e.preventDefault(); move(1); }
+  else if (k === 'arrowleft' || k === 'arrowup') { e.preventDefault(); move(-1); }
+  else if (state.sel < 0) return;
+  else if (k === 'a' || k === '1') setLabel('keep');
+  else if (k === 's' || k === '2') setLabel('review');
+  else if (k === 'd' || k === '3') setLabel('reject');
+  else if (k === 'enter' || k === ' ') { e.preventDefault(); document.body.classList.add('panel-open'); renderPanel(true); }
+  else if (k === 'z') $('#pv').click();
+});
+
+/* ================== Xuất ảnh ================== */
+function chosen() { const rv = $('#optReview').checked; return state.items.filter(it => { const l = labelOf(it); return l === 'keep' || (rv && l === 'review'); }); }
+function expSummary() {
+  const c = chosen(), nf = c.reduce((s, it) => s + it.files.length, 0);
+  $('#expSummary').textContent = `Sẽ chép ${c.length} ảnh (${nf} file gốc). File gốc trong thư mục cũ không bị sửa hay xoá.`;
+}
+$('#btnExport').onclick = () => { $('#expMsg').textContent = ''; expSummary(); $('#expModal').classList.add('on'); };
+$('#optReview').onchange = expSummary;
+$('#expCancel').onclick = () => $('#expModal').classList.remove('on');
+function xmpFor(l) {
+  const rating = l === 'keep' ? 3 : l === 'review' ? 1 : -1, label = l === 'keep' ? 'Green' : l === 'review' ? 'Yellow' : 'Red';
+  return `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Truong Giang Loc Anh">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmp:Rating="${rating}" xmp:Label="${label}"/>
+ </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>`;
+}
+$('#expGo').onclick = async () => {
+  if (!window.showDirectoryPicker || window.self !== window.top) {
+    $('#expMsg').innerHTML = '⚠️ Trình duyệt này chưa cho phép ghi vào thư mục. Hãy mở file app bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính.'; return;
+  }
+  let out;
+  try { out = await window.showDirectoryPicker({ id: 'tg-xuat-anh', mode: 'readwrite' }); } catch (e) { return; }
+  const list = chosen(), xmp = $('#optXmp').checked, used = new Set();
+  const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
+  $('#expGo').disabled = true; let done = 0, fail = 0;
+  for (const it of list) {
+    const base = uniqBase(it.files[0].name.replace(/\.[^.]+$/, ''));
+    for (const f of it.files) {
+      try {
+        const nm = base + '.' + f.name.split('.').pop();
+        const fh = await out.getFileHandle(nm, { create: true });
+        const w = await fh.createWritable(); const file = await f.getFile();
+        await file.stream().pipeTo(w);
+      } catch (e) { console.warn(e); fail++; }
+    }
+    if (xmp && it.raw) {
+      try { const fh = await out.getFileHandle(base + '.xmp', { create: true }); const w = await fh.createWritable(); await w.write(xmpFor(labelOf(it))); await w.close(); } catch (e) { fail++; }
+    }
+    done++; $('#expMsg').textContent = `Đang chép ${done}/${list.length}…`;
+  }
+  $('#expGo').disabled = false;
+  $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '');
+};
+
+/* CSV */
+$('#btnCsv').onclick = () => {
+  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+  const rows = [['File', 'Kết quả', 'Người chọn tay', 'Lý do', 'Độ nét', 'Độ sáng', 'Số mặt', 'Nhóm']];
+  for (const it of state.items) rows.push([it.path, LABEL_TEXT[labelOf(it)] || 'Lỗi', it.manual ? 'có' : '',
+    it.error || (it.reasons || []).filter(r => r.c !== 'good').map(r => r.t).join(' | '),
+    it.m ? Math.round(it.m.sharp) : '', it.m ? Math.round(it.m.mean) : '', it.m && it.m.faces ? it.m.faces.length : '', it.groupSize > 1 ? it.group : '']);
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `loc-anh-${state.dir}.csv`; a.click();
+};
+
+$('#btnOpen').onclick = openFolder; $('#btnOpen2').onclick = openFolder;
+window.__tg = state; // để kiểm tra
+</script>
+</body>
+</html>

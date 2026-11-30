@@ -197,7 +197,7 @@
   <div class="progress"><div id="prog"></div></div>
   <div id="cta">
     <span class="t">🥺 Lọc xong rồi đó, <b>có in ảnh thì nhớ em nhé</b> 👉👈<br>
-      <b>Tiệm in ảnh Trường Giang</b> in 10x15 chỉ <b>2.500đ</b>, in từ 100 tấm còn <b>2.000đ</b> nè 💛 Ép gỗ, khung viền, in bạt cũng có luôn ✨</span>
+      <b>Tiệm in ảnh Trường Giang</b> in ảnh đẹp, lấy liền nè 💛 Ép gỗ, khung viền, in bạt cũng có luôn ✨</span>
     <a class="btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="background:var(--gold);color:#1b1406;border:none;font-weight:600">💌 Nhắn em qua Zalo</a>
     <button id="ctaClose" title="Ẩn">✕</button>
   </div>
@@ -923,7 +923,7 @@ $('#expGo').onclick = async () => {
   $('#expGo').disabled = false;
   $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
 };
-const PRINT_NOTE = '<br>🥺 Có in ảnh thì nhớ em nhé 👉👈 Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> – 10x15 chỉ 2.500đ 💛';
+const PRINT_NOTE = '<br>🥺 Có in ảnh thì nhớ em nhé 👉👈 Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> 💛';
 
 /* ===== Tải về .zip (chạy trên mọi trình duyệt, kể cả điện thoại) ===== */
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();

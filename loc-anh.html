@@ -137,10 +137,13 @@
   #cta b{color:var(--gold2)}
   .shopinfo{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
   .shopinfo a{color:var(--gold2)}
-  /* Mời trà sữa */
-  .donate{display:none!important}
-  body.has-donate .donate{display:inline-flex!important}
-  body.has-donate p.donate{display:block!important}
+  /* Mời cà phê */
+  .donate{display:inline-flex}
+  p.donate{display:block}
+  body:not(.has-qr) #donateModal img.qr{display:none!important}
+  .acct{background:var(--card);border:1px solid #5a4a24;border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left;line-height:1.8}
+  .acct .num{font-size:20px;font-weight:700;color:var(--gold2);letter-spacing:1px}
+  .acct button{padding:4px 10px;font-size:12px;margin-left:8px}
   #boba{position:fixed;left:16px;bottom:16px;z-index:25;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
     background:linear-gradient(135deg,#fbe3b5,#f1cf7f);color:#3a2a0c;border:none;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);
     animation:bob 2.6s ease-in-out infinite}
@@ -187,7 +190,7 @@
     <button id="btnExport" disabled>⬇ Xuất ảnh đã chọn</button>
     <button id="btnCsv" disabled>Tải danh sách (CSV)</button>
     <a class="btn" id="btnFeedback" href="https://zalo.me/0888191504" target="_blank" rel="noopener" title="Góp ý cho app qua Zalo">💬 Góp ý<span class="zl"> · Zalo 0888 191 504</span></a>
-    <button class="donate" id="btnDonate">🧋 Mời em trà sữa</button>
+    <button class="donate" id="btnDonate">☕ Mời em cà phê</button>
   </div>
 </header>
 
@@ -220,7 +223,7 @@
     <span class="t">🥺 Lọc xong rồi đó, <b>có in ảnh thì nhớ em nhé</b> 👉👈<br>
       <b>Tiệm in ảnh Trường Giang</b> in ảnh đẹp, lấy liền nè 💛 Ép gỗ, khung viền, in bạt cũng có luôn ✨</span>
     <a class="btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="background:var(--gold);color:#1b1406;border:none;font-weight:600">💌 Zalo 0888 191 504</a>
-    <button class="donate" id="ctaDonate">🧋 Mời em trà sữa</button>
+    <button class="donate" id="ctaDonate">☕ Mời em cà phê</button>
     <button id="ctaClose" title="Ẩn">✕</button>
   </div>
 
@@ -245,7 +248,7 @@
     <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
     <p class="shopinfo">Tiệm in ảnh Trường Giang · gần Quầy thuốc tây Yến Vy 1 · Mở cửa Thứ 2 – Thứ 7, 6h – 18h<br>
       Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a> · Góp ý cho app cũng nhắn Zalo nhé 🫶</p>
-    <p class="shopinfo donate" style="justify-content:center">App miễn phí, làm bằng cả tấm lòng 🥹 Thấy có ích thì <a href="#" id="donateLink2">&nbsp;mời em ly trà sữa&nbsp;</a> nha 🧋</p>
+    <p class="shopinfo donate" style="justify-content:center">App miễn phí, làm bằng cả tấm lòng 🥹 Thấy có ích thì <a href="#" id="donateLink2">mời em ly cà phê</a> nha ☕</p>
   </section>
 
   <main id="grid" data-filter="all"></main>
@@ -276,15 +279,19 @@
   </div>
 </aside>
 
-<button class="donate" id="boba" title="Mời em ly trà sữa"><span class="cup">🧋</span><span class="lbl">Mời em trà sữa?</span></button>
+<button class="donate" id="boba" title="Mời em ly cà phê"><span class="cup">☕</span><span class="lbl">Mời em cà phê?</span></button>
 
 <div class="modal" id="donateModal">
   <div class="box">
-    <div class="hearts">🧋💛🧋</div>
-    <h3>Mời em ly trà sữa nha</h3>
-    <p>App lọc ảnh này <b>miễn phí</b>, không quảng cáo, không giữ ảnh của ai hết. Nếu nó giúp bạn đỡ được vài tiếng ngồi lọc ảnh, mời em ly trà sữa để em có thêm động lực làm tính năng mới nhé 🥺👉👈</p>
+    <div class="hearts">☕💛☕</div>
+    <h3>Mời em ly cà phê nha</h3>
+    <p>App lọc ảnh này <b>miễn phí</b>, không quảng cáo, không giữ ảnh của ai hết. Nếu nó giúp bạn đỡ được vài tiếng ngồi lọc ảnh, mời em ly cà phê để em tỉnh táo làm thêm tính năng mới nhé 🥺👉👈</p>
     <img class="qr" src="img/donate-qr.png" alt="Mã QR ủng hộ">
-    <p>Quét mã bằng app ngân hàng · bao nhiêu cũng quý hết á 💛<br>Cảm ơn bạn nhiều lắm 🫶</p>
+    <div class="acct">
+      Ngân hàng: <b>Timo</b><br>
+      Số tài khoản: <span class="num" id="acctNum">0888191504</span><button id="copyAcct">Sao chép</button>
+    </div>
+    <p>Bao nhiêu cũng quý hết á 💛<br>Cảm ơn bạn nhiều lắm 🫶</p>
     <p style="font-size:13px">Gửi lời nhắn / góp ý: Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a></p>
     <div class="row" style="justify-content:center"><button id="donateClose">Đóng</button></div>
   </div>
@@ -960,7 +967,7 @@ $('#expGo').onclick = async () => {
   $('#expGo').disabled = false;
   $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
 };
-const PRINT_NOTE = '<br>🥺 Có in ảnh thì nhớ em nhé 👉👈 Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> 💛<span class="donate" style="display:inline"> · Thấy app có ích thì <a href="#" onclick="document.getElementById(\'donateModal\').classList.add(\'on\');return false" style="color:var(--gold2)">mời em ly trà sữa</a> nha 🧋</span>';
+const PRINT_NOTE = '<br>🥺 Có in ảnh thì nhớ em nhé 👉👈 Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> 💛<span class="donate" style="display:inline"> · Thấy app có ích thì <a href="#" onclick="document.getElementById(\'donateModal\').classList.add(\'on\');return false" style="color:var(--gold2)">mời em ly cà phê</a> nha ☕</span>';
 
 /* ===== Tải về .zip (chạy trên mọi trình duyệt, kể cả điện thoại) ===== */
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -1029,8 +1036,13 @@ $('#btnCsv').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `loc-anh-${state.dir}.csv`; a.click();
 };
 
-/* Mời trà sữa: chỉ hiện khi đã có mã QR (img/donate-qr.png) */
-(() => { const q = new Image(); q.onload = () => document.body.classList.add('has-donate'); q.src = 'img/donate-qr.png'; })();
+/* Mời cà phê: mã QR chỉ hiện khi có file img/donate-qr.png */
+(() => { const q = new Image(); q.onload = () => document.body.classList.add('has-qr'); q.src = 'img/donate-qr.png'; })();
+$('#copyAcct').onclick = async () => {
+  try { await navigator.clipboard.writeText('0888191504'); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('#acctNum')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+  $('#copyAcct').textContent = 'Đã chép ✓'; setTimeout(() => $('#copyAcct').textContent = 'Sao chép', 1800);
+};
 const openDonate = e => { if (e) e.preventDefault(); $('#donateModal').classList.add('on'); };
 ['#btnDonate', '#ctaDonate', '#boba', '#donateLink2'].forEach(id => $(id).addEventListener('click', openDonate));
 $('#donateClose').onclick = () => $('#donateModal').classList.remove('on');

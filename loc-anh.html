@@ -72,6 +72,9 @@
   .badge.pending{background:#444;color:#ddd}
   .tag{position:absolute;top:7px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.65);color:#ddd}
   .grp{position:absolute;bottom:52px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(214,168,78,.9);color:#1b1406;font-weight:700}
+  .score{position:absolute;bottom:52px;left:7px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
+  .score::before{content:"Điểm ";font-weight:400;opacity:.75}
+  .score[data-lv="hi"]{color:#7ee787} .score[data-lv="mid"]{color:#f2cc60} .score[data-lv="lo"]{color:#ff9b93}
   .spin{width:22px;height:22px;border:3px solid #333;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -201,10 +204,19 @@
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
     <span class="grow"></span>
-    <label style="color:var(--muted);font-size:13px" title="Nghệ thuật: ảnh tối/sáng/mờ/nhắm mắt có thể là chủ ý chỉ được đánh dấu Cân nhắc, không tự Loại">Kiểu ảnh
+    <span id="modeHint" class="hint" style="max-width:340px"></span>
+    <label style="color:var(--muted);font-size:13px" title="Mỗi kiểu ảnh có cách chấm riêng">Kiểu ảnh
       <select id="mode">
         <option value="event">Sự kiện / cưới</option>
+        <option value="prewed">Pre-wedding / chân dung</option>
+        <option value="nature">Thiên nhiên / phong cảnh</option>
         <option value="art">Nghệ thuật</option>
+      </select>
+    </label>
+    <label style="color:var(--muted);font-size:13px">Xếp
+      <select id="sort">
+        <option value="name">Theo thứ tự chụp</option>
+        <option value="score">Điểm cao → thấp</option>
       </select>
     </label>
     <label style="color:var(--muted);font-size:13px">Mức lọc
@@ -234,7 +246,7 @@
       người <b>nhắm mắt</b>, và gom các <b>tấm chụp liên tiếp</b> để giữ lại tấm đẹp nhất. Mỗi đề xuất đều ghi rõ lý do.</p>
     <div class="steps">
       <div class="step"><b>1. Chọn thư mục</b><span>Thẻ nhớ hoặc thư mục ảnh trên máy. Đọc được cả thư mục con (DCIM…).</span></div>
-      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Ảnh nghệ thuật thì chọn <b>Kiểu ảnh: Nghệ thuật</b>.</span></div>
+      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật.</span></div>
       <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
     </div>
     <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
@@ -331,7 +343,7 @@ const extOf = n => (n.includes('.') ? n.split('.').pop() : '').toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct = v => (v*100).toFixed(1).replace('.', ',') + '%';
 
-const state = { items: [], filter: 'all', sel: -1, sens: 'mid', mode: 'event', dir: '', running: false, runId: 0 };
+const state = { items: [], filter: 'all', sel: -1, sens: 'mid', mode: 'event', sort: 'name', dir: '', running: false, runId: 0 };
 
 /* ================== AI nhận diện khuôn mặt / mắt ================== */
 let face = null, faceState = 'loading';
@@ -516,9 +528,19 @@ function scaled(c, side) {
 /* ================== Đo đạc ================== */
 function grayOf(c) {
   const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
-  const g = new Float32Array(c.width * c.height);
-  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
-  return g;
+  const n = c.width * c.height, g = new Float32Array(n); let sat = 0;
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    const r = d[j], gg = d[j + 1], b = d[j + 2];
+    g[i] = 0.299 * r + 0.587 * gg + 0.114 * b;
+    const mx = Math.max(r, gg, b); if (mx) sat += (mx - Math.min(r, gg, b)) / mx;
+  }
+  return { g, sat: sat / n };
+}
+/* Kéo giãn tương phản (tối đa x3) để ảnh tối / ảnh nhạt không bị chấm oan là mờ */
+function stretchGray(g, lo, hi) {
+  const k = Math.min(3, 255 / Math.max(1, hi - lo)), o = new Float32Array(g.length);
+  for (let i = 0; i < g.length; i++) o[i] = (g[i] - lo) * k;
+  return o;
 }
 function lapVar(g, w, x0, y0, x1, y1) {
   x0 = Math.max(1, x0 | 0); y0 = Math.max(1, y0 | 0);
@@ -535,39 +557,118 @@ function meanBox(g, w, x0, y0, x1, y1) {
   for (let y = Math.max(0, y0 | 0); y < Math.min(g.length / w, y1); y++) for (let x = Math.max(0, x0 | 0); x < Math.min(w, x1); x++) { s += g[y * w + x]; n++; }
   return n ? s / n : 0;
 }
-function dhash(c) {
-  const t = document.createElement('canvas'); t.width = 9; t.height = 8;
-  const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, 9, 8);
-  const d = x.getImageData(0, 0, 9, 8).data, bits = new Uint8Array(64);
-  for (let y = 0; y < 8; y++) for (let k = 0; k < 8; k++) {
-    const a = (y * 9 + k) * 4, b = a + 4;
-    bits[y * 8 + k] = (d[a] + d[a + 1] + d[a + 2]) < (d[b] + d[b + 1] + d[b + 2]) ? 1 : 0;
-  }
-  return bits;
+function tileStd(g, w, x0, y0, x1, y1) {
+  let s = 0, s2 = 0, n = 0;
+  for (let y = y0 | 0; y < (y1 | 0); y += 2) for (let x = x0 | 0; x < (x1 | 0); x += 2) { const v = g[y * w + x]; s += v; s2 += v * v; n++; }
+  if (!n) return 0; const m = s / n; return Math.sqrt(Math.max(0, s2 / n - m * m));
 }
-const hamming = (a, b) => { let n = 0; for (let i = 0; i < 64; i++) n += a[i] !== b[i]; return n; };
+function fracAbove(g, w, x0, y0, x1, y1, t) {
+  let c = 0, n = 0;
+  for (let y = Math.max(0, y0 | 0); y < Math.min(g.length / w, y1); y++) for (let x = Math.max(0, x0 | 0); x < Math.min(w, x1); x++) { if (g[y * w + x] >= t) c++; n++; }
+  return n ? c / n : 0;
+}
+/* Gradient: ước lượng nhiễu hạt, hướng vệt rung, đường chân trời nghiêng */
+function gradientStats(g, w, h) {
+  const N = w * h, mag = new Float32Array(N);
+  const sob = i => [
+    (g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - 1] + g[i + w - 1]),
+    (g[i + w - 1] + 2 * g[i + w] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - w] + g[i - w + 1])];
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, [gx, gy] = sob(i); mag[i] = Math.abs(gx) + Math.abs(gy); }
+  const samp = []; for (let i = w + 1; i < N - w - 1; i += 53) samp.push(mag[i]); samp.sort((a, b) => a - b);
+  const t50 = samp[Math.floor(samp.length * 0.5)] || 0, t90 = Math.max(8, samp[Math.floor(samp.length * 0.9)] || 0);
+  let jxx = 0, jyy = 0, jxy = 0, ns = 0, nn = 0;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = y * w + x, mg = mag[i];
+    if (mg <= t50) {          // vùng phẳng → nhiễu (phương pháp Immerkær)
+      const v = g[i - w - 1] - 2 * g[i - w] + g[i - w + 1] - 2 * g[i - 1] + 4 * g[i] - 2 * g[i + 1] + g[i + w - 1] - 2 * g[i + w] + g[i + w + 1];
+      ns += Math.abs(v); nn++;
+    } else if (mg >= t90) {   // cạnh mạnh → hướng cạnh
+      const [gx, gy] = sob(i); jxx += gx * gx; jyy += gy * gy; jxy += gx * gy;
+    }
+  }
+  const out = { noise: nn ? ns / nn * Math.sqrt(Math.PI / 2) / 6 : 0 };
+  const tr = jxx + jyy;
+  out.coher = tr > 0 ? Math.sqrt((jxx - jyy) ** 2 + 4 * jxy * jxy) / tr : 0;
+  out.motionDeg = (0.5 * Math.atan2(2 * jxy, jxx - jyy)) * 180 / Math.PI + 90;
+  out.tilt = horizonTilt(g, w, h);
+  return out;
+}
+/* Đường chân trời: chia ảnh thành 32 dải dọc, mỗi dải tìm ranh giới sáng–tối ngang mạnh nhất,
+   rồi tìm đường thẳng đi qua nhiều ranh giới nhất (RANSAC). Trả về độ nghiêng (độ) hoặc null. */
+function horizonTilt(g, w, h) {
+  const S = 32, sw = w / S, y0 = Math.floor(h * 0.08), y1 = Math.ceil(h * 0.92), pts = [];
+  const prof = new Float32Array(h);
+  for (let s = 0; s < S; s++) {
+    const xa = Math.floor(s * sw), xb = Math.floor((s + 1) * sw);
+    for (let y = 0; y < h; y++) { let t = 0; const r = y * w; for (let x = xa; x < xb; x++) t += g[r + x]; prof[y] = t / (xb - xa); }
+    let best = 0, by = -1, tot = 0, cnt = 0;
+    for (let y = y0; y < y1; y++) {
+      const d = Math.abs((prof[y + 1] + prof[y + 2] + prof[y + 3]) - (prof[y - 1] + prof[y - 2] + prof[y - 3])) / 3;
+      tot += d; cnt++; if (d > best) { best = d; by = y; }
+    }
+    if (by >= 0 && best >= 12 && best >= 4 * (tot / cnt)) pts.push([(xa + xb) / 2, by]);
+  }
+  if (pts.length < S * 0.6) return null;
+  let bestIn = [], tol = Math.max(3, h * 0.012);
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const [xa, ya] = pts[i], [xb, yb] = pts[j]; if (xb - xa < w * 0.3) continue;
+    const sl = (yb - ya) / (xb - xa), inl = pts.filter(([x, y]) => Math.abs(ya + sl * (x - xa) - y) <= tol);
+    if (inl.length > bestIn.length) bestIn = inl;
+  }
+  if (bestIn.length < S * 0.6) return null;
+  // bình phương tối thiểu trên các điểm khớp
+  const n = bestIn.length, mx = bestIn.reduce((a, p) => a + p[0], 0) / n, my = bestIn.reduce((a, p) => a + p[1], 0) / n;
+  let sxy = 0, sxx = 0; for (const [x, y] of bestIn) { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; }
+  const deg = Math.atan(sxy / sxx) * 180 / Math.PI;
+  return (Math.abs(deg) >= 0.8 && Math.abs(deg) <= 10) ? deg : null;
+}
+/* Chữ ký ảnh để gom ảnh trùng: dHash 256 bit + màu trung bình lưới 4x4 */
+function signature(c) {
+  const t = document.createElement('canvas'); t.width = 17; t.height = 16;
+  const x = t.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, 17, 16);
+  const d = x.getImageData(0, 0, 17, 16).data, bits = new Uint8Array(256), col = new Float32Array(48);
+  const lum = q => d[q] * 0.299 + d[q + 1] * 0.587 + d[q + 2] * 0.114;
+  for (let y = 0; y < 16; y++) for (let k = 0; k < 16; k++) {
+    const a = (y * 17 + k) * 4; bits[y * 16 + k] = lum(a) < lum(a + 4) ? 1 : 0;
+    const cell = ((y >> 2) * 4 + (k >> 2)) * 3; col[cell] += d[a] / 16; col[cell + 1] += d[a + 1] / 16; col[cell + 2] += d[a + 2] / 16;
+  }
+  return { bits, col };
+}
+function sigDist(a, b) {
+  let hd = 0, cd = 0;
+  for (let i = 0; i < 256; i++) hd += a.bits[i] !== b.bits[i];
+  for (let i = 0; i < 48; i++) cd += Math.abs(a.col[i] - b.col[i]);
+  return { hd, cd: cd / 48 };
+}
+const similar = (a, b) => { if (!a.m.sig || !b.m.sig) return false; const d = sigDist(a.m.sig, b.m.sig); return d.hd <= 56 && d.cd <= 20; };
 
 async function analyze(it) {
   const { c, info } = await loadCanvas(it, ANALYZE_SIDE);
-  const w = c.width, h = c.height, g = grayOf(c), N = g.length;
-  const m = { w, h, previewSmall: info.previewSmall, previewW: info.previewW };
+  const w = c.width, h = c.height, { g, sat } = grayOf(c), N = g.length;
+  const m = { w, h, previewSmall: info.previewSmall, previewW: info.previewW, sat };
   it.time = info.time;
   // Độ sáng
   let s = 0, hi = 0, lo = 0; const hist = new Uint32Array(256);
-  for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; hist[v | 0]++; }
+  for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; hist[Math.min(255, Math.max(0, v | 0))]++; }
   m.mean = s / N; m.hi = hi / N; m.lo = lo / N;
   const pctl = q => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= q * N) return v; } return 255; };
-  m.p5 = pctl(0.05); m.p95 = pctl(0.95); m.p99 = pctl(0.99);
-  // Độ nét: trung bình 3 ô nét nhất trong lưới 4x4 (chịu được nền xoá phông)
+  m.p1 = pctl(0.01); m.p5 = pctl(0.05); m.p95 = pctl(0.95); m.p99 = pctl(0.99);
+  m.skyHi = fracAbove(g, w, 0, 0, w, h / 3, 250);
+  // Độ nét (trên ảnh đã cân tương phản)
+  const gs = stretchGray(g, m.p1, m.p99);
   const T = 4, tv = [];
-  for (let ty = 0; ty < T; ty++) for (let tx = 0; tx < T; tx++)
-    tv.push(lapVar(g, w, tx * w / T, ty * h / T, (tx + 1) * w / T, (ty + 1) * h / T));
+  for (let ty = 0; ty < T; ty++) for (let tx = 0; tx < T; tx++) tv.push(lapVar(gs, w, tx * w / T, ty * h / T, (tx + 1) * w / T, (ty + 1) * h / T));
   tv.sort((a, b) => b - a); m.sharp = (tv[0] + tv[1] + tv[2]) / 3;
-  // Lưới mịn 12x12: bắt được chủ thể nét nhỏ trên nền xoá phông mạnh
-  const T2 = 12, tv2 = [];
-  for (let ty = 0; ty < T2; ty++) for (let tx = 0; tx < T2; tx++)
-    tv2.push(lapVar(g, w, tx * w / T2, ty * h / T2, (tx + 1) * w / T2, (ty + 1) * h / T2));
+  const T2 = 12, tv2 = [], textured = [];
+  for (let ty = 0; ty < T2; ty++) for (let tx = 0; tx < T2; tx++) {
+    const xa = tx * w / T2, ya = ty * h / T2, xb = (tx + 1) * w / T2, yb = (ty + 1) * h / T2, lv2 = lapVar(gs, w, xa, ya, xb, yb);
+    tv2.push(lv2); if (tileStd(g, w, xa, ya, xb, yb) >= 10) textured.push(lv2);
+  }
   tv2.sort((a, b) => b - a); m.sharpFine = (tv2[0] + tv2[1]) / 2;
+  m.sharpCover = textured.length >= 6 ? textured.filter(v => v >= tv2[0] * 0.25).length / textured.length : 1;
+  // Nhiễu, hướng rung, chân trời
+  const gst = gradientStats(g, w, h);
+  m.noise = gst.noise; m.coher = gst.coher; m.blurDir = gst.motionDeg; m.tilt = gst.tilt;
   // Khuôn mặt + mắt
   m.faces = null; it.eyeCrops = [];
   if (face) {
@@ -578,20 +679,38 @@ async function analyze(it) {
         for (const p of lm) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
         const cat = (r.faceBlendshapes && r.faceBlendshapes[i]) ? r.faceBlendshapes[i].categories : [];
         const sc = n => (cat.find(q => q.categoryName === n) || { score: 0 }).score;
+        const P = k => lm[k] ? [lm[k].x * w, lm[k].y * h] : null;
+        const dist = (a, b) => (a && b) ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
+        // Độ mở mắt theo hình học (EAR) – kết hợp với AI để chắc hơn
+        const ear = (c1, c2, ups, dns) => { const hz = dist(P(c1), P(c2)); if (!hz) return null; let v = 0; for (let j = 0; j < ups.length; j++) v += dist(P(ups[j]), P(dns[j])); return v / ups.length / hz; };
+        const earA = ear(33, 133, [160, 159, 158], [144, 145, 153]), earB = ear(362, 263, [385, 386, 387], [380, 374, 373]);
+        const earP = e => e == null ? null : Math.min(1, Math.max(0, (0.21 - e) / 0.11));
+        const comb = (bs, e) => { const p = earP(e); return p == null ? bs : 0.65 * bs + 0.35 * p; };
+        const nose = P(1), cl = P(234), cr = P(454);
+        const yaw = (nose && cl && cr && Math.abs(cr[0] - cl[0]) > 1) ? (nose[0] - (cl[0] + cr[0]) / 2) / Math.abs(cr[0] - cl[0]) : 0;
         let ex0 = 1, ey0 = 1, ex1 = 0, ey1 = 0;
         for (const k of EYE_IDX) { const p = lm[k]; if (!p) continue; ex0 = Math.min(ex0, p.x); ey0 = Math.min(ey0, p.y); ex1 = Math.max(ex1, p.x); ey1 = Math.max(ey1, p.y); }
-        fs.push({ box: [x0 * w, y0 * h, x1 * w, y1 * h], fw: (x1 - x0), bl: sc('eyeBlinkLeft'), br: sc('eyeBlinkRight'), eye: [ex0 * w, ey0 * h, ex1 * w, ey1 * h] });
+        fs.push({
+          box: [x0 * w, y0 * h, x1 * w, y1 * h], fw: (x1 - x0),
+          bl: comb(sc('eyeBlinkLeft'), earB), br: comb(sc('eyeBlinkRight'), earA),
+          smile: (sc('mouthSmileLeft') + sc('mouthSmileRight')) / 2, yaw, profile: Math.abs(yaw) > 0.28,
+          cut: x0 <= 0.004 || y0 <= 0.004 || x1 >= 0.996 || y1 >= 0.996,
+          eye: [ex0 * w, ey0 * h, ex1 * w, ey1 * h], cx: (x0 + x1) / 2 * w, cy: (y0 + y1) / 2 * h
+        });
       });
       fs.sort((a, b) => b.fw - a.fw);
       const big = fs.length ? fs[0].fw : 0;
       m.faces = fs.filter(f => f.fw >= 0.045 && f.fw >= big * 0.3);
       if (m.faces.length) {
         const f = m.faces[0], [a, b2, cc, d] = f.box, px = (cc - a) * 0.12, py = (d - b2) * 0.12;
-        m.faceSharp = lapVar(g, w, a + px, b2 + py, cc - px, d - py);
+        m.faceSharp = lapVar(gs, w, a + px, b2 + py, cc - px, d - py);
         m.faceMean = meanBox(g, w, a + px, b2 + py, cc - px, d - py);
+        const [e0, e1, e2, e3] = f.eye, ew = e2 - e0, eh = e3 - e1;
+        if (ew >= 24) m.eyeSharp = lapVar(gs, w, e0 - ew * 0.08, e1 - eh * 0.4, e2 + ew * 0.08, e3 + eh * 0.4);
+        if (m.faces.length >= 2) { const f2 = m.faces[1]; m.pairDist = Math.hypot(f.cx - f2.cx, f.cy - f2.cy) / ((f.fw + f2.fw) / 2 * w); }
         for (const f2 of m.faces.slice(0, 4)) {
-          const [e0, e1, e2, e3] = f2.eye, ew = e2 - e0, eh = e3 - e1;
-          const cx0 = e0 - ew * 0.12, cy0 = e1 - eh * 0.9, cw = ew * 1.24, ch = eh * 2.8;
+          const [q0, q1, q2, q3] = f2.eye, qw = q2 - q0, qh = q3 - q1;
+          const cx0 = q0 - qw * 0.12, cy0 = q1 - qh * 0.9, cw = qw * 1.24, ch = qh * 2.8;
           const k = document.createElement('canvas'); k.width = 320; k.height = Math.max(60, Math.round(320 * ch / cw));
           k.getContext('2d').drawImage(c, cx0, cy0, cw, ch, 0, 0, k.width, k.height);
           it.eyeCrops.push({ url: await canvasUrl(k, .9), bl: f2.bl, br: f2.br });
@@ -599,113 +718,180 @@ async function analyze(it) {
       }
     } catch (e) { console.warn('detect lỗi', e); m.faces = null; }
   }
-  m.hash = dhash(c);
+  m.sig = signature(c);
   it.thumb = await canvasUrl(scaled(c, 440), .82);
   it.m = m;
 }
 
 /* ================== Ra quyết định ================== */
 const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const NOISE_WARN = 4.5;
 function baseDecide(it, med, k, n) {
-  const m = it.m, R = []; let lv = 0, pen = 0;
-  const art = state.mode === 'art';
+  const m = it.m, R = [], mode = state.mode;
+  const art = mode === 'art', pre = mode === 'prewed', nat = mode === 'nature';
+  const tolerant = art || pre || nat;      // tông tối/sáng có chủ ý chỉ ghi chú
+  let lv = 0, pen = 0, sharpS = 0.75, eyeS = 1, bonus = 0;
   const add = (c, t) => { R.push({ c, t }); if (c === 'bad') lv = 2; else if (c === 'warn') lv = Math.max(lv, 1); };
-  // Ở chế độ Nghệ thuật: lỗi "có thể là chủ ý" chỉ đánh dấu Cân nhắc, không tự Loại
-  const maybeIntent = (t, tArt) => art ? add('warn', tArt) : add('bad', t);
-  // 1. Độ nét
-  const where = m.faceSharp != null ? 'Khuôn mặt' : 'Ảnh';
+  const info = t => R.push({ c: 'info', t });
   const L = m.faceMean != null ? m.faceMean : m.mean;
+
+  // ---- 1. Độ nét ----
   const fine = m.sharpFine != null ? m.sharpFine : m.sharp;
-  let rel = null, small = false;
-  if (m.faceSharp != null && med.face) rel = m.faceSharp / med.face;
+  let rel = null, small = false, basis = 'Ảnh';
+  if (m.eyeSharp != null && med.eye && !nat) { rel = m.eyeSharp / med.eye; basis = 'Vùng mắt'; }
+  else if (m.faceSharp != null && med.face && !nat) { rel = m.faceSharp / med.face; basis = 'Khuôn mặt'; }
   else if (med.sharp && n >= 5) {
     const rc = m.sharp / med.sharp, rf = med.fine ? fine / med.fine : rc;
     rel = Math.max(rc, rf); small = rc < 0.55 * k && rf >= 0.8;
   }
-  if (L < 28 * k && m.p99 < 120) R.push({ c: 'info', t: 'Ảnh quá tối nên khó đánh giá độ nét.' });
-  else if (fine < 12 * k || (m.faceSharp != null && m.faceSharp < 3 * k))
-    maybeIntent(`${where} bị mờ hoặc rung tay rõ.`, `${where} mờ toàn bộ – nếu là hiệu ứng chủ ý (lia máy, chuyển động, mơ màng) thì giữ.`);
-  else if (rel != null && rel < 0.3 * k)
-    maybeIntent(`${where} bị mờ / rung tay: độ nét chỉ bằng ${Math.round(rel * 100)}% so với các ảnh khác.`,
-      `${where} mờ hơn hẳn các ảnh khác (${Math.round(rel * 100)}%) – kiểm tra xem có phải chủ ý.`);
-  else if (rel != null && rel < 0.55 * k) { add('warn', `${where} hơi mờ: độ nét bằng ${Math.round(rel * 100)}% so với các ảnh khác.`); pen += .3; }
-  else if (rel == null && m.sharp < 35 * k) { add('warn', 'Ảnh có thể hơi mờ.'); pen += .3; }
-  else if (small) add('good', 'Chủ thể nhỏ nét, nền xoá phông.');
-  else add('good', m.faceSharp != null ? 'Khuôn mặt nét.' : 'Ảnh nét.');
-  // 2. Độ sáng – phân biệt thiếu sáng với tông tối (low-key) / tông sáng (high-key) có chủ ý
-  let expoOk = true;
+  const motion = m.coher != null && m.coher > 0.45;
+  const dir = d => { d = ((d % 180) + 180) % 180; return (d < 22.5 || d >= 157.5) ? 'ngang' : (d >= 67.5 && d < 112.5) ? 'dọc' : 'chéo'; };
+  const kind = motion ? `rung tay / chuyển động (vệt mờ theo chiều ${dir(m.blurDir)})` : 'lấy nét trượt hoặc mờ đều';
+  const blurIssue = t => art ? add('warn', t + ' Nếu là hiệu ứng chủ ý (lia máy, mơ màng) thì giữ.') : add('bad', t);
+  if (L < 28 * k && m.p99 < 120) info('Ảnh quá tối nên khó đánh giá độ nét.');
+  else if (fine < 12 * k || (m.faceSharp != null && m.faceSharp < 3 * k)) { sharpS = 0.05; blurIssue(`${basis} bị mờ nặng: ${kind}.`); }
+  else if (rel != null && rel < 0.3 * k) { sharpS = 0.15; blurIssue(`${basis} bị mờ: ${kind} – độ nét chỉ bằng ${Math.round(rel * 100)}% so với các ảnh khác.`); }
+  else if (rel != null && basis === 'Ảnh' && m.coher > 0.6 && rel < 0.65 * k) {
+    // Hướng cạnh lệch hẳn về một phía: có thể rung tay, nhưng cảnh nhiều đường song song (mặt nước, đồi, đường kẻ) cũng vậy → chỉ Cân nhắc
+    sharpS = 0.35; pen += .3;
+    add('warn', `Có thể bị rung tay (vệt mờ theo chiều ${dir(m.blurDir)}, độ nét ${Math.round(rel * 100)}%) – hoặc do cảnh có nhiều đường ${dir(m.blurDir)} như mặt nước, đồi núi. Bạn xem lại.`);
+  }
+  else if (rel != null && rel < 0.55 * k) { sharpS = 0.45; add('warn', `${basis} hơi mờ (${Math.round(rel * 100)}% so với các ảnh khác)${motion ? ', có dấu hiệu rung tay' : ''}.`); pen += .3; }
+  else if (rel == null && m.sharp < 35 * k) { sharpS = 0.5; add('warn', 'Ảnh có thể hơi mờ.'); pen += .3; }
+  else {
+    sharpS = rel == null ? 0.8 : clamp01(0.5 + 0.5 * (rel - 0.55) / 0.6);
+    if (basis === 'Vùng mắt') add('good', 'Nét ở mắt – đúng chuẩn chân dung.');
+    else if (small) add('good', 'Chủ thể nhỏ nét, nền xoá phông.');
+    else if (nat && m.sharpCover >= 0.45) add('good', 'Nét đều khắp khung hình.');
+    else add('good', m.faceSharp != null ? 'Khuôn mặt nét.' : 'Ảnh nét.');
+    if (nat && m.sharpCover < 0.12 && !small) info('Chỉ một vùng nhỏ nét – hợp ảnh macro / chim thú, chưa hợp ảnh phong cảnh.');
+  }
+
+  // ---- 2. Độ sáng ----
+  const before = R.length; let expoBad = false;
   const isFace = m.faceMean != null;
+  const lowKey = !isFace && m.p99 >= 170;
+  const washed = m.hi > 0.9 || m.p5 >= 235;
+  const highKey = !washed && m.p5 <= 110;
   if (L < 50 * k) {
-    expoOk = false;
-    const lowKey = !isFace && m.p99 >= 170;          // nền tối nhưng có vùng sáng rõ → bố cục tương phản
     if (L < 28 * k && !lowKey) {
       if (art && m.p99 >= 40) add('warn', 'Ảnh rất tối – nếu là tông tối chủ ý thì giữ.');
-      else add('bad', isFace ? 'Khuôn mặt quá tối.' : 'Ảnh quá tối (thiếu sáng nặng).');
+      else if (pre && isFace && m.faceMean >= 15) add('warn', 'Khuôn mặt rất tối – chỉnh sáng khi hậu kỳ được thì giữ.');
+      else { add('bad', isFace ? 'Khuôn mặt quá tối.' : 'Ảnh quá tối (thiếu sáng nặng).'); expoBad = true; }
     } else if (lowKey) {
-      R.push({ c: art ? 'info' : 'warn', t: 'Ảnh tông tối có điểm sáng rõ – giống kiểu low-key chủ ý.' });
-      if (!art) lv = Math.max(lv, 1);
-    }
-    else { add('warn', isFace ? 'Khuôn mặt hơi tối, cần chỉnh sáng khi in.' : 'Ảnh hơi tối, cần chỉnh sáng khi in.'); pen += .2; }
+      R.push({ c: tolerant ? 'info' : 'warn', t: nat ? 'Tông tối có điểm sáng rõ – kiểu hoàng hôn / bóng đổ (silhouette).' : 'Ảnh tông tối có điểm sáng rõ – giống kiểu low-key chủ ý.' });
+      if (!tolerant) lv = Math.max(lv, 1);
+    } else { add('warn', isFace ? 'Khuôn mặt hơi tối, cần chỉnh sáng khi in.' : 'Ảnh hơi tối, cần chỉnh sáng khi in.'); pen += .2; }
   }
-  const washed = m.hi > 0.9 || m.p5 >= 235;            // trắng gần hết, không còn chi tiết
-  const highKey = !washed && m.p5 <= 110;              // sáng nhiều nhưng vẫn còn mảng tối → tông sáng chủ ý
-  if (m.hi > 0.25 / k || (isFace && m.faceMean > 238)) {
-    expoOk = false;
-    if (washed) add('bad', `Cháy sáng: ${pct(m.hi)} diện tích ảnh bị trắng xoá.`);
-    else if (highKey) { R.push({ c: art ? 'info' : 'warn', t: `Ảnh tông sáng (${pct(m.hi)} vùng trắng) nhưng vẫn còn chi tiết – giống kiểu high-key chủ ý.` }); if (!art) lv = Math.max(lv, 1); }
-    else maybeIntent(`Cháy sáng: ${pct(m.hi)} diện tích ảnh bị trắng xoá.`, `Cháy sáng nhiều (${pct(m.hi)}) – nếu là tông sáng chủ ý thì giữ.`);
+  if (isFace && !expoBad && m.faceMean < m.mean - 45 && m.p95 > 200) {
+    if (pre || art || nat) info('Ngược sáng: mặt tối hơn nền – kiểu nắng chiều, nâng sáng mặt khi hậu kỳ.');
+    else add('warn', 'Ngược sáng: khuôn mặt tối hơn nền nhiều.');
+  }
+  const skyBlown = nat && m.skyHi > 0.35 && !washed;
+  if (skyBlown) add('warn', `Bầu trời cháy trắng (${pct(m.skyHi)} phần trên ảnh) – lần sau thử giảm sáng hoặc dùng kính lọc GND.`);
+  else if (m.hi > 0.25 / k || (isFace && m.faceMean > 238)) {
+    if (washed) { add('bad', `Cháy sáng: ${pct(m.hi)} diện tích ảnh bị trắng xoá.`); expoBad = true; }
+    else if (highKey) { R.push({ c: tolerant ? 'info' : 'warn', t: `Ảnh tông sáng (${pct(m.hi)} vùng trắng) nhưng vẫn còn chi tiết – giống kiểu high-key chủ ý.` }); if (!tolerant) lv = Math.max(lv, 1); }
+    else if (art || pre) add('warn', `Cháy sáng nhiều (${pct(m.hi)}) – nếu là tông sáng chủ ý thì giữ.`);
+    else { add('bad', `Cháy sáng: ${pct(m.hi)} diện tích ảnh bị trắng xoá.`); expoBad = true; }
   } else if (m.hi > 0.1 / k || L > 215) {
-    expoOk = false;
-    if (art && highKey) R.push({ c: 'info', t: `Tông sáng (${pct(m.hi)} vùng trắng).` });
+    if (tolerant && highKey) info(`Tông sáng (${pct(m.hi)} vùng trắng).`);
     else { add('warn', `Hơi cháy sáng (${pct(m.hi)} vùng trắng xoá).`); pen += .2; }
   }
-  if (expoOk) add('good', 'Độ sáng ổn.');
-  // 3. Mắt
+  if (nat) {
+    if (m.p95 - m.p5 < 70 && m.sat < 0.2 && m.mean > 90) { add('warn', 'Ảnh thiếu tương phản, màu nhạt – giống bị mù sương, tăng tương phản khi hậu kỳ.'); pen += .15; }
+    if (m.lo > 0.3 && !lowKey && !expoBad) add('warn', `Vùng tối bị đen kịt (${pct(m.lo)} ảnh) – mất chi tiết.`);
+  }
+  const expoItems = R.slice(before);
+  const expoS = expoItems.some(x => x.c === 'bad') ? 0.15 : expoItems.some(x => x.c === 'warn') ? 0.6 : 1;
+  if (!expoItems.some(x => x.c === 'bad' || x.c === 'warn')) add('good', 'Độ sáng ổn.');
+
+  // ---- 3. Nhiễu hạt ----
+  if (m.noise != null && m.noise > NOISE_WARN * k) {
+    const t = `Ảnh nhiễu hạt nhiều (ISO cao) – mức ${m.noise.toFixed(1).replace('.', ',')}, nên khử nhiễu trước khi in lớn.`;
+    if (art) info(t); else { add('warn', t); pen += .15; }
+  }
+
+  // ---- 4. Khuôn mặt / mắt / nụ cười ----
   const thr = 0.55 - (k - 1) * 0.15;
   let closed = 0;
-  if (m.faces === null) R.push({ c: 'info', t: faceState === 'failed' ? 'Chưa kiểm tra mắt (không tải được AI).' : 'Chưa kiểm tra mắt.' });
+  if (m.faces === null) { if (!nat) info(faceState === 'failed' ? 'Chưa kiểm tra mắt (không tải được AI).' : 'Chưa kiểm tra mắt.'); }
   else if (m.faces.length) {
-    m.faces.forEach(f => { f.closed = Math.min(f.bl, f.br) >= thr; if (f.closed) closed++; });
-    const all = m.faces.length >= 2 && closed === m.faces.length;
-    if (all) add('warn', 'Tất cả đều nhắm mắt – có thể đang hôn, cầu nguyện hoặc tạo dáng. Bạn xem lại.');
-    else if (m.faces[0].closed) maybeIntent(m.faces.length > 1 ? 'Người chính (mặt to nhất) đang nhắm mắt.' : 'Người trong ảnh đang nhắm mắt.',
-      'Người chính đang nhắm mắt – có thể là tạo dáng chủ ý.');
-    else if (closed) add('warn', `${closed} người đang nhắm mắt.`);
-    else add('good', `Mắt mở (${m.faces.length} người).`);
+    const fs = m.faces, main = fs[0];
+    fs.forEach(f => { f.closed = Math.min(f.bl, f.br) >= thr; if (f.closed) closed++; });
+    const all = fs.length >= 2 && closed === fs.length;
+    const together = m.pairDist != null && m.pairDist < 1.6;
+    if (all && (pre || together)) {
+      if (pre) add('good', 'Khoảnh khắc cùng nhắm mắt tình cảm (hôn, tựa vào nhau).');
+      else add('warn', 'Cả hai đều nhắm mắt khi đứng sát nhau – có thể đang hôn hoặc cầu nguyện. Bạn xem lại.');
+      eyeS = pre ? 1 : 0.6;
+    } else if (all) { add('warn', 'Tất cả đều nhắm mắt – có thể đang hôn, cầu nguyện hoặc tạo dáng. Bạn xem lại.'); eyeS = 0.5; }
+    else if (main.closed) {
+      eyeS = 0.1;
+      if (art) add('warn', 'Người chính đang nhắm mắt – có thể là tạo dáng chủ ý.');
+      else if (pre) add('warn', 'Người chính đang nhắm mắt – nếu là tạo dáng (nhắm mắt cười, tựa vai) thì giữ.');
+      else if (nat) add('warn', 'Người trong ảnh đang nhắm mắt.');
+      else add('bad', fs.length > 1 ? 'Người chính (mặt to nhất) đang nhắm mắt.' : 'Người trong ảnh đang nhắm mắt.');
+    } else if (closed) { add('warn', `${closed}/${fs.length} người đang nhắm mắt.`); eyeS = 0.6; }
+    else add('good', `Mắt mở (${fs.length} người).`);
+    const smiles = fs.filter(f => f.smile >= 0.45).length;
+    if (smiles && !nat) {
+      R.push({ c: 'good', t: smiles === fs.length ? (fs.length > 1 ? 'Mọi người đều đang cười.' : 'Đang cười tươi.') : `${smiles}/${fs.length} người đang cười.` });
+      bonus += (pre ? 9 : 5) * smiles / fs.length;
+    }
+    if (!nat && fs.some(f => f.cut)) { add('warn', 'Khuôn mặt bị cắt sát mép khung.'); pen += .2; }
+    if (main.profile) info('Người chính đang quay nghiêng – kết quả kiểm tra mắt kém chính xác hơn.');
   }
-  if (m.previewSmall) R.push({ c: 'info', t: 'File RAW này chỉ có ảnh xem trước nhỏ, kết quả kém chính xác hơn.' });
+
+  // ---- 5. Bố cục phong cảnh ----
+  if (nat && m.tilt != null) { add('warn', `Đường chân trời nghiêng khoảng ${Math.abs(m.tilt).toFixed(1).replace('.', ',')}° – xoay lại khi chỉnh ảnh.`); pen += .1; }
+
+  if (m.previewSmall) info('File RAW này chỉ có ảnh xem trước nhỏ, kết quả kém chính xác hơn.');
   it.reasons = R; it.auto = lv === 2 ? 'reject' : lv === 1 ? 'review' : 'keep';
-  it.q = Math.min(rel == null ? 1 : rel, 2) - closed * (art ? 0.3 : 0.8) - pen - (lv === 2 ? 1 : 0);
+  let score = 100 * (0.55 * sharpS + 0.25 * expoS + 0.20 * eyeS) + bonus - pen * 25;
+  if (lv === 2) score = Math.min(score, 40); else if (lv === 1) score = Math.min(score, 78);
+  it.score = Math.round(Math.max(0, Math.min(100, score)));
+  it.q = it.score + (rel == null ? 0 : Math.min(rel, 2));   // phân định khi bằng điểm
 }
 function decideAll() {
   const done = state.items.filter(i => i.m);
   const k = SENS[state.sens];
   const fa = done.filter(i => i.m.faceSharp != null).map(i => i.m.faceSharp);
-  const med = { sharp: median(done.map(i => i.m.sharp)), fine: median(done.map(i => i.m.sharpFine)), face: fa.length >= 4 ? median(fa) : null };
+  const ea = done.filter(i => i.m.eyeSharp != null).map(i => i.m.eyeSharp);
+  const med = { sharp: median(done.map(i => i.m.sharp)), fine: median(done.map(i => i.m.sharpFine)),
+    face: fa.length >= 4 ? median(fa) : null, eye: ea.length >= 4 ? median(ea) : null };
   for (const it of done) baseDecide(it, med, k, done.length);
   // Nhóm ảnh chụp liên tiếp / gần giống nhau
-  let gid = 0, prev = null, groups = [];
+  let gid = 0, prev = null; const groups = [];
   for (const it of done) {
-    const same = prev && hamming(prev.m.hash, it.m.hash) <= 12 && (!(prev.time && it.time) || Math.abs(prev.time - it.time) <= 30000);
+    const same = prev && similar(prev, it) && (!(prev.time && it.time) || Math.abs(prev.time - it.time) <= 30000);
     if (!same) { groups.push([]); gid++; }
     it.group = gid; groups[groups.length - 1].push(it); prev = it;
   }
   for (const g of groups) {
-    for (const it of g) it.groupSize = g.length;
+    for (const it of g) { it.groupSize = g.length; it.groupBest = false; }
     if (g.length < 2) continue;
     const cand = g.filter(i => i.auto !== 'reject');
     if (!cand.length) { g.forEach(i => i.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau.` })); continue; }
     const best = cand.reduce((a, b) => b.q > a.q ? b : a);
     for (const it of g) {
       it.groupBest = it === best;
-      if (it === best) it.reasons.unshift({ c: 'good', t: `Tấm đẹp nhất trong nhóm ${g.length} ảnh chụp giống nhau.` });
-      else if (it.auto === 'keep') { it.auto = 'review'; it.reasons.unshift({ c: 'warn', t: `Giống ảnh “${best.name}” – tấm đó đẹp hơn.` }); }
+      if (it === best) it.reasons.unshift({ c: 'good', t: `Tấm đẹp nhất trong nhóm ${g.length} ảnh chụp giống nhau (điểm ${best.score}).` });
+      else if (it.auto === 'keep') { it.auto = 'review'; it.reasons.unshift({ c: 'warn', t: `Giống ảnh “${best.name}” – tấm đó đẹp hơn (điểm ${best.score} so với ${it.score}).` }); }
       else it.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau (tấm đẹp nhất: ${best.name}).` });
     }
   }
   state.items.forEach(updateCard); updateCounts();
+  if (!state.running) applySort();
   if (state.sel >= 0) renderPanel(false);
 }
+/* Sắp xếp lưới: theo thứ tự chụp hoặc theo điểm */
+function ordered() {
+  if (state.sort !== 'score') return state.items;
+  return [...state.items].sort((a, b) => ((b.score ?? -1) - (a.score ?? -1)) || (a.id - b.id));
+}
+function applySort() { const g = $('#grid'); for (const it of ordered()) if (it.el) g.appendChild(it.el); }
 const labelOf = it => it.manual || it.auto || null;
 
 /* ================== Nạp thư mục ================== */
@@ -784,7 +970,7 @@ async function run() {
     await sleep(0);
   }
   decideAll();
-  state.running = false;
+  state.running = false; applySort();
   const el = ((performance.now() - t0) / 1000).toFixed(0);
   $('#status').textContent = `Xong ${items.length} ảnh trong ${el} giây – thư mục “${state.dir}”. Bấm vào ảnh để xem lý do, sửa bằng phím A / S / D.`;
   setTimeout(() => $('#prog').style.width = '0', 800);
@@ -815,6 +1001,8 @@ function updateCard(it) {
   d.dataset.label = L;
   const r = (it.reasons || []).find(x => x.c === 'bad') || (it.reasons || []).find(x => x.c === 'warn') || (it.reasons || [])[0];
   d.querySelector('.why').textContent = it.manual ? 'Bạn đã chọn' : (r ? r.t : '');
+  let sc = d.querySelector('.score');
+  if (it.score != null) { if (!sc) { sc = document.createElement('span'); sc.className = 'score'; d.appendChild(sc); } sc.textContent = it.score; sc.dataset.lv = it.score >= 75 ? 'hi' : it.score >= 50 ? 'mid' : 'lo'; }
   let gr = d.querySelector('.grp');
   if (it.groupSize > 1) { if (!gr) { gr = document.createElement('span'); gr.className = 'grp'; d.appendChild(gr); } gr.textContent = (it.groupBest ? '★ ' : '') + 'Nhóm ' + it.groupSize; }
   else if (gr) gr.remove();
@@ -829,9 +1017,18 @@ document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () =
   state.filter = b.dataset.f; $('#grid').dataset.filter = state.filter;
 }));
 $('#sens').addEventListener('change', e => { state.sens = e.target.value; decideAll(); });
-try { const sm = localStorage.getItem('tg-cull-mode'); if (sm) { state.mode = sm; $('#mode').value = sm; } } catch (e) {}
-$('#mode').addEventListener('change', e => { state.mode = e.target.value; try { localStorage.setItem('tg-cull-mode', state.mode); } catch (er) {} decideAll(); });
-const visible = () => state.items.filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
+try { const sm = localStorage.getItem('tg-cull-mode'); if (sm && ['event', 'prewed', 'nature', 'art'].includes(sm)) { state.mode = sm; $('#mode').value = sm; } } catch (e) {}
+const MODE_HINT_KEYS = ['event', 'prewed', 'nature', 'art'];
+const MODE_HINT = {
+  event: 'Chấm chặt: mờ, nhắm mắt, cháy/tối đều bị loại.',
+  prewed: 'Ưu tiên nét ở mắt, nụ cười, khoảnh khắc tình cảm; nhẹ tay với ngược sáng, tông sáng/tối.',
+  nature: 'Soi nét khắp khung, chân trời nghiêng, trời cháy, mù sương, nhiễu hạt.',
+  art: 'Ảnh tối/sáng/mờ/nhắm mắt có thể là chủ ý → chỉ Cân nhắc, không tự Loại.'
+};
+const showHint = () => $('#modeHint').textContent = MODE_HINT[state.mode] || '';
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; applySort(); });
+$('#mode').addEventListener('change', e => { state.mode = e.target.value; showHint(); try { localStorage.setItem('tg-cull-mode', state.mode); } catch (er) {} decideAll(); });
+const visible = () => ordered().filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
 
 /* ================== Bảng chi tiết ================== */
 let pvUrl = null, pvToken = 0;
@@ -859,13 +1056,20 @@ async function renderPanel(reloadImg) {
   }).join('');
   const m = it.m;
   $('#pMetrics').innerHTML = m ? [
+    ['Điểm ảnh (0–100)', it.score != null ? it.score : '—'],
     ['Độ nét (vùng nét nhất)', Math.round(m.sharp)],
     ['Độ nét khuôn mặt', m.faceSharp != null ? Math.round(m.faceSharp) : '—'],
+    ['Độ nét ở mắt', m.eyeSharp != null ? Math.round(m.eyeSharp) : '—'],
     ['Độ sáng trung bình (0–255)', Math.round(m.mean)],
     ['Độ sáng khuôn mặt', m.faceMean != null ? Math.round(m.faceMean) : '—'],
     ['Vùng cháy sáng', pct(m.hi)],
     ['Vùng đen kịt', pct(m.lo)],
     ['Độ nét chi tiết nhỏ', m.sharpFine != null ? Math.round(m.sharpFine) : '—'],
+    ['Vùng nét / toàn khung', m.sharpCover != null ? pct(m.sharpCover) : '—'],
+    ['Nhiễu hạt', m.noise != null ? m.noise.toFixed(1).replace('.', ',') : '—'],
+    ['Hướng cạnh / rung', m.coher != null ? Math.round(m.coher * 100) + '%' : '—'],
+    ['Đường chân trời nghiêng', m.tilt != null ? Math.abs(m.tilt).toFixed(1).replace('.', ',') + '°' : 'không'],
+    ['Nụ cười (người chính)', m.faces && m.faces.length ? Math.round(m.faces[0].smile * 100) + '%' : '—'],
     ['Số khuôn mặt chính', m.faces ? m.faces.length : 'chưa kiểm tra'],
     ['Nhóm ảnh giống nhau', it.groupSize > 1 ? `${it.groupSize} ảnh` + (it.groupBest ? ' (tấm đẹp nhất)' : '') : 'không'],
     ['Ngày chụp', it.time ? new Date(it.time).toLocaleString('vi-VN') : '—'],
@@ -1050,6 +1254,8 @@ $('#donateModal').addEventListener('click', e => { if (e.target.id === 'donateMo
 $('#btnOpen').onclick = openFolder; $('#btnOpen2').onclick = openFolder;
 $('#btnFiles').onclick = $('#btnFiles2').onclick = () => $('#fileInput').click();
 window.__tg = state; // để kiểm tra
+window.__tgFace = f => { face = f; faceState = 'ready'; renderAi(); }; // để kiểm tra
+showHint();
 </script>
 </body>
 </html>

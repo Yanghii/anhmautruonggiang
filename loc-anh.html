@@ -130,6 +130,12 @@
   .modal label{display:flex;gap:8px;align-items:flex-start;margin:10px 0;line-height:1.45;cursor:pointer}
   .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
   #expMsg{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+  #codeModal .box{width:min(540px,94vw)}
+  #codeText{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical;margin-top:6px}
+  #codeText:focus{outline:none;border-color:var(--gold)}
+  #codeMsg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;line-height:1.6}
+  #codeMsg .miss{color:var(--review)}
+  #btnCodes{border-color:#5a4a24;color:var(--gold2)}
 
   a.btn{display:inline-block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
   a.btn:hover{border-color:var(--gold)}
@@ -203,6 +209,7 @@
     <button class="chip" data-f="keep"><span class="dot" style="background:var(--keep)"></span>Giữ<span class="n" id="cKeep">0</span></button>
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
+    <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó">🔢 Lọc theo mã số</button>
     <span class="grow"></span>
     <span id="modeHint" class="hint" style="max-width:340px"></span>
     <label style="color:var(--muted);font-size:13px" title="Mỗi kiểu ảnh có cách chấm riêng">Kiểu ảnh
@@ -246,7 +253,7 @@
       người <b>nhắm mắt</b>, và gom các <b>tấm chụp liên tiếp</b> để giữ lại tấm đẹp nhất. Mỗi đề xuất đều ghi rõ lý do.</p>
     <div class="steps">
       <div class="step"><b>1. Chọn thư mục</b><span>Thẻ nhớ hoặc thư mục ảnh trên máy. Đọc được cả thư mục con (DCIM…).</span></div>
-      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật.</span></div>
+      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật. Khách gửi mã số ảnh thì bấm <b>🔢 Lọc theo mã số</b>.</span></div>
       <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
     </div>
     <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
@@ -310,6 +317,27 @@
 </div>
 
 <div id="lightbox"><img alt=""></div>
+
+<div class="modal" id="codeModal">
+  <div class="box">
+    <h3>🔢 Lọc theo mã số khách chọn</h3>
+    <div class="hint">Dán tin nhắn khách gửi vào ô dưới (VD: <b>1234, 1256, DSC01302, 1310-1315</b>), hoặc chọn file <b>.txt</b> / <b>ảnh chụp màn hình</b> tin nhắn – app tự đọc số trong ảnh.
+      Có ảnh chụp màn hình trong máy thì bấm <b>Ctrl+V</b> để dán luôn.</div>
+    <textarea id="codeText" rows="5" placeholder="VD: 1234, 1256, 1302&#10;DSC01310 – DSC01315"></textarea>
+    <div class="row" style="justify-content:flex-start;margin-top:8px">
+      <button id="codeFileBtn">📄 Chọn file .txt / ảnh chụp màn hình</button>
+      <input type="file" id="codeFile" hidden multiple accept=".txt,.csv,text/plain,image/*">
+    </div>
+    <label><input type="checkbox" id="codeJpgOnly" checked><span>Khi tải .zip chỉ lấy file <b>JPG</b> (nhẹ, để in) – bỏ file RAW nếu có cả hai</span></label>
+    <div id="codeMsg"></div>
+    <div class="row" style="flex-wrap:wrap">
+      <button id="codeUndo" hidden>↩ Bỏ lọc mã số</button>
+      <button id="codeClose">Đóng</button>
+      <button id="codeZip" disabled>📦 Tải .zip ảnh khách chọn</button>
+      <button class="primary" id="codeGo">✔ Lọc ảnh</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="expModal">
   <div class="box">
@@ -946,6 +974,7 @@ function load(entries, dirName) {
     try { it.manual = localStorage.getItem('tg-cull:' + dirName + ':' + it.key) || null; } catch (e) { it.manual = null; }
   });
   state.items = items; state.dir = dirName; state.sel = -1; closePanel(); $('#cta').classList.remove('on');
+  resetCodes(); setFilter('all');
   $('#empty').hidden = items.length > 0; $('#bar').hidden = false; $('#bar2').hidden = false;
   if (!items.length) { $('#empty').hidden = false; $('#status').textContent = 'Không thấy ảnh nào trong thư mục này.'; return; }
   buildGrid(); updateCounts(); run();
@@ -1012,10 +1041,7 @@ function updateCounts() {
   state.items.forEach(it => { const l = it.error ? 'review' : labelOf(it); if (l) c[l]++; });
   $('#cAll').textContent = state.items.length; $('#cKeep').textContent = c.keep; $('#cReview').textContent = c.review; $('#cReject').textContent = c.reject;
 }
-document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
-  state.filter = b.dataset.f; $('#grid').dataset.filter = state.filter;
-}));
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
 $('#sens').addEventListener('change', e => { state.sens = e.target.value; decideAll(); });
 try { const sm = localStorage.getItem('tg-cull-mode'); if (sm && ['event', 'prewed', 'nature', 'art'].includes(sm)) { state.mode = sm; $('#mode').value = sm; } } catch (e) {}
 const MODE_HINT_KEYS = ['event', 'prewed', 'nature', 'art'];
@@ -1111,7 +1137,7 @@ $('#pv').onclick = () => { const im = $('#pv img'); if (!im) return; $('#lightbo
 $('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
 
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on') || $('#donateModal').classList.contains('on')) return;
+  if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on') || $('#donateModal').classList.contains('on') || $('#codeModal').classList.contains('on')) return;
   const k = e.key.toLowerCase();
   if (k === 'escape') { if ($('#lightbox').classList.contains('on')) $('#lightbox').classList.remove('on'); else closePanel(); return; }
   if (!state.items.length) return;
@@ -1202,32 +1228,145 @@ function buildZip(entries) { // entries: [{name, data: Uint8Array, mtime}]
   end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
   return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
 }
-$('#expZip').onclick = async () => {
-  const list = chosen(), xmp = $('#optXmp').checked;
-  if (!list.length) { $('#expMsg').textContent = 'Chưa có ảnh nào được chọn.'; return; }
+/* opt: { xmp, jpgOnly, prefix, msg (phần tử báo), btns (nút cần khoá khi đang nén) } */
+async function makeZip(list, opt) {
+  const say = h => { opt.msg.innerHTML = h; };
+  if (!list.length) { say('Chưa có ảnh nào được chọn.'); return; }
+  const filesOf = it => (opt.jpgOnly && it.img) ? [it.img] : it.files;
   let total = 0;
-  for (const it of list) for (const f of it.files) total += (await f.getFile()).size;
-  if (total > 1.8e9) { $('#expMsg').innerHTML = `⚠️ Tổng ${(total / 1e9).toFixed(1)} GB – quá lớn để nén một lần. Hãy dùng <b>📁 Chép vào thư mục</b> trên Chrome/Edge máy tính, hoặc lọc bớt.`; return; }
-  $('#expZip').disabled = true; $('#expGo').disabled = true;
+  for (const it of list) for (const f of filesOf(it)) total += (await f.getFile()).size;
+  if (total > 1.8e9) { say(`⚠️ Tổng ${(total / 1e9).toFixed(1)} GB – quá lớn để nén một lần. Hãy dùng <b>📁 Chép vào thư mục</b> trên Chrome/Edge máy tính, hoặc lọc bớt.`); return; }
+  opt.btns.forEach(b => b.disabled = true);
   const used = new Set(), entries = [], enc = new TextEncoder(); let done = 0;
   const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
   try {
     for (const it of list) {
-      const base = uniqBase(it.files[0].name.replace(/\.[^.]+$/, ''));
-      for (const f of it.files) {
+      const fl = filesOf(it), base = uniqBase(fl[0].name.replace(/\.[^.]+$/, ''));
+      for (const f of fl) {
         const file = await f.getFile();
         entries.push({ name: base + '.' + f.name.split('.').pop(), data: new Uint8Array(await file.arrayBuffer()), mtime: file.lastModified });
       }
-      if (xmp && it.raw) entries.push({ name: base + '.xmp', data: enc.encode(xmpFor(labelOf(it))), mtime: Date.now() });
-      done++; $('#expMsg').textContent = `Đang gom ${done}/${list.length} ảnh vào file .zip…`; await sleep(0);
+      if (opt.xmp && it.raw && fl.includes(it.raw)) entries.push({ name: base + '.xmp', data: enc.encode(xmpFor(labelOf(it))), mtime: Date.now() });
+      done++; say(`Đang gom ${done}/${list.length} ảnh vào file .zip…`); await sleep(0);
     }
     const blob = buildZip(entries), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `anh-da-chon-${(state.dir || 'TG').replace(/[\\/:*?"<>|]/g, '')}.zip`;
+    a.href = URL.createObjectURL(blob); a.download = `${opt.prefix}-${(state.dir || 'TG').replace(/[\\/:*?"<>|]/g, '')}.zip`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    $('#expMsg').innerHTML = `✅ Đã tạo file .zip gồm ${list.length} ảnh (${(blob.size / 1e6).toFixed(0)} MB).` + PRINT_NOTE;
-  } catch (e) { console.warn(e); $('#expMsg').textContent = '⚠️ Không tạo được file .zip (có thể máy hết bộ nhớ). Hãy lọc bớt ảnh rồi thử lại.'; }
-  $('#expZip').disabled = false; $('#expGo').disabled = false;
+    say(`✅ Đã tạo file .zip gồm ${list.length} ảnh (${(blob.size / 1e6).toFixed(0)} MB).` + PRINT_NOTE);
+  } catch (e) { console.warn(e); say('⚠️ Không tạo được file .zip (có thể máy hết bộ nhớ). Hãy lọc bớt ảnh rồi thử lại.'); }
+  opt.btns.forEach(b => b.disabled = false);
+}
+$('#expZip').onclick = () => makeZip(chosen(), { xmp: $('#optXmp').checked, jpgOnly: false, prefix: 'anh-da-chon', msg: $('#expMsg'), btns: [$('#expZip'), $('#expGo')] });
+
+/* ================== Lọc theo mã số khách chọn ================== */
+/* Số trong tên file: DSC01234.ARW → 1234, IMG_0042.HEIC → 42 (so sánh theo giá trị, bỏ số 0 đứng đầu) */
+const numsOf = it => {
+  if (!it._nums) { const s = new Set(); for (const f of it.files) for (const r of f.name.replace(/\.[^.]+$/, '').match(/\d{2,}/g) || []) s.add(+r); it._nums = s; }
+  return it._nums;
 };
+/* Lấy mã số từ chữ: số có từ 3 chữ số trở lên; hỗ trợ khoảng "1310-1315", "1310 đến 1315" */
+function parseCodes(text) {
+  const out = new Set();
+  const t = text.replace(/(\d{3,})\s*(?:->|-|–|—|~|đến|tới|toi|den)\s*[a-zA-Z_]*(\d{3,})/gi, (all, a, b) => {
+    const x = +a, y = +b;
+    if (y > x && y - x <= 300) { for (let i = x; i <= y; i++) out.add(i); return ' '; }
+    return all;
+  });
+  for (const r of t.match(/\d+/g) || []) if (r.length >= 3 && r.length <= 8) out.add(+r);
+  return out;
+}
+let codeSnap = null, codePicked = [];
+function saveManual(it) {
+  try { const k = 'tg-cull:' + state.dir + ':' + it.key; it.manual ? localStorage.setItem(k, it.manual) : localStorage.removeItem(k); } catch (e) {}
+}
+function setFilter(f) {
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.f === f));
+  state.filter = f; $('#grid').dataset.filter = f;
+}
+function resetCodes() {
+  codeSnap = null; codePicked = [];
+  $('#codeZip').disabled = true; $('#codeUndo').hidden = true; $('#codeMsg').textContent = '';
+}
+function appendCodeText(s) {
+  const ta = $('#codeText'); s = s.trim(); if (!s) return;
+  ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + s;
+}
+function applyCodes() {
+  const msg = $('#codeMsg');
+  if (!state.items.length) { msg.textContent = 'Chọn thư mục ảnh trước đã nhé.'; return; }
+  const codes = parseCodes($('#codeText').value);
+  if (!codes.size) { msg.innerHTML = '⚠️ Chưa thấy mã số nào (mã cần có từ 3 chữ số trở lên).'; return; }
+  if (!codeSnap) codeSnap = state.items.map(it => it.manual);
+  const found = new Set(); codePicked = [];
+  for (const it of state.items) {
+    let hit = false;
+    for (const n of numsOf(it)) if (codes.has(n)) { hit = true; found.add(n); }
+    it.manual = hit ? 'keep' : 'reject'; saveManual(it);
+    if (hit) codePicked.push(it);
+  }
+  state.items.forEach(updateCard); updateCounts(); setFilter('keep');
+  if (state.sel >= 0) renderPanel(false);
+  const miss = [...codes].filter(n => !found.has(n)).sort((a, b) => a - b);
+  msg.innerHTML = `✅ Đã chọn <b>${codePicked.length}</b> ảnh, khớp <b>${found.size}/${codes.size}</b> mã. Các ảnh này được đánh dấu <b>Giữ</b>, ảnh còn lại là <b>Loại</b>.`
+    + (miss.length ? `<br><span class="miss">⚠️ Không thấy ảnh nào có mã: ${miss.slice(0, 60).join(', ')}${miss.length > 60 ? '…' : ''}</span>` : '');
+  $('#codeZip').disabled = !codePicked.length; $('#codeUndo').hidden = false;
+}
+function undoCodes() {
+  if (!codeSnap) return;
+  state.items.forEach((it, i) => { it.manual = codeSnap[i] ?? null; saveManual(it); });
+  state.items.forEach(updateCard); updateCounts(); setFilter('all');
+  if (state.sel >= 0) renderPanel(false);
+  resetCodes(); $('#codeMsg').textContent = '↩ Đã bỏ lọc theo mã số, trở lại kết quả trước đó.';
+}
+/* Đọc chữ trong ảnh chụp màn hình (Tesseract.js, tải khi cần) */
+let tessLib = null;
+function loadTess() {
+  if (!tessLib) tessLib = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload = () => res(window.Tesseract); sc.onerror = () => { tessLib = null; rej(new Error('Không tải được bộ đọc chữ (cần có mạng).')); };
+    document.head.appendChild(sc);
+  });
+  return tessLib;
+}
+async function ocrImages(files) {
+  const msg = $('#codeMsg'), go = $('#codeGo');
+  go.disabled = true; msg.textContent = '🔎 Đang tải bộ đọc chữ (lần đầu hơi lâu)…';
+  try {
+    const T = await loadTess();
+    let k = 0;
+    const w = await T.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') msg.textContent = `🔎 Đang đọc số trong ảnh ${k}/${files.length}… ${Math.round(m.progress * 100)}%`; } });
+    let all = '';
+    for (const f of files) { k++; const { data } = await w.recognize(f); all += '\n' + data.text; }
+    await w.terminate();
+    const codes = parseCodes(all);
+    if (codes.size) {
+      appendCodeText([...codes].join(', '));
+      msg.innerHTML = `✅ Đọc được <b>${codes.size}</b> mã số từ ảnh và đã đưa vào ô ở trên. Xem lại cho đúng (sửa/xoá số thừa) rồi bấm <b>✔ Lọc ảnh</b>.`;
+    } else msg.textContent = '⚠️ Không đọc được mã số nào trong ảnh. Thử ảnh chụp rõ hơn, hoặc gõ tay vào ô nhé.';
+  } catch (e) { console.warn(e); msg.textContent = '⚠️ ' + (e.message || 'Không đọc được ảnh.'); }
+  go.disabled = false;
+}
+async function takeCodeFiles(files) {
+  const imgs = [];
+  for (const f of files) {
+    if (/^image\//.test(f.type)) imgs.push(f);
+    else { try { appendCodeText(await f.text()); $('#codeMsg').textContent = '📄 Đã đọc file – bấm ✔ Lọc ảnh.'; } catch (e) {} }
+  }
+  if (imgs.length) await ocrImages(imgs);
+}
+$('#btnCodes').onclick = () => { $('#codeModal').classList.add('on'); setTimeout(() => $('#codeText').focus(), 50); };
+$('#codeClose').onclick = () => $('#codeModal').classList.remove('on');
+$('#codeModal').addEventListener('click', e => { if (e.target.id === 'codeModal') $('#codeModal').classList.remove('on'); });
+$('#codeFileBtn').onclick = () => $('#codeFile').click();
+$('#codeFile').addEventListener('change', e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) takeCodeFiles(fs); });
+document.addEventListener('paste', e => {
+  if (!$('#codeModal').classList.contains('on')) return;
+  const imgs = [...(e.clipboardData && e.clipboardData.files || [])].filter(f => /^image\//.test(f.type));
+  if (imgs.length) { e.preventDefault(); ocrImages(imgs); }
+});
+$('#codeGo').onclick = applyCodes;
+$('#codeUndo').onclick = undoCodes;
+$('#codeZip').onclick = () => makeZip(codePicked, { xmp: false, jpgOnly: $('#codeJpgOnly').checked, prefix: 'anh-khach-chon', msg: $('#codeMsg'), btns: [$('#codeZip'), $('#codeGo')] });
 
 /* CSV */
 $('#btnCsv').onclick = () => {

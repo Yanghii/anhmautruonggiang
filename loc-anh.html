@@ -1261,20 +1261,29 @@ $('#expZip').onclick = () => makeZip(chosen(), { xmp: $('#optXmp').checked, jpgO
 /* ================== Lọc theo mã số khách chọn ================== */
 /* Số trong tên file: DSC01234.ARW → 1234, IMG_0042.HEIC → 42 (so sánh theo giá trị, bỏ số 0 đứng đầu) */
 const numsOf = it => {
-  if (!it._nums) { const s = new Set(); for (const f of it.files) for (const r of f.name.replace(/\.[^.]+$/, '').match(/\d{2,}/g) || []) s.add(+r); it._nums = s; }
+  if (!it._nums) {
+    const s = new Set();
+    for (const f of it.files) {
+      // Tên có số dài (DSC01234 (2).JPG) → chỉ lấy số dài, bỏ số bản sao "(2)"; tên ngắn (5.jpg, Anh 12.jpg) → lấy luôn số ngắn
+      const runs = f.name.replace(/\.[^.]+$/, '').match(/\d+/g) || [], long = runs.filter(r => r.length >= 3);
+      for (const r of (long.length ? long : runs)) s.add(+r);
+    }
+    it._nums = s;
+  }
   return it._nums;
 };
-/* Lấy mã số từ chữ: số có từ 3 chữ số trở lên.
+/* Lấy mã số từ chữ: mọi số (1–8 chữ số); bỏ giờ (10:42) và ngày (04/12/2026) hay có trong ảnh chụp màn hình.
    Dấu gạch "-" chỉ là dấu ngăn cách (khách hay ghi 1234-1256-1310 = 3 tấm).
    Muốn chọn cả dãy thì ghi rõ: "1310 đến 1315", "1310 tới 1315", "1310->1315", "1310~1315". */
 function parseCodes(text) {
   const out = new Set();
-  const t = text.replace(/(\d{3,})\s*(?:->|=>|→|~|\.\.\.|…|đến|tới|toi|den)\s*[a-zA-Z_]*(\d{3,})/gi, (all, a, b) => {
+  text = text.replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, ' ').replace(/\b\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\b/g, ' ').replace(/\b\d{1,2}\.\d{1,2}\.\d{4}\b/g, ' ');
+  const t = text.replace(/(\d+)\s*(?:->|=>|→|~|\.\.\.|…|đến|tới|toi|den)\s*[a-zA-Z_]*(\d+)/gi, (all, a, b) => {
     const x = +a, y = +b;
     if (y > x && y - x <= 300) { for (let i = x; i <= y; i++) out.add(i); return ' '; }
     return all;
   });
-  for (const r of t.match(/\d+/g) || []) if (r.length >= 3 && r.length <= 8) out.add(+r);
+  for (const r of t.match(/\d+/g) || []) if (r.length <= 8) out.add(+r);
   return out;
 }
 let codeSnap = null, codePicked = [];
@@ -1297,7 +1306,7 @@ function applyCodes() {
   const msg = $('#codeMsg');
   if (!state.items.length) { msg.textContent = 'Chọn thư mục ảnh trước đã nhé.'; return; }
   const codes = parseCodes($('#codeText').value);
-  if (!codes.size) { msg.innerHTML = '⚠️ Chưa thấy mã số nào (mã cần có từ 3 chữ số trở lên).'; return; }
+  if (!codes.size) { msg.innerHTML = '⚠️ Chưa thấy mã số nào .'; return; }
   if (!codeSnap) codeSnap = state.items.map(it => it.manual);
   const found = new Set(), per = new Map(); codePicked = [];
   for (const it of state.items) {

@@ -321,9 +321,9 @@
 <div class="modal" id="codeModal">
   <div class="box">
     <h3>🔢 Lọc theo mã số khách chọn</h3>
-    <div class="hint">Dán tin nhắn khách gửi vào ô dưới (VD: <b>1234, 1256, DSC01302, 1310-1315</b>), hoặc chọn file <b>.txt</b> / <b>ảnh chụp màn hình</b> tin nhắn – app tự đọc số trong ảnh.
+    <div class="hint">Dán tin nhắn khách gửi vào ô dưới (VD: <b>1234, 1256, DSC01302</b> hoặc <b>1234-1256-1302</b>; muốn lấy cả dãy thì ghi <b>1310 đến 1315</b>), hoặc chọn file <b>.txt</b> / <b>ảnh chụp màn hình</b> tin nhắn – app tự đọc số trong ảnh.
       Có ảnh chụp màn hình trong máy thì bấm <b>Ctrl+V</b> để dán luôn.</div>
-    <textarea id="codeText" rows="5" placeholder="VD: 1234, 1256, 1302&#10;DSC01310 – DSC01315"></textarea>
+    <textarea id="codeText" rows="5" placeholder="VD: 1234, 1256, 1302&#10;1310 đến 1315"></textarea>
     <div class="row" style="justify-content:flex-start;margin-top:8px">
       <button id="codeFileBtn">📄 Chọn file .txt / ảnh chụp màn hình</button>
       <input type="file" id="codeFile" hidden multiple accept=".txt,.csv,text/plain,image/*">
@@ -1264,10 +1264,12 @@ const numsOf = it => {
   if (!it._nums) { const s = new Set(); for (const f of it.files) for (const r of f.name.replace(/\.[^.]+$/, '').match(/\d{2,}/g) || []) s.add(+r); it._nums = s; }
   return it._nums;
 };
-/* Lấy mã số từ chữ: số có từ 3 chữ số trở lên; hỗ trợ khoảng "1310-1315", "1310 đến 1315" */
+/* Lấy mã số từ chữ: số có từ 3 chữ số trở lên.
+   Dấu gạch "-" chỉ là dấu ngăn cách (khách hay ghi 1234-1256-1310 = 3 tấm).
+   Muốn chọn cả dãy thì ghi rõ: "1310 đến 1315", "1310 tới 1315", "1310->1315", "1310~1315". */
 function parseCodes(text) {
   const out = new Set();
-  const t = text.replace(/(\d{3,})\s*(?:->|-|–|—|~|đến|tới|toi|den)\s*[a-zA-Z_]*(\d{3,})/gi, (all, a, b) => {
+  const t = text.replace(/(\d{3,})\s*(?:->|=>|→|~|\.\.\.|…|đến|tới|toi|den)\s*[a-zA-Z_]*(\d{3,})/gi, (all, a, b) => {
     const x = +a, y = +b;
     if (y > x && y - x <= 300) { for (let i = x; i <= y; i++) out.add(i); return ' '; }
     return all;
@@ -1297,10 +1299,10 @@ function applyCodes() {
   const codes = parseCodes($('#codeText').value);
   if (!codes.size) { msg.innerHTML = '⚠️ Chưa thấy mã số nào (mã cần có từ 3 chữ số trở lên).'; return; }
   if (!codeSnap) codeSnap = state.items.map(it => it.manual);
-  const found = new Set(); codePicked = [];
+  const found = new Set(), per = new Map(); codePicked = [];
   for (const it of state.items) {
     let hit = false;
-    for (const n of numsOf(it)) if (codes.has(n)) { hit = true; found.add(n); }
+    for (const n of numsOf(it)) if (codes.has(n)) { hit = true; found.add(n); per.set(n, (per.get(n) || 0) + 1); }
     it.manual = hit ? 'keep' : 'reject'; saveManual(it);
     if (hit) codePicked.push(it);
   }
@@ -1308,7 +1310,10 @@ function applyCodes() {
   if (state.sel >= 0) renderPanel(false);
   const miss = [...codes].filter(n => !found.has(n)).sort((a, b) => a - b);
   msg.innerHTML = `✅ Đã chọn <b>${codePicked.length}</b> ảnh, khớp <b>${found.size}/${codes.size}</b> mã. Các ảnh này được đánh dấu <b>Giữ</b>, ảnh còn lại là <b>Loại</b>.`
-    + (miss.length ? `<br><span class="miss">⚠️ Không thấy ảnh nào có mã: ${miss.slice(0, 60).join(', ')}${miss.length > 60 ? '…' : ''}</span>` : '');
+    + (miss.length ? `<br><span class="miss">⚠️ Không thấy ảnh nào có mã: ${miss.slice(0, 60).join(', ')}${miss.length > 60 ? '…' : ''}</span>` : '')
+    + (() => { const dup = [...per].filter(([, c]) => c > 1).sort((a, b) => a[0] - b[0]);
+        return dup.length ? `<br><span class="miss">⚠️ Có mã trùng nhiều ảnh (VD 2 máy ảnh cùng số): ${dup.slice(0, 30).map(([n, c]) => `${n} (${c} ảnh)`).join(', ')} – xem lại trong mục Giữ.</span>` : ''; })()
+    + `<br><span style="opacity:.75">App đọc được các mã: ${[...codes].sort((a, b) => a - b).slice(0, 200).join(', ')}${codes.size > 200 ? '…' : ''}</span>`;
   $('#codeZip').disabled = !codePicked.length; $('#codeUndo').hidden = false;
 }
 function undoCodes() {

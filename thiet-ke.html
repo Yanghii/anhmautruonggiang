@@ -104,6 +104,10 @@ nav button.on{background:var(--bg);color:var(--ink)}
    <label class="chk" style="margin-top:10px"><input type="checkbox" id="aSuggest" checked> Tự gợi ý slogan, dịch vụ nếu thiếu</label>
    <label class="chk"><input type="checkbox" id="aPhoto"> Có gửi kèm ảnh thật của tiệm</label>
    <label class="chk"><input type="checkbox" id="aLogo"> Có gửi kèm logo</label>
+   <label for="aSubj">Hình ảnh chính</label>
+   <select id="aSubj"><option value="auto">Tự động theo ngành</option><option value="person">Có nhân vật người</option><option value="product">Chỉ sản phẩm / cửa tiệm, không người</option><option value="text">Chỉ chữ, không hình ảnh</option></select>
+   <div class="g2" id="aPersonBox" hidden><div><label for="aWho">Nhân vật</label><select id="aWho"><option value="w">Nữ trẻ</option><option value="m">Nam trẻ</option><option value="mid">Người trung niên</option><option value="old">Ông bà, người lớn tuổi</option><option value="fam">Gia đình</option><option value="kid">Trẻ em</option><option value="cpl">Cặp đôi</option><option value="staff">Nhân viên đang làm việc</option></select></div>
+   <div><label for="aLook">Kiểu nhân vật</label><select id="aLook"><option value="real">Ảnh người thật</option><option value="illu">Hoạ hình vẽ tay</option></select></div></div>
    <label>Viết prompt cho</label>
    <div class="seg" id="aFor"><button type="button" data-v="gpt" class="on">ChatGPT</button><button type="button" data-v="gemini">Gemini</button></div>
    <p class="note" id="aInfo" style="margin:10px 0 0"></p>
@@ -860,28 +864,34 @@ function theme(ind,r){const p=ind.pal[Math.floor(r()*ind.pal.length)],[a,b]=lum(
  const fi=ind.f[Math.floor(r()*ind.f.length)];return{bg,fg,dark:a,light:b,acc,accT:cr(acc,bg)>=2.2?acc:fg,F:FP[fi]}}
 const FD=['a tall, heavy condensed sans-serif (in the spirit of Anton), all caps','a bold condensed sans-serif (in the spirit of Oswald), all caps','an elegant high-contrast serif (in the spirit of Playfair Display)','a friendly rounded bold sans-serif (in the spirit of Baloo)','a chunky rounded display sans-serif (in the spirit of Paytone One)','a geometric extra-bold sans-serif (in the spirit of Montserrat Black), all caps','a graceful brush script (in the spirit of Dancing Script)','a retro bold script (in the spirit of Lobster)'];
 const EN={'Hội thánh / Giáng Sinh':'church / Christmas event','Tết':'Lunar New Year greeting','Tiệc, sự kiện':'event and party','In ảnh, chụp ảnh':'photo printing and photo studio','Làm tóc, làm đẹp':'hair salon and beauty','Cà phê, đồ uống':'coffee and drinks','Y tế, nhà thuốc':'pharmacy and clinic','Giáo dục':'education and tutoring','Điện thoại, điện máy':'phone and electronics repair','Sửa xe, rửa xe':'motorbike repair and car wash','Xây dựng, nội thất':'construction and interior','Thời trang, mỹ phẩm':'fashion and cosmetics','Thể thao, gym':'gym and fitness','Tạp hoá, đại lý':'grocery and wholesale','Cây, hoa, vật nuôi':'plants, flowers and pets','Ăn uống':'restaurant and street food','Cửa hàng, dịch vụ':'local shop and services'};
+const WHO={w:'a friendly young Vietnamese woman',m:'a friendly young Vietnamese man',mid:'a warm middle-aged Vietnamese person',old:'a kind elderly Vietnamese couple',fam:'a happy Vietnamese family with parents and a child',kid:'a cheerful Vietnamese child',cpl:'a young Vietnamese couple',staff:'a Vietnamese staff member at work, focused and friendly'};
 const LAYN=['Chia đôi: ảnh thật + khối chữ','Căn giữa trên nền hoa văn nhẹ','Khối màu xiên mạnh mẽ','Khung viền sang trọng'];
 function idea(d,ind,seed,li,o){
  const r=rngOf(seed),th=theme(ind,r),fi=FP.indexOf(th.F),z=o.z,R=z.r,wide=R>=1.9,land=R>=1.15,side=r()<.5?'left':'right',pat=['tiny dots','fine diagonal lines','very faint paper texture'][Math.floor(r()*3)],lay=li%4;
- const img=o.photo?`the attached real photo(s) of the shop — keep them real, only crop and lightly retouch`:`a real photograph of ${ind.ai}`;
+ const md=o.photo?'own':o.subj,img=md==='text'?'large simple flat shapes and one big minimal line icon':'the main image';
+ const PN=md==='text'?'graphic panel':'image panel',W0=WHO[o.who]||WHO.w;
  const dark=th.dark,light=th.light,acc=th.acc,ie=EN[ind.n]||'local',BG=lay===3?light:th.bg,FG=lay===3?dark:th.fg;
  const L=[
-  land?`Split layout: a photo panel on the ${side} (about ${wide?35:42}% of the width) showing ${img}; the rest is a solid ${th.bg} panel holding the text, left-aligned with generous margins; a thin ${acc} vertical stripe separates photo and text.`
-      :`Split layout: the top ~45% is a photo panel showing ${img}; below it a solid ${th.bg} panel with the text centered; a thin ${acc} horizontal stripe separates them.`,
-  `Centered layout on a solid ${th.bg} background with a subtle pattern of ${pat}. ${wide?`Two round photo medallions on the far left and far right showing ${img}; all text centered between them.`:`One round photo medallion near the top showing ${img}; all text centered below it.`}`,
-  land?`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the left ~60% with a slanted right edge and holds the shop name and slogan; the right side on ${light} shows the services as a short bulleted list with ${acc} dots${o.photo?' and the attached photo':''}.`
-      :`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the top ~55% with a slanted bottom edge and holds the shop name and slogan; the lower part on ${light} lists the services${o.photo?' next to the attached photo':` next to ${img}`}.`,
-  `Elegant framed layout on ${light}: a double thin ${acc} border inset from the edges, everything centered and symmetrical, a small simple line icon related to ${ie} above the name, a short ${acc} divider line above the contact line${o.photo?`, and the attached photo in a softly rounded frame on one side`:''}.`][lay];
+  land?`Split layout: ${md==='text'?'a':'an'} ${PN} on the ${side} (about ${wide?35:42}% of the width) showing ${img}; the rest is a solid ${th.bg} panel holding the text, left-aligned with generous margins; a thin ${acc} vertical stripe separates photo and text.`
+      :`Split layout: the top ~45% is ${md==='text'?'a':'an'} ${PN} showing ${img}; below it a solid ${th.bg} panel with the text centered; a thin ${acc} horizontal stripe separates them.`,
+  `Centered layout on a solid ${th.bg} background with a subtle pattern of ${pat}. ${wide?`Two round medallions on the far left and far right showing ${img}; all text centered between them.`:`One round medallion near the top showing ${img}; all text centered below it.`}`,
+  land?`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the left ~60% with a slanted right edge and holds the shop name and slogan; the right side on ${light} shows the services as a short bulleted list with ${acc} dots${md!=='text'?' next to the main image':''}.`
+      :`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the top ~55% with a slanted bottom edge and holds the shop name and slogan; the lower part on ${light} lists the services next to ${img}.`,
+  `Elegant framed layout on ${light}: a double thin ${acc} border inset from the edges, everything centered and symmetrical, a small simple line icon related to ${ie} above the name, a short ${acc} divider line above the contact line${md==='text'?'':', and the main image in a softly rounded frame on one side'}.`][lay];
  const T=[];if(d.kicker)T.push(['Small ribbon label above the name',d.kicker]);T.push(['Shop name (largest)',d.title]);if(d.slogan)T.push(['Slogan',d.slogan]);if(d.sv.length)T.push(['Services (one line, separated by •)',d.sv.join(' • ')]);if(d.offer)T.push([`Promotion in a ${acc} starburst badge`,d.offer]);if(d.time)T.push(['Opening hours / date',d.time]);if(d.phone)T.push(['Phone (large, with a phone icon)',d.phone]);if(d.addr)T.push(['Address (smaller, with a map-pin icon)',d.addr]);
  const contact=(d.phone||d.addr)&&lay!==3?` A solid ${th.bg===dark?acc:dark} contact strip runs along the bottom edge with the phone and address.`:'';
  const font=`${FD[fi]} for the shop name; ${th.F[2]==='Montserrat'?'a clean geometric sans-serif (like Montserrat)':'a clean modern sans-serif (like Be Vietnam Pro)'} for everything else`;
  const sizeLine=z.u==='px'?`${z.w}×${z.h} px`:`${z.w}×${z.h} ${z.u}`;
  const ratioLine=wide&&R>1.8?` If you cannot output this exact ratio, use the widest format available and keep all text inside a centered ${R.toFixed(1)}:1 band, letting the background extend to the edges.`:'';
- const anti='Make it look like real work by an experienced Vietnamese print-shop designer, not an AI render: flat clean shapes, a believable real photo with natural light and true-to-life colors, a little natural texture, a restrained palette, everything on a clear grid. No glossy 3D, no glow, no lens flare, no sparkles, no random extra text, no fake logos, no watermark, no distorted hands or faces.';
+ const IMG=md==='own'?'Use the attached real photo(s) of the shop as the main image — keep them real, only crop and lightly retouch; do not invent other people.':md==='text'?`No photos and no people at all. The visual interest comes from bold typography, a few large simple flat shapes in the palette and one big minimal line icon related to ${ie}.`:md==='product'?`A real photograph of the products, tools and space of a ${ie} business — tidy, inviting, natural light — with no people in it.`:md==='person'?(o.look==='illu'?`${W0[0].toUpperCase()+W0.slice(1)}, drawn in a flat hand-drawn illustration style — simple shapes, colors only from the palette above, subtle brush texture, friendly expression, correct hands — in a scene related to ${ie}.`:`A real photograph of ${W0} in a scene related to ${ie} (for example: ${ind.ai}). Natural relaxed pose, genuine smile, real skin texture with pores, natural hands with five fingers, looking slightly off-camera, natural light — like a real customer photo, not a model shoot.`):`A real photograph of ${ind.ai}.`;
+ const flat=md==='text'||(md==='person'&&o.look==='illu');
+ const anti='Make it look like real work by an experienced Vietnamese print-shop designer, not an AI render: flat clean shapes, '+(flat?'clean flat graphics':'a believable real photo with natural light and true-to-life colors')+', a little natural texture, a restrained palette, everything on a clear grid. No glossy 3D, no glow, no lens flare, no sparkles, no random extra text, no fake logos, no watermark, no distorted hands or faces.';
  let p;
  if(o.for==='gpt'){p=`Design a print-ready ${ind.n==='Tết'?'Lunar New Year ':''}advertising ${R>=2.2?'banner (Vietnamese "bạt hiflex")':R<=.85?'poster':'design'} for a Vietnamese ${ie} business. Final size ${sizeLine} — aspect ratio ${R.toFixed(2)}:1.${ratioLine}
 
 LAYOUT: ${L}${contact} Keep a 5% safe margin on every edge.
+
+IMAGE: ${IMG}
 
 COLORS: background ${BG}, main text ${FG}, accent ${acc}${BG===dark?`, light tone ${light}`:`, dark tone ${dark}`}. Nothing outside this palette except white/black.
 
@@ -893,7 +903,7 @@ ${o.logo?'\nLOGO: place the attached logo near the shop name, unchanged.\n':''}
 STYLE: ${anti}
 
 OUTPUT: the largest size and highest resolution available, sharp enough for print.`}
- else{p=`Create a print-ready advertising ${R>=2.2?'banner':R<=.85?'poster':'design'} with a ${R.toFixed(2)}:1 aspect ratio (${sizeLine}) for a Vietnamese ${ie} business.${ratioLine} ${L}${contact} Everything sits inside a 5% margin. The palette stays with ${BG} as the background, ${FG} for the main text and ${acc} as the accent. The shop name is set in ${FD[fi]}, and the rest in a clean modern sans-serif. The Vietnamese text must be spelled exactly, with every accent mark correct, and nothing else written: ${T.map(([k,v])=>`${k.toLowerCase()} "${v}"`).join('; ')}.${o.logo?' The attached logo sits near the shop name, unchanged.':''} ${anti} Render it at the highest resolution you can, sharp enough for print.`}
+ else{p=`Create a print-ready advertising ${R>=2.2?'banner':R<=.85?'poster':'design'} with a ${R.toFixed(2)}:1 aspect ratio (${sizeLine}) for a Vietnamese ${ie} business.${ratioLine} ${L}${contact} Everything sits inside a 5% margin. For the main image: ${IMG} The palette stays with ${BG} as the background, ${FG} for the main text and ${acc} as the accent. The shop name is set in ${FD[fi]}, and the rest in a clean modern sans-serif. The Vietnamese text must be spelled exactly, with every accent mark correct, and nothing else written: ${T.map(([k,v])=>`${k.toLowerCase()} "${v}"`).join('; ')}.${o.logo?' The attached logo sits near the shop name, unchanged.':''} ${anti} Render it at the highest resolution you can, sharp enough for print.`}
  return{p,th,bg:BG,fg:FG,name:LAYN[lay]}}
 const A={base:0};
 $('#aSize').innerHTML=SIZES.filter(s=>!['tho','p1015'].includes(s[0])).map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
@@ -901,11 +911,11 @@ function aDims(){const s=SIZES.find(x=>x[0]===$('#aSize').value);$('#aCustom').s
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let aT,IDEAS=[];
 function aRender(){clearTimeout(aT);aT=setTimeout(()=>{const{d,ind}=parseShop($('#aText').value,$('#aSuggest').checked),w=+$('#aw').value||1,h=+$('#ah').value||1,u=$('#au').value,fr=segVal('aFor');
- const o={z:{w,h,u,r:w/h},photo:$('#aPhoto').checked,logo:$('#aLogo').checked,for:fr},sd=hash(d.title+ind.n)+A.base*7919,l0=hash(d.title)%4;
+ $('#aPersonBox').hidden=$('#aSubj').value!=='person';const o={z:{w,h,u,r:w/h},photo:$('#aPhoto').checked,logo:$('#aLogo').checked,for:fr,subj:$('#aSubj').value,who:$('#aWho').value,look:$('#aLook').value},sd=hash(d.title+ind.n)+A.base*7919,l0=hash(d.title)%4;
  IDEAS=[0,1,2,3].map(i=>idea(d,ind,sd+i,l0+i+A.base,o));
  $('#aInfo').textContent=`Ngành: ${ind.n}${d.sug.length?' · đã tự gợi ý '+d.sug.join(', '):''} · Khung: ${fr==='gpt'?gptAR(w/h):gemAR(w/h)}`;
  $('#aIdeas').innerHTML=IDEAS.map((x,i)=>`<div class="idea"><h3>${i+1}. ${x.name}</h3><div class="chips"><i style="background:${x.bg}"></i><i style="background:${x.fg}"></i><i style="background:${x.th.acc}"></i><span>Font tên: ${esc(x.th.F[0])}</span></div><textarea data-i="${i}" aria-label="Prompt ý tưởng ${i+1}">${esc(x.p)}</textarea><div class="row" style="margin-top:10px"><a class="btn pri" data-go="${i}" href="${URL_[fr]}" target="_blank" rel="noopener">Copy + mở ${NAME[fr]}</a><button type="button" data-cp="${i}">Copy prompt</button><button type="button" data-cl="${i}">Copy lệnh cho Claude</button></div></div>`).join('');
- store.set('tgds_auto',{t:$('#aText').value,s:$('#aSize').value,w:$('#aw').value,h:$('#ah').value,u:$('#au').value,sg:$('#aSuggest').checked,fr})},150)}
+ store.set('tgds_auto',{t:$('#aText').value,s:$('#aSize').value,w:$('#aw').value,h:$('#ah').value,u:$('#au').value,sg:$('#aSuggest').checked,fr,sj:$('#aSubj').value,wh:$('#aWho').value,lk:$('#aLook').value})},150)}
 const curP=i=>$(`#aIdeas textarea[data-i="${i}"]`).value;
 $('#aIdeas').addEventListener('click',e=>{const t=e.target,fr=segVal('aFor');
  if(t.dataset.go!=null)copy(curP(t.dataset.go),`Đã copy — dán vào ${NAME[fr]}`);
@@ -913,9 +923,9 @@ $('#aIdeas').addEventListener('click',e=>{const t=e.target,fr=segVal('aFor');
  if(t.dataset.cl!=null){const att=[$('#aPhoto').checked&&'ảnh của tiệm',$('#aLogo').checked&&'logo'].filter(Boolean).join(' và ');copy(`Claude ơi, dùng Chrome của tôi (đã đăng nhập sẵn ${NAME[fr]}): mở ${URL_[fr]}, mở cuộc trò chuyện mới${att?`, đính kèm ${att} tôi gửi kèm tin nhắn này`:''}, dán nguyên prompt bên dưới để tạo ảnh. Tạo 2 phương án, tải về thư mục Downloads ở kích thước lớn nhất, rồi báo tôi bản nào đúng chữ tiếng Việt nhất.\n\nPROMPT:\n${curP(t.dataset.cl)}`,'Đã copy lệnh — dán vào khung chat Claude')}});
 $('#aMore').addEventListener('click',()=>{A.base++;aRender()});
 ['#aText','#aw','#ah'].forEach(s=>$(s).addEventListener('input',aRender));
-['#au','#aSuggest','#aPhoto','#aLogo','#aFor'].forEach(s=>$(s).addEventListener('change',aRender));
+['#au','#aSuggest','#aPhoto','#aLogo','#aFor','#aSubj','#aWho','#aLook'].forEach(s=>$(s).addEventListener('change',aRender));
 $('#aSize').addEventListener('change',()=>{aDims();aRender()});
-{const sv=store.get('tgds_auto',null);if(sv&&sv.t!=null){$('#aText').value=sv.t;$('#aSize').value=sv.s;$('#aSuggest').checked=sv.sg!==false;if(sv.fr)$$('#aFor button').forEach(b=>b.classList.toggle('on',b.dataset.v===sv.fr))}else{$('#aText').value='Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail • Nối mi\nGiảm 20% dịp cuối năm\n0909 123 456\nĐịa chỉ: 25 Nguyễn Trãi, phường 3';$('#aSize').value='bat3x1'}aDims();if(sv&&sv.s==='custom'){$('#aw').value=sv.w;$('#ah').value=sv.h;$('#au').value=sv.u}}
+{const sv=store.get('tgds_auto',null);if(sv&&sv.t!=null){$('#aText').value=sv.t;$('#aSize').value=sv.s;$('#aSuggest').checked=sv.sg!==false;if(sv.sj){$('#aSubj').value=sv.sj;$('#aWho').value=sv.wh;$('#aLook').value=sv.lk}if(sv.fr)$$('#aFor button').forEach(b=>b.classList.toggle('on',b.dataset.v===sv.fr))}else{$('#aText').value='Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail • Nối mi\nGiảm 20% dịp cuối năm\n0909 123 456\nĐịa chỉ: 25 Nguyễn Trãi, phường 3';$('#aSize').value='bat3x1'}aDims();if(sv&&sv.s==='custom'){$('#aw').value=sv.w;$('#ah').value=sv.h;$('#au').value=sv.u}}
 
 /* ---------- khởi động ---------- */
 load();sizeUI();

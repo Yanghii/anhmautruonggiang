@@ -24,6 +24,9 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px
 .note{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta name="theme-color" content="#07080c">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 </head>
 <body>
 
@@ -88,7 +91,9 @@ nav button.on{background:var(--bg);color:var(--ink)}
 .chips i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
 </style>
 <section class="pane on" id="p-tu-dong">
- <div class="auto">
+ <div class="hero"><h2>Gõ nội dung tiệm —<br><em>nhận 4 prompt thiết kế</em></h2><p>Bộ não soạn sẵn bố cục, màu, kiểu chữ, chữ tiếng Việt chuẩn dấu và cách chống lộ AI. ChatGPT hoặc Gemini chỉ việc vẽ.</p>
+ <div class="flow"><span><b>01</b>Chọn khổ in</span><span><b>02</b>Gõ nội dung</span><span><b>03</b>Copy sang ChatGPT / Gemini</span><span><b>04</b>Tách lớp, làm nét, in</span></div></div>
+ <div class="auto" style="margin-top:22px">
   <div class="card">
    <h2>Nhập nội dung tiệm</h2>
    <label for="aSize">Kích thước in</label><select id="aSize"></select>
@@ -351,6 +356,65 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 <div id="modal"><div><img id="mImg" alt="Ảnh xem lớn"><p>Nếu chưa tự tải: nhấn giữ ảnh (điện thoại) hoặc chuột phải → Lưu ảnh.</p><div class="row" style="justify-content:center"><button type="button" id="mClose" style="background:#fff;color:#16181d">Đóng</button></div></div></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 
+<style id="future">
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07080c;--ink:#eef0f5;--mute:#9399a8;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--gold:#e8b54d;--gold2:#ff8a3d;--cyan:#5ee7df;--goldbg:rgba(232,181,77,.12);--head:rgba(7,8,12,.72)}
+body{background:radial-gradient(900px 520px at 8% -8%,rgba(232,181,77,.16),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(94,231,223,.10),transparent 60%),radial-gradient(700px 500px at 50% 120%,rgba(255,138,61,.08),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/48px 48px,#07080c;background-attachment:fixed}
+h1,h2,h3,.idea h3{font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:10;background:var(--head);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{padding-bottom:12px}
+.logo{border:1px solid rgba(232,181,77,.6);color:var(--gold);background:linear-gradient(145deg,rgba(232,181,77,.18),rgba(232,181,77,.02));box-shadow:0 0 24px rgba(232,181,77,.25),inset 0 0 12px rgba(232,181,77,.15)}
+header h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sub{color:var(--mute)}
+nav{gap:6px;margin-top:12px;padding:5px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;width:auto;max-width:100%}
+nav button{border-radius:10px!important;color:var(--mute);padding:8px 14px;min-height:40px;transition:.2s}
+nav button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+nav button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;box-shadow:0 4px 20px rgba(232,181,77,.35)}
+#work{color:var(--mute)}
+.card,.idea,.big,.tools .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.8)}
+.idea{position:relative;overflow:hidden;animation:rise .45s both}
+.idea:nth-child(2){animation-delay:.06s}.idea:nth-child(3){animation-delay:.12s}.idea:nth-child(4){animation-delay:.18s}
+.idea::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.7}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+button,.btn{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:12px;transition:transform .15s,box-shadow .2s,border-color .2s}
+button:hover,.btn:hover{border-color:rgba(232,181,77,.5);box-shadow:0 0 0 3px rgba(232,181,77,.08)}
+button:active,.btn:active{transform:translateY(1px)}
+button.pri,.btn.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent;color:#14110a;box-shadow:0 6px 24px -6px rgba(232,181,77,.6)}
+button.pri:hover,.btn.pri:hover{box-shadow:0 8px 30px -4px rgba(255,138,61,.6)}
+select,input[type=text],input[type=number],textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{border-color:rgba(94,231,223,.55);box-shadow:0 0 0 4px rgba(94,231,223,.12);outline:none}
+select option{background:#12141b}
+.idea textarea,#out,#cmd{font:14px/1.6 "Be Vietnam Pro",sans-serif;background:rgba(0,0,0,.45)}
+label{color:var(--mute);letter-spacing:.01em}
+.seg{border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.3);padding:3px;gap:3px}
+.seg button{border-radius:9px!important;border:0;background:transparent}
+.seg button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a}
+.chk input{accent-color:var(--gold)}
+.badge{background:rgba(94,231,223,.12);color:var(--cyan);border:1px solid rgba(94,231,223,.25)}
+.tip{background:rgba(232,181,77,.08);border-left:3px solid var(--gold)}
+.chips i{border-radius:99px;width:20px;height:20px;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 12px rgba(0,0,0,.4)}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:12px}
+.stage,.cmp,.gal img,.layers li canvas{background:repeating-conic-gradient(#1a1c22 0 25%,#111318 0 50%) 0 0/20px 20px}
+.stage,.cmp{border:1px solid var(--line);border-radius:18px}
+.drop{border:1.5px dashed rgba(94,231,223,.35);background:rgba(94,231,223,.03)}
+.drop.hot{border-color:var(--gold);background:var(--goldbg)}
+.gal figure{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.layers li.on{background:rgba(232,181,77,.1);box-shadow:inset 0 0 0 1px rgba(232,181,77,.35)}
+#idSheet{box-shadow:0 20px 60px -20px rgba(0,0,0,.9),0 0 0 1px var(--line)}
+.sw button.on{outline:2px solid var(--gold)}
+#toast{background:rgba(20,22,28,.85);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#busy{background:rgba(4,5,8,.7);backdrop-filter:blur(6px)}
+.step b{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;box-shadow:0 0 16px rgba(232,181,77,.4)}
+.hero{padding:26px 0 4px}
+.hero h2{font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:700}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2) 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin:8px 0 0;max-width:640px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.flow span{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute)}
+.flow span b{color:var(--gold);margin-right:6px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+@media(max-width:640px){header .sub{display:none}#work span{display:none}header .wrap{padding-top:10px}.hero{padding-top:14px}}
+::selection{background:rgba(232,181,77,.35)}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

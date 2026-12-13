@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trường Giang Design Studio</title>
+<meta name="claude:search" content="Công cụ hỗ trợ thiết kế banner, bạt, poster cho tiệm in: soạn prompt chống lộ AI cho ChatGPT và Gemini, nhận ảnh về rồi tách nền, tách lớp màu, tạo đường cắt decal (SVG, DXF) và làm nét, phóng to ảnh. Giao diện tiếng Việt, nền trắng, điểm nhấn vàng đồng, gồm bốn thẻ làm việc như một studio thiết kế mini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181d,#ececee);--mute:light-dark(#5d626c,#a3a7b0);--panel:light-dark(#f3f2ef,#1c1d21);--line:light-dark(#dedcd6,#2e3036);--gold:light-dark(#9a6f17,#d9a93f);--goldbg:light-dark(#f6ecd4,#3a2f17);--head:#16181d;--cut:#e0008a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.pri,.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--head);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:0;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:10px;border:2px solid #d9a93f;color:#d9a93f;display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:-1px}
+header h1{font-size:clamp(20px,3vw,28px);font-weight:800}
+header h1 span{color:#d9a93f}
+header .sub{font-size:13px;color:#b9bcc4;width:100%;margin-top:-6px;padding-left:58px}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%;margin-top:8px}
+nav button{flex:none;background:none;border:0;border-radius:10px 10px 0 0;color:#c9ccd3;white-space:nowrap;padding:10px 16px}
+nav button.on{background:var(--bg);color:var(--ink)}
+#work{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#b9bcc4}
+#work canvas{height:40px;border-radius:6px;background:#fff;display:none}
+</style>
+<header>
+ <div class="wrap">
+  <div class="logo">TG</div>
+  <h1>Trường Giang <span>Design Studio</span></h1>
+  <div id="work"><canvas id="thumb"></canvas><span id="workTxt">Chưa có ảnh</span></div>
+  <div class="sub">In một tấm hình – lưu nghìn kỉ niệm · Zalo 0888191504</div>
+  <nav>
+   <button data-tab="prompt" class="on">1 · Soạn prompt</button>
+   <button data-tab="tao-anh">2 · Tạo ảnh</button>
+   <button data-tab="tach-lop">3 · Tách lớp & đường cắt</button>
+   <button data-tab="lam-net">4 · Làm nét</button>
+   <button data-tab="anh-the">5 · Ảnh thẻ</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+.pane{display:none;padding:20px 0 48px}.pane.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:14px;padding:16px 18px}
+.card h2{font-size:20px;margin-bottom:4px}
+.card h3{font-size:16px;margin:16px 0 0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--bg)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);margin:6px 0;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+#out{min-height:360px;font-size:15px;line-height:1.5}
+.badge{display:inline-block;background:var(--goldbg);color:var(--gold);font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px}
+.tip{border-left:4px solid var(--gold);padding:8px 12px;background:var(--goldbg);border-radius:0 10px 10px 0;font-size:14px;margin-top:12px}
+</style>
+<main class="wrap">
+<section class="pane on" id="p-prompt">
+ <div class="two">
+  <div class="card">
+   <h2>Chỉ cần 2 thứ</h2>
+   <label for="size">① Kích thước in</label><select id="size"></select>
+   <div class="g3" id="customSize"><div><label for="cw">Rộng</label><input id="cw" type="number" step="any"></div><div><label for="ch">Cao</label><input id="ch" type="number" step="any"></div><div><label for="cu">Đơn vị</label><select id="cu"><option>cm</option><option>m</option><option>px</option></select></div></div>
+   <label for="topic">② Chủ đề & nội dung (gõ tự nhiên, mỗi ý một dòng)</label>
+   <textarea id="topic" rows="5" placeholder="vd: Khai trương quán cà phê Mộc&#10;Giảm 20% toàn menu 3 ngày đầu&#10;Ngày 20/12/2026 - 0909 123 456"></textarea>
+   <p class="note" style="margin:6px 0 0">Tự nhận loại: <b id="detected">—</b>. Phong cách, màu, bố cục, chống lộ AI đã gợi ý sẵn.</p>
+   <details id="adv" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">＋ Tuỳ chỉnh thêm (không bắt buộc)</summary>
+   <label for="tpl">Loại ấn phẩm</label><select id="tpl"></select>
+   <div id="textBox">
+    <label for="style">Phong cách</label><select id="style"></select>
+    <label for="title">Tiêu đề chính</label><input id="title" type="text">
+    <label for="sub">Dòng phụ / slogan</label><input id="sub" type="text">
+    <label for="body">Nội dung (mỗi dòng một ý)</label><textarea id="body" rows="4"></textarea>
+    <div class="g2"><div><label for="phone">SĐT / Zalo</label><input id="phone" type="text"></div><div><label for="addr">Địa chỉ</label><input id="addr" type="text"></div></div>
+    <button type="button" id="fillShop" style="margin-top:10px">Điền thông tin tiệm</button>
+    <div class="g2"><div><label for="c1">Màu chính</label><input id="c1" type="text" placeholder="vd: đỏ đô, vàng đồng"></div><div><label for="c2">Màu phụ</label><input id="c2" type="text" placeholder="vd: trắng kem"></div></div>
+    <label>Chữ tiếng Việt trong ảnh</label>
+    <div class="seg" id="textmode"><button type="button" data-v="ai" class="on">AI viết chữ luôn</button><button type="button" data-v="blank">Chừa chỗ, ghép chữ sau</button></div>
+    <p class="note" style="margin:6px 0 0">AI hay sai dấu tiếng Việt. Bạt in thật nên chọn "Chừa chỗ" rồi gõ chữ bằng Photoshop/Corel.</p>
+   </div>
+   <div id="editBox" hidden>
+    <label class="chk"><input type="checkbox" id="colorize"> Tô màu ảnh đen trắng</label>
+    <div class="g2"><div><label for="bgc">Phông nền</label><select id="bgc"><option>xanh dương nhạt</option><option>xám nhạt</option><option>trắng</option><option>giữ nguyên</option></select></div>
+    <div><label for="attire">Trang phục</label><select id="attire"><option>giữ nguyên</option><option>áo vest tối màu, sơ mi trắng</option><option>áo dài truyền thống</option></select></div></div>
+   </div>
+   <label for="extra">Mô tả thêm (tuỳ chọn)</label><textarea id="extra" rows="2" placeholder="vd: có hình máy in, ảnh gia đình, tông ấm"></textarea>
+   <h3>Chống "lộ AI"</h3>
+   <label class="chk"><input type="checkbox" data-anti="grain" checked> Hạt ảnh / vân giấy nhẹ</label>
+   <label class="chk"><input type="checkbox" data-anti="light" checked> Ánh sáng tự nhiên, bóng đổ thật</label>
+   <label class="chk"><input type="checkbox" data-anti="imperfect" checked> Có chút không hoàn hảo như đời thật</label>
+   <label class="chk"><input type="checkbox" data-anti="palette" checked> Ít màu, bố cục lưới như dân thiết kế</label>
+   <label class="chk"><input type="checkbox" data-anti="nofx" checked> Không bóng loáng 3D, không hào quang</label>
+   </details>
+  </div>
+  <div>
+   <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>Prompt</h2><span class="badge" id="ratioInfo"></span></div>
+    <label>Viết cho</label>
+    <div class="seg" id="target"><button type="button" data-v="gpt" class="on">ChatGPT</button><button type="button" data-v="gemini">Gemini</button></div>
+    <label for="out">Prompt (sửa trực tiếp được)</label>
+    <textarea id="out"></textarea>
+    <div class="row" style="margin-top:10px">
+     <button type="button" class="pri" id="copyOut">Copy prompt</button>
+     <a class="btn" id="openGpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Copy + mở ChatGPT</a>
+     <a class="btn" id="openGem" href="https://gemini.google.com/app" target="_blank" rel="noopener">Copy + mở Gemini</a>
+     <button type="button" id="toGen">Sang bước tạo ảnh →</button>
+    </div>
+    <div class="tip">ChatGPT viết chữ chuẩn hơn; Gemini giỏi sửa ảnh có sẵn (phục chế, đổi nền, ảnh thờ). Prompt tự đổi cách viết theo bên boss chọn.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--gold);color:#fff;margin-right:8px;font-size:14px}
+#cmd{min-height:150px;font-size:14px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
+.drop.hot{border-color:var(--gold);background:var(--goldbg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
+.gal figure{margin:0;background:var(--panel);border-radius:12px;overflow:hidden}
+.gal img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px}
+.gal figcaption{padding:8px 10px;font-size:13px}
+.gal .row button{flex:1;min-height:40px;padding:6px 8px;font-size:14px}
+</style>
+<section class="pane" id="p-tao-anh">
+ <div class="steps">
+  <div class="card step">
+   <h2><b>1</b>Chọn nơi tạo</h2>
+   <p class="note">Dùng tài khoản ChatGPT / Gemini boss đã đăng nhập sẵn trên Chrome — không cần API.</p>
+   <div class="seg" id="where"><button type="button" data-v="gpt" class="on">ChatGPT</button><button type="button" data-v="gemini">Gemini</button></div>
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="withImg"> Gửi kèm ảnh đang làm (để sửa ảnh)</label>
+   <label for="variants">Số phương án</label>
+   <select id="variants"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+  </div>
+  <div class="card step">
+   <h2><b>2</b>Tự làm hoặc nhờ Claude</h2>
+   <div class="row" style="margin:10px 0">
+    <a class="btn pri" id="openWhere" href="https://chatgpt.com/" target="_blank" rel="noopener">Copy prompt + mở trang</a>
+    <button type="button" id="copyCmd">Copy lệnh cho Claude</button>
+   </div>
+   <label for="cmd">Lệnh gửi Claude (Claude in Chrome sẽ tự mở trang, dán prompt, tạo và tải ảnh về)</label>
+   <textarea id="cmd"></textarea>
+  </div>
+  <div class="card step">
+   <h2><b>3</b>Đưa ảnh về đây</h2>
+   <div class="drop" id="drop">Kéo thả ảnh vào đây, dán bằng Ctrl+V<br>hoặc<br><button type="button" class="pri pick" style="margin-top:8px">Chọn ảnh từ máy</button></div>
+   <p class="note">Ảnh nhận về nằm bên dưới. Bấm "Dùng ảnh này" để tách lớp, làm đường cắt hoặc làm nét.</p>
+  </div>
+ </div>
+ <div class="gal" id="gal"></div>
+</section>
+
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.stage{background:repeating-conic-gradient(light-dark(#d9d9d9,#2b2b2f) 0 25%,light-dark(#fff,#1d1d21) 0 50%) 0 0/20px 20px;border-radius:14px;min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.stage canvas{max-width:100%;display:block;touch-action:none}
+.empty{color:var(--mute);text-align:center;padding:30px}
+.tools .card{margin-bottom:14px}
+.tools h2{font-size:17px}
+.tools .row button{flex:1}
+.layers{list-style:none;margin:8px 0 0;padding:0}
+.layers li{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;cursor:pointer}
+.layers li.on{background:var(--goldbg)}
+.layers li canvas{width:44px;height:44px;object-fit:contain;border-radius:6px;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/10px 10px}
+.layers li span{flex:1;font-size:14px}
+.layers li button{min-height:36px;padding:4px 10px;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.rv{float:right;color:var(--ink)}
+#cutInfo{font-size:14px;margin-top:8px}
+.on-tool{background:var(--ink)!important;color:var(--bg)!important}
+</style>
+<section class="pane" id="p-tach-lop">
+ <div class="studio">
+  <div>
+   <div class="stage" id="stage"><canvas id="cv"></canvas><div class="empty" id="stEmpty">Chưa có ảnh.<br><button type="button" class="pri pick" style="margin-top:10px">Chọn ảnh</button></div></div>
+   <p class="note" id="stHint">Mẹo: bật "Tẩy theo vùng chạm" rồi chạm vào phần nền để xoá.</p>
+  </div>
+  <div class="tools">
+   <div class="card">
+    <h2>Tách nền</h2>
+    <div class="row" style="margin-top:8px"><button type="button" id="bgAI">AI tự động</button><button type="button" id="bgEdge">Xoá nền viền</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="bgTap">Tẩy theo vùng chạm</button><button type="button" id="bgGreen">Xoá phông xanh</button></div>
+    <label for="tol">Độ nhạy màu <span class="rv" id="tolV">40</span></label><input type="range" id="tol" min="5" max="140" value="40">
+    <div class="row"><button type="button" id="copyGreen">Copy prompt phông xanh (Gemini)</button></div>
+    <p class="note">Nền phức tạp: copy prompt phông xanh → dán vào Gemini cùng ảnh → đưa ảnh về → "Xoá phông xanh".</p>
+    <div class="row"><button type="button" id="undo">↶ Hoàn tác</button></div>
+   </div>
+   <div class="card">
+    <h2>Tách lớp màu</h2>
+    <label for="kc">Số lớp màu <span class="rv" id="kcV">4</span></label><input type="range" id="kc" min="2" max="10" value="4">
+    <label class="chk"><input type="checkbox" id="flat"> Đổ màu phẳng (cho in lụa, cắt decal màu)</label>
+    <div class="row"><button type="button" id="sep">Tách lớp màu</button></div>
+    <h3 style="margin-top:14px">Các lớp</h3>
+    <ul class="layers" id="layers"></ul>
+   </div>
+   <div class="card">
+    <h2>Đường cắt (bế decal)</h2>
+    <p class="note" style="margin:2px 0 0">Lấy theo lớp đang chọn.</p>
+    <label for="shape">Kiểu cắt</label>
+    <select id="shape"><option value="contour">Bám theo viền hình</option><option value="rect">Chữ nhật</option><option value="round">Chữ nhật bo góc</option><option value="oval">Tròn / oval</option></select>
+    <div class="g2"><div><label for="pw">Rộng khi in (cm)</label><input id="pw" type="number" value="10" step="any"></div><div><label for="off">Cách viền (mm)</label><input id="off" type="number" value="2" step="any"></div></div>
+    <label for="smooth">Độ mượt <span class="rv" id="smV">3</span></label><input type="range" id="smooth" min="0" max="12" value="3">
+    <label class="chk"><input type="checkbox" id="holes" checked> Bỏ lỗ bên trong (chỉ cắt viền ngoài)</label>
+    <label class="chk"><input type="checkbox" id="white" checked> Thêm viền trắng tới đường cắt</label>
+    <div class="row"><button type="button" class="pri" id="mkCut">Tạo đường cắt</button></div>
+    <div id="cutInfo" class="note"></div>
+    <h3>Xuất file</h3>
+    <div class="row" style="margin-top:8px"><button type="button" id="exSvg">SVG (ảnh + cắt)</button><button type="button" id="exDxf">DXF (đường cắt)</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="exPng">PNG</button><button type="button" id="exPsd">PSD nhiều lớp</button></div>
+    <p class="note">Đường cắt màu hồng tên <b>CutContour</b> — máy cắt / RIP nhận ra ngay.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cmp{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(light-dark(#d9d9d9,#2b2b2f) 0 25%,light-dark(#fff,#1d1d21) 0 50%) 0 0/20px 20px;min-height:280px;display:grid;place-items:center}
+.cmp canvas{display:block;max-width:100%}
+#after{position:absolute;inset:0;margin:auto}
+.cmp .tag{position:absolute;top:10px;padding:2px 10px;border-radius:99px;background:#000a;color:#fff;font-size:13px}
+</style>
+<section class="pane" id="p-lam-net">
+ <div class="studio">
+  <div>
+   <div class="cmp" id="cmp"><canvas id="before"></canvas><canvas id="after"></canvas><span class="tag" style="left:10px">Trước</span><span class="tag" style="right:10px">Sau</span><div class="empty" id="shEmpty" style="position:absolute">Chưa có ảnh.<br><button type="button" class="pri pick" style="margin-top:10px">Chọn ảnh</button></div></div>
+   <label for="split">Kéo để so sánh</label><input type="range" id="split" min="0" max="100" value="50">
+  </div>
+  <div class="tools">
+   <div class="card">
+    <h2>Làm nét</h2>
+    <label for="amt">Độ nét <span class="rv" id="amtV">120%</span></label><input type="range" id="amt" min="0" max="300" value="120">
+    <label for="rad">Bán kính <span class="rv" id="radV">1.5 px</span></label><input type="range" id="rad" min="0.5" max="6" step="0.1" value="1.5">
+    <label for="thr">Ngưỡng (giữ da mịn) <span class="rv" id="thrV">4</span></label><input type="range" id="thr" min="0" max="30" value="4">
+    <label for="up">Phóng to</label>
+    <select id="up"><option value="1">Giữ nguyên</option><option value="2">× 2</option><option value="3">× 3</option><option value="4">× 4</option></select>
+    <div id="upInfo" class="note" style="margin-top:6px"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="pri" id="applySh">Áp dụng</button><button type="button" id="dlSh">Tải JPG</button></div>
+   </div>
+   <div class="card">
+    <h2>Làm nét / phục chế bằng AI</h2>
+    <p class="note">Ảnh mờ nặng, ảnh cũ: copy prompt, dán vào Gemini cùng ảnh, rồi đưa ảnh về bước 2.</p>
+    <div class="row"><button type="button" id="copySharp">Copy prompt làm nét</button><button type="button" id="copyRestore">Copy prompt phục chế</button></div>
+    <div class="row" style="margin-top:8px"><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Mở Gemini</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.idgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:1000px){.idgrid{grid-template-columns:minmax(0,1fr)}}
+#idCrop{width:100%;border-radius:10px;border:1px solid var(--line);touch-action:none;cursor:grab;background:#fff}
+#idSheet{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 6px 24px #0002}
+.sw{display:flex;gap:8px;margin-top:6px}.sw button{width:44px;padding:0;border:2px solid var(--line)}.sw button.on{border-color:var(--gold);outline:2px solid var(--gold)}
+</style>
+<section class="pane" id="p-anh-the">
+ <div class="idgrid">
+  <div class="card">
+   <h2>Canh khung</h2>
+   <canvas id="idCrop" width="300" height="400"></canvas>
+   <p class="note" style="margin:6px 0 0">Kéo để dời, thanh dưới để phóng. Mắt nằm trên vạch ngang.</p>
+   <label for="idZoom">Phóng</label><input type="range" id="idZoom" min="0.5" max="4" step="0.01" value="1.2">
+   <div class="row"><button type="button" id="idUse" class="pri">Lấy ảnh đang làm</button><button type="button" class="pick">Chọn ảnh</button></div>
+  </div>
+  <div>
+   <canvas id="idSheet"></canvas>
+   <p class="note" id="idInfo"></p>
+  </div>
+  <div class="tools"><div class="card">
+   <h2>Tuỳ chọn</h2>
+   <div class="g2"><div><label for="idSize">Cỡ ảnh chính</label><select id="idSize"></select></div><div><label for="idN">Số ảnh</label><select id="idN"><option value="0">Tối đa</option><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div></div>
+   <div class="g2"><div><label for="idSize2">Ghép thêm cỡ phụ</label><select id="idSize2"><option value="">Không</option></select></div><div><label for="idPaper">Khổ giấy</label><select id="idPaper"><option value="10x15">10 × 15 (4×6 in)</option><option value="13x18">13 × 18 (5×7 in)</option></select></div></div>
+   <label>Màu phông (ảnh đã tách nền)</label>
+   <div class="sw" id="idBg"><button type="button" data-c="#ffffff" class="on" style="background:#fff" aria-label="Trắng"></button><button type="button" data-c="#5b9bd5" style="background:#5b9bd5" aria-label="Xanh"></button><button type="button" data-c="#dfe3e8" style="background:#dfe3e8" aria-label="Xám"></button></div>
+   <p class="note">Ảnh chưa tách nền thì giữ phông gốc. Tách nền ở bước 3 rồi bấm "Lấy ảnh đang làm".</p>
+   <label class="chk"><input type="checkbox" id="idMarks" checked> Vạch cắt mảnh giữa các ảnh</label>
+   <div class="g2"><div><label for="idGap">Khe cắt (mm)</label><input id="idGap" type="number" value="2" step="0.5"></div><div><label for="idBr">Sáng hơn <span class="rv" id="idBrV">0</span></label><input type="range" id="idBr" min="-20" max="30" value="0"></div></div>
+   <div class="row" style="margin-top:12px"><button type="button" class="pri" id="idDl">Tải tờ in JPG 300dpi</button></div>
+  </div></div>
+ </div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#busy{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:30;color:#fff;font-size:17px;text-align:center;padding:20px}
+#modal{position:fixed;inset:0;background:#000c;display:none;z-index:40;place-items:center;padding:16px}
+#modal img{max-width:100%;max-height:78vh;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px}
+#modal p{color:#fff;text-align:center;font-size:14px}
+</style>
+<div id="toast"></div>
+<div id="busy"><div id="busyTxt">Đang xử lý…</div></div>
+<div id="modal"><div><img id="mImg" alt="Ảnh xem lớn"><p>Nếu chưa tự tải: nhấn giữ ảnh (điện thoại) hoặc chuột phải → Lưu ảnh.</p><div class="row" style="justify-content:center"><button type="button" id="mClose" style="background:#fff;color:#16181d">Đóng</button></div></div></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const busy=(on,m)=>{$('#busy').style.display=on?'grid':'none';if(m)$('#busyTxt').textContent=m};
+const tick=()=>new Promise(r=>setTimeout(r,30));
+const SHOP={phone:'0888191504',addr:'Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)'};
+
+/* ---------- dữ liệu mẫu ---------- */
+const SIZES=[
+ ['bat3x1','Bạt 3 × 1 m',300,100,'cm'],['bat2x1','Bạt 2 × 1 m',200,100,'cm'],['bat4x08','Băng rôn 4 × 0,8 m',400,80,'cm'],
+ ['standee','Standee 0,6 × 1,6 m',60,160,'cm'],['a4','A4 dọc',21,29.7,'cm'],['a3','A3 dọc',29.7,42,'cm'],['a2','A2 dọc',42,59.4,'cm'],
+ ['thiep','Thiệp 15 × 21 cm',15,21,'cm'],['decal','Decal 10 × 10 cm',10,10,'cm'],['p1015','Ảnh 10 × 15 cm',15,10,'cm'],
+ ['fb','Facebook vuông 1080',1080,1080,'px'],['fb45','Facebook dọc 4:5',1080,1350,'px'],['story','Story / TikTok 9:16',1080,1920,'px'],
+ ['cover','Ảnh bìa Facebook',1640,624,'px'],['tho','Ảnh thờ 3:4',30,40,'cm'],['custom','Tự nhập…',0,0,'cm']];
+const STY={
+ thuc:['Ảnh chụp thật','documentary-style real photography, shot on a full-frame camera with a 35mm lens, true-to-life colors and real material texture','a real photograph taken by a professional photographer with a full-frame camera and a 35mm lens, with true-to-life colors and honest textures'],
+ phang:['Thiết kế phẳng in ấn','flat vector graphic design with solid color shapes and crisp edges, laid out like a real Illustrator/CorelDRAW file prepared for print','a flat vector design built from solid color shapes with crisp edges, laid out like a real Illustrator file prepared for print'],
+ typo:['Chữ là chính','typography-led design: big bold type is the main visual, Swiss-style grid, plenty of whitespace','a typography-led layout where big bold type is the hero, set on a clean Swiss-style grid with plenty of breathing room'],
+ sang:['Sang trọng tối giản','minimal premium design, restrained palette, thin metallic-gold line accents, generous negative space, editorial feel','a minimal, premium layout with a restrained palette, thin gold line accents and generous negative space, like a high-end magazine'],
+ vintage:['Hoài cổ Việt Nam','retro Vietnamese poster style of the 1980s–90s, risograph-like texture, slightly off-register inks on warm paper','a retro Vietnamese poster from the 1980s–90s, printed with risograph-like texture and slightly off-register inks on warm paper'],
+ genz:['Dễ thương GenZ','playful hand-drawn doodles and sticker-like elements with white outlines, pastel palette, friendly rounded type','a playful design with hand-drawn doodles and sticker-like elements with white outlines, pastel colors and friendly rounded lettering']};
+const TPL=[
+ {id:'batqc',name:'Bạt quảng cáo cửa hàng',size:'bat3x1',style:'phang',en:'large-format outdoor vinyl banner (Vietnamese "bạt hiflex") for a small local shop',scene:'neat real photos of the shop\'s services and products',layout:'the shop name as the dominant headline across the left two-thirds, one strong photo cluster on the right, a solid contact strip along the bottom for phone and address',blank:'the left two-thirds and a solid strip along the bottom',ex:['TIỆM IN ẢNH TRƯỜNG GIANG','In một tấm hình - lưu nghìn kỉ niệm','Phục chế ảnh cũ • Ảnh thờ • In ảnh từ điện thoại\nChụp ảnh thẻ • In bạt quảng cáo • Ép gỗ, khung ảnh'],shop:1,c:['xanh đậm','vàng đồng']},
+ {id:'khaitruong',name:'Băng rôn khai trương',size:'bat4x08',style:'phang',en:'grand-opening banner',scene:'a tasteful festive opening: red ribbon, a few flower baskets, light confetti only near the edges',layout:'"KHAI TRƯƠNG" huge in the center, the business name right below it, date and opening offer on the sides',blank:'a wide calm band across the center',ex:['KHAI TRƯƠNG','Quán cà phê Mộc','Giảm 20% toàn menu 3 ngày đầu\nNgày 20/12/2026'],c:['đỏ','vàng kim']},
+ {id:'poster',name:'Poster sự kiện / khuyến mãi',size:'a3',style:'typo',en:'event and promotion poster',scene:'one strong hero visual related to the offer',layout:'big headline in the top third, hero visual in the middle, details and date block at the bottom',blank:'the top third and the bottom quarter',ex:['SALE CUỐI NĂM','Giảm đến 50%','Từ 15/12 đến 31/12\nÁp dụng toàn bộ cửa hàng'],c:['đỏ cam','trắng']},
+ {id:'noel',name:'Poster Giáng Sinh',size:'a3',style:'sang',en:'Christmas poster',scene:'a warm, quiet Christmas night: a simple nativity silhouette under a bright star, a small church with glowing windows, pine branches and candles — reverent and warm, not cartoonish',layout:'headline at the top, the scene in the middle, time and place at the bottom',blank:'the top band and the bottom band',ex:['MỪNG CHÚA GIÁNG SINH','Đêm Thánh Vô Cùng','19:00 ngày 24/12/2026\nKính mời quý ông bà anh chị em đến dự'],c:['xanh đêm','vàng ấm']},
+ {id:'tet',name:'Poster / bạt Tết 2027',size:'a3',style:'phang',en:'Lunar New Year poster for Tết Đinh Mùi 2027 (Year of the Goat)',scene:'yellow apricot blossoms (hoa mai), pink peach blossoms, red envelopes and a subtle, elegant goat motif',layout:'greeting headline large in the center-top, blossoms framing the sides, small text at the bottom',blank:'the center-top area',ex:['CHÚC MỪNG NĂM MỚI','Xuân Đinh Mùi 2027','An khang thịnh vượng - Vạn sự như ý'],c:['đỏ son','vàng mai']},
+ {id:'menu',name:'Menu quán',size:'a4',style:'thuc',en:'café / restaurant menu',scene:'real, appetizing photos of 2–3 signature drinks or dishes on a wooden table',layout:'name at the top, two tidy columns of items with prices, photos along one side',blank:'two clean columns for items and prices',ex:['MENU','Cà phê Mộc','Cà phê đen 15.000đ\nCà phê sữa 18.000đ\nBạc xỉu 20.000đ\nTrà đào 25.000đ'],c:['nâu cà phê','kem']},
+ {id:'fb',name:'Bài đăng Facebook / Zalo',size:'fb',style:'thuc',en:'social media post image',scene:'a real-looking scene of a customer picking up freshly printed family photos at a small print shop counter',layout:'one clear focal photo, headline on a solid color block, small contact line',blank:'a solid color block on one side',ex:['IN ẢNH TỪ ĐIỆN THOẠI','Gửi Zalo – lấy ngay trong ngày','10x15: 2.500đ/tấm\nTrên 100 tấm chỉ 2.000đ/tấm'],shop:1,c:['vàng đồng','trắng']},
+ {id:'thiep',name:'Thiệp mời',size:'thiep',style:'sang',en:'printed invitation card',scene:'delicate watercolor florals on textured cotton paper',layout:'centered classic layout, names largest, date and venue below',blank:'the center of the card',ex:['THIỆP MỜI','Lễ thành hôn Minh Anh & Gia Huy','11 giờ, Chủ nhật 10/01/2027\nNhà hàng Hoa Sen'],c:['trắng ngà','xanh lá nhạt']},
+ {id:'sanpham',name:'Ảnh sản phẩm bán hàng',size:'fb',style:'thuc',en:'product photo for online selling',scene:'the product on a real tabletop with a few natural props and soft window light',layout:'product slightly off-center, clean space on one side for text',blank:'one clean side',ex:['Khung ảnh gỗ ép','Bền đẹp – không phai màu','Nhiều kích thước\nNhận làm theo yêu cầu'],c:['gỗ sáng','trắng']},
+ {id:'decal',name:'Sticker / decal để cắt bế',size:'decal',style:'genz',en:'die-cut sticker',scene:'one bold, simple illustration with a thick clean outline, isolated on a plain flat white background so it can be cut out easily',layout:'one centered object, nothing touching the edges, no background scenery',blank:'',ex:['TRƯỜNG GIANG','',''],c:['vàng đồng','đen']},
+ {id:'phucche',name:'Phục chế ảnh cũ (gửi kèm ảnh)',edit:1,size:'p1015'},
+ {id:'anhtho',name:'Ảnh thờ từ ảnh có sẵn (gửi kèm ảnh)',edit:1,size:'tho'}];
+const ANTI={
+ grain:['a touch of natural grain / paper texture','a light, natural grain like real print or film'],
+ light:['believable natural lighting with real, soft shadows','lighting that feels natural, with soft, believable shadows'],
+ imperfect:['small real-world imperfections; nothing perfectly symmetrical or too clean','small real-world imperfections, so nothing looks perfectly symmetrical or too clean'],
+ palette:['a restrained palette and a clear grid like a working graphic designer would use','a restrained palette and a tidy grid, the way a working graphic designer lays things out'],
+ nofx:['matte, no glossy 3D plastic rendering, no glow, no lens flare, no sparkles','a matte finish instead of glossy 3D rendering, with no glow, lens flare or sparkles']};
+
+/* ---------- form ---------- */
+$('#tpl').innerHTML=TPL.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+$('#size').innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+$('#style').innerHTML=Object.entries(STY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const segVal=id=>$(`#${id} .on`).dataset.v;
+$$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));g.dispatchEvent(new Event('change',{bubbles:true}))}));
+const tplOf=()=>TPL.find(t=>t.id===$('#tpl').value);
+function applyTpl(t){
+ $('#size').value=t.size;
+ if(!t.edit){$('#style').value=t.style;[$('#title').value,$('#sub').value,$('#body').value]=t.ex;$('#c1').value=t.c[0];$('#c2').value=t.c[1];
+  $('#phone').value=t.shop?SHOP.phone:'';$('#addr').value=t.shop?SHOP.addr:''}
+ sizeUI();
+}
+function sizeUI(){const s=SIZES.find(x=>x[0]===$('#size').value);$('#customSize').style.display=s[0]==='custom'?'':'none';if(s[0]!=='custom'){$('#cw').value=s[2];$('#ch').value=s[3];$('#cu').value=s[4]}}
+function dims(){const w=+$('#cw').value||1,h=+$('#ch').value||1,u=$('#cu').value;return{w,h,u,r:w/h}}
+const GEM_AR=['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9','21:9'];
+const gemAR=r=>GEM_AR.reduce((b,a)=>{const[x,y]=a.split(':');return Math.abs(Math.log(x/y/r))<Math.abs(Math.log(b[1]))?[a,x/y/r]:b},['1:1',99])[0];
+const gptAR=r=>r>1.2?'1536×1024 (ngang)':r<0.83?'1024×1536 (dọc)':'1024×1024 (vuông)';
+const RULES=[[/phục chế|ảnh cũ|ảnh xưa/,'phucche'],[/ảnh thờ/,'anhtho'],[/khai trương|khai mạc/,'khaitruong'],[/giáng sinh|noel|christmas|chúa/,'noel'],[/tết|năm mới|xuân|đinh mùi/,'tet'],[/menu|thực đơn/,'menu'],[/thiệp|cưới|thành hôn|sinh nhật|đầy tháng|thôi nôi/,'thiep'],[/sticker|decal|tem nhãn|logo/,'decal'],[/sale|khuyến mãi|giảm giá|ưu đãi|sự kiện|xả hàng/,'poster'],[/bài đăng|facebook|zalo|tiktok|story/,'fb'],[/sản phẩm|chụp hàng/,'sanpham'],[/bạt|bảng hiệu|biển hiệu|quảng cáo|cửa hàng|tiệm|quán/,'batqc']];
+function auto(){const raw=$('#topic').value.trim();if(!raw)return;const low=raw.toLowerCase();
+ const head=low.split('\n').slice(0,2).join(' ');let id=(RULES.find(r=>r[0].test(head))||RULES.find(r=>r[0].test(low))||[])[1];if(!id){const sz=$('#size').value;id=/bat|standee/.test(sz)?'batqc':/fb|story|cover/.test(sz)?'fb':'poster'}
+ const t=TPL.find(x=>x.id===id);$('#tpl').value=id;$('#detected').textContent=t.name;
+ if(t.edit)return;
+ $('#style').value=t.style;$('#c1').value=t.c[0];$('#c2').value=t.c[1];
+ let parts=raw.split('\n').map(s=>s.trim()).filter(Boolean);if(parts.length===1)parts=raw.split(/[,;]+/).map(s=>s.trim()).filter(Boolean);
+ let phone='',addr='';const ph=/(?:\+84|0)\d[\d .]{7,12}\d/;
+ parts=parts.map(p=>{const m=p.match(ph);if(m&&!phone){phone=m[0].trim();p=p.replace(m[0],'').replace(/(sđt|sdt|zalo|hotline|đt|liên hệ)\s*:?/gi,'').replace(/[-–:,\s]+$/,'').trim()}
+  if(!addr&&/(địa chỉ|đc:|ấp |xã |phường|quận|huyện|đường |tp\.|thành phố)/i.test(p)){addr=p.replace(/^(địa chỉ|đc)\s*:?\s*/i,'');return''}return p}).filter(Boolean);
+ if(/trường giang|tiệm mình|của tiệm/.test(low)){phone=phone||SHOP.phone;addr=addr||SHOP.addr}
+ const cap=s=>s.length<=40?s.toLocaleUpperCase('vi'):s;
+ $('#title').value=parts[0]?cap(parts[0]):'';$('#sub').value=parts[1]||'';$('#body').value=parts.slice(2).join('\n');$('#phone').value=phone;$('#addr').value=addr;
+ if(t.size&&!['decal','tho','p1015'].includes(t.size)&&$('#size').dataset.touched!=='1'){$('#size').value=t.size;sizeUI()}
+ if(['decal'].includes(id)&&$('#size').dataset.touched!=='1'){$('#size').value='decal';sizeUI()}}
+function read(){const d=dims();return{topic:$('#topic').value.trim(),t:tplOf(),...d,style:$('#style').value,title:$('#title').value.trim(),sub:$('#sub').value.trim(),body:$('#body').value.trim(),phone:$('#phone').value.trim(),addr:$('#addr').value.trim(),c1:$('#c1').value.trim(),c2:$('#c2').value.trim(),tm:segVal('textmode'),extra:$('#extra').value.trim(),anti:$$('[data-anti]').filter(c=>c.checked).map(c=>c.dataset.anti),colorize:$('#colorize').checked,bgc:$('#bgc').value,attire:$('#attire').value}}
+const sizeTxt=d=>d.u==='px'?`${d.w}×${d.h} px`:`${d.w}×${d.h} ${d.u}`;
+const BG={'xanh dương nhạt':'a soft, even light-blue studio backdrop with a gentle gradient','xám nhạt':'a soft, even light-grey studio backdrop','trắng':'a clean, even white studio backdrop','giữ nguyên':'the original background, cleaned up'};
+const ATT={'giữ nguyên':'keep the original clothing, cleaned and neat','áo vest tối màu, sơ mi trắng':'a neat dark suit jacket over a white shirt, natural fabric folds','áo dài truyền thống':'a traditional Vietnamese áo dài in a modest solid color'};
+
+function lines(d){const L=[];if(d.title)L.push(['Headline',d.title]);if(d.sub)L.push(['Subheading',d.sub]);d.body.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>L.push(['Detail line',s]));if(d.phone)L.push(['Phone / Zalo',d.phone]);if(d.addr)L.push(['Address',d.addr]);return L}
+function buildGPT(d){
+ const t=d.t;
+ if(t.id==='phucche')return `Restore this old, damaged photograph.
+
+Fix: remove scratches, dust spots, creases, stains and tears; recover faded contrast and tones; gently sharpen soft details.
+Keep: every person's face, identity, age, expression, hairstyle and clothing exactly as in the original — do not beautify, slim or change any feature. Keep the original composition and framing.
+Color: ${d.colorize?'colorize with natural, period-accurate, slightly muted colors.':'keep it black and white with a neutral tone.'}
+Look: a well-preserved real photograph with natural skin texture and subtle film grain — not a painting, not a CGI render, no plastic skin.${d.extra?'\nAlso: '+d.extra:''}`;
+ if(t.id==='anhtho')return `Using the attached photo, create a formal memorial portrait (Vietnamese altar photo, "ảnh thờ").
+
+Identity: keep the person's face exactly identical — same identity, age, features and expression. Do not beautify, smooth or reshape anything.
+Framing: vertical 3:4, head and shoulders, facing the camera, centered, eyes about one third from the top.
+Background: ${BG[d.bgc]}.
+Clothing: ${ATT[d.attire]}.
+Lighting: even, soft studio light; sharp eyes; natural skin texture with real pores.
+Look: a real photograph from a professional portrait studio. No text, no frame, no border, no glow.${d.extra?'\nAlso: '+d.extra:''}`;
+ const st=STY[d.style],L=lines(d),pal=[d.c1,d.c2].filter(Boolean).join(' + ');
+ let p=`Design a ${t.en}. Final print size ${sizeTxt(d)} (aspect ratio about ${d.r.toFixed(2)}:1) — compose for that exact shape.
+
+Style: ${st[1]}. It must look like a real piece made by an experienced local Vietnamese graphic designer for printing, not like an AI render.
+Visual: ${t.scene}.${d.extra?' '+d.extra+'.':''}
+Layout: ${t.layout}. Keep a 5% safe margin on every edge. One dominant element, clear hierarchy, everything aligned to a grid.
+Colors: ${pal?pal+', plus white/black for text':'2–3 main colors plus white/black'} — no rainbow gradients.
+${d.topic?`Client brief (Vietnamese, for meaning only): «${d.topic.replace(/\n/g,' / ')}»\n`:''}Output: the largest size and highest resolution available, sharp enough for print.
+`;
+ if(d.tm==='ai'&&L.length){p+=`
+Text — render EXACTLY as written, Vietnamese with correct diacritics, letter by letter, no extra words:
+${L.map(([k,v])=>`- ${k}: "${v}"`).join('\n')}
+Typography: max 2 typefaces — a heavy condensed sans-serif for the headline, a clean sans-serif for the rest; good kerning; text never touches the edges.
+`}else{p+=`
+No text at all: no letters, numbers, logos or watermarks. Leave calm, uncluttered space for text to be added later in ${t.blank||'clear areas'}.
+`}
+ p+=`
+Make it feel human-made: ${d.anti.map(a=>ANTI[a][0]).join('; ')||'natural, believable details'}.
+Avoid: oversaturated HDR colors, excessive bokeh, random gibberish text, extra logos, distorted hands or faces, cluttered stock-template look.`;
+ return p;
+}
+function buildGem(d){
+ const t=d.t;
+ if(t.id==='phucche')return `Restore this old photograph so it looks like a well-kept original print. Clean away the scratches, dust, creases, stains and tears, bring back the faded contrast, and gently sharpen the soft details. Every person must stay exactly the same: the same face, identity, age, expression, hairstyle and clothing, in the same composition and framing. ${d.colorize?'Bring it to life with natural, period-accurate, slightly muted colors.':'Keep it black and white with a neutral tone.'} The result should read as a real photograph with natural skin texture and a subtle film grain, not as a painting or a digital render.${d.extra?' '+d.extra:''}`;
+ if(t.id==='anhtho')return `Turn this photo into a formal Vietnamese memorial portrait (ảnh thờ) in a vertical 3:4 frame. The person's face stays exactly identical — same identity, age, features and expression, with no beautifying or smoothing. Show the head and shoulders, facing the camera and centered, with the eyes about one third from the top. Place them in front of ${BG[d.bgc]}, and for clothing ${ATT[d.attire]}. Light it with even, soft studio light so the eyes are sharp and the skin keeps its real texture. It should look like a genuine portrait from a professional studio, with no text, frame or border.${d.extra?' '+d.extra:''}`;
+ const st=STY[d.style],L=lines(d),pal=[d.c1,d.c2].filter(Boolean).join(' and ');
+ let p=`Create a ${gemAR(d.r)} image: a ${t.en}, printed at ${sizeTxt(d)}. Picture it as ${st[2]}, made by an experienced Vietnamese print-shop designer for real printing. It shows ${t.scene}${d.extra?', '+d.extra:''}. The layout places ${t.layout}, with everything inside a comfortable margin and aligned to a clean grid. The palette stays with ${pal||'two or three main colors'}, plus white or black for text. `;
+ if(d.tm==='ai'&&L.length){p+=`The text is in Vietnamese and must be spelled exactly, with every accent mark correct: ${L.map(([k,v])=>`the ${k.toLowerCase()} reads "${v}"`).join('; ')}. The headline is set in a heavy condensed sans-serif and the rest in a clean sans-serif, never touching the edges. `}
+ else p+=`The image contains no text, letters, numbers or logos; ${t.blank||'clear areas'} stay calm and empty so text can be added later. `;
+ p+=`To feel made by a person, it has ${d.anti.map(a=>ANTI[a][1]).join(', ')||'natural, believable details'}, with natural, slightly muted colors and correct hands and faces.`;
+ if(d.topic)p+=` For context, the client's brief in Vietnamese is: «${d.topic.replace(/\n/g,' / ')}».`;
+ p+=' Render it at the highest resolution you can, sharp enough for print.';
+ return p;
+}
+const target=()=>segVal('target');
+let manual=false;
+function gen(){
+ const d=read(),edit=!!d.t.edit;
+ $('#textBox').hidden=edit;$('#editBox').hidden=!edit;
+ $('#ratioInfo').textContent=edit?'Cần gửi kèm ảnh':(target()==='gpt'?'Chọn khung: '+gptAR(d.r):'Khung Gemini: '+gemAR(d.r));
+ $('#out').value=target()==='gpt'?buildGPT(d):buildGem(d);manual=false;
+ $('#withImg').checked=edit;
+ updCmd();save();
+}
+function save(){const f={};['topic','tpl','size','cw','ch','cu','style','title','sub','body','phone','addr','c1','c2','extra','bgc','attire'].forEach(k=>f[k]=$('#'+k).value);f.tm=segVal('textmode');f.target=target();f.colorize=$('#colorize').checked;f.anti=$$('[data-anti]').map(c=>c.checked);store.set('tgds_form',f)}
+function load(){const f=store.get('tgds_form',null);if(!f){applyTpl(TPL[0]);return}
+ ['topic','tpl','size','cw','ch','cu','style','title','sub','body','phone','addr','c1','c2','extra','bgc','attire'].forEach(k=>{if(f[k]!=null)$('#'+k).value=f[k]});$('#detected').textContent=tplOf().name;
+ $$('#textmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===f.tm));$$('#target button').forEach(b=>b.classList.toggle('on',b.dataset.v===f.target));
+ $('#colorize').checked=!!f.colorize;$$('[data-anti]').forEach((c,i)=>c.checked=f.anti?f.anti[i]:true);
+ $('#customSize').style.display=$('#size').value==='custom'?'':'none'}
+$('#tpl').addEventListener('change',()=>{applyTpl(tplOf());$('#detected').textContent=tplOf().name;gen()});
+$('#size').addEventListener('change',()=>{$('#size').dataset.touched='1';sizeUI();gen()});
+$('#p-prompt').addEventListener('input',e=>{if(e.target.id==='out'){manual=true;updCmd();return}if(e.target.id==='topic')auto();gen()});
+$('#p-prompt').addEventListener('change',e=>{if(e.target.id!=='out'&&e.target.id!=='tpl'&&e.target.id!=='size')gen()});
+$('#fillShop').addEventListener('click',()=>{$('#phone').value=SHOP.phone;$('#addr').value=SHOP.addr;gen()});
+$('#target').addEventListener('change',()=>{$$('#where button').forEach(b=>b.classList.toggle('on',b.dataset.v===target()));gen()});
+
+/* ---------- copy & Claude ---------- */
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'Đã copy')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(msg||'Đã copy'):'Không copy được — bôi đen chữ rồi copy tay')}}
+const URL_={gpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app'};
+const NAME={gpt:'ChatGPT',gemini:'Gemini'};
+function updCmd(){
+ const w=segVal('where'),n=$('#variants').value,img=$('#withImg').checked;
+ $('#openWhere').href=URL_[w];$('#openWhere').textContent=`Copy prompt + mở ${NAME[w]}`;
+ $('#cmd').value=`Claude ơi, dùng Chrome của tôi (đã đăng nhập sẵn ${NAME[w]}): mở ${URL_[w]}, mở cuộc trò chuyện mới${img?', đính kèm ảnh tôi gửi kèm tin nhắn này':''}, dán nguyên prompt bên dưới để tạo ảnh. Tạo ${n} phương án${n>1?' (bấm tạo lại nếu một lần chỉ ra 1 ảnh)':''}, tải tất cả về thư mục Downloads, rồi nhận xét ngắn bản nào đẹp và đúng chữ tiếng Việt nhất. Nếu ${NAME[w]} hỏi lại thì cứ chọn phương án giữ đúng prompt.
+
+PROMPT:
+${$('#out').value}`;
+}
+['#where','#variants','#withImg'].forEach(s=>$(s).addEventListener('change',updCmd));
+$('#copyOut').addEventListener('click',()=>copy($('#out').value,'Đã copy prompt'));
+$('#openGpt').addEventListener('click',()=>{if(target()!=='gpt')$('#out').value=buildGPT(read());copy($('#out').value,'Đã copy — dán vào ChatGPT')});
+$('#openGem').addEventListener('click',()=>{if(target()!=='gemini')$('#out').value=buildGem(read());copy($('#out').value,'Đã copy — dán vào Gemini')});
+$('#openWhere').addEventListener('click',()=>{const w=segVal('where'),txt=w===target()?$('#out').value:(w==='gpt'?buildGPT(read()):buildGem(read()));copy(txt,`Đã copy — dán vào ${NAME[w]}`)});
+$('#copyCmd').addEventListener('click',()=>copy($('#cmd').value,'Đã copy lệnh — dán vào khung chat Claude'));
+$('#toGen').addEventListener('click',()=>show('tao-anh'));
+$('#where').addEventListener('change',()=>{const w=segVal('where');if(!manual&&w!==target()){$$('#target button').forEach(b=>b.classList.toggle('on',b.dataset.v===w));gen()}else updCmd()});
+
+/* ---------- tabs ---------- */
+const TABS=['prompt','tao-anh','tach-lop','lam-net','anh-the'];
+function show(t){if(!TABS.includes(t))t='prompt';$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);if(t==='tach-lop')draw();if(t==='lam-net')shPrev();if(t==='anh-the'){if(!ID.src&&S.img)idSet(flat());idDraw()}}
+$$('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- ảnh vào ---------- */
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const ctx=c=>c.getContext('2d',{willReadFrequently:true});
+const clone=c=>{const n=mk(c.width,c.height);n.getContext('2d').drawImage(c,0,0);return n};
+function fileToCanvas(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,6000/Math.max(im.width,im.height)),c=mk(im.width*k,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>rej(new Error('Không đọc được ảnh'));im.src=u})}
+const S={img:null,layers:[],act:0,hist:[],cut:null,tap:false,gal:[]};
+async function addFiles(files){for(const f of files){if(!f.type.startsWith('image/'))continue;try{const c=await fileToCanvas(f);S.gal.unshift({c,name:f.name||'anh-dan.png'})}catch(e){toast(e.message)}}renderGal();const first=S.gal[0];if(!first)return;if(!S.img||$('#p-anh-the').classList.contains('on'))setWork(first.c,first.name);if($('#p-anh-the').classList.contains('on'))idSet(first.c)}
+function dpiTxt(c){const d=dims();if(d.u==='px')return`${c.width}×${c.height} px`;const cm=d.u==='m'?d.w*100:d.w;const dpi=Math.round(c.width/(cm/2.54));return`${c.width}×${c.height} px · in ${sizeTxt(d)} ≈ ${dpi} dpi${dpi<(cm>100?30:150)?' — nên phóng to ở bước 4':''}`}
+function renderGal(){$('#gal').innerHTML=S.gal.map((g,i)=>`<figure><img alt="" data-i="${i}"><figcaption><div class="note">${dpiTxt(g.c)}</div><div class="row" style="margin-top:6px"><button type="button" data-use="${i}" class="pri">Dùng ảnh này</button><button type="button" data-big="${i}">Xem lớn</button></div><div class="row" style="margin-top:6px"><button type="button" data-max="${i}">Tải bản in lớn nhất</button></div></figcaption></figure>`).join('');
+ $$('#gal img').forEach(im=>{const g=S.gal[+im.dataset.i];const t=mk(Math.min(500,g.c.width),Math.min(500,g.c.width)*g.c.height/g.c.width);t.getContext('2d').drawImage(g.c,0,0,t.width,t.height);im.src=t.toDataURL('image/jpeg',.85)})}
+async function printMax(c,name){const d=dims();let tw;if(d.u==='px')tw=Math.max(c.width,d.w);else{const cm=d.u==='m'?d.w*100:d.w,dpi=cm>150?60:cm>60?120:300;tw=cm/2.54*dpi}
+ const f=Math.min(tw/c.width,10000/Math.max(c.width,c.height),Math.sqrt(50e6/(c.width*c.height)));busy(1,'Đang phóng to bản in…');await tick();
+ const big=f>1.05?usm(upscale(c,f),.6,1.2*Math.sqrt(f),3):c;busy(0);toast(`Bản in ${big.width}×${big.height}px`);saveCanvas(big,`${(name||'anh').replace(/\.[^.]+$/,'')}-ban-in.jpg`,'image/jpeg',.95)}
+$('#gal').addEventListener('click',e=>{const u=e.target.dataset.use,b=e.target.dataset.big,mx=e.target.dataset.max;if(mx!=null)printMax(S.gal[+mx].c,S.gal[+mx].name);if(u!=null){setWork(S.gal[+u].c,S.gal[+u].name);show('tach-lop');toast('Đã chọn ảnh để làm việc')}if(b!=null)openModal(S.gal[+b].c.toDataURL('image/png'))});
+$$('.pick').forEach(b=>b.addEventListener('click',()=>$('#file').click()));
+$('#file').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''});
+document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){addFiles(fs);toast('Đã dán ảnh')}});
+['dragover','dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.toggle('hot',ev==='dragover');if(ev==='drop')addFiles([...e.dataTransfer.files])}));
+function setWork(c,name){S.img=c;S.name=(name||'anh').replace(/\.[^.]+$/,'');S.layers=[{n:'Ảnh gốc',c,v:true}];S.act=0;S.hist=[];S.cut=null;S.shCand=null;
+ const t=$('#thumb');t.height=80;t.width=Math.round(80*c.width/c.height);t.getContext('2d').drawImage(c,0,0,t.width,t.height);t.style.display='block';$('#workTxt').textContent=`${c.width}×${c.height}px`;
+ $('#stEmpty').style.display='none';$('#shEmpty').style.display='none';$('#cutInfo').textContent='';renderLayers();draw();shPrev()}
+
+/* ---------- lớp ---------- */
+const actL=()=>S.layers[S.act];
+function snap(){S.hist.push({layers:S.layers.slice(),act:S.act,cut:S.cut});if(S.hist.length>15)S.hist.shift()}
+$('#undo').addEventListener('click',()=>{const h=S.hist.pop();if(!h)return toast('Không còn gì để hoàn tác');S.layers=h.layers;S.act=h.act;S.cut=h.cut;renderLayers();draw()});
+function renderLayers(){const ul=$('#layers');ul.innerHTML=S.layers.map((l,i)=>`<li data-i="${i}" class="${i===S.act?'on':''}"><canvas width="44" height="44"></canvas><span>${l.n}</span><button type="button" data-eye="${i}">${l.v?'Ẩn':'Hiện'}</button><button type="button" data-dl="${i}">Tải</button></li>`).reverse().join('');
+ $$('#layers canvas').forEach(cv=>{const l=S.layers[+cv.parentNode.dataset.i],k=Math.min(44/l.c.width,44/l.c.height);cv.getContext('2d').drawImage(l.c,(44-l.c.width*k)/2,(44-l.c.height*k)/2,l.c.width*k,l.c.height*k)})}
+$('#layers').addEventListener('click',e=>{const t=e.target;if(t.dataset.eye!=null){const l=S.layers[+t.dataset.eye];l.v=!l.v;renderLayers();draw();return}if(t.dataset.dl!=null){const l=S.layers[+t.dataset.dl];saveCanvas(l.c,`${S.name}-${slug(l.n)}.png`);return}const li=t.closest('li');if(li){S.act=+li.dataset.i;renderLayers();toast('Đang chọn lớp: '+actL().n)}});
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w]+/g,'-').toLowerCase();
+function setSubject(c,name){snap();const orig=S.img,bg=clone(orig),bx=ctx(bg),bd=bx.getImageData(0,0,bg.width,bg.height),sd=ctx(c).getImageData(0,0,c.width,c.height).data;
+ for(let i=3;i<bd.data.length;i+=4)bd.data[i]=Math.round(bd.data[i]*(1-sd[i]/255));bx.putImageData(bd,0,0);
+ S.layers=[{n:'Nền đã tách',c:bg,v:false},{n:name||'Chủ thể',c,v:true}];S.act=1;S.cut=null;renderLayers();draw()}
+
+/* ---------- vẽ stage ---------- */
+const cv=$('#cv');
+function docSize(){const p=S.cut?S.cut.pad:0;return[S.img.width+2*p,S.img.height+2*p,p]}
+function draw(){if(!S.img||!$('#p-tach-lop').classList.contains('on'))return;const[W,H,p]=docSize(),st=$('#stage'),maxW=st.clientWidth-20,maxH=Math.max(300,innerHeight*.7),k=Math.min(maxW/W,maxH/H,1),dpr=devicePixelRatio||1;
+ cv.style.width=W*k+'px';cv.style.height=H*k+'px';cv.width=Math.round(W*k*dpr);cv.height=Math.round(H*k*dpr);const g=cv.getContext('2d');g.setTransform(k*dpr,0,0,k*dpr,0,0);g.clearRect(0,0,W,H);
+ const path=S.cut?toPath(S.cut.loops):null;
+ if(path&&$('#white').checked){g.fillStyle='#fff';g.fill(path,'evenodd')}
+ S.layers.forEach(l=>{if(l.v)g.drawImage(l.c,p,p)});
+ if(path){g.strokeStyle='#e0008a';g.lineWidth=2/k;g.stroke(path)}
+ S.view={k,p}}
+function toPath(loops){const P=new Path2D();loops.forEach(L=>{P.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++)P.lineTo(L[i][0],L[i][1]);P.closePath()});return P}
+addEventListener('resize',()=>{draw();shPrev()});
+
+/* ---------- tách nền ---------- */
+const need=()=>{if(!S.img){toast('Chọn ảnh trước nhé boss');return false}return true};
+$('#tol').addEventListener('input',e=>$('#tolV').textContent=e.target.value);
+function flood(c,seeds,tol,refFn){const n=clone(c),x=ctx(n),id=x.getImageData(0,0,n.width,n.height),d=id.data,W=n.width,H=n.height,seen=new Uint8Array(W*H),st=[],t2=tol*tol*3;
+ for(const s of seeds){if(!seen[s]){seen[s]=1;st.push(s,s)}}
+ while(st.length){const ref=st.pop(),i=st.pop(),o=i*4;const r=refFn(ref);const dr=d[o]-r[0],dg=d[o+1]-r[1],db=d[o+2]-r[2];if(d[o+3]===0||dr*dr+dg*dg+db*db<=t2){d[o+3]=0;const xx=i%W,yy=(i/W)|0;
+  if(xx>0&&!seen[i-1]){seen[i-1]=1;st.push(i-1,ref)}if(xx<W-1&&!seen[i+1]){seen[i+1]=1;st.push(i+1,ref)}if(yy>0&&!seen[i-W]){seen[i-W]=1;st.push(i-W,ref)}if(yy<H-1&&!seen[i+W]){seen[i+W]=1;st.push(i+W,ref)}}}
+ feather(d,W,H);x.putImageData(id,0,0);return n}
+function feather(d,W,H){const a=new Uint8Array(W*H);for(let i=0;i<W*H;i++)a[i]=d[i*4+3];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(a[i]===255&&(a[i-1]===0||a[i+1]===0||a[i-W]===0||a[i+W]===0))d[i*4+3]=128}}
+function px(c,i){const d=ctx(c).getImageData(i%c.width,(i/c.width)|0,1,1).data;return[d[0],d[1],d[2]]}
+$('#bgEdge').addEventListener('click',async()=>{if(!need())return;busy(1,'Đang xoá nền viền…');await tick();const c=actL().c,W=c.width,H=c.height,d=ctx(c).getImageData(0,0,W,H).data,seeds=[];
+ for(let x=0;x<W;x++)seeds.push(x,(H-1)*W+x);for(let y=0;y<H;y++)seeds.push(y*W,y*W+W-1);
+ const col=i=>[d[i*4],d[i*4+1],d[i*4+2]],tol=+$('#tol').value,bk=new Map();
+ for(const s of seeds){const p=col(s),k=(p[0]>>5)*64+(p[1]>>5)*8+(p[2]>>5),e=bk.get(k)||{n:0,r:0,g:0,b:0};e.n++;e.r+=p[0];e.g+=p[1];e.b+=p[2];bk.set(k,e)}
+ const bl=[...bk.values()].sort((a,b)=>b.n-a.n),dom=bl.filter((e,i)=>i===0||e.n>seeds.length*.3).map(e=>[e.r/e.n,e.g/e.n,e.b/e.n]);
+ const near=p=>{let b=null,bd=1e9;for(const c of dom){const v=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(v<bd){bd=v;b=c}}return[b,bd]};
+ const refOf=new Map(),good=seeds.filter(s=>{const[b,bd]=near(col(s));if(b&&bd<=tol*tol*3){refOf.set(s,b);return true}return false});
+ if(!good.length){busy(0);return toast('Không thấy nền đồng màu ở viền — thử "Tẩy theo vùng chạm"')}
+ const out=flood(c,good,tol,ref=>refOf.get(ref));
+ setSubject(out,'Chủ thể');busy(0);toast('Xong — nếu còn sót, dùng "Tẩy theo vùng chạm"')});
+$('#bgTap').addEventListener('click',()=>{S.tap=!S.tap;$('#bgTap').classList.toggle('on-tool',S.tap);toast(S.tap?'Chạm vào vùng nền muốn xoá':'Đã tắt tẩy')});
+cv.addEventListener('pointerdown',async e=>{if(!S.tap||!S.img)return;const r=cv.getBoundingClientRect(),{k,p}=S.view,x=Math.floor((e.clientX-r.left)/k-p),y=Math.floor((e.clientY-r.top)/k-p);const c=actL().c;if(x<0||y<0||x>=c.width||y>=c.height)return;
+ busy(1,'Đang tẩy…');await tick();const i=y*c.width+x,ref=px(c,i),out=flood(c,[i],+$('#tol').value,()=>ref);
+ if(S.layers.length===1)setSubject(out,'Chủ thể');else{snap();S.layers=S.layers.slice();S.layers[S.act]={...actL(),c:out};S.cut=null;renderLayers();draw()}busy(0)});
+$('#bgGreen').addEventListener('click',async()=>{if(!need())return;busy(1,'Đang xoá phông xanh…');await tick();const c=clone(actL().c),x=ctx(c),id=x.getImageData(0,0,c.width,c.height),d=id.data;
+ for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b),s=g-m;if(g>90&&s>70)d[i+3]=0;else if(g>60&&s>25){d[i+3]=Math.round(d[i+3]*(1-(s-25)/45));d[i+1]=m}else if(s>0)d[i+1]=Math.round(m+s*.4)}
+ x.putImageData(id,0,0);setSubject(c,'Chủ thể');busy(0)});
+$('#copyGreen').addEventListener('click',()=>copy('Keep the main subject of this image exactly as it is — same shape, colors, details and edges, same position and size. Replace the entire background with a perfectly flat, uniform pure green (#00FF00) with no shadows, gradients, reflections or green spill on the subject. Do not crop, resize or add anything.','Đã copy — dán vào Gemini cùng ảnh'));
+$('#bgAI').addEventListener('click',async()=>{if(!need())return;busy(1,'Đang tải bộ AI tách nền (lần đầu ~40MB)…');
+ try{const m=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');const blob=await new Promise(r=>S.img.toBlob(r,'image/png'));
+  const out=await m.removeBackground(blob,{progress:(k,c,t)=>{if(t)$('#busyTxt').textContent=`Đang tải bộ AI… ${Math.round(c/t*100)}%`}});
+  $('#busyTxt').textContent='Đang tách…';const c=await fileToCanvas(out),r=mk(S.img.width,S.img.height);r.getContext('2d').drawImage(c,0,0,r.width,r.height);setSubject(r,'Chủ thể (AI)');toast('Đã tách nền bằng AI')}
+ catch(e){toast('AI tự động không chạy ở trang xem trước này — dùng "Xoá nền viền" hoặc phông xanh Gemini')}busy(0)});
+
+/* ---------- tách lớp màu ---------- */
+$('#kc').addEventListener('input',e=>$('#kcV').textContent=e.target.value);
+$('#sep').addEventListener('click',async()=>{if(!need())return;busy(1,'Đang tách lớp màu…');await tick();const src=actL().c,W=src.width,H=src.height,d=ctx(src).getImageData(0,0,W,H).data,K=+$('#kc').value,N=W*H;
+ const op=[];for(let i=0;i<N;i++)if(d[i*4+3]>127)op.push(i);if(!op.length){busy(0);return toast('Lớp trống')}
+ const smp=[];for(let j=0;j<Math.min(25000,op.length);j++){const i=op[(Math.random()*op.length)|0];smp.push([d[i*4],d[i*4+1],d[i*4+2]])}
+ const dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;const C=[smp[0].slice()];
+ while(C.length<K){const ds=smp.map(p=>Math.min(...C.map(c=>dist(p,c))));let s=ds.reduce((a,b)=>a+b,0)*Math.random(),j=0;while(j<ds.length-1&&(s-=ds[j])>0)j++;C.push(smp[j].slice())}
+ for(let it=0;it<12;it++){const acc=C.map(()=>[0,0,0,0]);for(const p of smp){let b=0,bd=1e9;C.forEach((c,ci)=>{const v=dist(p,c);if(v<bd){bd=v;b=ci}});const a=acc[b];a[0]+=p[0];a[1]+=p[1];a[2]+=p[2];a[3]++}acc.forEach((a,ci)=>{if(a[3])C[ci]=[a[0]/a[3],a[1]/a[3],a[2]/a[3]]})}
+ const outs=C.map(()=>{const c=mk(W,H);return{c,id:ctx(c).createImageData(W,H),n:0}}),flat=$('#flat').checked;
+ for(const i of op){const o=i*4,p=[d[o],d[o+1],d[o+2]];let b=0,bd=1e9;for(let ci=0;ci<K;ci++){const v=dist(p,C[ci]);if(v<bd){bd=v;b=ci}}const t=outs[b];t.n++;const q=t.id.data;
+  if(flat){q[o]=C[b][0];q[o+1]=C[b][1];q[o+2]=C[b][2]}else{q[o]=d[o];q[o+1]=d[o+1];q[o+2]=d[o+2]}q[o+3]=d[o+3]}
+ snap();const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+ const nl=outs.map((t,ci)=>{ctx(t.c).putImageData(t.id,0,0);return{n:`Màu ${hex(C[ci])}`,c:t.c,v:true,cnt:t.n}}).sort((a,b)=>b.cnt-a.cnt).map((l,i)=>({...l,n:`Màu ${i+1} ${l.n.slice(4)}`}));
+ S.layers=S.layers.map(l=>({...l,v:false})).concat(nl);S.act=S.layers.length-1;renderLayers();draw();busy(0);toast(`Đã tách ${K} lớp màu`)});
+
+/* ---------- đường cắt ---------- */
+$('#smooth').addEventListener('input',e=>$('#smV').textContent=e.target.value);
+function boxBlur(f,W,H,r){if(r<1)return f;const t=new Float32Array(W*H),o=new Float32Array(W*H),n=2*r+1;
+ for(let y=0;y<H;y++){let s=0;const b=y*W;for(let x=-r;x<=r;x++)s+=f[b+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[b+x]=s/n;s+=f[b+Math.min(W-1,x+r+1)]-f[b+Math.max(0,x-r)]}}
+ for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){o[y*W+x]=s/n;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}return o}
+function march(f,W,H){const adj=new Map(),pt=new Map(),iso=.5;
+ const P=(id,x0,y0,x1,y1,a,b)=>{if(!pt.has(id)){const t=b===a?.5:(iso-a)/(b-a);pt.set(id,[x0+(x1-x0)*t,y0+(y1-y0)*t])}return id};
+ const link=(a,b)=>{(adj.get(a)||adj.set(a,[]).get(a)).push(b);(adj.get(b)||adj.set(b,[]).get(b)).push(a)};
+ for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const a=f[y*W+x],b=f[y*W+x+1],c=f[(y+1)*W+x+1],d=f[(y+1)*W+x];const code=(a>iso?8:0)|(b>iso?4:0)|(c>iso?2:0)|(d>iso?1:0);if(code===0||code===15)continue;
+  const T=()=>P((y*W+x)*2,x,y,x+1,y,a,b),L=()=>P((y*W+x)*2+1,x,y,x,y+1,a,d),B=()=>P(((y+1)*W+x)*2,x,y+1,x+1,y+1,d,c),R=()=>P((y*W+x+1)*2+1,x+1,y,x+1,y+1,b,c);const ctr=(a+b+c+d)/4>iso;
+  switch(code){case 1:case 14:link(L(),B());break;case 2:case 13:link(B(),R());break;case 3:case 12:link(L(),R());break;case 4:case 11:link(T(),R());break;case 6:case 9:link(T(),B());break;case 7:case 8:link(T(),L());break;
+   case 5:if(ctr){link(T(),L());link(B(),R())}else{link(T(),R());link(L(),B())}break;case 10:if(ctr){link(T(),R());link(L(),B())}else{link(T(),L());link(B(),R())}break}}
+ const loops=[],vis=new Set();for(const s of adj.keys()){if(vis.has(s))continue;const L=[];let prev=null,cur=s;while(cur!=null&&!vis.has(cur)){vis.add(cur);L.push(pt.get(cur));const nb=adj.get(cur);const nx=nb.find(v=>v!==prev&&!vis.has(v));prev=cur;cur=nx}if(L.length>2)loops.push(L)}return loops}
+const area=L=>{let s=0;for(let i=0,j=L.length-1;i<L.length;j=i++)s+=(L[j][0]+L[i][0])*(L[j][1]-L[i][1]);return s/2};
+function rdp(P,e){if(P.length<3)return P;let m=0,ix=0;const[a,b]=[P[0],P[P.length-1]],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;for(let i=1;i<P.length-1;i++){const d=Math.abs(dy*P[i][0]-dx*P[i][1]+b[0]*a[1]-b[1]*a[0])/L;if(d>m){m=d;ix=i}}return m>e?rdp(P.slice(0,ix+1),e).slice(0,-1).concat(rdp(P.slice(ix),e)):[a,b]}
+function simplifyLoop(L,e){let far=0,fd=0;for(let i=1;i<L.length;i++){const d=Math.hypot(L[i][0]-L[0][0],L[i][1]-L[0][1]);if(d>fd){fd=d;far=i}}return rdp(L.slice(0,far+1),e).slice(0,-1).concat(rdp(L.slice(far).concat([L[0]]),e).slice(0,-1))}
+function bbox(c){const W=c.width,H=c.height,d=ctx(c).getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>127){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return x1<0?[0,0,W,H]:[x0,y0,x1+1,y1+1]}
+function hasAlpha(c){const d=ctx(c).getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=16)if(d[i]<200)return true;return false}
+function contour(c,offPx,sm,fillHoles){const s=Math.min(1,1400/Math.max(c.width,c.height)),r=offPx*s,pad=Math.ceil(r)+sm+4,w=Math.round(c.width*s),h=Math.round(c.height*s),W=w+2*pad,H=h+2*pad;
+ const t=mk(w,h);t.getContext('2d').drawImage(c,0,0,w,h);const a=ctx(t).getImageData(0,0,w,h).data,D=new Float32Array(W*H).fill(1e9);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[(y*w+x)*4+3]>127)D[(y+pad)*W+x+pad]=0;
+ const q=Math.SQRT2;for(let y=1;y<H;y++)for(let x=1;x<W-1;x++){const i=y*W+x;D[i]=Math.min(D[i],D[i-1]+1,D[i-W]+1,D[i-W-1]+q,D[i-W+1]+q)}
+ for(let y=H-2;y>=0;y--)for(let x=W-2;x>0;x--){const i=y*W+x;D[i]=Math.min(D[i],D[i+1]+1,D[i+W]+1,D[i+W+1]+q,D[i+W-1]+q)}
+ let f=new Float32Array(W*H);for(let i=0;i<W*H;i++)f[i]=D[i]<=r?1:0;
+ if(fillHoles){const out=new Uint8Array(W*H),st=[0];out[0]=1;while(st.length){const i=st.pop(),x=i%W,y=(i/W)|0;for(const j of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(j>=0&&!out[j]&&!f[j]){out[j]=1;st.push(j)}}for(let i=0;i<W*H;i++)if(!out[i])f[i]=1}
+ f=boxBlur(boxBlur(f,W,H,sm),W,H,sm);for(let x=0;x<W;x++){f[x]=0;f[(H-1)*W+x]=0}for(let y=0;y<H;y++){f[y*W]=0;f[y*W+W-1]=0}
+ const min=Math.max(30,W*H*.0004);return march(f,W,H).filter(L=>Math.abs(area(L))>min).map(L=>simplifyLoop(L,.6).map(([x,y])=>[(x-pad)/s,(y-pad)/s]))}
+function shapeLoop(type,c,off,pxmm){const[x0,y0,x1,y1]=hasAlpha(c)?bbox(c):[0,0,c.width,c.height],cx=(x0+x1)/2,cy=(y0+y1)/2,L=[];
+ if(type==='oval'){const rx=(x1-x0)/2*Math.SQRT2+off,ry=(y1-y0)/2*Math.SQRT2+off;for(let i=0;i<180;i++){const t=i/180*2*Math.PI;L.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return L}
+ const X0=x0-off,Y0=y0-off,X1=x1+off,Y1=y1+off,R=type==='round'?Math.min(3*pxmm,(X1-X0)/4,(Y1-Y0)/4):0;
+ if(!R)return[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]];
+ [[X1-R,Y0+R,-90],[X1-R,Y1-R,0],[X0+R,Y1-R,90],[X0+R,Y0+R,180]].forEach(([ax,ay,a0])=>{for(let i=0;i<=12;i++){const t=(a0+i*7.5)*Math.PI/180;L.push([ax+R*Math.cos(t),ay+R*Math.sin(t)])}});return L}
+$('#mkCut').addEventListener('click',async()=>{if(!need())return;const c=actL().c,pxmm=c.width/((+$('#pw').value||10)*10),off=(+$('#off').value||0)*pxmm,type=$('#shape').value;
+ if(type==='contour'&&!hasAlpha(c))return toast('Lớp này chưa tách nền — tách nền trước, hoặc chọn kiểu Chữ nhật / Tròn');
+ busy(1,'Đang tạo đường cắt…');await tick();
+ let loops=type==='contour'?contour(c,off,+$('#smooth').value,$('#holes').checked):[shapeLoop(type,c,off,pxmm)];
+ const pad=Math.ceil(Math.max(off,0)+Math.max(0,...loops.flat().map(([x,y])=>Math.max(-x,-y,x-c.width,y-c.height)))+4);
+ loops=loops.map(L=>L.map(([x,y])=>[x+pad,y+pad]));snap();S.cut={loops,pad,pxmm};
+ const W=c.width+2*pad,H=c.height+2*pad,len=loops.reduce((s,L)=>s+L.reduce((a,p,i)=>a+Math.hypot(p[0]-L[(i+1)%L.length][0],p[1]-L[(i+1)%L.length][1]),0),0);
+ $('#cutInfo').textContent=`${loops.length} đường cắt · khổ tổng ${(W/pxmm/10).toFixed(1)} × ${(H/pxmm/10).toFixed(1)} cm · dài ≈ ${(len/pxmm/10).toFixed(1)} cm`;
+ busy(0);draw()});
+['#white'].forEach(s=>$(s).addEventListener('change',draw));
+
+/* ---------- xuất file ---------- */
+function dl(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+const framed=window.top!==window;
+function saveCanvas(c,name,type='image/png',q){c.toBlob(b=>{dl(b,name);if(framed)openModal(c.toDataURL(type,q))},type,q)}
+function openModal(src){$('#mImg').src=src;$('#modal').style.display='grid'}
+$('#mClose').addEventListener('click',()=>$('#modal').style.display='none');
+function composite(){const[W,H,p]=docSize(),c=mk(W,H),g=c.getContext('2d');if(S.cut&&$('#white').checked){g.fillStyle='#fff';g.fill(toPath(S.cut.loops),'evenodd')}S.layers.forEach(l=>{if(l.v)g.drawImage(l.c,p,p)});return c}
+$('#exPng').addEventListener('click',()=>{if(need())saveCanvas(composite(),`${S.name}-thiet-ke.png`)});
+$('#exSvg').addEventListener('click',()=>{if(!need())return;if(!S.cut)return toast('Tạo đường cắt trước');const c=composite(),{pxmm,loops}=S.cut,f=v=>v.toFixed(2);
+ const d=loops.map(L=>'M'+L.map(p=>f(p[0])+' '+f(p[1])).join(' L')+' Z').join(' ');
+ const svg=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${f(c.width/pxmm)}mm" height="${f(c.height/pxmm)}mm" viewBox="0 0 ${c.width} ${c.height}">\n<g id="Print"><image width="${c.width}" height="${c.height}" xlink:href="${c.toDataURL('image/png')}"/></g>\n<g id="CutContour"><path d="${d}" fill="none" stroke="#FF00FF" stroke-width="${f(0.25*pxmm)}"/></g>\n</svg>`;
+ dl(new Blob([svg],{type:'image/svg+xml'}),`${S.name}-cat.svg`);if(framed)toast('Trang xem trước chặn tải file — mở bản trên web tiệm để tải SVG')});
+$('#exDxf').addEventListener('click',()=>{if(!need())return;if(!S.cut)return toast('Tạo đường cắt trước');const{pxmm,loops}=S.cut,[,H]=docSize(),o=['0','SECTION','2','ENTITIES'];
+ loops.forEach(L=>{o.push('0','POLYLINE','8','CutContour','66','1','70','1');L.forEach(([x,y])=>o.push('0','VERTEX','8','CutContour','10',(x/pxmm).toFixed(3),'20',((H-y)/pxmm).toFixed(3)));o.push('0','SEQEND')});
+ o.push('0','ENDSEC','0','EOF');dl(new Blob([o.join('\n')],{type:'application/dxf'}),`${S.name}-duong-cat.dxf`);if(framed)toast('Trang xem trước chặn tải file — mở bản trên web tiệm để tải DXF')});
+let psdLib=null;const loadPsd=()=>psdLib||(psdLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/ag-psd@34.2.6/dist/bundle.js';s.onload=()=>res(window.agPsd);s.onerror=()=>{psdLib=null;rej(new Error('Không tải được thư viện PSD'))};document.head.appendChild(s)}));
+$('#exPsd').addEventListener('click',async()=>{if(!need())return;busy(1,'Đang đóng gói PSD…');try{const lib=await loadPsd(),buf=lib.writePsd({width:S.img.width,height:S.img.height,children:S.layers.map(l=>({name:l.n,canvas:l.c,hidden:!l.v}))});dl(new Blob([buf],{type:'image/vnd.adobe.photoshop'}),`${S.name}-lop.psd`);if(framed)toast('Trang xem trước chặn tải file — mở bản trên web tiệm để tải PSD')}catch(e){toast(e.message)}busy(0)});
+
+/* ---------- làm nét ---------- */
+function usm(src,amt,rad,thr){const W=src.width,H=src.height,x=ctx(src),id=x.getImageData(0,0,W,H),d=id.data,out=mk(W,H),oc=ctx(out),od=oc.createImageData(W,H),o=od.data,r=Math.max(1,Math.round(rad*.85)),ch=new Float32Array(W*H);
+ for(let c=0;c<3;c++){for(let i=0;i<W*H;i++)ch[i]=d[i*4+c];const b=boxBlur(boxBlur(boxBlur(ch,W,H,r),W,H,r),W,H,Math.max(1,r-1));
+  for(let i=0;i<W*H;i++){const v=ch[i],df=v-b[i];o[i*4+c]=Math.abs(df)>=thr?v+amt*df:v}}
+ for(let i=3;i<d.length;i+=4)o[i]=d[i];oc.putImageData(od,0,0);return out}
+function upscale(c,f){let cur=c;const tw=c.width*f,th=c.height*f;while(cur.width<tw){const s=Math.min(2,tw/cur.width),n=mk(cur.width*s,cur.height*s),g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(cur,0,0,n.width,n.height);cur=n}return cur}
+const P=()=>({amt:+$('#amt').value/100,rad:+$('#rad').value,thr:+$('#thr').value,up:+$('#up').value});
+let shT;function shPrev(){if(!S.img||!$('#p-lam-net').classList.contains('on'))return;clearTimeout(shT);shT=setTimeout(()=>{
+ const p=P(),box=$('#cmp'),k=Math.min(1,(box.clientWidth-2)/S.img.width,Math.max(280,innerHeight*.68)/S.img.height),w=Math.round(S.img.width*k),h=Math.round(S.img.height*k);
+ const base=mk(w,h);base.getContext('2d').drawImage(S.img,0,0,w,h);
+ [$('#before'),$('#after')].forEach(c=>{c.width=w;c.height=h});$('#before').getContext('2d').drawImage(base,0,0);
+ let after;if(S.shCand){after=mk(w,h);after.getContext('2d').drawImage(S.shCand,0,0,w,h)}else{const big=upscale(base,p.up);after=usm(big,p.amt,p.rad,p.thr)}
+ $('#after').getContext('2d').drawImage(after,0,0,w,h);split();
+ $('#upInfo').textContent=`Kết quả: ${S.img.width*p.up}×${S.img.height*p.up} px`},120)}
+function split(){$('#after').style.clipPath=`inset(0 0 0 ${$('#split').value}%)`}
+$('#split').addEventListener('input',split);
+[['amt','amtV',v=>v+'%'],['rad','radV',v=>v+' px'],['thr','thrV',v=>v]].forEach(([i,o,f])=>$('#'+i).addEventListener('input',e=>{$('#'+o).textContent=f(e.target.value);shPrev()}));
+$('#up').addEventListener('change',shPrev);
+async function shFull(){const p=P();busy(1,'Đang làm nét ảnh gốc…');await tick();const r=usm(upscale(S.img,p.up),p.amt,p.rad*p.up**.5,p.thr);busy(0);return r}
+$('#applySh').addEventListener('click',async()=>{if(!need())return;const r=await shFull();S.gal.unshift({c:r,name:S.name+'-net.png'});renderGal();setWork(r,S.name+'-net');toast('Đã áp dụng — ảnh làm việc đã được thay')});
+$('#dlSh').addEventListener('click',async()=>{if(!need())return;const r=await shFull();saveCanvas(r,`${S.name}-lam-net.jpg`,'image/jpeg',.95)});
+$('#copySharp').addEventListener('click',()=>copy('Enhance this photo: make it sharper and clearer, recover fine detail and reduce blur and noise. Keep everything else exactly the same — faces and identity, colors, composition, framing and size. Realistic photographic result with natural texture: no oversharpening halos, no plastic skin, no painterly look, nothing added or removed.','Đã copy — dán vào Gemini cùng ảnh'));
+$('#copyRestore').addEventListener('click',()=>{const d=read();d.t=TPL.find(t=>t.id==='phucche');copy(buildGem(d),'Đã copy — dán vào Gemini cùng ảnh')});
+
+/* ---------- ảnh thẻ ---------- */
+const IDS=[['3x4','3 × 4 cm',30,40],['4x6','4 × 6 cm',40,60],['2x3','2 × 3 cm',20,30],['35x45','3,5 × 4,5 cm (hộ chiếu)',35,45],['5x5','5 × 5 cm (visa Mỹ)',50,50]];
+const PAPER={'10x15':[101.6,152.4],'13x18':[127,177.8]},MM=300/25.4;
+$('#idSize').innerHTML=IDS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');$('#idSize').value='4x6';
+$('#idSize2').innerHTML+=IDS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+const ID={src:null,zoom:1.2,cx:0,cy:0,span:1,bg:'#ffffff'};
+function idSet(c){ID.src=c;const al=hasAlpha(c);let[x0,y0,x1,y1]=al?bbox(c):[0,0,c.width,c.height];
+ if(al){ID.span=(x1-x0)*1.05;ID.cx=(x0+x1)/2;ID.cy=y0+ID.span*.62}else{ID.span=Math.min(c.width,c.height*2/3);ID.cx=c.width/2;ID.cy=c.height*.45}
+ ID.zoom=1.2;$('#idZoom').value=1.2;idDraw()}
+function cell(g,x,y,w,h){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=ID.bg;g.fillRect(x,y,w,h);if(ID.src){const s=w/ID.span*ID.zoom/1.2,br=+$('#idBr').value;g.translate(x+w/2,y+h/2);g.scale(s,s);if(br)g.filter=`brightness(${1+br/100})`;g.drawImage(ID.src,-ID.cx,-ID.cy)}g.restore()}
+function plan(){const[PW,PH]=PAPER[$('#idPaper').value],m=3,g=+$('#idGap').value||0,a=IDS.find(s=>s[0]===$('#idSize').value),b=IDS.find(s=>s[0]===$('#idSize2').value),want=+$('#idN').value;let best=null;
+ for(const[W,H]of[[PW,PH],[PH,PW]]){const w=a[2]/10*10,h=a[3],cols=Math.floor((W-2*m+g)/(w+g)),rows=Math.floor((H-2*m+g)/(h+g)),max=cols*rows;if(!max)continue;
+  const n=want?Math.min(want,max):max,r1=Math.ceil(n/cols),used=r1*(h+g)-g;let sec=[],c2=0,r2=0;
+  if(b){const rem=H-2*m-used-g;c2=Math.floor((W-2*m+g)/(b[2]+g));r2=Math.max(0,Math.floor((rem+g)/(b[3]+g)))}
+  const n2=b?c2*r2:0,score=n*1000+n2;if(!best||score>best.score)best={score,W,H,a,b,n,n2,cols,c2,r2,w,h,g,used}}
+ if(!best)return null;const{W,H,n,cols,w,h,b:bb,c2,r2,n2}=best,tot=best.used+(n2?g+r2*(bb[3]+g)-g:0),y0=(H-tot)/2,cells=[];
+ for(let i=0;i<n;i++){const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),c=i%cols,bw=inRow*(w+g)-g;cells.push([(W-bw)/2+c*(w+g),y0+r*(h+g),w,h])}
+ if(n2){const bw=c2*(bb[2]+g)-g,yy=y0+best.used+g;for(let i=0;i<n2;i++)cells.push([(W-bw)/2+(i%c2)*(bb[2]+g),yy+Math.floor(i/c2)*(bb[3]+g),bb[2],bb[3]])}
+ return{...best,cells}}
+function idDraw(){const a=IDS.find(s=>s[0]===$('#idSize').value),cr=$('#idCrop');cr.width=300;cr.height=Math.round(300*a[3]/a[2]);const g=cr.getContext('2d');cell(g,0,0,cr.width,cr.height);
+ g.strokeStyle='#e0008a';g.setLineDash([6,5]);g.lineWidth=1.5;g.beginPath();g.moveTo(0,cr.height*.42);g.lineTo(cr.width,cr.height*.42);g.stroke();g.beginPath();g.ellipse(cr.width/2,cr.height*.42,cr.width*.27,cr.height*.27,0,0,Math.PI*2);g.stroke();g.setLineDash([]);
+ const p=plan(),sh=$('#idSheet');if(!p){$('#idInfo').textContent='Cỡ ảnh lớn hơn khổ giấy';return}sh.width=Math.round(p.W*MM);sh.height=Math.round(p.H*MM);const s=sh.getContext('2d');s.fillStyle='#fff';s.fillRect(0,0,sh.width,sh.height);
+ p.cells.forEach(([x,y,w,h])=>{cell(s,x*MM,y*MM,w*MM,h*MM);if($('#idMarks').checked){s.strokeStyle='#c8c8c8';s.lineWidth=1;s.strokeRect(x*MM-.5,y*MM-.5,w*MM+1,h*MM+1)}});
+ $('#idInfo').textContent=`Tờ ${$('#idPaper').value} (${sh.width}×${sh.height}px, 300dpi): ${p.n} ảnh ${p.a[1]}${p.n2?` + ${p.n2} ảnh ${p.b[1]}`:''}${ID.src?'':' — chưa có ảnh'}`}
+['#idSize','#idSize2','#idN','#idPaper','#idGap','#idMarks'].forEach(s=>$(s).addEventListener('change',idDraw));
+$('#idBr').addEventListener('input',e=>{$('#idBrV').textContent=e.target.value;idDraw()});
+$('#idZoom').addEventListener('input',e=>{ID.zoom=+e.target.value;idDraw()});
+$('#idBg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ID.bg=b.dataset.c;$$('#idBg button').forEach(x=>x.classList.toggle('on',x===b));idDraw()});
+{let dr=null;const cr=$('#idCrop');cr.addEventListener('pointerdown',e=>{if(!ID.src)return;dr=[e.clientX,e.clientY];cr.setPointerCapture(e.pointerId)});
+ cr.addEventListener('pointermove',e=>{if(!dr)return;const k=cr.getBoundingClientRect().width/ID.span*ID.zoom/1.2;ID.cx-=(e.clientX-dr[0])/k;ID.cy-=(e.clientY-dr[1])/k;dr=[e.clientX,e.clientY];idDraw()});
+ ['pointerup','pointercancel'].forEach(v=>cr.addEventListener(v,()=>dr=null))}
+function flat(){const c=mk(S.img.width,S.img.height),g=c.getContext('2d');S.layers.forEach(l=>{if(l.v)g.drawImage(l.c,0,0)});return c}
+$('#idUse').addEventListener('click',()=>{if(need()){idSet(flat());toast('Đã lấy ảnh — kéo để canh mắt lên vạch')}});
+$('#idDl').addEventListener('click',()=>{if(!ID.src)return toast('Chưa có ảnh');idDraw();saveCanvas($('#idSheet'),`anh-the-${$('#idSize').value}-to-${$('#idPaper').value}.jpg`,'image/jpeg',.95)});
+
+/* ---------- khởi động ---------- */
+load();sizeUI();
+if(!store.get('tgds_form',null)){applyTpl(TPL[0]);$('#topic').value='Tiệm in ảnh Trường Giang\nIn một tấm hình - lưu nghìn kỉ niệm\nPhục chế ảnh cũ • Ảnh thờ • In ảnh từ điện thoại\nChụp ảnh thẻ • In bạt quảng cáo • Ép gỗ, khung ảnh';auto()}
+gen();show(location.hash.slice(1)||'prompt');
+}
+</script>
+</body>
+</html>

@@ -72,6 +72,26 @@
   .badge.pending{background:#444;color:#ddd}
   .tag{position:absolute;top:7px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.65);color:#ddd}
   .grp{position:absolute;bottom:52px;right:7px;font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(214,168,78,.9);color:#1b1406;font-weight:700}
+  .grp{cursor:pointer;background:var(--gc,rgba(214,168,78,.9))}
+  .card.ingrp::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gc)}
+  .card.gbest{border-color:var(--gc)}
+  .card.gbest.sel{border-color:var(--gold)}
+  #grid[data-filter="dup"]{display:block}
+  #grid[data-filter="dup"]>.card{display:none}
+  .gsec{margin:0 0 18px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:12px;background:var(--panel);overflow:hidden}
+  .ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .ghead b{font-size:15px;color:var(--gc)}
+  .ghead .gsw{width:12px;height:12px;border-radius:50%;background:var(--gc)}
+  .ghead .gtype{color:var(--muted);font-size:13px}
+  .ghead .gsum{display:flex;gap:6px;font-size:12px}
+  .ghead .gsum span{padding:2px 8px;border-radius:999px;background:var(--card)}
+  .gk{color:var(--keep)} .gr{color:var(--review)} .gx{color:var(--reject)}
+  .ghead .sp{flex:1}
+  .ghead button{padding:6px 10px;font-size:12px}
+  .ghead button[data-a="best"]{border-color:var(--gc)}
+  .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:12px 14px}
+  .gempty{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
+  .dupchip.on{border-color:var(--gold)}
   .score{position:absolute;bottom:52px;left:7px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
   .score::before{content:"Điểm ";font-weight:400;opacity:.75}
   .score[data-lv="hi"]{color:#7ee787} .score[data-lv="mid"]{color:#f2cc60} .score[data-lv="lo"]{color:#ff9b93}
@@ -209,6 +229,7 @@
     <button class="chip" data-f="keep"><span class="dot" style="background:var(--keep)"></span>Giữ<span class="n" id="cKeep">0</span></button>
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
+    <button class="chip dupchip" data-f="dup" title="Xem từng nhóm ảnh trùng / chụp giống nhau, tách riêng để dễ chọn">🔁 Ảnh trùng<span class="n" id="cDup">0</span></button>
     <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó">🔢 Lọc theo mã số</button>
     <span class="grow"></span>
     <span id="modeHint" class="hint" style="max-width:340px"></span>
@@ -371,7 +392,7 @@ const extOf = n => (n.includes('.') ? n.split('.').pop() : '').toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct = v => (v*100).toFixed(1).replace('.', ',') + '%';
 
-const state = { items: [], filter: 'all', sel: -1, sens: 'mid', mode: 'event', sort: 'name', dir: '', running: false, runId: 0 };
+const state = { items: [], groups: [], filter: 'all', sel: -1, sens: 'mid', mode: 'event', sort: 'name', dir: '', running: false, runId: 0 };
 
 /* ================== AI nhận diện khuôn mặt / mắt ================== */
 let face = null, faceState = 'loading';
@@ -668,13 +689,51 @@ function sigDist(a, b) {
   for (let i = 0; i < 48; i++) cd += Math.abs(a.col[i] - b.col[i]);
   return { hd, cd: cd / 48 };
 }
-const similar = (a, b) => { if (!a.m.sig || !b.m.sig) return false; const d = sigDist(a.m.sig, b.m.sig); return d.hd <= 56 && d.cd <= 20; };
+const similar = (a, b) => { if (!a.m.sig || !b.m.sig) return false; const d = sigDist(a.m.sig, b.m.sig); return d.hd <= 48 && d.cd <= 18; };
+/* Gói 256 bit thành 8 số 32 bit để so nhanh */
+function packSig(sig) { const w = new Uint32Array(8); for (let i = 0; i < 256; i++) if (sig.bits[i]) w[i >> 5] |= 1 << (i & 31); return w; }
+function popc(x) { x -= (x >>> 1) & 0x55555555; x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; }
+function hamPk(a, b, lim) { let d = 0; for (let i = 0; i < 8; i++) { d += popc(a[i] ^ b[i]); if (d > lim) return d; } return d; }
+function colDist(a, b) { let cd = 0; for (let i = 0; i < 48; i++) cd += Math.abs(a[i] - b[i]); return cd / 48; }
+const EXACT_HD = 6, EXACT_CD = 4, BURST_HD = 48, BURST_CD = 18, BURST_DT = 60000, BURST_WIN = 25;
+/* Gom ảnh trùng: so mọi cặp (không chỉ tấm liền trước), nối bằng union-find.
+   - Trùng y hệt (file chép 2 lần, tải lại…): nối dù nằm xa nhau trong thư mục.
+   - Chụp liên tiếp giống nhau: cách nhau ≤ 60 giây (hoặc ≤ 25 tấm nếu không có giờ chụp). */
+function findGroups(done) {
+  const n = done.length, par = done.map((_, i) => i);
+  const find = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+  const pk = done.map(it => it.m.sig ? packSig(it.m.sig) : null);
+  const all = n <= 3000;
+  for (let i = 0; i < n; i++) {
+    if (!pk[i]) continue;
+    const jEnd = all ? n : Math.min(n, i + BURST_WIN + 1);
+    for (let j = i + 1; j < jEnd; j++) {
+      if (!pk[j]) continue;
+      const hd = hamPk(pk[i], pk[j], BURST_HD); if (hd > BURST_HD) continue;
+      const cd = colDist(done[i].m.sig.col, done[j].m.sig.col);
+      const exact = hd <= EXACT_HD && cd <= EXACT_CD && done[i].size && done[i].size === done[j].size;
+      if (!exact) {
+        if (cd > BURST_CD) continue;
+        const ta = done[i].time, tb = done[j].time;
+        if (ta && tb ? Math.abs(ta - tb) > BURST_DT : j - i > BURST_WIN) continue;
+      }
+      const a = find(i), b = find(j); if (a !== b) par[b] = a;
+    }
+  }
+  const map = new Map();
+  done.forEach((it, i) => { const r = find(i); if (!map.has(r)) map.set(r, []); map.get(r).push(it); });
+  return [...map.values()];
+}
+/* Bản sao thật: hình gần như y hệt VÀ file cùng dung lượng (ảnh chụp liên tiếp luôn khác dung lượng vài byte) */
+const isExactDup = (a, b) => { if (!a.m.sig || !b.m.sig || !a.size || a.size !== b.size) return false; const d = sigDist(a.m.sig, b.m.sig); return d.hd <= EXACT_HD && d.cd <= EXACT_CD; };
+const groupHue = gid => (gid * 137.5) % 360;
 
 async function analyze(it) {
   const { c, info } = await loadCanvas(it, ANALYZE_SIDE);
   const w = c.width, h = c.height, { g, sat } = grayOf(c), N = g.length;
   const m = { w, h, previewSmall: info.previewSmall, previewW: info.previewW, sat };
   it.time = info.time;
+  try { it.size = (await (it.raw || it.img).getFile()).size; } catch (e) { it.size = 0; }
   // Độ sáng
   let s = 0, hi = 0, lo = 0; const hist = new Uint32Array(256);
   for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; hist[Math.min(255, Math.max(0, v | 0))]++; }
@@ -891,27 +950,28 @@ function decideAll() {
     face: fa.length >= 4 ? median(fa) : null, eye: ea.length >= 4 ? median(ea) : null };
   for (const it of done) baseDecide(it, med, k, done.length);
   // Nhóm ảnh chụp liên tiếp / gần giống nhau
-  let gid = 0, prev = null; const groups = [];
-  for (const it of done) {
-    const same = prev && similar(prev, it) && (!(prev.time && it.time) || Math.abs(prev.time - it.time) <= 30000);
-    if (!same) { groups.push([]); gid++; }
-    it.group = gid; groups[groups.length - 1].push(it); prev = it;
-  }
+  const groups = findGroups(done);
+  state.items.forEach(it => { it.group = 0; it.groupSize = 1; it.groupBest = false; it.dupExact = false; });
+  let gid = 0; state.groups = [];
   for (const g of groups) {
-    for (const it of g) { it.groupSize = g.length; it.groupBest = false; }
     if (g.length < 2) continue;
+    gid++; state.groups.push(g);
+    for (const it of g) { it.group = gid; it.groupSize = g.length; it.groupBest = false; }
     const cand = g.filter(i => i.auto !== 'reject');
-    if (!cand.length) { g.forEach(i => i.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau.` })); continue; }
-    const best = cand.reduce((a, b) => b.q > a.q ? b : a);
+    const best = (cand.length ? cand : g).reduce((a, b) => b.q > a.q ? b : a);
+    g.best = best; g.gid = gid;
     for (const it of g) {
       it.groupBest = it === best;
-      if (it === best) it.reasons.unshift({ c: 'good', t: `Tấm đẹp nhất trong nhóm ${g.length} ảnh chụp giống nhau (điểm ${best.score}).` });
-      else if (it.auto === 'keep') { it.auto = 'review'; it.reasons.unshift({ c: 'warn', t: `Giống ảnh “${best.name}” – tấm đó đẹp hơn (điểm ${best.score} so với ${it.score}).` }); }
-      else it.reasons.push({ c: 'info', t: `Thuộc nhóm ${g.length} ảnh giống nhau (tấm đẹp nhất: ${best.name}).` });
+      if (it === best) { it.reasons.unshift({ c: 'good', t: `Tấm đẹp nhất trong nhóm ${gid} (${g.length} ảnh giống nhau, điểm ${best.score}).` }); continue; }
+      it.dupExact = isExactDup(it, best);
+      if (it.dupExact) { it.auto = 'reject'; it.reasons.unshift({ c: 'bad', t: `Trùng y hệt ảnh “${best.name}” (bản sao) – chỉ cần giữ 1 tấm.` }); }
+      else if (it.auto === 'keep') { it.auto = 'review'; it.reasons.unshift({ c: 'warn', t: `Giống ảnh “${best.name}” (nhóm ${gid}) – tấm đó đẹp hơn (điểm ${best.score} so với ${it.score}).` }); }
+      else it.reasons.push({ c: 'info', t: `Thuộc nhóm ${gid} (${g.length} ảnh giống nhau, tấm đẹp nhất: ${best.name}).` });
     }
+    g.exact = g.every(it => it === best || it.dupExact);
   }
   state.items.forEach(updateCard); updateCounts();
-  if (!state.running) applySort();
+  if (!state.running || state.filter === 'dup') applySort();
   if (state.sel >= 0) renderPanel(false);
 }
 /* Sắp xếp lưới: theo thứ tự chụp hoặc theo điểm */
@@ -919,7 +979,52 @@ function ordered() {
   if (state.sort !== 'score') return state.items;
   return [...state.items].sort((a, b) => ((b.score ?? -1) - (a.score ?? -1)) || (a.id - b.id));
 }
-function applySort() { const g = $('#grid'); for (const it of ordered()) if (it.el) g.appendChild(it.el); }
+/* Thứ tự xem trong mục “Ảnh trùng”: từng nhóm, tấm đẹp nhất đứng đầu */
+function dupOrder() {
+  const out = [];
+  for (const g of state.groups || []) { out.push(g.best); for (const it of g) if (it !== g.best) out.push(it); }
+  return out;
+}
+const groupHead = {};
+function groupSummary(g) {
+  const c = { keep: 0, review: 0, reject: 0 }; g.forEach(it => { const l = labelOf(it); if (l) c[l]++; });
+  return `<span class="gk">Giữ ${c.keep}</span><span class="gr">Cân nhắc ${c.review}</span><span class="gx">Loại ${c.reject}</span>`;
+}
+function refreshGroupHead(gid) { const h = groupHead[gid], g = (state.groups || [])[gid - 1]; if (h && g) h.querySelector('.gsum').innerHTML = groupSummary(g); }
+function groupAct(gid, act) {
+  const g = (state.groups || [])[gid - 1]; if (!g) return;
+  for (const it of g) {
+    const l = act === 'auto' ? null : act === 'all' ? 'keep' : (it === g.best ? 'keep' : 'reject');
+    it.manual = l && l !== it.auto ? l : null; saveManual(it); updateCard(it);
+  }
+  updateCounts(); refreshGroupHead(gid); if (state.sel >= 0) renderPanel(false);
+}
+function applySort() {
+  const g = $('#grid');
+  g.querySelectorAll('.gsec,.gempty').forEach(x => x.remove());
+  for (const k in groupHead) delete groupHead[k];
+  if (state.filter !== 'dup') { for (const it of ordered()) if (it.el) g.appendChild(it.el); return; }
+  for (const it of state.items) if (it.el && !(it.groupSize > 1)) g.appendChild(it.el);
+  if (!(state.groups || []).length) {
+    const e = document.createElement('div'); e.className = 'gempty';
+    e.textContent = state.running ? 'Đang tìm ảnh trùng…' : 'Không có ảnh trùng nào 🎉'; g.appendChild(e); return;
+  }
+  for (const grp of state.groups) {
+    const sec = document.createElement('section'); sec.className = 'gsec'; sec.id = 'grp-' + grp.gid;
+    sec.style.setProperty('--gc', `hsl(${groupHue(grp.gid)} 70% 60%)`);
+    sec.innerHTML = `<div class="ghead"><span class="gsw"></span><b>Nhóm ${grp.gid}</b>
+      <span class="gtype">${grp.length} ảnh · ${grp.exact ? 'trùng y hệt (bản sao)' : 'chụp giống nhau'}</span>
+      <span class="gsum"></span><span class="sp"></span>
+      <button data-a="best" title="Tấm đẹp nhất → Giữ, các tấm còn lại → Loại">★ Giữ tấm đẹp nhất, loại còn lại</button>
+      <button data-a="all">Giữ cả nhóm</button>
+      <button data-a="auto" title="Bỏ lựa chọn tay, trở về đề xuất của AI">↩ Để AI chọn</button></div><div class="gcards"></div>`;
+    sec.querySelectorAll('.ghead button').forEach(b => b.onclick = () => groupAct(grp.gid, b.dataset.a));
+    const box = sec.querySelector('.gcards');
+    box.appendChild(grp.best.el); for (const it of grp) if (it !== grp.best) box.appendChild(it.el);
+    groupHead[grp.gid] = sec; sec.querySelector('.gsum').innerHTML = groupSummary(grp);
+    g.appendChild(sec);
+  }
+}
 const labelOf = it => it.manual || it.auto || null;
 
 /* ================== Nạp thư mục ================== */
@@ -1033,13 +1138,20 @@ function updateCard(it) {
   let sc = d.querySelector('.score');
   if (it.score != null) { if (!sc) { sc = document.createElement('span'); sc.className = 'score'; d.appendChild(sc); } sc.textContent = it.score; sc.dataset.lv = it.score >= 75 ? 'hi' : it.score >= 50 ? 'mid' : 'lo'; }
   let gr = d.querySelector('.grp');
-  if (it.groupSize > 1) { if (!gr) { gr = document.createElement('span'); gr.className = 'grp'; d.appendChild(gr); } gr.textContent = (it.groupBest ? '★ ' : '') + 'Nhóm ' + it.groupSize; }
-  else if (gr) gr.remove();
+  if (it.groupSize > 1) {
+    if (!gr) { gr = document.createElement('span'); gr.className = 'grp'; gr.title = 'Xem cả nhóm ảnh trùng';
+      gr.addEventListener('click', e => { e.stopPropagation(); setFilter('dup'); const s = document.getElementById('grp-' + it.group); s && s.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      d.appendChild(gr); }
+    gr.textContent = (it.groupBest ? '★ ' : it.dupExact ? '⧉ ' : '') + 'Nhóm ' + it.group + ' · ' + it.groupSize + ' ảnh';
+    d.style.setProperty('--gc', `hsl(${groupHue(it.group)} 70% 60%)`); d.classList.add('ingrp'); d.classList.toggle('gbest', !!it.groupBest);
+  } else { if (gr) gr.remove(); d.classList.remove('ingrp', 'gbest'); d.style.removeProperty('--gc'); }
+  if (it.group && groupHead[it.group]) refreshGroupHead(it.group);
 }
 function updateCounts() {
   const c = { keep: 0, review: 0, reject: 0 };
   state.items.forEach(it => { const l = it.error ? 'review' : labelOf(it); if (l) c[l]++; });
   $('#cAll').textContent = state.items.length; $('#cKeep').textContent = c.keep; $('#cReview').textContent = c.review; $('#cReject').textContent = c.reject;
+  const gs = state.groups || []; $('#cDup').textContent = gs.length ? `${gs.length} nhóm · ${gs.reduce((s, g) => s + g.length, 0)} ảnh` : '0';
 }
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
 $('#sens').addEventListener('change', e => { state.sens = e.target.value; decideAll(); });
@@ -1054,7 +1166,7 @@ const MODE_HINT = {
 const showHint = () => $('#modeHint').textContent = MODE_HINT[state.mode] || '';
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; applySort(); });
 $('#mode').addEventListener('change', e => { state.mode = e.target.value; showHint(); try { localStorage.setItem('tg-cull-mode', state.mode); } catch (er) {} decideAll(); });
-const visible = () => ordered().filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
+const visible = () => state.filter === 'dup' ? dupOrder() : ordered().filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
 
 /* ================== Bảng chi tiết ================== */
 let pvUrl = null, pvToken = 0;
@@ -1121,7 +1233,7 @@ function setLabel(l) {
   try { const k = 'tg-cull:' + state.dir + ':' + it.key; it.manual ? localStorage.setItem(k, it.manual) : localStorage.removeItem(k); } catch (e) {}
   updateCard(it); updateCounts();
   // tự sang ảnh kế tiếp
-  const v = state.items.filter(x => state.filter === 'all' || x === it || labelOf(x) === state.filter);
+  const v = state.filter === 'dup' ? dupOrder() : state.items.filter(x => state.filter === 'all' || x === it || labelOf(x) === state.filter);
   const i = v.indexOf(it); const nx = v[i + 1];
   if (nx) select(nx.id, document.body.classList.contains('panel-open')); else renderPanel(false);
 }
@@ -1157,7 +1269,13 @@ function expSummary() {
   const c = chosen(), nf = c.reduce((s, it) => s + it.files.length, 0);
   $('#expSummary').textContent = `Sẽ xuất ${c.length} ảnh (${nf} file gốc). File gốc của bạn không bị sửa hay xoá.`;
 }
-$('#btnExport').onclick = () => { $('#expMsg').textContent = ''; expSummary(); $('#expModal').classList.add('on'); };
+$('#btnExport').onclick = () => {
+  $('#expMsg').textContent = ''; expSummary(); shareQueue = null;
+  $('#expGo').textContent = canPickDir() ? '📁 Chép vào thư mục' : '📥 Lưu ảnh vào máy';
+  $('#expGo').title = canPickDir() ? 'Chọn thư mục để chép ảnh vào' : (isTouch() && canShareFiles() ? 'Lưu vào Thư viện ảnh / Tệp của điện thoại' : 'Lưu từng ảnh vào thư mục Tải xuống');
+  $('#expModal').classList.add('on');
+};
+$('#optReview').addEventListener('change', () => { shareQueue = null; if (!canPickDir()) $('#expGo').textContent = '📥 Lưu ảnh vào máy'; });
 $('#optReview').onchange = expSummary;
 $('#expCancel').onclick = () => $('#expModal').classList.remove('on');
 function xmpFor(l) {
@@ -1170,10 +1288,69 @@ function xmpFor(l) {
 </x:xmpmeta>
 <?xpacket end="w"?>`;
 }
-$('#expGo').onclick = async () => {
-  if (!window.showDirectoryPicker || window.self !== window.top) {
-    $('#expMsg').innerHTML = '⚠️ Trình duyệt này không cho chép thẳng vào thư mục. Bấm <b>📦 Tải về file .zip</b> nhé.'; return;
+/* Trình duyệt không có “chọn thư mục” (Firefox, Safari, Cốc Cốc trong khung, điện thoại…):
+   – điện thoại: mở bảng Chia sẻ → “Lưu ảnh” / “Lưu vào Tệp”, từng đợt 10 ảnh;
+   – máy tính: tải từng file về thư mục Tải xuống (Downloads). */
+const canPickDir = () => !!window.showDirectoryPicker && window.self === window.top;
+const isTouch = () => matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const canShareFiles = () => { try { return !!navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; } };
+const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', webp: 'image/webp', tif: 'image/tiff', tiff: 'image/tiff' };
+function exportList() {
+  const list = chosen(), xmp = $('#optXmp').checked, used = new Set(), out = [];
+  const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
+  for (const it of list) {
+    const base = uniqBase(it.files[0].name.replace(/\.[^.]+$/, ''));
+    for (const f of it.files) out.push({ name: base + '.' + f.name.split('.').pop(), get: () => f.getFile() });
+    if (xmp && it.raw) out.push({ name: base + '.xmp', get: async () => new Blob([xmpFor(labelOf(it))], { type: 'application/rdf+xml' }) });
   }
+  return { list, files: out };
+}
+async function saveByDownload() {
+  const { list, files } = exportList(); if (!files.length) { $('#expMsg').textContent = 'Chưa có ảnh nào được chọn.'; return; }
+  $('#expGo').disabled = true; let n = 0, fail = 0;
+  $('#expMsg').innerHTML = 'Nếu trình duyệt hỏi <b>“Cho phép tải nhiều file”</b> thì bấm <b>Cho phép</b> nhé.';
+  for (const f of files) {
+    try {
+      const blob = await f.get(), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    } catch (e) { console.warn(e); fail++; }
+    n++; $('#expMsg').innerHTML = `Đang lưu ${n}/${files.length} file… (bấm <b>Cho phép</b> nếu trình duyệt hỏi)`;
+    await sleep(350);
+  }
+  $('#expGo').disabled = false;
+  $('#expMsg').innerHTML = `✅ Đã lưu ${list.length} ảnh (${files.length - fail} file) vào thư mục <b>Tải xuống (Downloads)</b>.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
+}
+let shareQueue = null;
+async function saveByShare() {
+  if (!shareQueue) {
+    const { list, files } = exportList(); if (!files.length) { $('#expMsg').textContent = 'Chưa có ảnh nào được chọn.'; return; }
+    const ok = files.filter(f => MIME[f.name.split('.').pop().toLowerCase()]);   // bảng Chia sẻ chỉ nhận ảnh thường (không RAW/xmp)
+    if (!ok.length) { await saveByDownload(); return; }
+    shareQueue = { list, files: ok, skipped: files.length - ok.length, pos: 0, step: 10 };
+  }
+  const q = shareQueue, part = q.files.slice(q.pos, q.pos + q.step), round = Math.floor(q.pos / q.step) + 1, rounds = Math.ceil(q.files.length / q.step);
+  $('#expGo').disabled = true;
+  try {
+    const fs = []; for (const f of part) { const b = await f.get(); fs.push(new File([b], f.name, { type: MIME[f.name.split('.').pop().toLowerCase()], lastModified: b.lastModified || Date.now() })); }
+    await navigator.share({ files: fs, title: 'Ảnh đã lọc – Trường Giang' });
+    q.pos += part.length;
+  } catch (e) {
+    $('#expGo').disabled = false;
+    if (e.name === 'AbortError') { $('#expMsg').innerHTML = `Đã huỷ đợt ${round}/${rounds}. Bấm lại nút để lưu tiếp.`; return; }
+    console.warn(e); shareQueue = null; $('#expGo').textContent = '📥 Lưu ảnh vào máy'; await saveByDownload(); return;
+  }
+  $('#expGo').disabled = false;
+  if (q.pos < q.files.length) {
+    $('#expGo').textContent = `📥 Lưu đợt ${round + 1}/${rounds}`;
+    $('#expMsg').innerHTML = `✅ Xong đợt ${round}/${rounds}. Bấm <b>📥 Lưu đợt ${round + 1}/${rounds}</b> để lưu tiếp (mỗi đợt 10 ảnh). Trong bảng Chia sẻ chọn <b>Lưu ảnh</b> hoặc <b>Lưu vào Tệp</b>.`;
+  } else {
+    shareQueue = null; $('#expGo').textContent = '📥 Lưu ảnh vào máy';
+    $('#expMsg').innerHTML = `✅ Đã lưu xong ${q.files.length} ảnh.` + (q.skipped ? ` (${q.skipped} file RAW/xmp không lưu được kiểu này – dùng <b>📦 Tải về file .zip</b> để lấy cả RAW.)` : '') + PRINT_NOTE;
+  }
+}
+$('#expGo').onclick = async () => {
+  if (!canPickDir()) { if (isTouch() && canShareFiles()) await saveByShare(); else await saveByDownload(); return; }
   let out;
   try { out = await window.showDirectoryPicker({ id: 'tg-xuat-anh', mode: 'readwrite' }); } catch (e) { return; }
   const list = chosen(), xmp = $('#optXmp').checked, used = new Set();
@@ -1235,7 +1412,7 @@ async function makeZip(list, opt) {
   const filesOf = it => (opt.jpgOnly && it.img) ? [it.img] : it.files;
   let total = 0;
   for (const it of list) for (const f of filesOf(it)) total += (await f.getFile()).size;
-  if (total > 1.8e9) { say(`⚠️ Tổng ${(total / 1e9).toFixed(1)} GB – quá lớn để nén một lần. Hãy dùng <b>📁 Chép vào thư mục</b> trên Chrome/Edge máy tính, hoặc lọc bớt.`); return; }
+  if (total > 1.8e9) { say(`⚠️ Tổng ${(total / 1e9).toFixed(1)} GB – quá lớn để nén một lần. Hãy dùng nút <b>📁 Chép vào thư mục / 📥 Lưu ảnh vào máy</b>, hoặc lọc bớt.`); return; }
   opt.btns.forEach(b => b.disabled = true);
   const used = new Set(), entries = [], enc = new TextEncoder(); let done = 0;
   const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
@@ -1292,7 +1469,8 @@ function saveManual(it) {
 }
 function setFilter(f) {
   document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.f === f));
-  state.filter = f; $('#grid').dataset.filter = f;
+  const was = state.filter; state.filter = f; $('#grid').dataset.filter = f;
+  if (was === 'dup' || f === 'dup') applySort();
 }
 function resetCodes() {
   codeSnap = null; codePicked = [];

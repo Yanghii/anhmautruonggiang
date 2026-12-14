@@ -501,9 +501,29 @@ function readRawMeta(b) {
 const parseDate = s => { const m = s && s.match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() : null; };
 
 /* ================== Giải mã ảnh ================== */
-async function toBitmap(blob) {
-  try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); }
-  catch (e) { return await createImageBitmap(blob); }
+/* Kích thước JPEG đọc từ phần đầu file (không cần giải nén cả ảnh) */
+function jpegDims(b) {
+  if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
+  let p = 2; const n = b.length;
+  while (p + 9 < n) {
+    if (b[p] !== 0xFF) return null;
+    const m = b[p + 1]; if (m === 0xFF) { p++; continue; }
+    const len = (b[p + 2] << 8) | b[p + 3];
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: (b[p + 5] << 8) | b[p + 6], w: (b[p + 7] << 8) | b[p + 8] };
+    if (m === 0xDA || len < 2) return null;
+    p += 2 + len;
+  }
+  return null;
+}
+/* Giải nén thẳng ra cỡ nhỏ (nhanh và nhẹ RAM hơn nhiều so với giải nén ảnh 24–60 MP rồi mới thu nhỏ) */
+async function toBitmap(blob, maxSide, dims) {
+  const o = { imageOrientation: 'from-image' };
+  if (maxSide && dims && dims.w && dims.h) {
+    const s = maxSide / Math.max(dims.w, dims.h);
+    if (s < 0.9) { o.resizeWidth = Math.max(1, Math.round(dims.w * s)); o.resizeHeight = Math.max(1, Math.round(dims.h * s)); o.resizeQuality = 'medium'; }
+  }
+  try { return await createImageBitmap(blob, o); }
+  catch (e) { try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (e2) { return await createImageBitmap(blob); } }
 }
 function drawOriented(bmp, maxSide, orient) {
   const rot = orient >= 5 && orient <= 8;
@@ -523,15 +543,19 @@ async function loadCanvas(it, maxSide) {
   const info = { previewSmall: false, time: null, previewW: 0 };
   if (it.img) {
     const f = await it.img.getFile();
+    let dims = null, fullW = 0;
     if (/jpe?g/.test(extOf(it.img.name))) {
       const head = new Uint8Array(await f.slice(0, 262144).arrayBuffer());
       const ex = readJpegExif(head); info.time = parseDate(ex && ex.date);
+      dims = jpegDims(head);
+      // ảnh xoay dọc (EXIF 5–8): kích thước sau khi xoay bị đảo chiều
+      if (dims) { fullW = Math.max(dims.w, dims.h); if (ex && ex.orientation >= 5 && ex.orientation <= 8) dims = { w: dims.h, h: dims.w }; }
     }
     if (!info.time && it.raw) { // lấy ngày từ RAW nếu JPEG không có
       const rf = await it.raw.getFile(); const hb = new Uint8Array(await rf.slice(0, 262144).arrayBuffer()); info.time = parseDate(readRawMeta(hb).date);
     }
-    const bmp = /^hei[cf]$/.test(extOf(it.img.name)) ? await heicBitmap(f) : await toBitmap(f);
-    info.previewW = Math.max(bmp.width, bmp.height);
+    const bmp = /^hei[cf]$/.test(extOf(it.img.name)) ? await heicBitmap(f) : await toBitmap(f, maxSide, dims);
+    info.previewW = fullW || Math.max(bmp.width, bmp.height);
     const c = drawOriented(bmp, maxSide, 1); bmp.close && bmp.close(); return { c, info };
   }
   const f = await it.raw.getFile();
@@ -544,8 +568,9 @@ async function loadCanvas(it, maxSide) {
   info.time = parseDate((own && own.date) || meta.date);
   let orient = 1;
   if (!(own && own.orientation && own.orientation !== 1)) orient = meta.orientation || 1;
-  const bmp = await toBitmap(new Blob([jpg], { type: 'image/jpeg' }));
-  info.previewW = Math.max(bmp.width, bmp.height);
+  const rot = (own && own.orientation >= 5 && own.orientation <= 8);
+  const bmp = await toBitmap(new Blob([jpg], { type: 'image/jpeg' }), maxSide, rot ? { w: r.h, h: r.w } : { w: r.w, h: r.h });
+  info.previewW = Math.max(r.w, r.h) || Math.max(bmp.width, bmp.height);
   info.previewSmall = info.previewW < 1000;
   const c = drawOriented(bmp, maxSide, orient); bmp.close && bmp.close();
   return { c, info };
@@ -585,6 +610,63 @@ function grayOf(c) {
   }
   return { g, sat: sat / n };
 }
+function grayOfData(d, n) {
+  const g = new Float32Array(n); let sat = 0;
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    const r = d[j], gg = d[j + 1], b = d[j + 2];
+    g[i] = 0.299 * r + 0.587 * gg + 0.114 * b;
+    const mx = Math.max(r, gg, b); if (mx) sat += (mx - Math.min(r, gg, b)) / mx;
+  }
+  return { g, sat: sat / n };
+}
+/* Toàn bộ phép đo trên điểm ảnh (sáng/tối, độ nét, nhiễu, rung, chân trời) – chạy được trong Web Worker */
+function pixelStats(d, w, h) {
+  const { g, sat } = grayOfData(d, w * h), N = g.length, m = { sat };
+  let s = 0, hi = 0, lo = 0; const hist = new Uint32Array(256);
+  for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; hist[Math.min(255, Math.max(0, v | 0))]++; }
+  m.mean = s / N; m.hi = hi / N; m.lo = lo / N;
+  const pctl = q => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= q * N) return v; } return 255; };
+  m.p1 = pctl(0.01); m.p5 = pctl(0.05); m.p95 = pctl(0.95); m.p99 = pctl(0.99);
+  m.skyHi = fracAbove(g, w, 0, 0, w, h / 3, 250);
+  const gs = stretchGray(g, m.p1, m.p99);
+  const T = 4, tv = [];
+  for (let ty = 0; ty < T; ty++) for (let tx = 0; tx < T; tx++) tv.push(lapVar(gs, w, tx * w / T, ty * h / T, (tx + 1) * w / T, (ty + 1) * h / T));
+  tv.sort((a, b) => b - a); m.sharp = (tv[0] + tv[1] + tv[2]) / 3;
+  const T2 = 12, tv2 = [], textured = [];
+  for (let ty = 0; ty < T2; ty++) for (let tx = 0; tx < T2; tx++) {
+    const xa = tx * w / T2, ya = ty * h / T2, xb = (tx + 1) * w / T2, yb = (ty + 1) * h / T2, lv2 = lapVar(gs, w, xa, ya, xb, yb);
+    tv2.push(lv2); if (tileStd(g, w, xa, ya, xb, yb) >= 10) textured.push(lv2);
+  }
+  tv2.sort((a, b) => b - a); m.sharpFine = (tv2[0] + tv2[1]) / 2;
+  m.sharpCover = textured.length >= 6 ? textured.filter(v => v >= tv2[0] * 0.25).length / textured.length : 1;
+  const gst = gradientStats(g, w, h);
+  m.noise = gst.noise; m.coher = gst.coher; m.blurDir = gst.motionDeg; m.tilt = gst.tilt;
+  return { m, g, gs };
+}
+/* Nhóm Web Worker: chấm nhiều ảnh cùng lúc trên các lõi CPU */
+const pool = (() => {
+  let ws = [], idle = [], q = [], seq = 0; const cb = new Map();
+  try {
+    const src = [grayOfData, stretchGray, lapVar, tileStd, fracAbove, horizonTilt, gradientStats, pixelStats].map(f => f.toString()).join('\n')
+      + '\nonmessage = e => { const { id, d, w, h } = e.data; try { const r = pixelStats(d, w, h); postMessage({ id, r }, [r.g.buffer, r.gs.buffer]); } catch (err) { postMessage({ id, err: String(err) }); } };';
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const n = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 4) - 1));
+    for (let i = 0; i < n; i++) {
+      const wk = new Worker(url);
+      wk.onmessage = e => { const f = cb.get(e.data.id); cb.delete(e.data.id); idle.push(wk); next(); f && f(e.data); };
+      wk.onerror = () => {};
+      ws.push(wk); idle.push(wk);
+    }
+  } catch (e) { ws = []; }
+  function next() { while (idle.length && q.length) { const wk = idle.pop(), job = q.shift(); wk.postMessage(job.msg, [job.msg.d.buffer]); } }
+  return {
+    size: ws.length,
+    run(d, w, h) {
+      if (!ws.length) return Promise.resolve(pixelStats(d, w, h));
+      return new Promise((res, rej) => { const id = ++seq; cb.set(id, r => r.err ? rej(new Error(r.err)) : res(r.r)); q.push({ msg: { id, d, w, h } }); next(); });
+    }
+  };
+})();
 /* Kéo giãn tương phản (tối đa x3) để ảnh tối / ảnh nhạt không bị chấm oan là mờ */
 function stretchGray(g, lo, hi) {
   const k = Math.min(3, 255 / Math.max(1, hi - lo)), o = new Float32Array(g.length);
@@ -619,10 +701,12 @@ function fracAbove(g, w, x0, y0, x1, y1, t) {
 /* Gradient: ước lượng nhiễu hạt, hướng vệt rung, đường chân trời nghiêng */
 function gradientStats(g, w, h) {
   const N = w * h, mag = new Float32Array(N);
-  const sob = i => [
-    (g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - 1] + g[i + w - 1]),
-    (g[i + w - 1] + 2 * g[i + w] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - w] + g[i - w + 1])];
-  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, [gx, gy] = sob(i); mag[i] = Math.abs(gx) + Math.abs(gy); }
+  const GX = new Float32Array(N), GY = new Float32Array(N);
+  for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) {
+    const a = g[i - w - 1], b = g[i - w], c = g[i - w + 1], d = g[i - 1], e = g[i + 1], f = g[i + w - 1], k = g[i + w], l = g[i + w + 1];
+    const gx = (c + 2 * e + l) - (a + 2 * d + f), gy = (f + 2 * k + l) - (a + 2 * b + c);
+    GX[i] = gx; GY[i] = gy; mag[i] = Math.abs(gx) + Math.abs(gy);
+  }
   const samp = []; for (let i = w + 1; i < N - w - 1; i += 53) samp.push(mag[i]); samp.sort((a, b) => a - b);
   const t50 = samp[Math.floor(samp.length * 0.5)] || 0, t90 = Math.max(8, samp[Math.floor(samp.length * 0.9)] || 0);
   let jxx = 0, jyy = 0, jxy = 0, ns = 0, nn = 0;
@@ -632,7 +716,7 @@ function gradientStats(g, w, h) {
       const v = g[i - w - 1] - 2 * g[i - w] + g[i - w + 1] - 2 * g[i - 1] + 4 * g[i] - 2 * g[i + 1] + g[i + w - 1] - 2 * g[i + w] + g[i + w + 1];
       ns += Math.abs(v); nn++;
     } else if (mg >= t90) {   // cạnh mạnh → hướng cạnh
-      const [gx, gy] = sob(i); jxx += gx * gx; jyy += gy * gy; jxy += gx * gy;
+      const gx = GX[i], gy = GY[i]; jxx += gx * gx; jyy += gy * gy; jxy += gx * gy;
     }
   }
   const out = { noise: nn ? ns / nn * Math.sqrt(Math.PI / 2) / 6 : 0 };
@@ -728,34 +812,14 @@ function findGroups(done) {
 const isExactDup = (a, b) => { if (!a.m.sig || !b.m.sig || !a.size || a.size !== b.size) return false; const d = sigDist(a.m.sig, b.m.sig); return d.hd <= EXACT_HD && d.cd <= EXACT_CD; };
 const groupHue = gid => (gid * 137.5) % 360;
 
-async function analyze(it) {
-  const { c, info } = await loadCanvas(it, ANALYZE_SIDE);
-  const w = c.width, h = c.height, { g, sat } = grayOf(c), N = g.length;
-  const m = { w, h, previewSmall: info.previewSmall, previewW: info.previewW, sat };
+async function analyze(it, pre) {
+  const { c, info } = await (pre || loadCanvas(it, ANALYZE_SIDE));
+  const w = c.width, h = c.height;
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
   it.time = info.time;
   try { it.size = (await (it.raw || it.img).getFile()).size; } catch (e) { it.size = 0; }
-  // Độ sáng
-  let s = 0, hi = 0, lo = 0; const hist = new Uint32Array(256);
-  for (let i = 0; i < N; i++) { const v = g[i]; s += v; if (v >= 250) hi++; if (v <= 6) lo++; hist[Math.min(255, Math.max(0, v | 0))]++; }
-  m.mean = s / N; m.hi = hi / N; m.lo = lo / N;
-  const pctl = q => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= q * N) return v; } return 255; };
-  m.p1 = pctl(0.01); m.p5 = pctl(0.05); m.p95 = pctl(0.95); m.p99 = pctl(0.99);
-  m.skyHi = fracAbove(g, w, 0, 0, w, h / 3, 250);
-  // Độ nét (trên ảnh đã cân tương phản)
-  const gs = stretchGray(g, m.p1, m.p99);
-  const T = 4, tv = [];
-  for (let ty = 0; ty < T; ty++) for (let tx = 0; tx < T; tx++) tv.push(lapVar(gs, w, tx * w / T, ty * h / T, (tx + 1) * w / T, (ty + 1) * h / T));
-  tv.sort((a, b) => b - a); m.sharp = (tv[0] + tv[1] + tv[2]) / 3;
-  const T2 = 12, tv2 = [], textured = [];
-  for (let ty = 0; ty < T2; ty++) for (let tx = 0; tx < T2; tx++) {
-    const xa = tx * w / T2, ya = ty * h / T2, xb = (tx + 1) * w / T2, yb = (ty + 1) * h / T2, lv2 = lapVar(gs, w, xa, ya, xb, yb);
-    tv2.push(lv2); if (tileStd(g, w, xa, ya, xb, yb) >= 10) textured.push(lv2);
-  }
-  tv2.sort((a, b) => b - a); m.sharpFine = (tv2[0] + tv2[1]) / 2;
-  m.sharpCover = textured.length >= 6 ? textured.filter(v => v >= tv2[0] * 0.25).length / textured.length : 1;
-  // Nhiễu, hướng rung, chân trời
-  const gst = gradientStats(g, w, h);
-  m.noise = gst.noise; m.coher = gst.coher; m.blurDir = gst.motionDeg; m.tilt = gst.tilt;
+  const ps = await pool.run(d, w, h), g = ps.g, gs = ps.gs;
+  const m = Object.assign({ w, h, previewSmall: info.previewSmall, previewW: info.previewW }, ps.m);
   // Khuôn mặt + mắt
   m.faces = null; it.eyeCrops = [];
   if (face) {
@@ -1093,16 +1157,24 @@ async function run() {
     await Promise.race([faceReady, sleep(30000)]);
   }
   const items = state.items, t0 = performance.now(); let n = 0;
-  for (const it of items) {
-    if (my !== state.runId) return;
-    try { await analyze(it); } catch (e) { console.warn(it.name, e); it.error = e.message || 'Lỗi đọc ảnh'; }
-    n++;
-    const el = (performance.now() - t0) / 1000, left = Math.round(el / n * (items.length - n));
-    $('#status').textContent = `Đang phân tích ${n}/${items.length} ảnh · ${(n / el).toFixed(1)} ảnh/giây` + (left > 5 ? ` · còn khoảng ${left >= 60 ? Math.round(left / 60) + ' phút' : left + ' giây'}` : '');
-    $('#prog').style.width = (n / items.length * 100) + '%';
-    if (n % 8 === 0 || n === items.length) decideAll(); else updateCard(it);
-    await sleep(0);
-  }
+  // Chấm nhiều ảnh cùng lúc: đọc/giải nén + đo điểm ảnh chạy song song trên các lõi CPU
+  const K = Math.max(2, Math.min(6, pool.size + 1));
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      if (my !== state.runId) return;
+      const it = items[next++];
+      try { await analyze(it); } catch (e) { console.warn(it.name, e); it.error = e.message || 'Lỗi đọc ảnh'; }
+      if (my !== state.runId) return;
+      n++;
+      const el = (performance.now() - t0) / 1000, left = Math.round(el / n * (items.length - n));
+      $('#status').textContent = `Đang phân tích ${n}/${items.length} ảnh · ${(n / el).toFixed(1)} ảnh/giây` + (left > 5 ? ` · còn khoảng ${left >= 60 ? Math.round(left / 60) + ' phút' : left + ' giây'}` : '');
+      $('#prog').style.width = (n / items.length * 100) + '%';
+      if (n % (items.length > 300 ? 40 : 8) === 0) decideAll(); else updateCard(it);
+    }
+  };
+  await Promise.all(Array.from({ length: K }, worker));
+  if (my !== state.runId) return;
   decideAll();
   state.running = false; applySort();
   const el = ((performance.now() - t0) / 1000).toFixed(0);

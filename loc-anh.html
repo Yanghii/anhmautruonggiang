@@ -156,6 +156,10 @@
   #codeMsg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;line-height:1.6}
   #codeMsg .miss{color:var(--review)}
   #btnCodes{border-color:#5a4a24;color:var(--gold2)}
+  .quickbox{margin:16px auto 0;max-width:560px;padding:12px 14px;border:1px dashed #5a4a24;border-radius:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .quickbox span{color:var(--muted);font-size:13px;line-height:1.5}
+  #btnQuick{border-color:var(--gold);color:var(--gold2)}
+  #btnAi{border-color:var(--info);color:#9ecbff}
 
   a.btn{display:inline-block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
   a.btn:hover{border-color:var(--gold)}
@@ -230,6 +234,7 @@
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
     <button class="chip dupchip" data-f="dup" title="Xem từng nhóm ảnh trùng / chụp giống nhau, tách riêng để dễ chọn">🔁 Ảnh trùng<span class="n" id="cDup">0</span></button>
+    <button id="btnAi" hidden title="Đang ở chế độ lọc nhanh. Bấm để AI chấm điểm (mờ, nhắm mắt, ảnh trùng…) cho cả thư mục">🤖 Chấm điểm AI</button>
     <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó">🔢 Lọc theo mã số</button>
     <span class="grow"></span>
     <span id="modeHint" class="hint" style="max-width:340px"></span>
@@ -279,6 +284,10 @@
     </div>
     <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
     <button id="btnFiles2" style="padding:12px 22px;font-size:15px">🖼 Chọn ảnh lẻ (điện thoại)</button>
+    <div class="quickbox">
+      <button id="btnQuick" style="padding:12px 22px;font-size:15px">⚡ Lọc nhanh theo mã số khách chọn</button>
+      <span>Khách đã chọn ảnh và gửi mã số? Bấm đây: app <b>không chấm điểm AI</b>, chỉ đọc tên file và ảnh nhỏ nên nạp <b>gần như tức thì</b>, kể cả thư mục vài nghìn ảnh RAW.</span>
+    </div>
     <p class="fmt">
       <b>Định dạng:</b> JPEG, PNG, WebP, ảnh iPhone (HEIC) và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.<br>
       File RAW được phân tích qua ảnh xem trước gắn sẵn trong file; file gốc <b>không bị sửa</b>. Có cả RAW lẫn JPEG cùng tên thì app gộp thành một ảnh.<br>
@@ -870,7 +879,9 @@ async function analyze(it, pre) {
     } catch (e) { console.warn('detect lỗi', e); m.faces = null; }
   }
   m.sig = signature(c);
+  const oldThumb = it.thumb;
   it.thumb = await canvasUrl(scaled(c, 440), .82);
+  if (oldThumb) { const im = it.el && it.el.querySelector('img'); if (im) im.src = it.thumb; URL.revokeObjectURL(oldThumb); }
   it.m = m;
 }
 
@@ -1099,7 +1110,8 @@ async function walk(dir, prefix, out, depth) {
     else if (depth < 4) await walk(h, prefix + name + '/', out, depth + 1);
   }
 }
-async function openFolder() {
+async function openFolder(quick) {
+  state.nextQuick = quick === true;
   const inFrame = window.self !== window.top;
   if (window.showDirectoryPicker && !inFrame) {
     try {
@@ -1146,8 +1158,63 @@ function load(entries, dirName) {
   resetCodes(); setFilter('all');
   $('#empty').hidden = items.length > 0; $('#bar').hidden = false; $('#bar2').hidden = false;
   if (!items.length) { $('#empty').hidden = false; $('#status').textContent = 'Không thấy ảnh nào trong thư mục này.'; return; }
-  buildGrid(); updateCounts(); run();
+  state.quick = state.nextQuick; state.nextQuick = false;
+  buildGrid(); updateCounts();
+  if (state.quick) startQuick(); else { $('#btnAi').hidden = true; run(); }
 }
+/* ===== Chế độ lọc nhanh theo mã số: không chấm AI, chỉ lấy ảnh nhỏ cho ảnh đang hiện trên màn hình ===== */
+let thumbObs = null, thumbQ = [], thumbBusy = 0;
+function startQuick() {
+  state.runId++; state.running = false;
+  $('#btnAi').hidden = false;
+  $('#btnExport').disabled = false; $('#btnCsv').disabled = false; $('#prog').style.width = '0';
+  state.items.forEach(it => { const b = it.el.querySelector('.badge'); b.textContent = '–'; });
+  $('#status').textContent = `⚡ Đã nạp ${state.items.length} ảnh – lọc nhanh theo mã số (chưa chấm AI). Dán mã số khách chọn để lọc, hoặc bấm 🤖 Chấm điểm AI nếu cần.`;
+  if (thumbObs) thumbObs.disconnect();
+  thumbQ = [];
+  thumbObs = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { const it = state.items[+e.target.dataset.id]; thumbObs.unobserve(e.target); if (it && !it.thumb) thumbQ.push(it); }
+    pumpThumbs();
+  }, { rootMargin: '800px 0px' });
+  state.items.forEach(it => thumbObs.observe(it.el));
+  $('#codeModal').classList.add('on'); setTimeout(() => $('#codeText').focus(), 50);
+}
+function pumpThumbs() {
+  const my = state.runId;
+  while (thumbBusy < 4 && thumbQ.length) {
+    const it = thumbQ.shift(); if (it.thumb || it.m) continue;
+    thumbBusy++;
+    quickThumb(it).then(u => { if (my === state.runId && !it.thumb && u) { it.thumb = u; updateCard(it); } else if (u) URL.revokeObjectURL(u); })
+      .catch(e => { console.warn(it.name, e); const ph = it.el.querySelector('.ph'); if (ph && !it.thumb) ph.textContent = '🖼'; })
+      .finally(() => { thumbBusy--; pumpThumbs(); });
+  }
+}
+/* Ảnh nhỏ thật nhanh: ưu tiên ảnh nhỏ gắn sẵn trong file (EXIF/RAW), không giải nén cả ảnh lớn */
+async function quickThumb(it) {
+  const SIDE = 360;
+  const done = async (blob, orient) => { const bmp = await createImageBitmap(blob); const c = drawOriented(bmp, SIDE, orient || 1); bmp.close && bmp.close(); return canvasUrl(c, .8); };
+  if (it.img && /jpe?g/.test(extOf(it.img.name))) {
+    const f = await it.img.getFile(), head = new Uint8Array(await f.slice(0, 262144).arrayBuffer());
+    const ex = readJpegExif(head), t = extractJpeg(head.subarray(2));
+    if (t && Math.max(t.w, t.h) >= 150) return done(new Blob([head.slice(t.start + 2, t.end + 2)], { type: 'image/jpeg' }), ex && ex.orientation);
+    const dims = jpegDims(head), rot = ex && ex.orientation >= 5 && ex.orientation <= 8;
+    const bmp = await toBitmap(f, SIDE, dims && (rot ? { w: dims.h, h: dims.w } : dims)); const c = drawOriented(bmp, SIDE, 1); bmp.close && bmp.close(); return canvasUrl(c, .8);
+  }
+  if (!it.img && it.raw) {
+    const f = await it.raw.getFile(), b = new Uint8Array(await f.slice(0, 6 * 1048576).arrayBuffer());
+    const r = extractJpeg(b);
+    if (r && Math.max(r.w, r.h) >= 150) {
+      const jpg = b.slice(r.start, r.end), own = readJpegExif(jpg), meta = readRawMeta(b);
+      const orient = (own && own.orientation && own.orientation !== 1) ? 1 : (meta.orientation || 1);
+      return done(new Blob([jpg], { type: 'image/jpeg' }), orient);
+    }
+  }
+  const { c } = await loadCanvas(it, SIDE); return canvasUrl(scaled(c, SIDE), .8);
+}
+$('#btnAi').onclick = () => {
+  if (thumbObs) thumbObs.disconnect(); thumbQ = [];
+  state.quick = false; $('#btnAi').hidden = true; run();
+};
 
 async function run() {
   const my = ++state.runId; state.running = true;
@@ -1256,7 +1323,7 @@ async function renderPanel(reloadImg) {
   const L = labelOf(it);
   document.querySelectorAll('.lbtns button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   $('#pManual').textContent = it.manual ? `✋ Bạn đã chọn “${LABEL_TEXT[it.manual]}”. AI đề xuất: “${LABEL_TEXT[it.auto] || '…'}”.` : '';
-  $('#pReasons').innerHTML = it.error ? `<li class="bad">${esc(it.error)}</li>` : (it.reasons || []).map(r => `<li class="${r.c}">${esc(r.t)}</li>`).join('') || '<li class="info">Đang phân tích…</li>';
+  $('#pReasons').innerHTML = it.error ? `<li class="bad">${esc(it.error)}</li>` : (it.reasons || []).map(r => `<li class="${r.c}">${esc(r.t)}</li>`).join('') || (state.quick ? '<li class="info">⚡ Chế độ lọc nhanh theo mã số – ảnh chưa được AI chấm điểm.</li>' : '<li class="info">Đang phân tích…</li>');
   const ec = it.eyeCrops || [];
   $('#pEyesWrap').hidden = !ec.length;
   const thr = 0.55 - (SENS[state.sens] - 1) * 0.15;
@@ -1654,8 +1721,9 @@ const openDonate = e => { if (e) e.preventDefault(); $('#donateModal').classList
 ['#btnDonate', '#ctaDonate', '#boba', '#donateLink2'].forEach(id => $(id).addEventListener('click', openDonate));
 $('#donateClose').onclick = () => $('#donateModal').classList.remove('on');
 $('#donateModal').addEventListener('click', e => { if (e.target.id === 'donateModal') $('#donateModal').classList.remove('on'); });
-$('#btnOpen').onclick = openFolder; $('#btnOpen2').onclick = openFolder;
-$('#btnFiles').onclick = $('#btnFiles2').onclick = () => $('#fileInput').click();
+$('#btnOpen').onclick = () => openFolder(false); $('#btnOpen2').onclick = () => openFolder(false);
+$('#btnQuick').onclick = () => openFolder(true);
+$('#btnFiles').onclick = $('#btnFiles2').onclick = () => { state.nextQuick = false; $('#fileInput').click(); };
 window.__tg = state; // để kiểm tra
 window.__tgFace = f => { face = f; faceState = 'ready'; renderAi(); }; // để kiểm tra
 showHint();

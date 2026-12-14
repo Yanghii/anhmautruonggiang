@@ -357,6 +357,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 <style>
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
+#psBar{background:#d9a93f;color:#16181d;font-size:13px;text-align:center;padding:6px 10px}
+#psBar b{font-weight:800}
 #busy{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:30;color:#fff;font-size:17px;text-align:center;padding:20px}
 #modal{position:fixed;inset:0;background:#000c;display:none;z-index:40;place-items:center;padding:16px}
 #modal img{max-width:100%;max-height:78vh;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px}
@@ -782,8 +784,31 @@ $('#mkCut').addEventListener('click',async()=>{if(!need())return;const c=actL().
 ['#white'].forEach(s=>$(s).addEventListener('change',draw));
 
 /* ---------- xuất file ---------- */
-function dl(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function dl(blob,name){if(inPS)return psSend(blob,name);const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 const framed=window.top!==window;
+/* ---------- chạy trong panel Photoshop (UXP WebView) ---------- */
+const inPS=!!window.uxpHost;
+const PS_OPEN=/\.(png|jpe?g|psd)$/i;
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+let psSeq=0;
+async function psSend(blob,name){
+ const id='f'+Date.now()+'-'+(++psSeq),u8=new Uint8Array(await blob.arrayBuffer()),CH=786432,n=Math.max(1,Math.ceil(u8.length/CH)),act=PS_OPEN.test(name)?'open':'save';
+ busy(1,act==='open'?'Đang mở trong Photoshop…':'Đang gửi file sang Photoshop…');
+ try{
+  window.uxpHost.postMessage({tg:'begin',id,name,size:u8.length,n,act});
+  for(let i=0;i<n;i++){window.uxpHost.postMessage({tg:'chunk',id,i,data:b64(u8.subarray(i*CH,(i+1)*CH))});if(i%4===3)await new Promise(r=>setTimeout(r,0))}
+  window.uxpHost.postMessage({tg:'end',id});
+ }catch(e){busy(0);toast('Không gửi được sang Photoshop: '+e.message)}
+ setTimeout(()=>busy(0),20000);
+}
+if(inPS){
+ document.documentElement.classList.add('in-ps');
+ window.addEventListener('message',e=>{const m=e.data;if(!m||!m.tg)return;if(m.tg==='done'){busy(0);toast(m.msg||'Xong')}});
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://"]');if(!a||a.target!=='_blank')return;e.preventDefault();window.uxpHost.postMessage({tg:'open-url',url:a.href})});
+ const bar=document.createElement('div');bar.id='psBar';bar.innerHTML='Đang chạy trong <b>Photoshop</b> · các nút PNG, JPG, PSD sẽ mở thẳng thành file mới trong Photoshop';document.body.prepend(bar);
+ const row=$('#exPsd')&&$('#exPsd').parentElement;if(row){const b=document.createElement('button');b.type='button';b.className='pri';b.id='exPs';b.textContent='Gửi sang Photoshop (giữ các lớp)';b.addEventListener('click',()=>$('#exPsd').click());row.parentElement.insertBefore(Object.assign(document.createElement('div'),{className:'row',style:'margin-top:8px'}),row).appendChild(b)}
+}
+
 function saveCanvas(c,name,type='image/png',q){c.toBlob(b=>{dl(b,name);if(framed)openModal(c.toDataURL(type,q))},type,q)}
 function openModal(src){$('#mImg').src=src;$('#modal').style.display='grid'}
 $('#mClose').addEventListener('click',()=>$('#modal').style.display='none');

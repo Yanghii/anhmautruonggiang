@@ -197,7 +197,7 @@
 <body>
 <header>
   <div class="brand">
-    <img class="logoimg" src="img/logo-mark.png" alt="Trường Giang – Zion Print">
+    <img class="logoimg" src="img/logo-mark.png" alt="Trường Giang – Zion Print" data-admin-trigger>
     <div><b>Dàn Trang Tự Động</b><small>TRƯỜNG GIANG – ZION PRINT</small></div>
   </div>
   <div class="flow"><span><b>1</b> Thả ảnh</span>→<span><b>2</b> Chọn cỡ & kiểu</span>→<span><b>3</b> Xem trước</span>→<span><b>4</b> Xuất file in</span></div>
@@ -626,13 +626,19 @@ function bestPattern(W, H, w, h, rotOK) {
   return best.sort((p, q) => (p.y - q.y) || (p.x - q.x));
 }
 class MaxRects {
-  constructor(W, H) { this.free = [{ x: 0, y: 0, w: W, h: H }]; this.used = []; }
+  // mode: bssf (mặc định), blsf, baf, bl – các cách chọn chỗ trống khác nhau
+  constructor(W, H, mode) { this.free = [{ x: 0, y: 0, w: W, h: H }]; this.used = []; this.mode = mode || 'bssf'; }
   find(w, h, rotOK) {
     let best = null, bs = Infinity, bl = Infinity;
-    const opts = rotOK ? [[w, h], [h, w]] : [[w, h]];
+    const opts = rotOK ? [[w, h], [h, w]] : [[w, h]], md = this.mode;
     for (const f of this.free) for (const [a, b] of opts) {
       if (a <= f.w + EPS && b <= f.h + EPS) {
-        const s = Math.min(f.w - a, f.h - b), l = Math.max(f.w - a, f.h - b);
+        const dw = f.w - a, dh = f.h - b;
+        let s, l;
+        if (md === 'blsf') { s = Math.max(dw, dh); l = Math.min(dw, dh); }
+        else if (md === 'baf') { s = f.w * f.h - a * b; l = Math.min(dw, dh); }
+        else if (md === 'bl') { s = f.y + b; l = f.x; }
+        else { s = Math.min(dw, dh); l = Math.max(dw, dh); }
         if (s < bs - EPS || (Math.abs(s - bs) < EPS && l < bl)) { bs = s; bl = l; best = { x: f.x, y: f.y, w: a, h: b }; }
       }
     }
@@ -689,16 +695,38 @@ function computeLayout() {
   if (pattern) {
     for (let i = 0; i < ok.length; i += pattern.length) bins.push(ok.slice(i, i + pattern.length).map((p, k) => ({ ...pattern[k], pc: p })));
   } else {
-    const list = ok.slice();
-    if (S.order === 'save') list.sort((a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) || b.w * b.h - a.w * a.h);
-    const mrs = [];
-    for (const p of list) {
-      let r = null, bi = -1;
-      const cands = S.order === 'save' && !N ? mrs.map((_, i) => i) : (mrs.length ? [mrs.length - 1] : []);
-      for (const i of cands) { if (N && bins[i].length >= N) continue; r = mrs[i].insert(p.w + g, p.h + g, p.rotOK); if (r) { bi = i; break; } }
-      if (!r) { const mr = new MaxRects(UW, UH); r = mr.insert(p.w + g, p.h + g, p.rotOK); mrs.push(mr); bins.push([]); bi = mrs.length - 1; }
-      bins[bi].push({ ...r, pc: p });
+    const pack = (list, mode) => {
+      const bs = [], mrs = [];
+      for (const p of list) {
+        let r = null, bi = -1;
+        const cands = S.order === 'save' && !N ? mrs.map((_, i) => i) : (mrs.length ? [mrs.length - 1] : []);
+        for (const i of cands) { if (N && bs[i].length >= N) continue; r = mrs[i].insert(p.w + g, p.h + g, p.rotOK); if (r) { bi = i; break; } }
+        if (!r) { const mr = new MaxRects(UW, UH, mode); r = mr.insert(p.w + g, p.h + g, p.rotOK); mrs.push(mr); bs.push([]); bi = mrs.length - 1; }
+        bs[bi].push({ ...r, pc: p });
+      }
+      return bs;
+    };
+    const bySide = (a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) || b.w * b.h - a.w * a.h;
+    const base = ok.slice();
+    if (S.order === 'save') base.sort(bySide);
+    let best = pack(base, 'bssf');
+    // Chế độ quản trị: thử thêm nhiều cách xếp, lấy cách tốn ít giấy nhất
+    if (document.body.classList.contains('admin-mode')) {
+      const cost = bs => bs.length * 1e7 + bs.reduce((t, b) => t + box(b).y + box(b).h, 0);
+      const orders = [base];
+      if (S.order === 'save' && ok.length <= 600) orders.push(
+        ok.slice().sort((a, b) => b.w * b.h - a.w * a.h || bySide(a, b)),
+        ok.slice().sort((a, b) => Math.min(b.w, b.h) - Math.min(a.w, a.h) || bySide(a, b)),
+        ok.slice().sort((a, b) => (b.w + b.h) - (a.w + a.h) || bySide(a, b)));
+      const modes = ok.length <= 600 ? ['bssf', 'blsf', 'baf', 'bl'] : ['bssf', 'bl'];
+      let bc = cost(best);
+      for (const o of orders) for (const md of modes) {
+        if (o === base && md === 'bssf') continue;
+        const t = pack(o, md), c = cost(t);
+        if (c < bc - EPS) { best = t; bc = c; }
+      }
     }
+    bins.push(...best);
     bins.forEach(b => b.sort((p, q) => (p.y - q.y) || (p.x - q.x)));
   }
   const patBox = pattern && !N ? box(pattern) : null;
@@ -1399,5 +1427,7 @@ window.__dt = { S, get items() { return items; }, get layout() { return layout; 
 render();
 
 </script>
+<script src="admin.js"></script>
+<script>window.addEventListener('adminchange', () => { try { relayout(); } catch (e) {} });</script>
 </body>
 </html>

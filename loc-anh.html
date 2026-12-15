@@ -212,7 +212,7 @@
 <body>
 <header>
   <div class="brand">
-    <img class="logoimg" src="img/logo-mark.png" alt="Trường Giang – Zion Print">
+    <img class="logoimg" src="img/logo-mark.png" alt="Trường Giang – Zion Print" data-admin-trigger>
     <div><b>Lọc Ảnh AI</b><small>TRƯỜNG GIANG – ZION PRINT</small></div>
   </div>
   <div class="actions">
@@ -390,7 +390,11 @@ const RAW_EXT = new Set(['arw','srf','sr2','cr2','cr3','crw','nef','nrw','raf','
 const IMG_EXT = new Set(['jpg','jpeg','png','webp','heic','heif']);
 const LABEL_TEXT = {keep:'Giữ', review:'Cân nhắc', reject:'Loại'};
 const SENS = {low:0.7, mid:1, high:1.35};
-const ANALYZE_SIDE = 1280;
+const ANALYZE_SIDE_NORMAL = 1280;
+/* Chế độ quản trị: dùng hết lõi CPU, soi ảnh ở độ phân giải cao hơn (bắt mờ/nhắm mắt chính xác hơn) */
+const isAdmin = () => document.body.classList.contains('admin-mode');
+const analyzeSide = () => isAdmin() ? 1800 : ANALYZE_SIDE_NORMAL;
+const CORES = navigator.hardwareConcurrency || 4;
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const EYE_IDX = [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398];
@@ -659,17 +663,20 @@ const pool = (() => {
     const src = [grayOfData, stretchGray, lapVar, tileStd, fracAbove, horizonTilt, gradientStats, pixelStats].map(f => f.toString()).join('\n')
       + '\nonmessage = e => { const { id, d, w, h } = e.data; try { const r = pixelStats(d, w, h); postMessage({ id, r }, [r.g.buffer, r.gs.buffer]); } catch (err) { postMessage({ id, err: String(err) }); } };';
     const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
-    const n = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 4) - 1));
-    for (let i = 0; i < n; i++) {
+    var addWorker = () => {
       const wk = new Worker(url);
       wk.onmessage = e => { const f = cb.get(e.data.id); cb.delete(e.data.id); idle.push(wk); next(); f && f(e.data); };
       wk.onerror = () => {};
       ws.push(wk); idle.push(wk);
-    }
+    };
+    const n = Math.max(1, Math.min(6, CORES - 1));
+    for (let i = 0; i < n; i++) addWorker();
   } catch (e) { ws = []; }
   function next() { while (idle.length && q.length) { const wk = idle.pop(), job = q.shift(); wk.postMessage(job.msg, [job.msg.d.buffer]); } }
   return {
-    size: ws.length,
+    get size() { return ws.length; },
+    // Chế độ quản trị: mở thêm luồng chấm ảnh cho đủ số lõi CPU
+    grow(max) { try { while (ws.length && ws.length < max) addWorker(); } catch (e) {} next(); },
     run(d, w, h) {
       if (!ws.length) return Promise.resolve(pixelStats(d, w, h));
       return new Promise((res, rej) => { const id = ++seq; cb.set(id, r => r.err ? rej(new Error(r.err)) : res(r.r)); q.push({ msg: { id, d, w, h } }); next(); });
@@ -822,7 +829,7 @@ const isExactDup = (a, b) => { if (!a.m.sig || !b.m.sig || !a.size || a.size !==
 const groupHue = gid => (gid * 137.5) % 360;
 
 async function analyze(it, pre) {
-  const { c, info } = await (pre || loadCanvas(it, ANALYZE_SIDE));
+  const { c, info } = await (pre || loadCanvas(it, analyzeSide()));
   const w = c.width, h = c.height;
   const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
   it.time = info.time;
@@ -1181,7 +1188,7 @@ function startQuick() {
 }
 function pumpThumbs() {
   const my = state.runId;
-  while (thumbBusy < 4 && thumbQ.length) {
+  while (thumbBusy < (isAdmin() ? 10 : 4) && thumbQ.length) {
     const it = thumbQ.shift(); if (it.thumb || it.m) continue;
     thumbBusy++;
     quickThumb(it).then(u => { if (my === state.runId && !it.thumb && u) { it.thumb = u; updateCard(it); } else if (u) URL.revokeObjectURL(u); })
@@ -1225,7 +1232,8 @@ async function run() {
   }
   const items = state.items, t0 = performance.now(); let n = 0;
   // Chấm nhiều ảnh cùng lúc: đọc/giải nén + đo điểm ảnh chạy song song trên các lõi CPU
-  const K = Math.max(2, Math.min(6, pool.size + 1));
+  if (isAdmin()) pool.grow(Math.max(1, Math.min(16, CORES - 1)));
+  const K = isAdmin() ? Math.max(2, Math.min(16, pool.size + 2)) : Math.max(2, Math.min(6, pool.size + 1));
   let next = 0;
   const worker = async () => {
     while (next < items.length) {
@@ -1728,5 +1736,6 @@ window.__tg = state; // để kiểm tra
 window.__tgFace = f => { face = f; faceState = 'ready'; renderAi(); }; // để kiểm tra
 showHint();
 </script>
+<script src="admin.js"></script>
 </body>
 </html>

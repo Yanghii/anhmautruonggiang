@@ -296,6 +296,11 @@
       <div class="hint">Chọn <b>inch</b> thì mọi ô nhập kích thước và số đo hiện theo inch (1 inch = 2,54 cm). Lề, khe hở, bo góc vẫn tính bằng mm.</div>
       <div class="row" id="rowPaper"><label>Khổ giấy</label><select id="paper"></select></div>
       <div class="row" id="rowRoll" hidden><label>Khổ cuộn</label><select id="roll"></select></div>
+      <div id="rowTrim" hidden>
+        <div class="row"><label>Bớt khổ</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="rollTrim" data-step="1" value="10"><span class="unit">mm</span>
+          <span class="qk"><button data-trim="0">0</button><button data-trim="5">5</button><button data-trim="10">10</button><button data-trim="20">20</button></span></div>
+        <div class="hint">File in sẽ <b>hẹp hơn khổ cuộn</b> một chút để phần mềm máy in nhận được (không báo lỗi "khổ giấy quá lớn"). Khổ file thật: <b id="trimInfo"></b>.</div>
+      </div>
       <div class="row" id="rowCustomPaper" hidden><label>Kích thước</label>
         <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pW" data-step="0.1"> × <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pH" data-step="0.1"><span class="unit ulen">cm</span></div>
       <div id="rowCut">
@@ -465,11 +470,12 @@ const S = {
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
   order: 'save', center: true, marks: 'marks', dpi: 300, border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
-  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm'
+  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 10
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
 if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
 if (!ROLLS.some(r => r[0] === S.roll)) S.roll = 'r24';
+if (!isFinite(+S.rollTrim)) S.rollTrim = 10;
 if (!STYLES[S.style]) S.style = 'plain';
 if (!S.v300) { S.dpi = 300; S.v300 = 1; } // mặc định mới: mỗi ảnh 300 dpi
 if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 300;
@@ -503,7 +509,8 @@ function syncUI() {
   document.querySelectorAll('#cutSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === S.rollCut));
   document.querySelectorAll('#orderSeg button').forEach(b => b.classList.toggle('on', b.dataset.o === S.order));
   const roll = S.mode === 'roll', plain = S.style === 'plain', st = STYLES[S.style];
-  $('#rowPaper').hidden = roll; $('#rowRoll').hidden = !roll; $('#rowCut').hidden = !roll; $('#rowSeg').hidden = !roll || S.rollCut !== 'len'; $('#rowSegCount').hidden = !roll || S.rollCut !== 'count';
+  $('#rowPaper').hidden = roll; $('#rowRoll').hidden = !roll; $('#rowTrim').hidden = !roll;
+  setNum($('#rollTrim'), S.rollTrim); if (roll) { const P = paperMM(); const ex = mm => (S.unit === 'in' ? mm / 25.4 : mm / 10).toLocaleString('vi-VN', { maximumFractionDigits: 2 }); $('#trimInfo').textContent = ex(P.w) + UN() + ' (cuộn ' + ex(P.full) + UN() + ')'; } $('#rowCut').hidden = !roll; $('#rowSeg').hidden = !roll || S.rollCut !== 'len'; $('#rowSegCount').hidden = !roll || S.rollCut !== 'count';
   $('#rowCustomPaper').hidden = !((!roll && S.paper === 'custom') || (roll && S.roll === 'custom'));
   $('#pH').hidden = roll; $('#pH').previousSibling.textContent = roll ? ' ' : ' × ';
   $('#rowDefSize').hidden = !plain; $('#hintDefSize').hidden = !plain; $('#rowBorder').hidden = !plain;
@@ -539,19 +546,19 @@ function readUI() {
   S.sA = numLen($('#sA').value, 4); S.sB = numLen($('#sB').value, 6);
   S.border = Math.max(0, num($('#border').value, 0)); S.sortBy = $('#sortBy').value;
   S.autoRot = $('#autoRot').checked; S.center = $('#center').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
-  S.radius = Math.max(0, num($('#radius').value, 0)); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
+  S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 10))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
   S.dpi = $('#dpi').value === 'auto' ? 'auto' : +$('#dpi').value;
   S.style = $('#style').value; S.caption = $('#caption').value; S.capFont = $('#capFont').value; S.frameColor = $('#frameColor').value;
 }
 ['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#center', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi',
-  '#border', '#sortBy', '#style', '#caption', '#capFont', '#frameColor']
+  '#border', '#rollTrim', '#sortBy', '#style', '#caption', '#capFont', '#frameColor']
   .forEach(id => $(id).addEventListener('input', () => { readUI(); syncUI(); save(); relayout(); }));
 const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset[attr]; syncUI(); save(); relayout();
 });
 document.querySelectorAll('.qk button').forEach(b => b.addEventListener('click', () => {
   const d = b.dataset;
-  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad;
+  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad; if (d.trim) $('#rollTrim').value = d.trim;
   readUI(); syncUI(); save(); relayout();
 }));
 segBind('#unitSeg', 'unit', 'u'); document.querySelector('#unitSeg').addEventListener('click', () => setTimeout(() => { try { renderItems(); } catch (e) {} }, 0));
@@ -571,7 +578,8 @@ syncUI();
 function paperMM() {
   if (S.mode === 'roll') {
     const r = ROLLS.find(x => x[0] === S.roll);
-    return { w: S.roll === 'custom' ? S.pW * 10 : r[2], h: S.rollCut === 'count' ? 30000 : S.segLen * 10, roll: true, count: S.rollCut === 'count' ? S.segCount : 0 };
+    const full = S.roll === 'custom' ? S.pW * 10 : r[2];
+    return { w: Math.max(50, full - Math.max(0, +S.rollTrim || 0)), full, h: S.rollCut === 'count' ? 30000 : S.segLen * 10, roll: true, count: S.rollCut === 'count' ? S.segCount : 0 };
   }
   if (S.paper === 'custom') return { w: S.pW * 10, h: S.pH * 10 };
   const p = PAPERS.find(x => x[0] === S.paper); return { w: p[2], h: p[3] };

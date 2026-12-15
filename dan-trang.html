@@ -29,8 +29,9 @@
   button:active:not(:disabled){transform:translateY(1px)}
   button:disabled{opacity:.45;cursor:not-allowed}
   button.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#21180a;border:none;font-weight:700;box-shadow:0 4px 14px rgba(224,173,79,.25)}
-  select,input[type=number],input[type=text]{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
-  input[type=number]{width:70px}
+  select,input[type=number],input[type=text],input.dec{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+  input[type=number],input.dec{width:70px}
+  input.dec.bad{border-color:#e06c5a}
   input[type=range]{accent-color:var(--gold)}
   input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:1px 0 0}
   select:focus,input:focus{outline:none;border-color:var(--gold)}
@@ -291,20 +292,22 @@
     <div class="sec">
       <h3><span class="n">1</span> Giấy in</h3>
       <div class="row"><span class="seg" id="modeSeg"><button data-m="roll" class="on">🧻 Giấy cuộn</button><button data-m="sheet">📄 Tờ rời (A4…)</button></span></div>
+      <div class="row"><label>Đơn vị đo</label><span class="seg" id="unitSeg"><button data-u="cm" class="on">cm</button><button data-u="in">inch</button></span></div>
+      <div class="hint">Chọn <b>inch</b> thì mọi ô nhập kích thước và số đo hiện theo inch (1 inch = 2,54 cm). Lề, khe hở, bo góc vẫn tính bằng mm.</div>
       <div class="row" id="rowPaper"><label>Khổ giấy</label><select id="paper"></select></div>
       <div class="row" id="rowRoll" hidden><label>Khổ cuộn</label><select id="roll"></select></div>
       <div class="row" id="rowCustomPaper" hidden><label>Kích thước</label>
-        <input type="number" id="pW" step="0.1" min="1"> × <input type="number" id="pH" step="0.1" min="1"><span class="unit">cm</span></div>
+        <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pW" data-step="0.1"> × <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pH" data-step="0.1"><span class="unit ulen">cm</span></div>
       <div id="rowCut">
         <div class="row"><label>Cắt cuộn theo</label><span class="seg" id="cutSeg"><button data-c="count" class="on">Số ảnh</button><button data-c="len">Chiều dài</button></span></div>
         <div class="row" id="rowSegCount"><label>Mỗi đoạn</label><input type="number" id="segCount" step="1" min="1" value="20"><span class="unit">ảnh</span>
           <span class="qk"><button data-n="10">10</button><button data-n="15">15</button><button data-n="20">20</button><button data-n="30">30</button></span></div>
-        <div class="row" id="rowSeg" hidden><label>Mỗi đoạn dài</label><input type="number" id="segLen" step="1" min="10" value="100"><span class="unit">cm</span></div>
+        <div class="row" id="rowSeg" hidden><label>Mỗi đoạn dài</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="segLen" data-step="1" value="100"><span class="unit ulen">cm</span></div>
         <div class="hint">Giấy cuộn dài quá thì cắt thành nhiều <b>đoạn</b> ngắn cho dễ cầm, dễ cắt. VD: 20 ảnh 13×18 một đoạn.</div>
       </div>
-      <div class="row"><label>Lề giấy</label><input type="number" id="margin" step="0.5" min="0" value="3"><span class="unit">mm</span></div>
+      <div class="row"><label>Lề giấy</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="margin" data-step="0.5" value="3"><span class="unit">mm</span></div>
       <div class="hint">Khoảng trắng chừa ở mép giấy, vì máy in không in sát mép được.</div>
-      <div class="row"><label>Khe hở</label><input type="number" id="gap" step="0.5" min="0" value="2"><span class="unit">mm</span>
+      <div class="row"><label>Khe hở</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="gap" data-step="0.5" value="2"><span class="unit">mm</span>
         <span class="qk"><button data-gap="0">0</button><button data-gap="2">2</button><button data-gap="3">3</button></span></div>
       <div class="hint">Khoảng cách giữa 2 ảnh. Để <b>0</b> thì ảnh nằm sát nhau, <b>1 nhát dao cắt tách 2 ảnh</b>, đỡ tốn giấy nhất.</div>
     </div>
@@ -325,16 +328,16 @@
       <div class="row" id="rowDefSize"><label>Cỡ chung</label><select id="defSize"></select></div>
       <div class="hint" id="hintDefSize">Cỡ cho mọi ảnh. Nhóm nào cần cỡ khác thì chọn ở cột bên trái.</div>
       <div class="row" id="rowCustomSize" hidden><label>Tự nhập</label>
-        <input type="number" id="sA" step="0.1" min="0.5"> × <input type="number" id="sB" step="0.1" min="0.5"><span class="unit">cm</span></div>
+        <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="sA" data-step="0.1"> × <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="sB" data-step="0.1"><span class="unit ulen">cm</span></div>
       <div class="row"><label>Đặt ảnh</label>
         <span class="seg" id="fitSeg"><button data-f="fill" class="on">Phủ kín khung</button><button data-f="fit">Giữ trọn ảnh</button></span></div>
       <div class="hint"><b>Phủ kín</b>: ảnh lấp đầy khung, cắt bớt phần dư ở mép. <b>Giữ trọn</b>: không mất phần nào của ảnh, có thể dư khoảng trắng.</div>
       <div id="rowBorder">
-        <div class="row"><label>Bo trắng</label><input type="number" id="border" step="0.5" min="0" value="0"><span class="unit">mm</span>
+        <div class="row"><label>Bo trắng</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="border" data-step="0.5" value="0"><span class="unit">mm</span>
           <span class="qk"><button data-b="0">Không</button><button data-b="2">2</button><button data-b="3">3</button><button data-b="5">5</button></span></div>
         <div class="hint">Viền trắng bên trong mỗi ảnh. Ảnh vẫn đúng cỡ (VD vẫn 10×15), chỉ phần hình thu nhỏ vào.</div>
       </div>
-      <div class="row"><label>Bo góc</label><input type="number" id="radius" step="0.5" min="0" value="0"><span class="unit">mm</span>
+      <div class="row"><label>Bo góc</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="radius" data-step="0.5" value="0"><span class="unit">mm</span>
         <span class="qk"><button data-rad="0">Vuông</button><button data-rad="2">2</button><button data-rad="4">4</button><button data-rad="8">8</button></span></div>
       <div class="hint">Bo tròn 4 góc ảnh. Số càng lớn góc càng tròn. Cắt theo đường canh cắt mờ, hoặc dùng máy bấm góc.</div>
       <label class="chk"><input type="checkbox" id="autoRot" checked><span>Tự xoay ảnh cho khớp khung<small>Ảnh chụp ngang tự vào khung ngang, ảnh dọc vào khung dọc.</small></span></label>
@@ -426,6 +429,9 @@ const SIZES = [
   ['10x15', '10×15', 100, 150], ['13x18', '13×18', 130, 180], ['15x21', '15×21', 150, 210], ['20x25', '20×25', 200, 250],
   ['20x30', '20×30', 200, 300], ['25x38', '25×38', 250, 380], ['30x40', '30×40', 300, 400], ['30x45', '30×45', 300, 450],
   ['40x60', '40×60', 400, 600], ['50x75', '50×75', 500, 750], ['60x90', '60×90', 600, 900],
+  ['in3.5x5', '3,5×5 inch', 88.9, 127], ['in4x6', '4×6 inch (10,2×15,2 cm)', 101.6, 152.4], ['in5x7', '5×7 inch (12,7×17,8 cm)', 127, 177.8],
+  ['in6x8', '6×8 inch', 152.4, 203.2], ['in8x10', '8×10 inch', 203.2, 254], ['in8x12', '8×12 inch', 203.2, 304.8],
+  ['in10x12', '10×12 inch', 254, 304.8], ['in11x14', '11×14 inch', 279.4, 355.6], ['in12x18', '12×18 inch', 304.8, 457.2],
   ['custom', 'Tự nhập cỡ…', 0, 0]
 ];
 const SIZE_MAP = Object.fromEntries(SIZES.map(s => [s[0], s]));
@@ -448,7 +454,10 @@ const FONTS = {
   print: '"Arial Black","Segoe UI",system-ui,sans-serif',
   serif: 'Georgia,"Times New Roman",serif'
 };
-const fmtCm = mm => (Math.round(mm) / 10).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+/* Đơn vị hiển thị: bên trong luôn lưu cm/mm, chỉ đổi khi hiện ra và khi đọc ô nhập */
+const UF = () => S.unit === 'in' ? 2.54 : 1;            // 1 đơn vị đang dùng = bao nhiêu cm
+const UN = () => S.unit === 'in' ? ' inch' : ' cm';
+const fmtCm = mm => (S.unit === 'in' ? Math.round(mm / 25.4 * 100) / 100 : Math.round(mm) / 10).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
 
 /* ---------- Trạng thái ---------- */
 const S = {
@@ -456,7 +465,7 @@ const S = {
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
   order: 'save', center: true, marks: 'marks', dpi: 300, border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
-  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0
+  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm'
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
 if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
@@ -474,15 +483,21 @@ $('#style').innerHTML = `<optgroup label="Ảnh">${opt('plain')}</optgroup>` +
   `<optgroup label="Polaroid / Instax">${['polaroid', 'mini', 'square', 'wide', 'polaroid10'].map(opt).join('')}</optgroup>` +
   `<optgroup label="Photobooth">${['strip4', 'strip3', 'grid4', 'grid6', 'strip4w'].map(opt).join('')}</optgroup>`;
 function opt(k) { return `<option value="${k}">${STYLES[k].name}</option>`; }
+// Ghi số vào ô (không ghi đè ô đang gõ, hiển thị dấu phẩy kiểu Việt Nam)
+const setNum = (el, v) => { if (document.activeElement === el) return; el.value = String(v).replace('.', ','); };
+const setLen = (el, cm) => setNum(el, Math.round(cm / UF() * 1000) / 1000);   // ô kích thước (lưu cm)
+const numLen = (v, dcm) => num(v, dcm / UF()) * UF();
 function syncUI() {
   $('#paper').value = S.paper; $('#roll').value = S.roll; $('#defSize').value = S.defSize;
-  $('#pW').value = S.pW; $('#pH').value = S.pH; $('#segLen').value = S.segLen;
-  $('#margin').value = S.margin; $('#gap').value = S.gap; $('#sA').value = S.sA; $('#sB').value = S.sB;
-  $('#border').value = S.border; $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot; $('#center').checked = S.center;
-  $('#cutMarks').checked = S.cutMarks; $('#cutGuide').checked = S.cutGuide; $('#radius').value = S.radius; $('#segCount').value = S.segCount;
+  setLen($('#pW'), S.pW); setLen($('#pH'), S.pH); setLen($('#segLen'), S.segLen);
+  setNum($('#margin'), S.margin); setNum($('#gap'), S.gap); setLen($('#sA'), S.sA); setLen($('#sB'), S.sB);
+  setNum($('#border'), S.border); $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot; $('#center').checked = S.center;
+  $('#cutMarks').checked = S.cutMarks; $('#cutGuide').checked = S.cutGuide; setNum($('#radius'), S.radius); if (document.activeElement !== $('#segCount')) $('#segCount').value = S.segCount;
   $('#dpi').value = String(S.dpi);
   $('#style').value = S.style; $('#capFont').value = S.capFont; $('#frameColor').value = S.frameColor;
   if (document.activeElement !== $('#caption')) $('#caption').value = S.caption;
+  document.querySelectorAll('#unitSeg button').forEach(b => b.classList.toggle('on', b.dataset.u === S.unit));
+  document.querySelectorAll('.ulen').forEach(e => e.textContent = S.unit === 'in' ? 'inch' : 'cm');
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   document.querySelectorAll('#fitSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === S.fit));
   document.querySelectorAll('#cutSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === S.rollCut));
@@ -496,14 +511,32 @@ function syncUI() {
   $('#styleOpts').hidden = plain;
   $('#styleHint').innerHTML = plain ? '' : st.booth
     ? `Mỗi dải ghép <b>${st.booth.n} ảnh liên tiếp</b> theo thứ tự trong danh sách. Số bản của dải = số bản lớn nhất của các ảnh trong dải.`
-    : `Mỗi ảnh nằm trong khung ${fmtCm(st.w)}×${fmtCm(st.h)} cm, ô ảnh ${fmtCm(st.cell.w)}×${fmtCm(st.cell.h)} cm, viền dưới dày để ghi chữ.`;
+    : `Mỗi ảnh nằm trong khung ${fmtCm(st.w)}×${fmtCm(st.h)}${UN()}, ô ảnh ${fmtCm(st.cell.w)}×${fmtCm(st.cell.h)}${UN()}, viền dưới dày để ghi chữ.`;
 }
-const num = (v, d) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : d; };
+const num = (v, d) => { const n = parseFloat(String(v).trim().replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : d; };
+/* Ô số thập phân: gõ được 12,5 hoặc 12.5 · phím ↑ ↓ tăng giảm · gõ xong (rời ô) thì tự làm gọn số */
+const okNum = v => /^\s*\d*([.,]\d*)?\s*$/.test(v);
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.classList || !el.classList.contains('dec')) return;
+  el.classList.toggle('bad', !okNum(el.value));
+}, true);
+document.addEventListener('keydown', e => {
+  const el = e.target; if (!el.classList || !el.classList.contains('dec') || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  const st = parseFloat(el.dataset.step) || 0.1, k = e.shiftKey ? 10 : 1;
+  const v = Math.max(0, Math.round((num(el.value, 0) + (e.key === 'ArrowUp' ? st : -st) * k) * 1000) / 1000);
+  el.value = String(v).replace('.', ','); el.dispatchEvent(new Event('input', { bubbles: true }));
+}, true);
+document.addEventListener('focusout', e => {
+  const el = e.target; if (!el.classList || !el.classList.contains('dec')) return;
+  el.classList.remove('bad');
+  setTimeout(() => { try { syncUI(); renderItems(); } catch (err) {} }, 0);
+}, true);
 function readUI() {
   S.paper = $('#paper').value; S.roll = $('#roll').value; S.defSize = $('#defSize').value;
-  S.pW = num($('#pW').value, 10); S.pH = num($('#pH').value, 15); S.segLen = Math.max(10, num($('#segLen').value, 100));
+  S.pW = numLen($('#pW').value, 10); S.pH = numLen($('#pH').value, 15); S.segLen = Math.max(10, numLen($('#segLen').value, 100));
   S.margin = Math.max(0, num($('#margin').value, 3)); S.gap = Math.max(0, num($('#gap').value, 2));
-  S.sA = num($('#sA').value, 4); S.sB = num($('#sB').value, 6);
+  S.sA = numLen($('#sA').value, 4); S.sB = numLen($('#sB').value, 6);
   S.border = Math.max(0, num($('#border').value, 0)); S.sortBy = $('#sortBy').value;
   S.autoRot = $('#autoRot').checked; S.center = $('#center').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
   S.radius = Math.max(0, num($('#radius').value, 0)); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
@@ -521,6 +554,7 @@ document.querySelectorAll('.qk button').forEach(b => b.addEventListener('click',
   if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad;
   readUI(); syncUI(); save(); relayout();
 }));
+segBind('#unitSeg', 'unit', 'u'); document.querySelector('#unitSeg').addEventListener('click', () => setTimeout(() => { try { renderItems(); } catch (e) {} }, 0));
 segBind('#modeSeg', 'mode', 'm'); segBind('#cutSeg', 'rollCut', 'c'); segBind('#fitSeg', 'fit', 'f'); segBind('#orderSeg', 'order', 'o');
 const TPLS = [
   ['Ảnh 10×15', { style: 'plain', defSize: '10x15', gap: 0 }], ['Ảnh 13×18 · 20 ảnh/đoạn', { style: 'plain', defSize: '13x18', gap: 0, rollCut: 'count', segCount: 20 }],
@@ -839,10 +873,10 @@ function render() {
   const totalLen = L.sheets.reduce((a, s) => a + s.h, 0);
   const unit = S.style === 'plain' ? 'ảnh' : STYLES[S.style].booth ? 'dải' : 'khung';
   $('#summary').innerHTML =
-    `<div class="stat"><b>${L.sheets.length}</b><span>${P.roll ? 'đoạn giấy cuộn ' + fmtCm(P.w) + ' cm' : 'tờ giấy ' + fmtCm(P.w) + '×' + fmtCm(P.h) + ' cm'}</span></div>` +
+    `<div class="stat"><b>${L.sheets.length}</b><span>${P.roll ? 'đoạn giấy cuộn ' + fmtCm(P.w) + UN() : 'tờ giấy ' + fmtCm(P.w) + '×' + fmtCm(P.h) + UN()}</span></div>` +
     `<div class="stat"><b>${placed}</b><span>${unit} được xếp</span></div>` +
-    (L.uniform ? `<div class="stat"><b>${L.cap}</b><span>${unit} mỗi ${P.roll ? 'đoạn' + (P.count ? ' · dài ' + fmtCm(L.sheets[0].h) + ' cm' : '') : 'tờ'}</span></div>` : '') +
-    (P.roll ? `<div class="stat"><b>${fmtCm(totalLen)} cm</b><span>tổng giấy cuộn cần dùng</span></div>` : '') +
+    (L.uniform ? `<div class="stat"><b>${L.cap}</b><span>${unit} mỗi ${P.roll ? 'đoạn' + (P.count ? ' · dài ' + fmtCm(L.sheets[0].h) + UN() : '') : 'tờ'}</span></div>` : '') +
+    (P.roll ? `<div class="stat"><b>${fmtCm(totalLen)}${UN()}</b><span>tổng giấy cuộn cần dùng</span></div>` : '') +
     `<div class="stat"><b>${paperArea ? Math.round(used / paperArea * 100) : 0}%</b><span>diện tích giấy được dùng</span></div>`;
   // Cảnh báo
   const warns = [];
@@ -892,7 +926,7 @@ function drawPreviews() {
     const kinds = {};
     sh.slots.forEach(t => { const k = fmtCm(Math.min(t.w, t.h)) + '×' + fmtCm(Math.max(t.w, t.h)); kinds[k] = (kinds[k] || 0) + 1; });
     d.appendChild(c);
-    d.insertAdjacentHTML('beforeend', `<div class="cap"><span><b>${unitName()} ${i + 1}</b> · ${fmtCm(sh.w)}×${fmtCm(sh.h)} cm</span>
+    d.insertAdjacentHTML('beforeend', `<div class="cap"><span><b>${unitName()} ${i + 1}</b> · ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()}</span>
       <span>${Object.entries(kinds).map(([k, n]) => `${n} × ${k}`).join(' · ')} <button title="Phóng to xem kỹ">🔍</button></span></div>`);
     d.querySelector('.cap button').onclick = () => openZoom(i);
     wrap.appendChild(d);
@@ -907,7 +941,7 @@ function openZoom(i) {
   c.width = Math.round(sh.w * k); c.height = Math.round(sh.h * k);
   c.style.width = c.width / dpr + 'px';
   drawSheet(c.getContext('2d'), sh, k, it => it.thumb);
-  $('#zoomTitle').textContent = `${unitName()} ${zoomI + 1}/${layout.sheets.length} · ${fmtCm(sh.w)}×${fmtCm(sh.h)} cm`;
+  $('#zoomTitle').textContent = `${unitName()} ${zoomI + 1}/${layout.sheets.length} · ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()}`;
   $('#zoomModal').classList.add('on');
 }
 $('#zoomPrev').onclick = () => openZoom(zoomI - 1);
@@ -929,13 +963,13 @@ function renderItems() {
       g.el.innerHTML = `<div class="gh"><button class="tg" title="Mở / đóng danh sách ảnh">▸</button>
         <div class="gn"><b></b><small></small></div><button class="gx" title="Bỏ cả nhóm này">✕</button></div>
         <div class="gs"><select title="Cỡ in cho cả nhóm"></select><span class="gq"><input type="number" min="1" step="1" title="Số bản mỗi ảnh trong nhóm"> bản</span></div>
-        <div class="gs cus" hidden><input type="number" step="0.1" min="0.5" class="ca"> × <input type="number" step="0.1" min="0.5" class="cb"> <span class="unit">cm</span></div>
+        <div class="gs cus" hidden><input type="text" inputmode="decimal" autocomplete="off" data-step="0.1" class="dec ca"> × <input type="text" inputmode="decimal" autocomplete="off" data-step="0.1" class="dec cb"> <span class="unit ulen">cm</span></div>
         <div class="gl"></div>`;
       const sel = g.el.querySelector('select'), q = g.el.querySelector('.gq input');
       sel.onchange = () => { g.size = sel.value || null; if (g.size === 'custom' && !g.cA) { g.cA = S.sA; g.cB = S.sB; } relayout(); };
       q.oninput = () => { const n = Math.max(1, Math.round(num(q.value, 1))); items.filter(i => i.gid === g.id).forEach(i => i.qty = n); relayout(); };
-      g.el.querySelector('.ca').oninput = e => { g.cA = Math.max(0.5, num(e.target.value, 4)); relayout(); };
-      g.el.querySelector('.cb').oninput = e => { g.cB = Math.max(0.5, num(e.target.value, 6)); relayout(); };
+      g.el.querySelector('.ca').oninput = e => { g.cA = Math.max(0.5, numLen(e.target.value, 4)); relayout(); };
+      g.el.querySelector('.cb').oninput = e => { g.cB = Math.max(0.5, numLen(e.target.value, 6)); relayout(); };
       const tog = () => { g.open = !g.open; g.el.classList.toggle('open', g.open); };
       g.el.querySelector('.tg').onclick = tog; g.el.querySelector('.gn').onclick = tog;
       g.el.querySelector('.gx').onclick = () => { if (confirm(`Bỏ nhóm “${g.name}” (${items.filter(i => i.gid === g.id).length} ảnh)?`)) { items = items.filter(i => i.gid !== g.id); relayout(); } };
@@ -943,10 +977,10 @@ function renderItems() {
     const mine = sorted.filter(i => i.gid === g.id), sel = g.el.querySelector('select'), q = g.el.querySelector('.gq input');
     g.el.querySelector('.gn b').textContent = g.name;
     const sz = mine.length ? sizeOf(mine[0]) : null;
-    g.el.querySelector('.gn small').textContent = `${mine.length} ảnh · ${mine.reduce((a, i) => a + i.qty, 0)} bản` + (plain && sz ? ` · ${fmtCm(sz.w)}×${fmtCm(sz.h)} cm` : '');
+    g.el.querySelector('.gn small').textContent = `${mine.length} ảnh · ${mine.reduce((a, i) => a + i.qty, 0)} bản` + (plain && sz ? ` · ${fmtCm(sz.w)}×${fmtCm(sz.h)}${UN()}` : '');
     sel.innerHTML = sizeOpts(`Cỡ chung (${defName})`); sel.value = g.size || ''; sel.hidden = !plain;
     g.el.querySelector('.cus').hidden = !plain || g.size !== 'custom';
-    if (g.size === 'custom') { const ca = g.el.querySelector('.ca'), cb = g.el.querySelector('.cb'); if (document.activeElement !== ca) ca.value = g.cA; if (document.activeElement !== cb) cb.value = g.cB; }
+    if (g.size === 'custom') { const ca = g.el.querySelector('.ca'), cb = g.el.querySelector('.cb'); setLen(ca, g.cA); setLen(cb, g.cB); }
     const qs = new Set(mine.map(i => i.qty)); if (document.activeElement !== q) q.value = qs.size === 1 ? [...qs][0] : '';
     q.placeholder = 'khác nhau';
     g.el.classList.toggle('over', mine.some(i => over.has(i)));
@@ -966,20 +1000,20 @@ function renderItems() {
       el.appendChild(c);
       el.insertAdjacentHTML('beforeend', `<div style="min-width:0"><div class="nm" title="${esc(it.name)}">${esc(it.name)}</div>
         <div class="ctl"><select title="Cỡ riêng cho ảnh này"></select><input type="number" min="1" step="1" title="Số bản in"><button title="Bỏ ảnh này">✕</button></div>
-        <div class="ctl cus" hidden><input type="number" step="0.1" min="0.5" class="ca"> × <input type="number" step="0.1" min="0.5" class="cb"> <span class="unit">cm</span></div></div>`);
+        <div class="ctl cus" hidden><input type="text" inputmode="decimal" autocomplete="off" data-step="0.1" class="dec ca"> × <input type="text" inputmode="decimal" autocomplete="off" data-step="0.1" class="dec cb"> <span class="unit ulen">cm</span></div></div>`);
       const sel = el.querySelector('select'), q = el.querySelector('.ctl input');
       sel.innerHTML = sizeOpts('Theo nhóm');
       sel.onchange = () => { it.size = sel.value || null; if (it.size === 'custom' && !it.cA) { it.cA = S.sA; it.cB = S.sB; } relayout(); };
       q.oninput = () => { it.qty = Math.max(1, Math.round(num(q.value, 1))); relayout(); };
-      el.querySelector('.ca').oninput = e => { it.cA = Math.max(0.5, num(e.target.value, 4)); relayout(); };
-      el.querySelector('.cb').oninput = e => { it.cB = Math.max(0.5, num(e.target.value, 6)); relayout(); };
+      el.querySelector('.ca').oninput = e => { it.cA = Math.max(0.5, numLen(e.target.value, 4)); relayout(); };
+      el.querySelector('.cb').oninput = e => { it.cB = Math.max(0.5, numLen(e.target.value, 6)); relayout(); };
       el.querySelector('button').onclick = () => removeItem(it);
     }
     const el = it.el, sel = el.querySelector('select'), q = el.querySelector('.ctl input');
     sel.hidden = !plain; if (sel.value !== (it.size || '')) sel.value = it.size || '';
     if (document.activeElement !== q) q.value = it.qty;
     el.querySelector('.cus').hidden = !plain || it.size !== 'custom';
-    if (it.size === 'custom') { const ca = el.querySelector('.ca'), cb = el.querySelector('.cb'); if (document.activeElement !== ca) ca.value = it.cA; if (document.activeElement !== cb) cb.value = it.cB; }
+    if (it.size === 'custom') { const ca = el.querySelector('.ca'), cb = el.querySelector('.cb'); setLen(ca, it.cA); setLen(cb, it.cB); }
     el.classList.toggle('over', over.has(it));
     return el;
   }
@@ -1180,7 +1214,7 @@ addEventListener('drop', async e => {
 let ed = null;
 function openEditor(it, w, h) {
   ed = { it, w, h };
-  $('#edTitle').textContent = `${it.name} · ô ảnh ${fmtCm(w)}×${fmtCm(h)} cm`;
+  $('#edTitle').textContent = `${it.name} · ô ảnh ${fmtCm(w)}×${fmtCm(h)}${UN()}`;
   const c = $('#edCanvas'), maxW = Math.min(460, innerWidth * .82), maxH = innerHeight * .45;
   const k = Math.min(maxW / w, maxH / h); c.width = Math.round(w * k); c.height = Math.round(h * k);
   drawEd(); $('#edModal').classList.add('on');
@@ -1348,7 +1382,7 @@ function autoDpi(sh) {
 async function renderJpg(sh) {
   const a = S.dpi === 'auto' ? autoDpi(sh) : { dpi: S.dpi, capped: false }, dpi = a.dpi, s = dpi / 25.4;
   const W = Math.round(sh.w * s), H = Math.round(sh.h * s);
-  if (W > 16000 || H > 16000 || W * H > 180e6) throw new Error(`${unitName()} ${fmtCm(sh.w)}×${fmtCm(sh.h)} cm quá lớn ở ${dpi} dpi. Chọn dpi thấp hơn${S.mode === 'roll' ? ' hoặc cắt đoạn ngắn hơn' : ''}, hoặc xuất PDF.`);
+  if (W > 16000 || H > 16000 || W * H > 180e6) throw new Error(`${unitName()} ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()} quá lớn ở ${dpi} dpi. Chọn dpi thấp hơn${S.mode === 'roll' ? ' hoặc cắt đoạn ngắn hơn' : ''}, hoặc xuất PDF.`);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   await drawSheet(c.getContext('2d'), sh, s, fullBitmap);
   const u8 = new Uint8Array(await (await toBlob(c, 'image/jpeg', 0.96)).arrayBuffer());

@@ -297,8 +297,8 @@
       <div class="row" id="rowPaper"><label>Khổ giấy</label><select id="paper"></select></div>
       <div class="row" id="rowRoll" hidden><label>Khổ cuộn</label><select id="roll"></select></div>
       <div id="rowTrim" hidden>
-        <div class="row"><label>Bớt khổ</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="rollTrim" data-step="1" value="10"><span class="unit">mm</span>
-          <span class="qk"><button data-trim="0">0</button><button data-trim="5">5</button><button data-trim="10">10</button><button data-trim="20">20</button></span></div>
+        <div class="row"><label>Bớt khổ</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="rollTrim" data-step="0.1" value="9,6"><span class="unit">mm</span>
+          <span class="qk"><button data-trim="0">0</button><button data-trim="9.6" title="Cuộn 24 inch → file rộng đúng 60 cm">60 cm</button><button data-trim="19.6" title="Cuộn 24 inch → file rộng 59 cm">59 cm</button></span></div>
         <div class="hint">File in sẽ <b>hẹp hơn khổ cuộn</b> một chút để phần mềm máy in nhận được (không báo lỗi "khổ giấy quá lớn"). Khổ file thật: <b id="trimInfo"></b>.</div>
       </div>
       <div class="row" id="rowCustomPaper" hidden><label>Kích thước</label>
@@ -470,12 +470,12 @@ const S = {
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
   order: 'save', center: true, marks: 'marks', dpi: 300, border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
-  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 10
+  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
 if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
 if (!ROLLS.some(r => r[0] === S.roll)) S.roll = 'r24';
-if (!isFinite(+S.rollTrim)) S.rollTrim = 10;
+if (!isFinite(+S.rollTrim) || (+S.rollTrim === 10 && !S.vTrim60)) S.rollTrim = 9.6; S.vTrim60 = 1; // mặc định: file rộng 60 cm như khi in 60×90
 if (!STYLES[S.style]) S.style = 'plain';
 if (!S.v300) { S.dpi = 300; S.v300 = 1; } // mặc định mới: mỗi ảnh 300 dpi
 if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 300;
@@ -546,7 +546,7 @@ function readUI() {
   S.sA = numLen($('#sA').value, 4); S.sB = numLen($('#sB').value, 6);
   S.border = Math.max(0, num($('#border').value, 0)); S.sortBy = $('#sortBy').value;
   S.autoRot = $('#autoRot').checked; S.center = $('#center').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
-  S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 10))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
+  S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 9.6))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
   S.dpi = $('#dpi').value === 'auto' ? 'auto' : +$('#dpi').value;
   S.style = $('#style').value; S.caption = $('#caption').value; S.capFont = $('#capFont').value; S.frameColor = $('#frameColor').value;
 }

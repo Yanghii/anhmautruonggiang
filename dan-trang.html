@@ -116,6 +116,9 @@
   .stat span{color:var(--muted);font-size:11.5px}
   .exp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .exp .primary{padding:10px 18px;font-size:14.5px}
+  #saveBox{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;width:100%}
+  #saveBox select{padding:6px 8px;font-size:13px}
+  #subName{padding:6px 9px;font-size:13px;width:150px;border-radius:8px;border:1px solid #3a3f4b;background:#15171c;color:inherit;font-family:inherit}
   #expMsg{color:var(--muted);font-size:12.5px;line-height:1.5}
   #expMsg b{color:var(--text)}
   #warn{color:var(--warn);font-size:13px;margin:4px 0 8px;line-height:1.55}
@@ -270,6 +273,15 @@
           <button class="primary" id="btnPdf" title="Mỗi ảnh 300 dpi, đúng 100% kích thước. Mở bằng Adobe Reader / Photoshop để in">⬇ Xuất PDF để in</button>
           <button id="btnJpg" title="Mỗi đoạn / tờ là 1 file JPG, 300 dpi, đúng 100% kích thước">⬇ Xuất JPG</button>
           <button id="btnFill" hidden></button>
+          <div id="saveBox" hidden>📍 Lưu vào
+            <select id="saveTo">
+              <option value="download">Tải xuống (Downloads)</option>
+              <option value="sub">Thư mục con trong thư mục ảnh gốc</option>
+              <option value="pick">Tự chọn thư mục khác…</option>
+            </select>
+            <input id="subName" type="text" maxlength="60" title="Tên thư mục con, tạo ngay trong thư mục ảnh gốc">
+            <small id="subWhere" style="color:var(--muted)"></small>
+          </div>
           <span id="expMsg">Bấm vào ảnh trên giấy để chỉnh phần cắt, xoay, chỉnh sáng · 🔍 để phóng to xem kỹ.</span>
         </div>
       </div>
@@ -470,6 +482,7 @@ const S = {
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
   order: 'save', center: true, marks: 'marks', dpi: 300, border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
+  saveTo: 'download', subName: 'Dàn trang',
   rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
@@ -1184,10 +1197,30 @@ async function addFiles(list, folderMode) {
   try { window.va('event', { name: 'dantrang_add', data: { n: files.length } }); } catch (e) {}
 }
 ['#btnFiles', '#btnFiles2'].forEach(id => $(id).onclick = () => $('#fileInput').click());
-['#btnDir', '#btnDir2'].forEach(id => $(id).onclick = () => $('#dirInput').click());
+/* Chọn thư mục bằng showDirectoryPicker (Chrome/Edge) để sau này lưu được vào thư mục con ngay trong thư mục ảnh gốc */
+let rootDir = null;
+const canPickDir = () => !!window.showDirectoryPicker && window.self === window.top;
+const cleanName = n => (n || '').replace(/[\\/:*?"<>|]/g, '').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 60);
+const subName = () => cleanName(S.subName) || 'Dàn trang';
+async function walkDir(dir, path, out, depth) {
+  for await (const [name, h] of dir.entries()) {
+    if (name.startsWith('.')) continue;
+    if (h.kind === 'file') { const f = await h.getFile(); try { Object.defineProperty(f, 'webkitRelativePath', { value: path + name }); } catch (e) {} out.push(f); }
+    else if (depth < 4 && !(depth === 0 && name.toLowerCase() === subName().toLowerCase())) await walkDir(h, path + name + '/', out, depth + 1);
+  }
+}
+async function pickFolder() {
+  if (!canPickDir()) { $('#dirInput').click(); return; }
+  let d; try { d = await window.showDirectoryPicker({ id: 'tg-dan-trang', mode: 'read' }); } catch (e) { if (e.name !== 'AbortError') $('#dirInput').click(); return; }
+  $('#loadMsg').textContent = 'Đang đọc danh sách file…';
+  const files = []; await walkDir(d, d.name + '/', files, 0);
+  rootDir = d; updateSaveBox();
+  await addFiles(files, true);
+}
+['#btnDir', '#btnDir2'].forEach(id => $(id).onclick = pickFolder);
 $('#fileInput').onchange = e => { addFiles(e.target.files, false); e.target.value = ''; };
 $('#dirInput').onchange = e => { addFiles(e.target.files, true); e.target.value = ''; };
-$('#btnClear').onclick = () => { if (confirm('Xóa hết ảnh đang dàn?')) { items = []; groups = []; $('#items').innerHTML = ''; relayout(); } };
+$('#btnClear').onclick = () => { if (confirm('Xóa hết ảnh đang dàn?')) { items = []; groups = []; rootDir = null; updateSaveBox(); $('#items').innerHTML = ''; relayout(); } };
 $('#applyAll').onclick = () => { const q = Math.max(1, Math.round(num($('#defQty').value, 1))); items.forEach(i => i.qty = q); relayout(); };
 $('#btnFill').onclick = () => {
   let n = +$('#btnFill').dataset.n, i = 0;
@@ -1209,6 +1242,8 @@ addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; document.bo
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', async e => {
   e.preventDefault(); dragN = 0; document.body.classList.remove('dragging');
+  const hp = [...e.dataTransfer.items || []].map(i => i.getAsFileSystemHandle ? i.getAsFileSystemHandle().catch(() => null) : null);
+  Promise.all(hp).then(hs => { const d = hs.find(h => h && h.kind === 'directory'); if (d) { rootDir = d; updateSaveBox(); } });
   const ents = [...e.dataTransfer.items || []].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
   if (ents.some(x => x.isDirectory)) {
     const files = []; for (const en of ents) await entriesToFiles(en, '', files);
@@ -1421,26 +1456,54 @@ function baseName() {
   const what = S.style !== 'plain' ? '_' + S.style : layout.uniform && sz ? '_anh' + fmtCm(sz.w) + 'x' + fmtCm(sz.h) : '';
   return `dan-trang_${P.roll ? 'cuon' + fmtCm(P.w) : fmtCm(P.w) + 'x' + fmtCm(P.h)}${what}`.replace(/,/g, '.');
 }
+/* Nơi lưu file xuất */
+function updateSaveBox() {
+  const box = $('#saveBox'); if (!box) return;
+  box.hidden = !canPickDir();
+  const subOpt = $('#saveTo').querySelector('option[value=sub]');
+  subOpt.disabled = !rootDir; subOpt.textContent = rootDir ? `Thư mục con trong “${rootDir.name}”` : 'Thư mục con trong thư mục ảnh gốc (bấm 📁 Thêm thư mục trước)';
+  let v = S.saveTo; if (v === 'sub' && !rootDir) v = 'download';
+  $('#saveTo').value = v;
+  $('#subName').value = subName(); $('#subName').hidden = v !== 'sub';
+  $('#subWhere').textContent = v === 'sub' ? `→ ${rootDir.name} / ${subName()}` : '';
+}
+$('#saveTo').onchange = () => { S.saveTo = $('#saveTo').value; save(); updateSaveBox(); };
+$('#subName').onchange = () => { S.subName = cleanName($('#subName').value) || 'Dàn trang'; save(); updateSaveBox(); };
+async function outDir() {
+  const v = $('#saveBox').hidden ? 'download' : $('#saveTo').value;
+  if (v === 'pick') return window.showDirectoryPicker({ id: 'tg-dan-trang-xuat', mode: 'readwrite' });
+  if (v !== 'sub' || !rootDir) return null;
+  let p = await rootDir.queryPermission({ mode: 'readwrite' });
+  if (p !== 'granted') p = await rootDir.requestPermission({ mode: 'readwrite' });
+  if (p !== 'granted') throw new Error('Bạn chưa cho phép ghi vào thư mục ảnh gốc. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.');
+  const d = await rootDir.getDirectoryHandle(subName(), { create: true }); d.where = `${rootDir.name} / ${d.name}`; return d;
+}
+async function writeTo(dir, blob, name) { const fh = await dir.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); }
 async function exportAll(kind) {
   if (!layout || !layout.sheets.length) return;
+  let dir = null;
+  try { dir = await outDir(); }
+  catch (e) { if (e.name !== 'AbortError') $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
+  const put = async (blob, name) => { if (dir) await writeTo(dir, blob, name); else download(blob, name); };
   const btns = ['#btnPdf', '#btnJpg']; btns.forEach(b => $(b).disabled = true);
   const n = layout.sheets.length, un = unitName().toLowerCase();
   const step = i => { $('#expMsg').textContent = `Đang xử lý ${un} ${i + 1}/${n} (${S.dpi === 'auto' ? 'giữ nguyên ảnh gốc' : S.dpi + ' dpi'})…`; $('#prog').style.width = (i / n * 100) + '%'; };
   try {
     let note = '';
     if (kind === 'pdf') {
-      const r = await buildPdf(step); download(r.blob, baseName() + '.pdf');
+      const r = await buildPdf(step); await put(r.blob, baseName() + '.pdf');
       if (isFinite(r.minDpi)) note = S.dpi === 'auto' ? ` Ảnh giữ nguyên điểm ảnh gốc (thấp nhất ${Math.round(r.minDpi)} dpi theo cỡ in).` : ` Mỗi ảnh đúng ${S.dpi} dpi, kích thước 100%.`;
     } else {
       const out = []; let capped = false;
       for (let i = 0; i < n; i++) { step(i); const r = await renderJpg(layout.sheets[i]); out.push(r); capped = capped || r.capped; await new Promise(r => setTimeout(r, 0)); }
       releaseFull();
       const base = baseName();
-      if (out.length === 1) download(new Blob([out[0].jpg], { type: 'image/jpeg' }), base + '.jpg');
+      if (out.length === 1) await put(new Blob([out[0].jpg], { type: 'image/jpeg' }), base + '.jpg');
+      else if (dir) for (let i = 0; i < out.length; i++) await writeTo(dir, new Blob([out[i].jpg], { type: 'image/jpeg' }), `${base}_${String(i + 1).padStart(2, '0')}.jpg`);
       else download(makeZip(out.map((p, i) => ({ name: `${base}_${String(i + 1).padStart(2, '0')}.jpg`, data: p.jpg }))), base + '.zip');
       note = ` JPG ${[...new Set(out.map(o => o.dpi))].join(' / ')} dpi.` + ' Kích thước vẫn đúng từng mm.' + (capped ? ' (Đoạn giấy lớn nên app tự hạ dpi cho vừa giới hạn trình duyệt, ảnh vẫn rất nét. Muốn giữ đủ 100% điểm ảnh gốc thì xuất PDF.)' : '');
     }
-    $('#expMsg').innerHTML = `✓ Xong ${n} ${un}.${note} Khi in chọn <b>Kích thước thật / 100%</b>, tắt “Vừa trang”.`;
+    $('#expMsg').innerHTML = `✓ Xong ${n} ${un}.${note}${dir ? ` Đã lưu vào thư mục <b>${esc(dir.where || dir.name)}</b>.` : ''} Khi in chọn <b>Kích thước thật / 100%</b>, tắt “Vừa trang”.`;
     $('#cta').classList.add('on');
     try { window.va('event', { name: 'dantrang_export', data: { kind, sheets: n, style: S.style } }); } catch (e) {}
   } catch (e) { releaseFull(); $('#expMsg').textContent = '⚠️ ' + e.message; }
@@ -1465,6 +1528,7 @@ addEventListener('keydown', e => {
   if ($('#zoomModal').classList.contains('on')) { if (e.key === 'ArrowLeft') openZoom(zoomI - 1); if (e.key === 'ArrowRight') openZoom(zoomI + 1); }
 });
 addEventListener('resize', relayout);
+updateSaveBox();
 window.__dt = { S, get items() { return items; }, get layout() { return layout; }, buildPdf, renderJpg };
 render();
 

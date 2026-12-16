@@ -374,6 +374,13 @@
     <h3>Xuất ảnh đã chọn</h3>
     <label><input type="checkbox" id="optReview"><span>Gồm cả ảnh <b>Cân nhắc</b></span></label>
     <label><input type="checkbox" id="optXmp" checked><span>Ghi file <b>.xmp</b> cho ảnh RAW (sao + nhãn màu để mở bằng Lightroom)</span></label>
+    <div id="saveWhere" hidden>
+      <div style="margin:12px 0 0;font-weight:600">📍 Chép vào đâu?</div>
+      <label style="margin:6px 0"><input type="radio" name="saveTo" value="sub" checked><span>📂 Thư mục con <b>ngay trong thư mục ảnh gốc</b> “<span id="rootName"></span>”</span></label>
+      <div id="subRow" style="display:flex;gap:8px;align-items:center;margin:0 0 6px 26px;flex-wrap:wrap"><span style="font-size:13px">Tên thư mục con:</span>
+        <input id="subName" type="text" maxlength="60" style="flex:1;min-width:140px;padding:6px 9px;border-radius:8px;border:1px solid #444;background:#15171c;color:inherit;font:inherit"></div>
+      <label style="margin:6px 0"><input type="radio" name="saveTo" value="pick"><span>📁 Tự chọn thư mục khác</span></label>
+    </div>
     <div class="hint" id="expSummary"></div>
     <div id="braveTip"></div>
     <div id="expMsg"></div>
@@ -1114,6 +1121,7 @@ const labelOf = it => it.manual || it.auto || null;
 async function walk(dir, prefix, out, depth) {
   for await (const [name, h] of dir.entries()) {
     if (name.startsWith('.')) continue;
+    if (depth === 0 && h.kind === 'directory' && name.toLowerCase() === subName().toLowerCase()) continue; // bỏ qua thư mục ảnh đã xuất lần trước
     if (h.kind === 'file') out.push({ name, path: prefix + name, getFile: () => h.getFile() });
     else if (depth < 4) await walk(h, prefix + name + '/', out, depth + 1);
   }
@@ -1125,7 +1133,7 @@ async function openFolder(quick) {
     try {
       const d = await window.showDirectoryPicker({ id: 'tg-loc-anh', mode: 'read' });
       $('#status').textContent = 'Đang đọc danh sách file…'; $('#bar2').hidden = false;
-      const out = []; await walk(d, '', out, 0); load(out, d.name);
+      const out = []; await walk(d, '', out, 0); state.rootHandle = d; load(out, d.name);
     } catch (e) { if (e.name !== 'AbortError') { console.warn(e); $('#dirInput').click(); } }
   } else $('#dirInput').click();
 }
@@ -1133,6 +1141,7 @@ $('#dirInput').addEventListener('change', e => {
   const fs = [...e.target.files]; if (!fs.length) return;
   const out = fs.map(f => ({ name: f.name, path: f.webkitRelativePath || f.name, getFile: async () => f }));
   const root = (fs[0].webkitRelativePath || '').split('/')[0] || 'Thư mục';
+  state.rootHandle = null; // chọn kiểu này thì trình duyệt không cho ghi lại vào thư mục gốc
   load(out.map(o => ({ ...o, path: o.path.split('/').slice(1).join('/') || o.name })), root);
   e.target.value = '';
 });
@@ -1421,12 +1430,39 @@ function expSummary() {
 $('#btnExport').onclick = () => {
   $('#expMsg').textContent = ''; expSummary(); shareQueue = null;
   $('#braveTip').innerHTML = window.TGBraveDirTip ? window.TGBraveDirTip() : '';
-  $('#expGo').textContent = canPickDir() ? '📁 Chép vào thư mục' : '📥 Lưu ảnh vào máy';
+  const canSub = canPickDir() && !!state.rootHandle;
+  $('#saveWhere').hidden = !canSub;
+  if (canSub) {
+    $('#rootName').textContent = state.rootHandle.name; $('#subName').value = subName();
+    const v = localStorage.getItem('tg-loc-anh-saveto') || 'sub';
+    document.querySelectorAll('input[name=saveTo]').forEach(r => r.checked = r.value === v);
+  }
+  updateSaveTo();
   $('#expGo').title = canPickDir() ? 'Chọn thư mục để chép ảnh vào' : (isTouch() && canShareFiles() ? 'Lưu vào Thư viện ảnh / Tệp của điện thoại' : 'Lưu từng ảnh vào thư mục Tải xuống');
   $('#expModal').classList.add('on');
 };
 $('#optReview').addEventListener('change', () => { shareQueue = null; if (!canPickDir()) $('#expGo').textContent = '📥 Lưu ảnh vào máy'; });
 $('#optReview').onchange = expSummary;
+/* Lưu vào thư mục con trong thư mục ảnh gốc */
+const SUB_DEF = 'Ảnh đã chọn';
+const cleanName = n => (n || '').replace(/[\\/:*?"<>|]/g, '').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 60);
+function subName() { try { return cleanName(localStorage.getItem('tg-loc-anh-sub')) || SUB_DEF; } catch (e) { return SUB_DEF; } }
+const saveToSub = () => !$('#saveWhere').hidden && document.querySelector('input[name=saveTo]:checked').value === 'sub';
+function updateSaveTo() {
+  $('#subRow').style.opacity = saveToSub() || $('#saveWhere').hidden ? 1 : .4;
+  $('#expGo').textContent = !canPickDir() ? '📥 Lưu ảnh vào máy' : saveToSub() ? '📂 Chép vào thư mục con' : '📁 Chép vào thư mục';
+}
+document.querySelectorAll('input[name=saveTo]').forEach(r => r.addEventListener('change', () => { try { localStorage.setItem('tg-loc-anh-saveto', r.value); } catch (e) {} updateSaveTo(); }));
+$('#subName').addEventListener('change', () => { const n = cleanName($('#subName').value) || SUB_DEF; $('#subName').value = n; try { localStorage.setItem('tg-loc-anh-sub', n); } catch (e) {} });
+async function subDirOfRoot() {
+  const root = state.rootHandle;
+  let p = await root.queryPermission({ mode: 'readwrite' });
+  if (p !== 'granted') p = await root.requestPermission({ mode: 'readwrite' });
+  if (p !== 'granted') throw new Error('Bạn chưa cho phép ghi vào thư mục gốc. Bấm lại và chọn “Cho phép / Lưu thay đổi” nhé.');
+  const n = cleanName($('#subName').value) || SUB_DEF; $('#subName').value = n;
+  try { localStorage.setItem('tg-loc-anh-sub', n); } catch (e) {}
+  return root.getDirectoryHandle(n, { create: true });
+}
 $('#expCancel').onclick = () => $('#expModal').classList.remove('on');
 function xmpFor(l) {
   const rating = l === 'keep' ? 3 : l === 'review' ? 1 : -1, label = l === 'keep' ? 'Green' : l === 'review' ? 'Yellow' : 'Red';
@@ -1501,8 +1537,14 @@ async function saveByShare() {
 }
 $('#expGo').onclick = async () => {
   if (!canPickDir()) { if (isTouch() && canShareFiles()) await saveByShare(); else await saveByDownload(); return; }
-  let out;
-  try { out = await window.showDirectoryPicker({ id: 'tg-xuat-anh', mode: 'readwrite' }); } catch (e) { return; }
+  let out, where;
+  if (saveToSub()) {
+    try { out = await subDirOfRoot(); where = `thư mục con “${esc(out.name)}” trong “${esc(state.rootHandle.name)}”`; }
+    catch (e) { console.warn(e); $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục gốc. Bấm lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
+  } else {
+    try { out = await window.showDirectoryPicker({ id: 'tg-xuat-anh', mode: 'readwrite' }); } catch (e) { return; }
+    where = `thư mục “${esc(out.name)}”`;
+  }
   const list = chosen(), xmp = $('#optXmp').checked, used = new Set();
   const uniqBase = b => { let n = b, i = 2; while (used.has(n.toLowerCase())) n = b + '_' + i++; used.add(n.toLowerCase()); return n; };
   $('#expGo').disabled = true; let done = 0, fail = 0;
@@ -1522,7 +1564,7 @@ $('#expGo').onclick = async () => {
     done++; $('#expMsg').textContent = `Đang chép ${done}/${list.length}…`;
   }
   $('#expGo').disabled = false;
-  $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào thư mục “${esc(out.name)}”.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
+  $('#expMsg').innerHTML = `✅ Đã chép ${done} ảnh vào ${where}.` + (fail ? ` ⚠️ ${fail} file bị lỗi.` : '') + PRINT_NOTE;
 };
 const PRINT_NOTE = '<br>🥺 Có in ảnh thì nhớ em nhé 👉👈 Nhắn Zalo <a href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="color:var(--gold2)">0888 191 504</a> 💛<span class="donate" style="display:inline"> · Thấy app có ích thì <a href="#" onclick="document.getElementById(\'donateModal\').classList.add(\'on\');return false" style="color:var(--gold2)">mời em ly cà phê</a> nha ☕</span>';
 

@@ -312,7 +312,10 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
    <div class="card">
     <h2>Làm nét / phục chế bằng AI</h2>
     <p class="note">Ảnh mờ nặng, ảnh cũ: copy prompt, dán vào Gemini cùng ảnh, rồi đưa ảnh về bước 2.</p>
-    <div class="row"><button type="button" id="copySharp">Copy prompt làm nét</button><button type="button" id="copyRestore">Copy prompt phục chế</button></div>
+    <div class="row"><button type="button" id="copySharp">Copy prompt làm nét</button></div>
+    <h3>Phục hồi ảnh cũ</h3>
+    <p class="note" style="margin:2px 0 8px">Giữ đúng khuôn mặt, tư thế, quần áo, nền gốc. Nhiều người trong ảnh vẫn được.</p>
+    <div class="row"><button type="button" class="pri" id="copyRestore">Phục hồi + tô màu</button><button type="button" id="copyRestoreBW">Phục hồi, giữ đen trắng</button></div>
     <div class="row" style="margin-top:8px"><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Mở Gemini</a></div>
    </div>
   </div>
@@ -846,7 +849,35 @@ async function shFull(){const p=P();busy(1,'Đang làm nét ảnh gốc…');awa
 $('#applySh').addEventListener('click',async()=>{if(!need())return;const r=await shFull();S.gal.unshift({c:r,name:S.name+'-net.png'});renderGal();setWork(r,S.name+'-net');toast('Đã áp dụng — ảnh làm việc đã được thay')});
 $('#dlSh').addEventListener('click',async()=>{if(!need())return;const r=await shFull();saveCanvas(r,`${S.name}-lam-net.jpg`,'image/jpeg',.95)});
 $('#copySharp').addEventListener('click',()=>copy('Enhance this photo: make it sharper and clearer, recover fine detail and reduce blur and noise. Keep everything else exactly the same — faces and identity, colors, composition, framing and size. Realistic photographic result with natural texture: no oversharpening halos, no plastic skin, no painterly look, nothing added or removed.','Đã copy — dán vào Gemini cùng ảnh'));
-$('#copyRestore').addEventListener('click',()=>{const d=read();d.t=TPL.find(t=>t.id==='phucche');copy(buildGem(d),'Đã copy — dán vào Gemini cùng ảnh')});
+const RESTORE=c=>`You are a master photo restorer and portrait restoration specialist.
+
+TASK:
+Restore the old, damaged or faded photograph I provided (Image 1) into a clean, sharp, photorealistic photograph.
+
+IDENTITY (HIGHEST PRIORITY):
+- Preserve the exact identity of every person: face shape, eye shape, eyebrows, nose, lips, jawline, ears, hairline, age, and expression.
+- Keep the original head pose, camera angle, and body position. Do NOT rotate or re-pose anyone.
+- Do NOT beautify, slim, de-age, or smooth the skin. Keep natural wrinkles, moles, and skin texture.
+- Only clarify blurry areas; never invent a new face. Family members must instantly recognize each person.
+- If there are several people, restore each one with equal care and keep their positions unchanged.
+
+DAMAGE REMOVAL:
+- Remove cracks, scratches, tears, creases, folds, mold spots, water stains, dust, yellowing, paper texture, glare, and scanner artifacts.
+- Rebuild missing areas seamlessly from surrounding details.
+
+CLOTHING & BACKGROUND:
+- Keep the original clothing, hairstyle, accessories, and background exactly as they are — only clean and sharpen them.
+- Do NOT add or remove any people, objects, jewelry, or text.
+
+COLOR:
+${c?'- Colorize naturally: warm, realistic Vietnamese skin tones, dark brown/black eyes with natural catchlights, natural black hair, and soft period-accurate colors for clothing and background. No oversaturation.':'- Keep it black and white: neutral, clean grayscale with deep blacks and good contrast, no color cast.'}
+
+OUTPUT:
+- One single restored photo, same framing and aspect ratio as the original.
+- High detail, natural light film grain, no plastic or airbrushed AI look.
+- No borders, watermarks, text, or side-by-side comparison.`;
+$('#copyRestore').addEventListener('click',()=>copy(RESTORE(1),'Đã copy — dán vào Gemini cùng ảnh cũ'));
+$('#copyRestoreBW').addEventListener('click',()=>copy(RESTORE(0),'Đã copy — dán vào Gemini cùng ảnh cũ'));
 
 /* ---------- ảnh thẻ ---------- */
 const IDS=[['3x4','3 × 4 cm',30,40],['4x6','4 × 6 cm',40,60],['2x3','2 × 3 cm',20,30],['35x45','3,5 × 4,5 cm (hộ chiếu)',35,45],['5x5','5 × 5 cm (visa Mỹ)',50,50]];

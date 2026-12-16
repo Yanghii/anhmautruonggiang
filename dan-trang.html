@@ -365,7 +365,8 @@
       <h3><span class="n">4</span> Cách xếp & đường cắt</h3>
       <div class="row"><span class="seg" id="orderSeg"><button data-o="save" class="on">Tiết kiệm giấy</button><button data-o="keep">Giữ thứ tự ảnh</button></span></div>
       <div class="hint"><b>Tiết kiệm giấy</b>: app tự đảo chỗ các ảnh cho khít. <b>Giữ thứ tự</b>: ảnh ra đúng thứ tự trong danh sách.</div>
-      <label class="chk"><input type="checkbox" id="center"><span>Canh giữa khối ảnh<small>Mặc định tắt: ảnh xếp sát 1 mép giấy để phần giấy thừa dồn về 1 bên, dễ cắt bỏ / dùng lại, tiết kiệm nhất.</small></span></label>
+      <div class="row"><label>Xếp sát mép</label><span class="seg" id="alignSeg"><button data-a="left">Trái</button><button data-a="center">Giữa</button><button data-a="right" class="on">Phải</button></span></div>
+      <div class="hint">Chọn mép giấy mà <b>máy in bắt đầu in</b> (máy in từ phải qua thì chọn <b>Mép phải</b>). Giấy thừa dồn hết về bên kia, dễ cắt bỏ / dùng lại.</div>
       <label class="chk"><input type="checkbox" id="cutMarks" checked><span>Dấu cắt ở mép giấy<small>Vạch đen nhỏ ngoài mép, chỉ đúng chỗ đặt dao cắt.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutGuide" checked><span>Đường canh cắt mờ<small>Nét xám rất mảnh quanh ảnh có bo trắng, bo góc, khung Polaroid… để canh cắt cho dễ.</small></span></label>
     </div>
@@ -481,7 +482,7 @@ const fmtCm = mm => (S.unit === 'in' ? Math.round(mm / 25.4 * 100) / 100 : Math.
 const S = {
   mode: 'roll', paper: 'a4', roll: 'r24', pW: 10, pH: 15, segLen: 100,
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
-  order: 'save', center: false, marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
+  order: 'save', align: 'right', marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
   saveTo: 'download', subName: 'Dàn trang',
   rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
@@ -491,7 +492,8 @@ if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
 if (!ROLLS.some(r => r[0] === S.roll)) S.roll = 'r24';
 if (!isFinite(+S.rollTrim) || (+S.rollTrim === 10 && !S.vTrim60)) S.rollTrim = 9.6; S.vTrim60 = 1; // mặc định: file rộng 60 cm như khi in 60×90
 if (!STYLES[S.style]) S.style = 'plain';
-if (!S.vEdge) { S.center = false; S.vEdge = 1; } // mặc định mới: xếp sát 1 mép giấy
+if (!S.vAlign) { S.align = 'right'; S.vAlign = 1; } // mặc định mới: xếp sát mép phải (máy in từ phải qua)
+if (!['left', 'center', 'right'].includes(S.align)) S.align = 'right';
 if (!S.vAuto) { S.dpi = 'auto'; S.vAuto = 1; S.v300 = 1; } // mặc định mới: giữ nguyên điểm ảnh gốc
 if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 'auto';
 const save = () => { try { localStorage.setItem('tg-dantrang', JSON.stringify(S)); } catch (e) {} };
@@ -512,7 +514,7 @@ function syncUI() {
   $('#paper').value = S.paper; $('#roll').value = S.roll; $('#defSize').value = S.defSize;
   setLen($('#pW'), S.pW); setLen($('#pH'), S.pH); setLen($('#segLen'), S.segLen);
   setNum($('#margin'), S.margin); setNum($('#gap'), S.gap); setLen($('#sA'), S.sA); setLen($('#sB'), S.sB);
-  setNum($('#border'), S.border); $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot; $('#center').checked = S.center;
+  setNum($('#border'), S.border); $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot;
   $('#cutMarks').checked = S.cutMarks; $('#cutGuide').checked = S.cutGuide; setNum($('#radius'), S.radius); if (document.activeElement !== $('#segCount')) $('#segCount').value = S.segCount;
   $('#dpi').value = String(S.dpi);
   $('#style').value = S.style; $('#capFont').value = S.capFont; $('#frameColor').value = S.frameColor;
@@ -522,6 +524,7 @@ function syncUI() {
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   document.querySelectorAll('#fitSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === S.fit));
   document.querySelectorAll('#cutSeg button').forEach(b => b.classList.toggle('on', b.dataset.c === S.rollCut));
+  document.querySelectorAll('#alignSeg button').forEach(b => b.classList.toggle('on', b.dataset.a === S.align));
   document.querySelectorAll('#orderSeg button').forEach(b => b.classList.toggle('on', b.dataset.o === S.order));
   const roll = S.mode === 'roll', plain = S.style === 'plain', st = STYLES[S.style];
   $('#rowPaper').hidden = roll; $('#rowRoll').hidden = !roll; $('#rowTrim').hidden = !roll;
@@ -560,12 +563,12 @@ function readUI() {
   S.margin = Math.max(0, num($('#margin').value, 3)); S.gap = Math.max(0, num($('#gap').value, 2));
   S.sA = numLen($('#sA').value, 4); S.sB = numLen($('#sB').value, 6);
   S.border = Math.max(0, num($('#border').value, 0)); S.sortBy = $('#sortBy').value;
-  S.autoRot = $('#autoRot').checked; S.center = $('#center').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
+  S.autoRot = $('#autoRot').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
   S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 9.6))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
   S.dpi = $('#dpi').value === 'auto' ? 'auto' : +$('#dpi').value;
   S.style = $('#style').value; S.caption = $('#caption').value; S.capFont = $('#capFont').value; S.frameColor = $('#frameColor').value;
 }
-['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#center', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi',
+['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi',
   '#border', '#rollTrim', '#sortBy', '#style', '#caption', '#capFont', '#frameColor']
   .forEach(id => $(id).addEventListener('input', () => { readUI(); syncUI(); save(); relayout(); }));
 const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
@@ -577,7 +580,7 @@ document.querySelectorAll('.qk button').forEach(b => b.addEventListener('click',
   readUI(); syncUI(); save(); relayout();
 }));
 segBind('#unitSeg', 'unit', 'u'); document.querySelector('#unitSeg').addEventListener('click', () => setTimeout(() => { try { renderItems(); } catch (e) {} }, 0));
-segBind('#modeSeg', 'mode', 'm'); segBind('#cutSeg', 'rollCut', 'c'); segBind('#fitSeg', 'fit', 'f'); segBind('#orderSeg', 'order', 'o');
+segBind('#modeSeg', 'mode', 'm'); segBind('#cutSeg', 'rollCut', 'c'); segBind('#fitSeg', 'fit', 'f'); segBind('#orderSeg', 'order', 'o'); segBind('#alignSeg', 'align', 'a');
 const TPLS = [
   ['Ảnh 10×15', { style: 'plain', defSize: '10x15', gap: 0 }], ['Ảnh 13×18 · 20 ảnh/đoạn', { style: 'plain', defSize: '13x18', gap: 0, rollCut: 'count', segCount: 20 }],
   ['Ảnh 15×21', { style: 'plain', defSize: '15x21', gap: 0 }], ['Ảnh 20×30', { style: 'plain', defSize: '20x30', gap: 0 }],
@@ -790,8 +793,9 @@ function computeLayout() {
   for (const b of bins) {
     const bb = patBox || box(b);
     let dx = m, dy = m;
-    if (S.center) { dx = m + (UW - bb.w) / 2 - bb.x; if (!P.roll) dy = m + (UH - bb.h) / 2 - bb.y; }
+    if (S.align === 'center') { dx = m + (UW - bb.w) / 2 - bb.x; if (!P.roll) dy = m + (UH - bb.h) / 2 - bb.y; }
     const slots = b.map(r => ({ x: r.x + dx, y: r.y + dy, w: r.w - g, h: r.h - g, pc: r.pc }));
+    if (S.align === 'right') slots.forEach(sl => sl.x = P.w - sl.x - sl.w); // lật ngang: mọi hàng đều sát mép phải
     const H = P.roll ? Math.min(P.h, Math.max(...slots.map(s => s.y + s.h)) + m) : P.h;
     res.sheets.push({ w: P.w, h: H, slots });
   }

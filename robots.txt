@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /photobooth/
+
+Sitemap: https://anhmautruonggiang.com/sitemap.xml

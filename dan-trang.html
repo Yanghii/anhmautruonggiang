@@ -365,7 +365,7 @@
       <h3><span class="n">4</span> Cách xếp & đường cắt</h3>
       <div class="row"><span class="seg" id="orderSeg"><button data-o="save" class="on">Tiết kiệm giấy</button><button data-o="keep">Giữ thứ tự ảnh</button></span></div>
       <div class="hint"><b>Tiết kiệm giấy</b>: app tự đảo chỗ các ảnh cho khít. <b>Giữ thứ tự</b>: ảnh ra đúng thứ tự trong danh sách.</div>
-      <label class="chk"><input type="checkbox" id="center" checked><span>Canh giữa khối ảnh<small>Lề trái phải đều nhau, cắt đẹp hơn.</small></span></label>
+      <label class="chk"><input type="checkbox" id="center"><span>Canh giữa khối ảnh<small>Mặc định tắt: ảnh xếp sát 1 mép giấy để phần giấy thừa dồn về 1 bên, dễ cắt bỏ / dùng lại, tiết kiệm nhất.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutMarks" checked><span>Dấu cắt ở mép giấy<small>Vạch đen nhỏ ngoài mép, chỉ đúng chỗ đặt dao cắt.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutGuide" checked><span>Đường canh cắt mờ<small>Nét xám rất mảnh quanh ảnh có bo trắng, bo góc, khung Polaroid… để canh cắt cho dễ.</small></span></label>
     </div>
@@ -481,7 +481,7 @@ const fmtCm = mm => (S.unit === 'in' ? Math.round(mm / 25.4 * 100) / 100 : Math.
 const S = {
   mode: 'roll', paper: 'a4', roll: 'r24', pW: 10, pH: 15, segLen: 100,
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
-  order: 'save', center: true, marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
+  order: 'save', center: false, marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
   saveTo: 'download', subName: 'Dàn trang',
   rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
@@ -491,6 +491,7 @@ if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
 if (!ROLLS.some(r => r[0] === S.roll)) S.roll = 'r24';
 if (!isFinite(+S.rollTrim) || (+S.rollTrim === 10 && !S.vTrim60)) S.rollTrim = 9.6; S.vTrim60 = 1; // mặc định: file rộng 60 cm như khi in 60×90
 if (!STYLES[S.style]) S.style = 'plain';
+if (!S.vEdge) { S.center = false; S.vEdge = 1; } // mặc định mới: xếp sát 1 mép giấy
 if (!S.vAuto) { S.dpi = 'auto'; S.vAuto = 1; S.v300 = 1; } // mặc định mới: giữ nguyên điểm ảnh gốc
 if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 'auto';
 const save = () => { try { localStorage.setItem('tg-dantrang', JSON.stringify(S)); } catch (e) {} };

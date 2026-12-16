@@ -48,11 +48,11 @@
   window.TGBraveCopyFlag = btn => copy(FLAG, btn);
 
   // Dòng hướng dẫn nhỏ dùng trong hộp "Xuất ảnh" của app
-  window.TGBraveDirTip = () => wantDir
-    ? `<div class="tg-brave-tip">🦁 <b>Brave</b> đang tắt tính năng <b>chép thẳng vào thư mục</b> nên ảnh sẽ tải về thư mục Tải xuống.
-       Muốn chép như Chrome thì bật 1 lần: dán <code>${FLAG}</code> vào thanh địa chỉ → chọn <b>Enabled</b> → bấm <b>Relaunch</b>.
+  window.TGBraveDirTip = (opt) => wantDir
+    ? `<div class="tg-brave-tip">🦁 <b>Brave</b> đang tắt tính năng <b>lưu thẳng vào thư mục</b> (kể cả <b>thư mục con trong thư mục ảnh gốc</b>) nên file sẽ tải về thư mục Tải xuống.
+       Muốn lưu như Chrome thì bật 1 lần: dán <code>${FLAG}</code> vào thanh địa chỉ → chọn <b>Enabled</b> → bấm <b>Relaunch</b>, rồi mở lại thư mục ảnh.
        <button type="button" onclick="TGBraveCopyFlag(this)" style="margin-left:4px">📋 Copy dòng này</button>
-       Hoặc dùng nút <b>📦 Tải về file .zip</b> cho nhanh.</div>`
+       ${opt && opt.zip ? 'Hoặc dùng nút <b>📦 Tải về file .zip</b> cho nhanh.' : ''}</div>`
     : '';
 
   // Bảng hướng dẫn hiện 1 lần
@@ -63,7 +63,7 @@
   box.innerHTML = `🦁 Bạn đang dùng <b>Brave</b>. Để app chạy <b>nhanh và chính xác như Chrome</b>:
     <ol>
       <li>Bấm <b>hình sư tử</b> bên phải thanh địa chỉ → gạt <b>Shields</b> sang <b>TẮT</b> cho trang này.</li>
-      ${wantDir ? `<li>Muốn <b>chép ảnh thẳng vào thư mục</b>: dán <code>${FLAG}</code> vào thanh địa chỉ → <b>Enabled</b> → <b>Relaunch</b>.</li>` : ''}
+      ${wantDir ? `<li>Muốn <b>lưu thẳng vào thư mục</b> (cả thư mục con trong thư mục ảnh gốc): dán <code>${FLAG}</code> vào thanh địa chỉ → <b>Enabled</b> → <b>Relaunch</b>.</li>` : ''}
     </ol>
     <div class="row">${wantDir ? '<button class="cp">📋 Copy dòng brave://flags</button>' : ''}<button class="x">Đã hiểu</button></div>`;
   const close = () => { box.remove(); try { localStorage.setItem(KEY, '1'); } catch (e) {} };

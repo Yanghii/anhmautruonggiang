@@ -1429,7 +1429,7 @@ function expSummary() {
 }
 $('#btnExport').onclick = () => {
   $('#expMsg').textContent = ''; expSummary(); shareQueue = null;
-  $('#braveTip').innerHTML = window.TGBraveDirTip ? window.TGBraveDirTip() : '';
+  $('#braveTip').innerHTML = window.TGBraveDirTip ? window.TGBraveDirTip({ zip: true }) : '';
   const canSub = canPickDir() && !!state.rootHandle;
   $('#saveWhere').hidden = !canSub;
   if (canSub) {

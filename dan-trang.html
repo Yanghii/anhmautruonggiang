@@ -282,6 +282,7 @@
             <input id="subName" type="text" maxlength="60" title="Tên thư mục con, tạo ngay trong thư mục ảnh gốc">
             <small id="subWhere" style="color:var(--muted)"></small>
           </div>
+          <div id="braveTip" style="width:100%"></div>
           <span id="expMsg">Bấm vào ảnh trên giấy để chỉnh phần cắt, xoay, chỉnh sáng · 🔍 để phóng to xem kỹ.</span>
         </div>
       </div>
@@ -1459,6 +1460,7 @@ function baseName() {
 /* Nơi lưu file xuất */
 function updateSaveBox() {
   const box = $('#saveBox'); if (!box) return;
+  $('#braveTip').innerHTML = !canPickDir() && window.TGBraveDirTip ? window.TGBraveDirTip() : '';
   box.hidden = !canPickDir();
   const subOpt = $('#saveTo').querySelector('option[value=sub]');
   subOpt.disabled = !rootDir; subOpt.textContent = rootDir ? `Thư mục con trong “${rootDir.name}”` : 'Thư mục con trong thư mục ảnh gốc (bấm 📁 Thêm thư mục trước)';
@@ -1534,7 +1536,8 @@ render();
 
 </script>
 <script src="admin.js"></script>
-<script src="brave-ho-tro.js"></script>
+<script src="brave-ho-tro.js" data-thu-muc></script>
+<script>try { updateSaveBox(); } catch (e) {}</script>
 <script>window.addEventListener('adminchange', () => { try { relayout(); } catch (e) {} });</script>
 </body>
 </html>

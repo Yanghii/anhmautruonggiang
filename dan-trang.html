@@ -239,7 +239,7 @@
       <img src="img/logo-truong-giang.png" alt="Trường Giang – Zion Print" style="width:min(180px,50vw);display:block;margin:0 auto">
       <h1>Dàn trang ảnh <span>tự động, chính xác từng mm</span></h1>
       <p class="lead">Thả thư mục ảnh vào, chọn cỡ in. App tự tính cách xếp <b>được nhiều ảnh nhất</b> trên giấy cuộn hoặc tờ A4, có <b>dấu cắt</b>, <b>bo trắng</b>, <b>bo góc</b>,
-        kiểu <b>Polaroid · Instax · Photobooth</b>. Xuất <b>PDF / JPG 300 dpi</b>, đúng 100% kích thước thật.</p>
+        kiểu <b>Polaroid · Instax · Photobooth</b>. Xuất <b>PDF / JPG giữ nguyên điểm ảnh gốc</b>, đúng 100% kích thước thật.</p>
       <div class="dropzone">
         <div class="big">📥 Kéo thả thư mục / ảnh vào đây</div>
         <button class="primary" id="btnDir2">📁 Chọn thư mục ảnh</button>
@@ -248,7 +248,7 @@
       <div class="feats">
         <div class="feat"><b>⚡ Dàn trong vài giây</b><span>Hàng trăm ảnh, nhiều cỡ khác nhau, app tự xoay ngang dọc và ghép cho khít giấy.</span></div>
         <div class="feat"><b>📏 Đúng từng mm</b><span>Kích thước tính theo mm, có dấu cắt và đường canh cắt mờ để cắt nhanh, cắt thẳng.</span></div>
-        <div class="feat"><b>🔍 Chuẩn 300 dpi</b><span>Mỗi tấm ảnh đúng 300 dpi theo cỡ in, in ra đúng 100% kích thước. Cần thì chọn giữ nguyên ảnh gốc.</span></div>
+        <div class="feat"><b>🔍 Giữ nguyên độ nét</b><span>Mặc định giữ nguyên điểm ảnh gốc, không hạ độ phân giải, in ra đúng 100% kích thước. Cần file nhẹ thì chọn 300 dpi.</span></div>
       </div>
       <p class="fmt"><b>Đọc được:</b> JPG, PNG, WebP, AVIF, BMP, GIF, TIFF, ảnh iPhone (HEIC) và RAW máy ảnh (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG…).<br>
         File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.<br>
@@ -270,8 +270,8 @@
       <div id="toolbar">
         <div id="summary"></div>
         <div class="exp">
-          <button class="primary" id="btnPdf" title="Mỗi ảnh 300 dpi, đúng 100% kích thước. Mở bằng Adobe Reader / Photoshop để in">⬇ Xuất PDF để in</button>
-          <button id="btnJpg" title="Mỗi đoạn / tờ là 1 file JPG, 300 dpi, đúng 100% kích thước">⬇ Xuất JPG</button>
+          <button class="primary" id="btnPdf" title="Giữ nguyên điểm ảnh gốc, đúng 100% kích thước. Mở bằng Adobe Reader / Photoshop để in">⬇ Xuất PDF để in</button>
+          <button id="btnJpg" title="Mỗi đoạn / tờ là 1 file JPG, đủ nét để không thu nhỏ ảnh, đúng 100% kích thước">⬇ Xuất JPG</button>
           <button id="btnFill" hidden></button>
           <div id="saveBox" hidden>📍 Lưu vào
             <select id="saveTo">
@@ -373,8 +373,8 @@
     <div class="sec">
       <h3><span class="n">5</span> Chất lượng file</h3>
       <div class="row"><label>Độ nét</label>
-        <select id="dpi"><option value="300" selected>300 dpi – chuẩn in ảnh (mặc định)</option><option value="600">600 dpi – rất nét, file nặng</option><option value="auto">Giữ nguyên điểm ảnh gốc</option><option value="200">200 dpi – khổ lớn</option><option value="150">150 dpi – bạt, khổ rất lớn</option></select></div>
-      <div class="hint">Mặc định <b>mỗi tấm ảnh đúng 300 dpi</b>, in ra <b>đúng 100% kích thước</b>, áp dụng cho cả PDF và JPG. <b>dpi</b> = số chấm mực trên 1 inch (2,54 cm), in ảnh chuẩn là 300 dpi.</div>
+        <select id="dpi"><option value="auto" selected>Giữ nguyên điểm ảnh gốc (mặc định)</option><option value="300">300 dpi – chuẩn in ảnh, file nhẹ</option><option value="600">600 dpi – rất nét, file nặng</option><option value="200">200 dpi – khổ lớn</option><option value="150">150 dpi – bạt, khổ rất lớn</option></select></div>
+      <div class="hint">Mặc định <b>giữ nguyên điểm ảnh gốc</b> (không hạ độ phân giải), in ra <b>đúng 100% kích thước</b>. Xuất <b>PDF</b> giữ đủ 100%; JPG đoạn giấy rất dài có thể bị trình duyệt giới hạn (app sẽ báo). <b>dpi</b> = số chấm mực trên 1 inch (2,54 cm), in ảnh chuẩn là 300 dpi.</div>
     </div>
     <div class="sec">
       <h3>🖨 Khi in</h3>
@@ -481,7 +481,7 @@ const fmtCm = mm => (S.unit === 'in' ? Math.round(mm / 25.4 * 100) / 100 : Math.
 const S = {
   mode: 'roll', paper: 'a4', roll: 'r24', pW: 10, pH: 15, segLen: 100,
   margin: 3, gap: 2, defSize: '10x15', sA: 4, sB: 6, fit: 'fill', autoRot: true,
-  order: 'save', center: true, marks: 'marks', dpi: 300, border: 0, sortBy: 'name',
+  order: 'save', center: true, marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
   saveTo: 'download', subName: 'Dàn trang',
   rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
@@ -491,8 +491,8 @@ if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
 if (!ROLLS.some(r => r[0] === S.roll)) S.roll = 'r24';
 if (!isFinite(+S.rollTrim) || (+S.rollTrim === 10 && !S.vTrim60)) S.rollTrim = 9.6; S.vTrim60 = 1; // mặc định: file rộng 60 cm như khi in 60×90
 if (!STYLES[S.style]) S.style = 'plain';
-if (!S.v300) { S.dpi = 300; S.v300 = 1; } // mặc định mới: mỗi ảnh 300 dpi
-if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 300;
+if (!S.vAuto) { S.dpi = 'auto'; S.vAuto = 1; S.v300 = 1; } // mặc định mới: giữ nguyên điểm ảnh gốc
+if (S.dpi !== 'auto' && ![150, 200, 300, 600].includes(+S.dpi)) S.dpi = 'auto';
 const save = () => { try { localStorage.setItem('tg-dantrang', JSON.stringify(S)); } catch (e) {} };
 let items = [], groups = [], nextId = 1, nextG = 1, layout = null;
 

@@ -117,6 +117,36 @@
       ]
     },
     {
+      "id": "in-bat-hiflex",
+      "category": "print",
+      "title": "In bạt hiflex",
+      "price": "Từ 50.000đ/m²",
+      "unit": "Theo m² (khổ càng lớn càng rẻ)",
+      "description": "In bạt hiflex bền ngoài trời, màu sắc tươi, dùng làm băng rôn, phông nền, bảng hiệu, biển quảng cáo. Miễn phí thiết kế khi đặt in.",
+      "icon": "flag",
+      "images": []
+    },
+    {
+      "id": "in-decan",
+      "category": "print",
+      "title": "In decan",
+      "price": "",
+      "unit": "Theo m²",
+      "description": "In decan dán kính, dán tường, dán xe, tem nhãn sản phẩm — bám chắc, màu sắc rõ nét. Miễn phí thiết kế khi đặt in.",
+      "icon": "sticker",
+      "images": []
+    },
+    {
+      "id": "in-pp",
+      "category": "print",
+      "title": "In PP",
+      "price": "",
+      "unit": "Theo m²",
+      "description": "In PP (giấy PP) sắc nét cho poster, standee, tranh treo tường, ảnh khổ lớn trong nhà. Miễn phí thiết kế khi đặt in.",
+      "icon": "image",
+      "images": []
+    },
+    {
       "id": "in-bia-album",
       "category": "photo",
       "title": "In bìa album",

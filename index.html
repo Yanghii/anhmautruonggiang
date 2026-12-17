@@ -3336,11 +3336,13 @@
       if (cardWrap && stageBox) {
         if (isId) {
           cardWrap.classList.remove('max-w-[440px]');
-          stageBox.classList.remove('aspect-[4/5]');
-          stageBox.classList.add('aspect-[4/3]');
+          cardWrap.classList.add('max-w-[390px]');
+          stageBox.classList.remove('aspect-[4/5]', 'aspect-[4/3]');
+          stageBox.classList.add('aspect-[2/3]');
         } else {
+          cardWrap.classList.remove('max-w-[390px]');
           cardWrap.classList.add('max-w-[440px]');
-          stageBox.classList.remove('aspect-[4/3]');
+          stageBox.classList.remove('aspect-[2/3]', 'aspect-[4/3]');
           stageBox.classList.add('aspect-[4/5]');
         }
       }

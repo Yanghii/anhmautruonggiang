@@ -164,7 +164,10 @@
       "icon": "user-square-2",
       "featured": true,
       "images": [
-        "img/site/svc-chup-anh-the-01.jpg"
+        "img/site/svc-chup-anh-the-truoc-sau.jpg",
+        "img/site/svc-anh-the-xanh.jpg",
+        "img/site/svc-anh-the-trang.jpg",
+        "img/site/svc-anh-the-goc.jpg"
       ]
     },
     {
@@ -331,8 +334,20 @@
   },
   "beforeAfter": {
     "idphoto": {
-      "before": "",
-      "after": "img/site/ba-idphoto-after.jpg"
+      "before": "img/site/ba-idphoto-before.jpg",
+      "after": "img/site/ba-idphoto-after-blue.jpg",
+      "samples": [
+        {
+          "label": "Nền xanh · Chuẩn hồ sơ",
+          "before": "img/site/ba-idphoto-before.jpg",
+          "after": "img/site/ba-idphoto-after-blue.jpg"
+        },
+        {
+          "label": "Nền trắng · Hộ chiếu / Visa",
+          "before": "img/site/ba-idphoto-before.jpg",
+          "after": "img/site/ba-idphoto-after-white.jpg"
+        }
+      ]
     },
     "restore": {
       "before": "img/site/ba-restore-before.jpg?v=2",
@@ -351,7 +366,7 @@
       ]
     }
   },
-  "updatedAt": 1797476000000,
+  "updatedAt": 1797477000000,
   "retailPrices": {
     "finishes": [
       "In",

@@ -8,38 +8,38 @@
   },
   "promotions": [
     {
-      "id": "km-1796542525469",
-      "badge": "IN NHIỀU GIẢM MẠNH",
-      "title": "In ảnh 13×18 từ 100 tấm chỉ còn 2.500đ/tấm",
-      "description": "Giảm trực tiếp từ 3.000đ xuống 2.500đ/tấm khi in từ 100 tấm khổ 13×18 cm — gửi ảnh qua Zalo HD hoặc Google Drive giữ trọn độ nét.",
-      "condition": "Áp dụng tại tiệm & qua Zalo",
-      "active": true,
-      "image": ""
-    },
-    {
-      "id": "km-1796542409548",
-      "badge": "ƯU ĐÃI SỐ LƯỢNG",
-      "title": "In ảnh 10×15 từ 100 tấm chỉ còn 2.000đ/tấm",
-      "description": "Giảm trực tiếp từ 2.500đ xuống 2.000đ/tấm khi in từ 100 tấm khổ 10×15 cm — rất tiết kiệm cho ảnh gia đình, du lịch, kỷ niệm.",
-      "condition": "Áp dụng tại tiệm & qua Zalo",
+      "id": "km-in-anh-nhieu",
+      "badge": "IN NHIỀU GIẢM ĐẾN 20%",
+      "title": "In từ 50 tấm cùng khổ được giảm giá",
+      "description": "50–99 tấm giảm 10%, 100–199 tấm giảm 15%, 200–499 tấm giảm 20%. Từ 500 tấm, liên hệ tiệm để nhận báo giá riêng.",
+      "condition": "Chỉ giảm tiền in ảnh lẻ các khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm. Không cộng dồn ưu đãi.",
       "active": true,
       "image": ""
     },
     {
       "id": "km-1795662321919",
-      "badge": "ƯU ĐÃI MỚI",
-      "title": "In 100 tấm ảnh 6×9 chỉ 90.000đ",
-      "description": "Khổ 6×9 cm: in đủ 100 tấm chỉ 90.000đ (giá thường 100.000đ). Gửi ảnh qua Zalo HD hoặc mang đến tiệm.",
-      "condition": "Áp dụng tại tiệm & qua Zalo",
+      "badge": "ẢNH 6×9 CM",
+      "title": "100 tấm 6×9 chỉ 85.000đ",
+      "description": "In 100–199 tấm còn 850đ/tấm. In 200–499 tấm còn 800đ/tấm.",
+      "condition": "Tiết kiệm 15.000đ khi in 100 tấm.",
       "active": true,
-      "image": "img/site/km-3.jpg"
+      "image": ""
     },
     {
-      "id": "km-in-anh-nhieu",
-      "badge": "ƯU ĐÃI IN ẢNH",
-      "title": "In ảnh số lượng nhiều — Giá tốt & Tặng thêm ảnh",
-      "description": "Áp dụng cho khách in ảnh gia đình, du lịch, kỷ niệm các khổ 10x15, 13x18, 15x21 gửi qua Zalo HD hoặc Google Drive.",
-      "condition": "Nhắn Zalo số lượng ảnh để tiệm báo mức giá ưu đãi ngay",
+      "id": "km-1796542409548",
+      "badge": "ẢNH 10×15 CM",
+      "title": "100 tấm 10×15 chỉ 200.000đ",
+      "description": "Giảm 20% ngay từ 100 tấm. In 100–499 tấm cùng khổ chỉ còn 2.000đ/tấm.",
+      "condition": "Tiết kiệm 50.000đ khi in 100 tấm.",
+      "active": true,
+      "image": ""
+    },
+    {
+      "id": "km-1796542525469",
+      "badge": "ẢNH 13×18 CM",
+      "title": "100 tấm 13×18 chỉ 250.000đ",
+      "description": "In 100–199 tấm còn 2.500đ/tấm. In 200–499 tấm còn 2.400đ/tấm.",
+      "condition": "Tiết kiệm 50.000đ khi in 100 tấm.",
       "active": true,
       "image": ""
     }
@@ -374,7 +374,7 @@
       ]
     }
   },
-  "updatedAt": 1797505960264,
+  "updatedAt": 1797506648702,
   "retailPrices": {
     "finishes": [
       "In",

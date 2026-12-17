@@ -539,6 +539,20 @@
         <div id="retail-price-block" class="mt-6 space-y-6">
           <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
             <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
+            <aside id="print-discount" class="mb-5 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-champagne">Ưu đãi in nhiều cùng khổ</h4>
+                <a href="#uoc-tinh-gia" class="text-sm font-semibold text-champagne underline underline-offset-4">Tính tiền in</a>
+              </div>
+              <p class="mt-2 text-sm text-white">Chỉ giảm tiền in ảnh lẻ khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm.</p>
+              <dl class="my-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">50–99 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 10%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">100–199 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 15%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">200–499 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 20%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">Từ 500 tấm</dt><dd class="mt-1 font-bold text-champagne">Liên hệ tiệm</dd></div>
+              </dl>
+              <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên.</p>
+            </aside>
             <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
           </section>
           <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
@@ -615,8 +629,9 @@
               <div>
                 <p class="text-[11px] font-bold uppercase tracking-wider text-silver">Tạm tính</p>
                 <p id="calc-summary-label" class="mt-1 text-xs font-semibold text-white/90">In ảnh lẻ • Khổ 10×15 cm × 1</p>
-                <p id="calc-total-display" class="mt-2 text-2xl font-extrabold text-champagne sm:text-3xl">Báo giá qua Zalo</p>
-                <p id="calc-unit-hint" class="mt-1 text-[11px] text-silver">Nhắn Zalo số lượng để tiệm báo mức giá ưu đãi nhất.</p>
+                <p id="calc-total-display" aria-live="polite" class="mt-2 text-2xl font-extrabold text-champagne sm:text-3xl">Báo giá qua Zalo</p>
+                <p id="calc-savings" class="mt-1 hidden text-sm font-bold text-emerald-300"></p>
+                <p id="calc-unit-hint" class="mt-1 text-xs leading-relaxed text-silver">Nhắn Zalo số lượng để tiệm báo mức giá ưu đãi nhất.</p>
               </div>
               <button id="calc-send-order-btn" type="button" class="btn-shine mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-champagne to-champagneDark px-4 py-2.5 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
                 <i data-lucide="send" class="h-4 w-4"></i>
@@ -1812,13 +1827,13 @@
       },
       promotions: [
         {
-          id: 'km-in-anh-nhieu',
-          badge: 'ƯU ĐÃI IN ẢNH',
-          title: 'In ảnh số lượng nhiều — Giá tốt & Tặng thêm ảnh',
-          description: 'Áp dụng cho khách in ảnh gia đình, du lịch, kỷ niệm các khổ 10x15, 13x18, 15x21 gửi qua Zalo HD hoặc Google Drive.',
-          condition: 'Nhắn Zalo số lượng ảnh để tiệm báo mức giá ưu đãi ngay',
+          id: "km-in-anh-nhieu",
+          badge: "IN NHIỀU GIẢM ĐẾN 20%",
+          title: "In từ 50 tấm cùng khổ được giảm giá",
+          description: "50–99 tấm giảm 10%, 100–199 tấm giảm 15%, 200–499 tấm giảm 20%. Từ 500 tấm, liên hệ tiệm để nhận báo giá riêng.",
+          condition: "Chỉ giảm tiền in ảnh lẻ các khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm. Không cộng dồn ưu đãi.",
           active: true,
-          image: '',
+          image: "",
         },
         {
           id: 'km-tron-bo-khung',
@@ -3121,12 +3136,20 @@
 
     let calcState = { type: 'in_le', size: '10x15', qty: 1, frame: 'Bọc viền', wood: 'Ép gỗ' };
 
-    // Các mức khuyến mãi in số lượng nhiều (đồng bộ với mục Khuyến mãi)
-    const PROMO_RULES = [
-      { type: 'in_le', size: '6x9', minQty: 100, unitPromo: 900, label: '100 tấm 6×9 chỉ 90.000đ (900đ/tấm)' },
-      { type: 'in_le', size: '10x15', minQty: 100, unitPromo: 2000, label: 'từ 100 tấm 10×15 chỉ còn 2.000đ/tấm' },
-      { type: 'in_le', size: '13x18', minQty: 100, unitPromo: 2500, label: 'từ 100 tấm 13×18 chỉ còn 2.500đ/tấm' },
-    ];
+    // Tính riêng từng khổ in lẻ. Giá ưu đãi cũ và giảm theo số lượng không cộng dồn.
+    const BULK_PRINT_SIZES = new Set(['6x9', '7x10', '9x12', '10x15', '13x18', '15x21']);
+    const SPECIAL_PRINT_PRICES = { '10x15': 2000, '13x18': 2500 };
+
+    function printOffer({ type, size, qty }, unitPrice) {
+      if (type !== 'in_le' || !BULK_PRINT_SIZES.has(size) || !unitPrice) return null;
+      if (qty >= 500) return { quote: true };
+      const percent = qty >= 200 ? 20 : qty >= 100 ? 15 : qty >= 50 ? 10 : 0;
+      const tierPrice = Math.round(unitPrice * (100 - percent) / 100);
+      const special = qty >= 100 && SPECIAL_PRINT_PRICES[size];
+      const price = special ? Math.min(tierPrice, special) : tierPrice;
+      return { price, label: price < tierPrice ? 'Giá ưu đãi riêng' : 'Giảm ' + percent + '%' };
+    }
+
     let activeBaTab = (appData.beforeAfter && appData.beforeAfter.idphoto && appData.beforeAfter.idphoto.before) ? 'idphoto' : 'restore';
     let activeBaSampleIdx = 0;
 
@@ -3234,22 +3257,24 @@
       if (summaryEl) {
         summaryEl.textContent = `${calcTypeLabel()} • ${sizeText} × ${calcState.qty} ${unitWord}`;
       }
-      const promoRule = PROMO_RULES.find((r) => r.type === calcState.type && r.size === calcState.size && r.unitPromo > 0);
-      if (unitPrice > 0 && promoRule && calcState.qty >= promoRule.minQty) {
-        const total = promoRule.unitPromo * calcState.qty;
-        const saved = Math.max(0, (unitPrice - promoRule.unitPromo) * calcState.qty);
-        if (totalEl) totalEl.textContent = formatVnd(total);
-        if (hintEl) hintEl.textContent = `Đã áp dụng ưu đãi: ${promoRule.label}${saved > 0 ? ` — tiết kiệm ${formatVnd(saved)}!` : '.'}`;
-      } else if (unitPrice > 0) {
-        const total = unitPrice * calcState.qty;
-        if (totalEl) totalEl.textContent = formatVnd(total);
-        if (hintEl) hintEl.textContent = promoRule
-          ? `Đơn giá: ${formatVnd(unitPrice)} / tấm. Ưu đãi: ${promoRule.label}!`
-          : `Đơn giá tham khảo: ${formatVnd(unitPrice)} / ${unitWord} (nhắn Zalo nếu in số lượng nhiều để nhận giá tốt hơn).`;
-      } else {
-        if (totalEl) totalEl.textContent = 'Báo giá qua Zalo';
-        if (hintEl) hintEl.textContent = 'Bấm nút bên dưới để gửi đúng khổ ảnh & số lượng qua Zalo — tiệm báo giá ngay.';
+      const savingsEl = document.getElementById('calc-savings');
+      const offer = printOffer(calcState, unitPrice);
+      const price = offer?.price ?? unitPrice;
+      const saved = (unitPrice - price) * calcState.qty;
+      savingsEl.classList.toggle('hidden', saved <= 0);
+      savingsEl.textContent = saved > 0 ? `${offer.label} · Tiết kiệm ${formatVnd(saved)}` : '';
+
+      if (offer?.quote || !price) {
+        totalEl.textContent = 'Báo giá qua Zalo';
+        hintEl.textContent = offer?.quote
+          ? 'Từ 500 tấm cùng khổ, gửi số lượng qua Zalo để tiệm báo giá riêng.'
+          : 'Gửi khổ ảnh và số lượng qua Zalo để tiệm báo giá.';
+        return;
       }
+      totalEl.textContent = formatVnd(price * calcState.qty);
+      hintEl.textContent = saved > 0
+        ? `Đơn giá từ ${formatVnd(unitPrice)} còn ${formatVnd(price)}/tấm.`
+        : `${formatVnd(price)}/${unitWord}.${offer ? ' In từ 50 tấm cùng khổ được giảm 10%.' : ''}`;
     }
 
     function renderBeforeAfter() {
@@ -4601,7 +4626,9 @@
       }
       const calcQtyEl = document.getElementById('calc-qty-input');
       if (calcQtyEl) {
+        calcQtyEl.addEventListener('blur', () => { calcQtyEl.value = calcState.qty; });
         calcQtyEl.addEventListener('input', (e) => {
+          if (!e.target.value) return;
           calcState.qty = Math.max(1, Math.min(999, parseInt(e.target.value, 10) || 1));
           renderCalculator();
         });
@@ -4627,7 +4654,7 @@
         openBookingModalWithDetails(
           svcMap[calcState.type] || 'In ảnh',
           `${sizeText} — SL: ${calcState.qty} ${unitWord}`,
-          `Ước tính nhanh (${calcTypeLabel()}): ${totalText}`
+          [`Ước tính nhanh (${calcTypeLabel()}): ${totalText}`, document.getElementById('calc-savings').textContent].filter(Boolean).join(' — ')
         );
       });
 

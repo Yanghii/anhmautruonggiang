@@ -1193,6 +1193,7 @@
       <div class="relative flex-1 overflow-hidden bg-obsidian">
         <div id="lightbox-stage" class="flex h-full w-full items-center justify-center overflow-auto p-2 sm:p-4">
           <img id="lightbox-img" src="" alt="Ảnh phóng to sắc nét" class="max-h-full max-w-full cursor-zoom-in select-none rounded-lg object-contain transition-opacity duration-200" />
+          <video id="lightbox-video" controls playsinline preload="metadata" class="hidden max-h-full max-w-full rounded-lg bg-black shadow-2xl"></video>
         </div>
         <button id="lightbox-prev" type="button" aria-label="Ảnh trước" class="absolute left-2.5 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-carbon/90 text-white shadow-lg transition active:scale-95 hover:border-champagne hover:text-champagne sm:left-3">
           <i data-lucide="chevron-left" class="h-5 w-5"></i>
@@ -2288,6 +2289,10 @@
       }
     }
 
+    function isVideoSrc(src) {
+      return /\.(mp4|webm|mov)(\?.*)?$/i.test(String(src || ''));
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -2622,7 +2627,9 @@
 
       grid.innerHTML = items.map((item, idx) => {
         const hasPhotos = Array.isArray(item.images) && item.images.length > 0;
-        const cover = hasPhotos ? item.images[0] : '';
+        const hasVideo = hasPhotos && item.images.some(isVideoSrc);
+        const firstImage = hasPhotos ? (item.images.find((s) => !isVideoSrc(s)) || item.images[0]) : '';
+        const cover = firstImage;
         const priceLabel = item.price ? escapeHtml(item.price) : 'Nhắn Zalo báo giá';
         const editionNo = String(idx + 1).padStart(2, '0');
         const delayMs = Math.min(idx * 45, 320);
@@ -2633,12 +2640,19 @@
             <div class="tilt-inner flex flex-1 flex-col">
               <div class="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-surface via-carbon to-obsidian sm:aspect-[4/3] sm:rounded-2xl">
                 ${hasPhotos ? `
-                  <button type="button" data-lightbox-id="${escapeHtml(item.id)}" class="open-lightbox-btn block h-full w-full text-left">
+                  <button type="button" data-lightbox-id="${escapeHtml(item.id)}" class="open-lightbox-btn relative block h-full w-full text-left">
                     <img src="${cover}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    ${hasVideo ? `
+                      <span class="pointer-events-none absolute inset-0 flex items-center justify-center bg-obsidian/20 transition group-hover:bg-obsidian/35">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-champagne bg-obsidian/80 text-champagne shadow-goldGlow backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-champagne group-hover:text-obsidian sm:h-14 sm:w-14">
+                          <i data-lucide="play" class="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6"></i>
+                        </span>
+                      </span>
+                    ` : ''}
                   </button>
-                  <span class="pointer-events-none absolute bottom-2.5 right-2.5 hidden items-center gap-1 rounded-full sm:inline-flex border border-white/15 bg-obsidian/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                    <i data-lucide="images" class="h-3 w-3 text-champagne"></i>
-                    <span>${item.images.length} ảnh</span>
+                  <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-obsidian/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md ${hasVideo ? '' : 'hidden sm:inline-flex'}">
+                    <i data-lucide="${hasVideo ? 'video' : 'images'}" class="h-3 w-3 text-champagne"></i>
+                    <span>${hasVideo ? `Video • ${item.images.length}` : `${item.images.length} ảnh`}</span>
                   </span>
                 ` : `
                   <div class="flex h-full w-full flex-col items-center justify-center p-5 text-center">
@@ -3716,7 +3730,8 @@
     function openLightbox(serviceId) {
       const svc = appData.services.find((s) => s.id === serviceId);
       if (!svc || !svc.images || !svc.images.length) return;
-      lightboxState = { title: svc.title, images: svc.images, index: 0, mode: 'gallery' };
+      const vidIdx = svc.images.findIndex(isVideoSrc);
+      lightboxState = { title: svc.title, images: svc.images, index: vidIdx >= 0 ? vidIdx : 0, mode: 'gallery' };
       updateLightboxUI();
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('hidden');
@@ -3755,28 +3770,62 @@
     }
 
     function updateLightboxUI() {
+      const src = lightboxState.images[lightboxState.index];
+      const isVid = isVideoSrc(src);
       const dynamicTitle = (lightboxState.captions && lightboxState.captions[lightboxState.index]) || lightboxState.title;
-      document.getElementById('lightbox-title').textContent = dynamicTitle;
+      document.getElementById('lightbox-title').textContent = isVid ? `${dynamicTitle} (Video)` : dynamicTitle;
       document.getElementById('lightbox-counter').textContent = `${lightboxState.index + 1} / ${lightboxState.images.length}`;
       lightboxState.zoom = 1;
       const img = document.getElementById('lightbox-img');
-      img.style.opacity = '0.35';
-      img.src = lightboxState.images[lightboxState.index];
-      applyLightboxZoom();
-      setTimeout(() => { img.style.opacity = '1'; }, 60);
+      const vid = document.getElementById('lightbox-video');
+      const zoomBtns = ['lightbox-zoom-out', 'lightbox-zoom-reset', 'lightbox-zoom-in'];
+      zoomBtns.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', isVid);
+      });
+      if (isVid) {
+        if (img) img.classList.add('hidden');
+        if (vid) {
+          vid.classList.remove('hidden');
+          if (vid.getAttribute('src') !== src) vid.src = src;
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        }
+      } else {
+        if (vid) {
+          vid.pause();
+          vid.classList.add('hidden');
+          vid.removeAttribute('src');
+        }
+        if (img) {
+          img.classList.remove('hidden');
+          img.style.opacity = '0.35';
+          img.src = src;
+          applyLightboxZoom();
+          setTimeout(() => { img.style.opacity = '1'; }, 60);
+        }
+      }
       const showArrows = lightboxState.images.length > 1;
       document.getElementById('lightbox-prev').classList.toggle('hidden', !showArrows);
       document.getElementById('lightbox-next').classList.toggle('hidden', !showArrows);
       const hintEl = document.getElementById('lightbox-caption-hint');
       if (hintEl) {
-        hintEl.innerHTML = lightboxState.mode === 'price'
-          ? 'Chạm vào ảnh hoặc bấm <strong class="text-champagne">+ / −</strong> để phóng to đọc rõ giá, kéo để di chuyển vùng xem'
-          : 'Chạm vào ảnh hoặc bấm <strong class="text-champagne">+ / −</strong> để phóng to chi tiết, dùng mũi tên <strong class="text-champagne">← / →</strong> hoặc vuốt để xem ảnh khác';
+        hintEl.innerHTML = isVid
+          ? 'Bấm nút phát / toàn màn hình trên video, dùng mũi tên <strong class="text-champagne">← / →</strong> hoặc vuốt để xem ảnh khác'
+          : (lightboxState.mode === 'price'
+            ? 'Chạm vào ảnh hoặc bấm <strong class="text-champagne">+ / −</strong> để phóng to đọc rõ giá, kéo để di chuyển vùng xem'
+            : 'Chạm vào ảnh hoặc bấm <strong class="text-champagne">+ / −</strong> để phóng to chi tiết, dùng mũi tên <strong class="text-champagne">← / →</strong> hoặc vuốt để xem ảnh khác');
       }
       if (window.lucide) lucide.createIcons();
     }
 
     function closeLightbox() {
+      const vid = document.getElementById('lightbox-video');
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.classList.add('hidden');
+      }
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -3924,7 +3973,9 @@
       }
       grid.innerHTML = imgs.map((src, idx) => `
         <div class="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-obsidian">
-          <img src="${src}" alt="Ảnh mẫu ${idx + 1}" class="h-full w-full object-cover" />
+          ${isVideoSrc(src)
+            ? `<div class="flex h-full w-full flex-col items-center justify-center gap-1 bg-surface text-champagne"><i data-lucide="video" class="h-6 w-6"></i><span class="text-[10px] font-bold">Video</span></div>`
+            : `<img src="${src}" alt="Ảnh mẫu ${idx + 1}" class="h-full w-full object-cover" />`}
           <button type="button" data-remove-img="${idx}" aria-label="Xóa ảnh" class="remove-svc-img-btn absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-obsidian/85 text-white transition hover:bg-red-600">
             <i data-lucide="x" class="h-3.5 w-3.5"></i>
           </button>

@@ -137,7 +137,8 @@
       "description": "In PP (giấy PP) sắc nét cho poster, standee, tranh treo tường, ảnh khổ lớn trong nhà. Miễn phí thiết kế khi đặt in.",
       "icon": "image",
       "images": [
-        "img/site/svc-in-pp-01.jpg"
+        "img/site/svc-in-pp-real-01.jpg",
+        "img/site/svc-in-pp-video.mp4"
       ]
     },
     {
@@ -367,7 +368,7 @@
       ]
     }
   },
-  "updatedAt": 1797480000000,
+  "updatedAt": 1797481000000,
   "retailPrices": {
     "finishes": [
       "In",

@@ -125,7 +125,7 @@
       "description": "In decan dán kính, dán tường, dán xe, tem nhãn sản phẩm — bám chắc, màu sắc rõ nét. Miễn phí thiết kế khi đặt in.",
       "icon": "sticker",
       "images": [
-        "img/site/svc-in-decan-01.jpg"
+        "img/site/svc-in-decan-real-01.jpg"
       ]
     },
     {
@@ -366,7 +366,7 @@
       ]
     }
   },
-  "updatedAt": 1797478000000,
+  "updatedAt": 1797479000000,
   "retailPrices": {
     "finishes": [
       "In",

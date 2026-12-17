@@ -176,7 +176,9 @@
       "description": "Khôi phục ảnh bị mờ, ố vàng, trầy xước hoặc rách cũ mà vẫn giữ nguyên đường nét và thần thái gốc.",
       "icon": "history",
       "images": [
-        "img/site/svc-phuc-hoi-anh-cu-01.jpg"
+        "img/site/svc-phuc-hoi-truoc-sau.jpg",
+        "img/site/svc-phuc-hoi-sau.jpg",
+        "img/site/svc-phuc-hoi-truoc.jpg"
       ]
     },
     {
@@ -330,11 +332,11 @@
       "after": "img/site/ba-idphoto-after.jpg"
     },
     "restore": {
-      "before": "img/site/ba-restore-before.jpg",
-      "after": "img/site/ba-restore-after.jpg"
+      "before": "img/site/ba-restore-before.jpg?v=2",
+      "after": "img/site/ba-restore-after.jpg?v=2"
     }
   },
-  "updatedAt": 1797471821706,
+  "updatedAt": 1797475000000,
   "retailPrices": {
     "finishes": [
       "In",

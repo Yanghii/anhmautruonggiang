@@ -770,13 +770,13 @@
 
         <div class="reveal mt-7 grid items-center gap-6 lg:grid-cols-12">
           <div class="lg:col-span-7">
-            <div class="relative overflow-hidden rounded-3xl border border-champagne/35 bg-carbon shadow-spatial select-none">
-              <div class="relative aspect-[16/10] w-full overflow-hidden bg-obsidian">
+            <div id="ba-card-wrap" class="mx-auto max-w-[440px] relative overflow-hidden rounded-3xl border border-champagne/35 bg-carbon shadow-spatial select-none transition-all duration-300">
+              <div id="ba-stage-box" class="relative aspect-[4/5] w-full overflow-hidden bg-obsidian">
                 <!-- After Image (Full background) -->
-                <img id="ba-after-img" src="img/site/ba-restore-after.jpg" alt="Ảnh sau khi chỉnh sửa chuyên nghiệp" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                <img id="ba-after-img" src="img/site/ba-restore-after.jpg?v=2" alt="Ảnh sau khi chỉnh sửa chuyên nghiệp" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
                 <!-- Before Image (Clipped overlay) -->
                 <div id="ba-before-wrap" class="pointer-events-none absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-                  <img id="ba-before-img" src="img/site/ba-restore-before.jpg" alt="Ảnh gốc trước khi chỉnh sửa" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                  <img id="ba-before-img" src="img/site/ba-restore-before.jpg?v=2" alt="Ảnh gốc trước khi chỉnh sửa" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
                 </div>
                 <!-- Divider Line + Handle -->
                 <div id="ba-divider" class="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-champagne shadow-[0_0_14px_rgba(229,185,122,0.85)]" style="left: 50%;">
@@ -785,8 +785,8 @@
                   </div>
                 </div>
                 <!-- Labels -->
-                <span class="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-white/20 bg-obsidian/80 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">Trước</span>
-                <span class="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-champagne px-3 py-1 text-[11px] font-extrabold text-obsidian shadow">Sau (Đã chỉnh)</span>
+                <span class="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-white/25 bg-obsidian/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">Trước</span>
+                <span id="ba-after-label" class="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-champagne px-3 py-1 text-[11px] font-extrabold text-obsidian shadow">Sau phục hồi</span>
                 <!-- Interactive Range Input -->
                 <input id="ba-range" type="range" min="5" max="95" value="50" aria-label="Kéo so sánh ảnh trước và sau" class="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0" />
               </div>
@@ -3297,6 +3297,23 @@
       const afterSrc = entry.after || (fallbackSvc && fallbackSvc.images && fallbackSvc.images[0]) || '';
       const hasCustomBefore = Boolean(entry.before);
       const beforeSrc = entry.before || afterSrc;
+
+      const cardWrap = document.getElementById('ba-card-wrap');
+      const stageBox = document.getElementById('ba-stage-box');
+      if (cardWrap && stageBox) {
+        if (isId) {
+          cardWrap.classList.remove('max-w-[440px]');
+          stageBox.classList.remove('aspect-[4/5]');
+          stageBox.classList.add('aspect-[4/3]');
+        } else {
+          cardWrap.classList.add('max-w-[440px]');
+          stageBox.classList.remove('aspect-[4/3]');
+          stageBox.classList.add('aspect-[4/5]');
+        }
+      }
+
+      const afterLabel = document.getElementById('ba-after-label');
+      if (afterLabel) afterLabel.textContent = isId ? 'Sau (Đã chỉnh)' : 'Sau phục hồi';
 
       const afterImg = document.getElementById('ba-after-img');
       const beforeImg = document.getElementById('ba-before-img');

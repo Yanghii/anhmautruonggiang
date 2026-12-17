@@ -14,55 +14,89 @@
     body { margin:0; background:#0c1120; color:#fffaf2; font:16px/1.5 system-ui,sans-serif }
     a { color:inherit; text-decoration:none }
     a:focus-visible, [tabindex]:focus-visible { outline:3px solid #ffd594; outline-offset:3px }
-    .wrap { width:min(1080px,92%); margin:auto }
+    .wrap { width:min(1120px,95%); margin:auto }
     header { background: url('/img/site/film-light.svg') right center/54% 100% no-repeat,
       radial-gradient(ellipse at top right,#98483472,transparent 56%),
       linear-gradient(123deg,#153a50,#111326 60%,#342130); border-bottom:1px solid #ffce853d }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:700; padding:20px 0 }
-    .mark { width:45px; height:45px; border-radius:14px; border:1px solid #efc28588; background:#080809 url('/img/site/hero-cover.jpg') center 30.5%/181% no-repeat }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:700; padding:11px 0 }
+    .mark { width:38px; height:38px; border-radius:14px; border:1px solid #efc28588; background:#080809 url('/img/site/hero-cover.jpg') center 30.5%/181% no-repeat }
     .brand small { color:var(--gold); font-size:10px; display:block; letter-spacing:.28em }
     .zalo { background:var(--gold); color:#241707; padding:10px 16px; font-size:14px; font-weight:750; border-radius:12px }
     .brand .zalo { margin-left:auto }
     .zalo:hover { background:#ffdfae }
-    h1 { font-size:clamp(32px,5vw,54px); line-height:1.2; margin:12px 0 8px; letter-spacing:-.04em }
+    h1 { font-size:clamp(23px,3vw,32px); line-height:1.2; margin:0 0 4px; letter-spacing:-.04em }
     em { color:var(--gold); font-family:Georgia,serif }
-    p { margin:0; color:var(--muted); font-size:14px }
-    header p { color:#f6e6d4; padding-bottom:26px }
+    p { margin:0; color:var(--muted); font-size:13px }
+    header p { color:#f6e6d4; padding-bottom:12px }
     nav { position:sticky; top:0; z-index:3; background:#0c1120f5; backdrop-filter:blur(12px); border-bottom:1px solid var(--line) }
-    nav .wrap { display:flex; gap:10px; padding:10px 0 }
-    nav a { font-weight:650; font-size:14px; padding:10px 16px; color:var(--gold); border:1px solid #efc28555; border-radius:12px }
+    nav .wrap { display:flex; gap:8px; padding:5px 0 }
+    nav a { font-weight:650; font-size:13px; padding:7px 14px; color:var(--gold); border:1px solid #efc28555; border-radius:12px }
     nav a:hover, body:not(:has(#go:target)) a[href="#in"], body:has(#go:target) a[href="#go"] { background:#f1c6891f; border-color:var(--gold) }
-    main { padding-bottom:32px }
-    section { scroll-margin-top:72px; padding-top:24px }
-    h2 { margin:0 0 12px; font-size:clamp(20px,3vw,25px); letter-spacing:-.02em }
-    .sheet { overflow-x:auto; border:1px solid #f1c68944; border-radius:16px; background:#141c2b; scrollbar-color:#8b704e #161e2e }
-    table { border-spacing:0; width:100%; font-size:15px; text-align:right; font-variant-numeric:tabular-nums }
-    th, td { padding:11px 16px; border-bottom:1px solid var(--line); white-space:nowrap }
+    main { padding-bottom:18px }
+    section { scroll-margin-top:50px; padding-top:14px; min-width:0 }
+    h2 { margin:0 0 7px; font-size:clamp(16px,2vw,19px); letter-spacing:-.02em }
+    .sheet { overflow-x:auto; border:1px solid #f1c68944; border-radius:11px; background:#141c2b; scrollbar-color:#8b704e #161e2e }
+    table { border-spacing:0; width:100%; font-size:14px; line-height:1.3; text-align:right; font-variant-numeric:tabular-nums }
+    th, td { padding:5px 9px; border-bottom:1px solid var(--line); white-space:nowrap }
     th { color:var(--gold); font-weight:650 }
     thead { background:#302937 }
+    thead th { white-space:normal; font-size:13px; padding-block:7px; line-height:1.2 }
     th:first-child { position:sticky; left:0; text-align:left; border-right:1px solid var(--line); background:#1b2334 }
     thead th:first-child { background:#302937 }
-    tbody tr:last-child > td, tbody tr:last-child th { border:0 }
-    tbody tr:nth-child(even) { background:#ffffff05 }
+    tbody tr:last-child > td, tbody tr:last-child th { border-bottom:0 }
+    tbody tr:nth-child(even) { background:#ffffff09 }
     tbody tr:hover, tbody tr:hover th { background:#343043 }
     #in table { table-layout:fixed }
-    #go th, #go td { padding-inline: 10px }
-    #go .sheet { margin-top:12px }
-    #go table { min-width:900px }
+    #go table { min-width:615px; table-layout:fixed }
+    #go th, #go td { padding-inline:5px }
+    #go th:first-child { width:11% }
+    #go p { margin:6px 0 0 }
+    .swipe { margin:0 0 5px; font-size:12px }
     .swipe { display:none; color:var(--gold) }
-    footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding:22px 0 42px }
+    footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding:15px 0 24px }
     footer a { white-space:nowrap }
-    @media (max-width:1080px) { .swipe { display:inline } }
+    @media screen and (min-width:1030px) {
+      nav { display:none }
+      main { display:grid; grid-template-columns:29% minmax(0,1fr); gap:18px; align-items:start }
+      thead tr { height:44px }
+      tbody th, tbody td { padding-block:3.5px }
+      #in th:first-child { width:30% }
+    }
+    @media screen and (max-width:1029px) {
+      header .wrap { display:grid; grid-template-columns:1fr auto; align-items:center }
+      .brand { grid-column:1/-1 }
+      header p { font-size:12px }
+      header h1 { margin-bottom:10px }
+    }
     @media (max-width:650px) {
       header { background-size:46% 58%, auto, auto; background-position:right bottom, center, center }
-      .brand { gap:8px; font-size:14px; padding:16px 0 }
+      .brand { gap:7px; font-size:14px; padding:7px 0 }
+      header .wrap { display:block }
+      header h1 { margin-bottom:3px }
+      .swipe { display:block }
+      .brand small { display:none }
       .mark { width:36px; height:36px; flex-shrink:0 }
-      .zalo { padding:10px 12px; font-size:13px; white-space:nowrap }
+      .zalo { padding:8px 12px; font-size:13px; white-space:nowrap }
       .phone { display:none }
-      nav a { font-size:13px; padding:10px 13px }
-      th,td { padding:10px 9px; font-size:14px }
-      header p { padding-bottom:20px; text-shadow:0 1px 3px #000 }
+      nav a { flex:1; padding:7px 3px; text-align:center; border-radius:9px }
+      table { font-size:13px }
+      th,td { padding:4px 9px }
+      thead th { font-size:12px; padding-block:6px }
+      /* Keep whole price columns beside the fixed 62px size column. */
+      #go .sheet { scroll-snap-type:x mandatory; scroll-padding-left:62px }
+      #go table { min-width:0; width:calc(175% - 46.5px) }
+      #go thead th:not(:first-child) { scroll-snap-align:start }
+      #go th, #go td { padding-inline:4px }
+      #go th:first-child { width:62px }
+      section { padding-top:11px }
+      header p { padding-bottom:8px; text-shadow:0 1px 3px #000 }
       footer { flex-direction:column; align-items:start }
+    }
+    @media screen and (max-width:355px) {
+      #go table { width:calc(233.3333% - 82.6667px) }
+    }
+    @media screen and (min-width:500px) and (max-width:650px) {
+      #go table { width:calc(140% - 24.8px) }
     }
     @media print {
       * { color:#111 !important; background:none !important; border-color:#999 !important }
@@ -70,6 +104,7 @@
       .wrap { width:100% }
       .sheet { overflow:visible }
       #go table { min-width:0 }
+      thead th { font-size:9pt }
       td,th { padding:3pt; font-size:9pt; white-space:normal }
       section { break-inside:avoid }
     }
@@ -127,7 +162,7 @@
     </section>
     <section id="go">
       <h2>Ép gỗ</h2>
-      <p><span class="swipe">Vuốt ngang để xem đủ 7 loại. </span>Dấu “—” chỉ khổ chưa có giá niêm yết.</p>
+      <span class="swipe">Vuốt ngang để xem đủ 7 loại →</span>
       <div class="sheet" role="region" aria-label="Giá ép gỗ theo khổ ảnh" tabindex="0">
       <table aria-label="Ép gỗ">
         <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">HD chống trầy</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
@@ -146,6 +181,7 @@
         </tbody>
       </table>
       </div>
+      <p>Dấu “—” chỉ khổ chưa có giá niêm yết.</p>
     </section>
   </main>
   <footer class="wrap">

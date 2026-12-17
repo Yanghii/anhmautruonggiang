@@ -1,15 +1,10 @@
 {
   "pinHash": "f614313f6f9aef0c2a4a90158e5ba58d2f097bb94c72e56ee0da4c56afa5e34f",
   "priceShowcase": {
-    "title": "BẢNG GIÁ IN ẢNH",
-    "subtitle": "In ảnh sắc nét là thế mạnh chủ đạo của Ảnh Màu Trường Giang. Chạm vào ảnh bảng giá bên dưới để phóng to rõ từng khổ ảnh và đặt in nhanh qua Zalo.",
-    "note": "Báo giá và hình mẫu các mục khung đã bao gồm trọn bộ Hình + Khung",
-    "images": [
-      {
-        "src": "img/site/bang-gia-1.jpg",
-        "caption": ""
-      }
-    ]
+    "title": "Bảng giá in ảnh và ép gỗ",
+    "subtitle": "Giá bán lẻ tính theo đồng Việt Nam cho mỗi tấm. Kích thước tính bằng cm.",
+    "note": "Đại lý in vui lòng liên hệ tiệm để nhận giá riêng.",
+    "images": []
   },
   "promotions": [
     {
@@ -229,7 +224,7 @@
       "id": "ep-anh-go",
       "category": "photo",
       "title": "Ép ảnh gỗ",
-      "price": "Từ 30.000đ/tấm",
+      "price": "Từ 50.000đ/tấm",
       "unit": "Trọn bộ hình + ép gỗ",
       "description": "Trọn bộ hình in sắc nét ép trực tiếp lên cốt gỗ chắc chắn, bề mặt phẳng mịn, chống ẩm và bền màu lâu dài.",
       "icon": "layers",
@@ -379,16 +374,18 @@
       ]
     }
   },
-  "updatedAt": 1797484000000,
+  "updatedAt": 1797505960264,
   "retailPrices": {
     "finishes": [
       "In",
       "Ép plastic",
       "Ép gỗ",
-      "Bọc viền",
-      "Tráng gương bọc viền",
-      "Tráng gương gọng HD",
-      "Tráng gương gọng Titan"
+      "Ép gỗ viền",
+      "Ép HD chống trầy",
+      "Ép 5K",
+      "HD 8K Titan 834",
+      "HD 8K Titan 007",
+      "HD 8K Titan 403"
     ],
     "rows": [
       {
@@ -396,6 +393,8 @@
         "prices": [
           1000,
           2000,
+          null,
+          null,
           null,
           null,
           null,
@@ -412,6 +411,8 @@
           null,
           null,
           null,
+          null,
+          null,
           null
         ]
       },
@@ -420,6 +421,8 @@
         "prices": [
           2000,
           3000,
+          null,
+          null,
           null,
           null,
           null,
@@ -436,6 +439,8 @@
           null,
           null,
           null,
+          null,
+          null,
           null
         ]
       },
@@ -444,11 +449,13 @@
         "prices": [
           3000,
           4000,
-          30000,
-          45000,
           50000,
-          null,
-          60000
+          50000,
+          50000,
+          80000,
+          60000,
+          80000,
+          80000
         ]
       },
       {
@@ -456,11 +463,13 @@
         "prices": [
           5000,
           8000,
-          40000,
-          55000,
-          65000,
-          null,
-          80000
+          50000,
+          50000,
+          60000,
+          90000,
+          80000,
+          90000,
+          90000
         ]
       },
       {
@@ -468,9 +477,11 @@
         "prices": [
           15000,
           25000,
-          50000,
-          75000,
-          80000,
+          null,
+          null,
+          null,
+          null,
+          null,
           null,
           null
         ]
@@ -480,11 +491,13 @@
         "prices": [
           20000,
           30000,
-          60000,
-          85000,
-          95000,
+          90000,
+          100000,
+          110000,
+          150000,
           null,
-          120000
+          180000,
+          180000
         ]
       },
       {
@@ -492,11 +505,13 @@
         "prices": [
           30000,
           40000,
-          80000,
           110000,
-          125000,
+          120000,
+          150000,
+          180000,
           null,
-          null
+          210000,
+          260000
         ]
       },
       {
@@ -504,9 +519,11 @@
         "prices": [
           35000,
           50000,
-          100000,
-          130000,
-          145000,
+          null,
+          null,
+          null,
+          null,
+          null,
           null,
           null
         ]
@@ -516,11 +533,13 @@
         "prices": [
           45000,
           60000,
-          120000,
+          130000,
           150000,
-          155000,
+          180000,
+          320000,
           null,
-          180000
+          300000,
+          360000
         ]
       },
       {
@@ -528,11 +547,13 @@
         "prices": [
           70000,
           90000,
-          170000,
-          200000,
-          230000,
+          160000,
+          180000,
+          220000,
+          360000,
           null,
-          null
+          360000,
+          400000
         ]
       },
       {
@@ -540,11 +561,13 @@
         "prices": [
           80000,
           100000,
+          200000,
           220000,
-          250000,
-          270000,
-          320000,
-          350000
+          260000,
+          400000,
+          360000,
+          400000,
+          440000
         ]
       },
       {
@@ -552,11 +575,13 @@
         "prices": [
           100000,
           130000,
-          250000,
-          300000,
-          320000,
           null,
-          400000
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       },
       {
@@ -564,11 +589,13 @@
         "prices": [
           120000,
           150000,
+          220000,
+          260000,
           300000,
-          350000,
+          410000,
           370000,
-          420000,
-          450000
+          410000,
+          440000
         ]
       },
       {
@@ -576,11 +603,27 @@
         "prices": [
           150000,
           200000,
-          400000,
-          450000,
-          480000,
+          280000,
+          310000,
+          330000,
+          410000,
+          410000,
+          440000,
+          520000
+        ]
+      },
+      {
+        "size": "60x120",
+        "prices": [
+          null,
+          null,
+          390000,
+          460000,
+          520000,
+          600000,
           550000,
-          600000
+          590000,
+          700000
         ]
       },
       {
@@ -588,11 +631,13 @@
         "prices": [
           200000,
           280000,
-          500000,
-          550000,
-          600000,
+          460000,
+          590000,
+          640000,
+          770000,
           null,
-          null
+          790000,
+          860000
         ]
       },
       {
@@ -600,9 +645,11 @@
         "prices": [
           250000,
           300000,
-          600000,
-          650000,
-          700000,
+          null,
+          null,
+          null,
+          null,
+          null,
           null,
           null
         ]

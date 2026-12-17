@@ -34,7 +34,7 @@
         "addressRegion": "TP. Hồ Chí Minh",
         "addressCountry": "VN"
       },
-      "priceRange": "1.000đ - 700.000đ",
+      "priceRange": "1.000đ - 860.000đ",
       "url": "https://anhmautruonggiang.com",
       "openingHours": "Mo-Sa 07:00-19:00",
       "image": "https://anhmautruonggiang.com/og-image.jpg",
@@ -507,14 +507,14 @@
               <span>Dịch vụ chủ đạo tại tiệm</span>
             </span>
             <h2 id="price-showcase-heading" class="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-5xl">
-              Bảng Giá In Hình Chính Thức
+              Bảng giá in ảnh và ép gỗ
             </h2>
             <p id="price-showcase-subtitle" class="mt-2.5 text-sm leading-relaxed text-silver sm:text-base">
-              In ảnh sắc nét là thế mạnh chủ đạo của Ảnh Màu Trường Giang. Chạm vào ảnh bảng giá bên dưới để phóng to rõ từng khổ ảnh và đặt in nhanh qua Zalo.
+              Giá bán lẻ tính theo đồng Việt Nam cho mỗi tấm. Kích thước tính bằng cm.
             </p>
             <p id="price-showcase-note" class="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-champagne/30 bg-champagne/10 px-3.5 py-1.5 text-xs font-semibold text-champagne">
               <i data-lucide="info" class="h-3.5 w-3.5 shrink-0"></i>
-              <span>Báo giá và hình mẫu các mục khung đã bao gồm trọn bộ Hình + Khung</span>
+              <span>Đại lý in vui lòng liên hệ tiệm để nhận giá riêng.</span>
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
@@ -529,38 +529,27 @@
           </div>
         </div>
 
-        <!-- Uploaded Photo Price-List Sheets Gallery (THE CENTERPIECE) -->
-        <div id="price-sheets-gallery" class="reveal mt-8">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="price-sheets-gallery" class="hidden mt-8"></div>
 
-        <!-- Bảng giá khách lẻ dạng chữ: dễ đọc trên điện thoại, Google đọc được -->
-        <div id="retail-price-block" class="reveal mt-8 rounded-3xl border border-champagne/30 bg-surface/85 p-4 shadow-spatial sm:mt-10 sm:p-6">
-          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
-                <i data-lucide="table" class="h-3.5 w-3.5"></i>
-                <span>Giá khách lẻ (đồng / tấm)</span>
-              </span>
-              <h3 class="mt-1 text-lg font-extrabold text-white sm:text-xl">Bảng giá in ảnh dạng chữ</h3>
-              <p class="mt-1 text-xs text-silver">Vuốt ngang để xem đủ các cột. Ô trống: nhắn Zalo để tiệm báo giá.</p>
-            </div>
-            <p class="text-xs font-semibold text-champagne">Đại lý in xin liên hệ để được giá tốt nhất</p>
-          </div>
-          <div id="retail-table-wrap" class="no-scrollbar mt-4 overflow-x-auto rounded-2xl border border-white/10">
-            <table class="w-full min-w-[640px] text-right text-sm">
-              <thead id="retail-price-head" class="bg-white/[0.04] text-[11px] font-bold uppercase tracking-wide text-silver"></thead>
-              <tbody id="retail-price-body" class="divide-y divide-white/10"></tbody>
-            </table>
-          </div>
-          <button id="retail-price-more" type="button" class="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-champagne/40 bg-champagne/10 px-4 py-2.5 text-sm font-bold text-champagne transition active:scale-[0.99] hover:bg-champagne hover:text-obsidian">
-            <i data-lucide="chevrons-down" class="h-4 w-4"></i>
-            <span>Xem đủ bảng giá</span>
-          </button>
+        <nav aria-label="Tra giá nhanh" class="mt-5 flex flex-wrap gap-2 text-sm font-bold text-champagne">
+          <a href="#gia-in-anh" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">In ảnh và ép plastic</a>
+          <a href="#gia-ep-go" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">Ép gỗ</a>
+          <a href="#uoc-tinh-gia" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">Tính tiền</a>
+        </nav>
+        <div id="retail-price-block" class="mt-6 space-y-6">
+          <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
+            <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
+          </section>
+          <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
+            <p class="mt-1 text-sm text-silver">Dấu “—” là khổ chưa có giá niêm yết. <span class="lg:hidden">Vuốt ngang để xem đủ các loại ép gỗ.</span></p>
+            <div id="wood-prices" class="mt-4"></div>
+          </section>
         </div>
 
         <!-- Quick Price Estimator Calculator -->
-        <div id="uoc-tinh-gia" class="reveal mt-8 rounded-3xl border border-champagne/25 bg-surface/85 p-5 shadow-spatial backdrop-blur-md sm:mt-10 sm:p-6">
+        <div id="uoc-tinh-gia" class="reveal scroll-mt-24 mt-8 rounded-3xl border border-champagne/25 bg-surface/85 p-5 shadow-spatial backdrop-blur-md sm:mt-10 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div>
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
@@ -581,6 +570,10 @@
                   <button type="button" data-calc-type="khung_hinh" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Trọn bộ Hình + Khung</button>
                   <button type="button" data-calc-type="ep_go" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Ép ảnh gỗ</button>
                   <button type="button" data-calc-type="anh_the" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Chụp ảnh thẻ (25.000đ/bộ)</button>
+                </div>
+                <div id="calc-wood-wrap" class="mt-3 hidden">
+                  <label for="calc-wood-select" class="text-xs font-bold uppercase tracking-wider text-silver">Chọn loại ép gỗ</label>
+                  <select id="calc-wood-select" class="mt-2 w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-base font-semibold text-white sm:text-sm"></select>
                 </div>
                 <div id="calc-frame-wrap" class="mt-3 hidden">
                   <p class="text-xs font-bold uppercase tracking-wider text-silver">Chọn loại khung</p>
@@ -1416,7 +1409,7 @@
                 <i data-lucide="table" class="h-4 w-4 text-champagne"></i>
                 <span>Bảng giá khách lẻ (hiện dạng chữ trên web)</span>
               </h4>
-              <p class="mt-0.5 text-xs text-silver">Nhập giá bằng đồng, ví dụ 2500. Để trống ô nào thì khách thấy ô trống và nhắn Zalo hỏi giá. Cột "In" và "Ép gỗ" cũng dùng cho công cụ Ước tính nhanh.</p>
+              <p class="mt-0.5 text-xs text-silver">Nhập giá bằng đồng. Để trống nếu chưa có giá. Công cụ ước tính dùng giá in và các loại ép gỗ trong bảng này.</p>
               <form id="admin-retail-prices-form" class="mt-3 space-y-3">
                 <div id="admin-retail-prices-grid" class="overflow-x-auto rounded-xl border border-white/10"></div>
                 <div class="flex justify-end">
@@ -1812,9 +1805,9 @@
     const DEFAULT_DATA = {
       pinHash: 'f614313f6f9aef0c2a4a90158e5ba58d2f097bb94c72e56ee0da4c56afa5e34f',
       priceShowcase: {
-        title: 'Bảng Giá In Hình Chính Thức',
-        subtitle: 'In ảnh sắc nét là thế mạnh chủ đạo của Ảnh Màu Trường Giang. Chạm vào ảnh bảng giá bên dưới để phóng to rõ từng khổ ảnh và đặt in nhanh qua Zalo.',
-        note: 'Báo giá và hình mẫu các mục khung đã bao gồm trọn bộ Hình + Khung',
+        title: 'Bảng giá in ảnh và ép gỗ',
+        subtitle: 'Giá bán lẻ tính theo đồng Việt Nam cho mỗi tấm. Kích thước tính bằng cm.',
+        note: 'Đại lý in vui lòng liên hệ tiệm để nhận giá riêng.',
         images: [],
       },
       promotions: [
@@ -1953,7 +1946,7 @@
           id: 'ep-anh-go',
           category: 'photo',
           title: 'Ép ảnh gỗ',
-          price: '',
+          price: 'Từ 50.000đ/tấm',
           unit: 'Trọn bộ hình + ép gỗ',
           description: 'Trọn bộ hình in sắc nét ép trực tiếp lên cốt gỗ chắc chắn, bề mặt phẳng mịn, chống ẩm và bền màu lâu dài.',
           icon: 'layers',
@@ -2003,28 +1996,29 @@
       office: 'Văn phòng',
     };
 
-    // Bảng giá khách lẻ (đồng / tấm), lấy theo bảng giá khách lẻ trong app quản lý. null = không làm / báo giá riêng.
+    // Giá bán lẻ (đồng/tấm). Hai cột đầu là in ảnh và ép plastic, tiếp theo là các loại ép gỗ.
     const DEFAULT_RETAIL_PRICES = {
-      finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Bọc viền', 'Tráng gương bọc viền', 'Tráng gương gọng HD', 'Tráng gương gọng Titan'],
+      finishes: ["In", "Ép plastic", "Ép gỗ", "Ép gỗ viền", "Ép HD chống trầy", "Ép 5K", "HD 8K Titan 834", "HD 8K Titan 007", "HD 8K Titan 403"],
       rows: [
-        { size: '6x9', prices: [1000, 2000, null, null, null, null, null] },
-        { size: '7x10', prices: [1500, 2500, null, null, null, null, null] },
-        { size: '9x12', prices: [2000, 3000, null, null, null, null, null] },
-        { size: '10x15', prices: [2500, 3500, null, null, null, null, null] },
-        { size: '13x18', prices: [3000, 4000, 30000, 45000, 50000, null, 60000] },
-        { size: '15x21', prices: [5000, 8000, 40000, 55000, 65000, null, 80000] },
-        { size: '20x25', prices: [15000, 25000, 50000, 75000, 80000, null, null] },
-        { size: '20x30', prices: [20000, 30000, 60000, 85000, 95000, null, 120000] },
-        { size: '25x35', prices: [30000, 40000, 80000, 110000, 125000, null, null] },
-        { size: '30x40', prices: [35000, 50000, 100000, 130000, 145000, null, null] },
-        { size: '30x45', prices: [45000, 60000, 120000, 150000, 155000, null, 180000] },
-        { size: '35x50', prices: [70000, 90000, 170000, 200000, 230000, null, null] },
-        { size: '40x60', prices: [80000, 100000, 220000, 250000, 270000, 320000, 350000] },
-        { size: '50x70', prices: [100000, 130000, 250000, 300000, 320000, null, 400000] },
-        { size: '50x75', prices: [120000, 150000, 300000, 350000, 370000, 420000, 450000] },
-        { size: '60x90', prices: [150000, 200000, 400000, 450000, 480000, 550000, 600000] },
-        { size: '70x110', prices: [200000, 280000, 500000, 550000, 600000, null, null] },
-        { size: '80x120', prices: [250000, 300000, 600000, 650000, 700000, null, null] },
+        { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
+        { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
+        { size: '9x12', prices: [2000, 3000, null, null, null, null, null, null, null] },
+        { size: '10x15', prices: [2500, 3500, null, null, null, null, null, null, null] },
+        { size: '13x18', prices: [3000, 4000, 50000, 50000, 50000, 80000, 60000, 80000, 80000] },
+        { size: '15x21', prices: [5000, 8000, 50000, 50000, 60000, 90000, 80000, 90000, 90000] },
+        { size: '20x25', prices: [15000, 25000, null, null, null, null, null, null, null] },
+        { size: '20x30', prices: [20000, 30000, 90000, 100000, 110000, 150000, null, 180000, 180000] },
+        { size: '25x35', prices: [30000, 40000, 110000, 120000, 150000, 180000, null, 210000, 260000] },
+        { size: '30x40', prices: [35000, 50000, null, null, null, null, null, null, null] },
+        { size: '30x45', prices: [45000, 60000, 130000, 150000, 180000, 320000, null, 300000, 360000] },
+        { size: '35x50', prices: [70000, 90000, 160000, 180000, 220000, 360000, null, 360000, 400000] },
+        { size: '40x60', prices: [80000, 100000, 200000, 220000, 260000, 400000, 360000, 400000, 440000] },
+        { size: '50x70', prices: [100000, 130000, null, null, null, null, null, null, null] },
+        { size: '50x75', prices: [120000, 150000, 220000, 260000, 300000, 410000, 370000, 410000, 440000] },
+        { size: '60x90', prices: [150000, 200000, 280000, 310000, 330000, 410000, 410000, 440000, 520000] },
+        { size: '60x120', prices: [null, null, 390000, 460000, 520000, 600000, 550000, 590000, 700000] },
+        { size: '70x110', prices: [200000, 280000, 460000, 590000, 640000, 770000, null, 790000, 860000] },
+        { size: '80x120', prices: [250000, 300000, null, null, null, null, null, null, null] },
       ],
     };
 
@@ -2048,13 +2042,24 @@
       if (!parsed.retailPrices || !Array.isArray(parsed.retailPrices.rows) || !Array.isArray(parsed.retailPrices.finishes)) {
         parsed.retailPrices = clone(DEFAULT_RETAIL_PRICES);
       }
-      // "BV" nghĩa là "bọc viền" — đổi tên cột cho khách dễ hiểu (kể cả dữ liệu cũ đã lưu)
-      parsed.retailPrices.finishes = parsed.retailPrices.finishes.map((f) => (f === 'Tráng gương BV' ? 'Tráng gương bọc viền' : f));
+      // Dữ liệu đã lưu từ bảng giá cũ có các cột khung thay vì bảy loại ép gỗ.
+      const oldPrices = parsed.retailPrices.finishes.includes('Tráng gương gọng Titan');
+      if (oldPrices) {
+        parsed.retailPrices = clone(DEFAULT_RETAIL_PRICES);
+        const wood = parsed.services?.find((s) => s.id === 'ep-anh-go');
+        if (wood && wood.price === 'Từ 30.000đ/tấm') wood.price = 'Từ 50.000đ/tấm';
+      }
       if (!parsed.priceShowcase || typeof parsed.priceShowcase !== 'object') {
         parsed.priceShowcase = clone(DEFAULT_DATA.priceShowcase);
       }
       if (!Array.isArray(parsed.priceShowcase.images)) {
         parsed.priceShowcase.images = [];
+      }
+      if (oldPrices) {
+        parsed.priceShowcase = {
+          ...clone(DEFAULT_DATA.priceShowcase),
+          images: parsed.priceShowcase.images.filter((item) => item.src !== 'img/site/bang-gia-1.jpg'),
+        };
       }
       if (!Array.isArray(parsed.promotions)) {
         parsed.promotions = clone(DEFAULT_DATA.promotions);
@@ -2783,7 +2788,7 @@
       const subEl = document.getElementById('price-showcase-subtitle');
       const noteEl = document.getElementById('price-showcase-note');
       const galleryEl = document.getElementById('price-sheets-gallery');
-      if (headingEl) headingEl.textContent = ps.title || 'Bảng Giá In Hình Chính Thức';
+      if (headingEl) headingEl.textContent = ps.title || 'Bảng giá in ảnh và ép gỗ';
       if (subEl) subEl.textContent = ps.subtitle || DEFAULT_DATA.priceShowcase.subtitle;
       if (noteEl) {
         const span = noteEl.querySelector('span');
@@ -2803,6 +2808,7 @@
 
       if (!galleryEl) return;
       const imgs = Array.isArray(ps.images) ? ps.images : [];
+      galleryEl.classList.toggle('hidden', !imgs.length);
       if (imgs.length > 0) {
         const gridClass = imgs.length === 1
           ? 'mx-auto max-w-4xl'
@@ -2845,110 +2851,62 @@
           });
         });
       } else {
-        const popularSizes = [
-          { size: '10×15 cm', tag: 'Phổ biến nhất', desc: 'Ảnh để bàn, album gia đình, du lịch' },
-          { size: '13×18 cm', tag: 'Để bàn đẹp', desc: 'In ảnh lẻ hoặc trọn bộ Hình + Khung' },
-          { size: '15×21 cm', tag: 'Khổ A5', desc: 'Ảnh chân dung, kỷ niệm sắc nét' },
-          { size: '20×30 cm', tag: 'Khổ A4', desc: 'In ảnh, ép gỗ hoặc trọn bộ Hình + Khung' },
-          { size: '30×45 cm', tag: 'Treo tường', desc: 'Khung ảnh trang trí, ảnh cưới, ảnh thờ' },
-          { size: '40×60 / 60×90', tag: 'Khổ lớn', desc: 'Ảnh phóng lớn sắc nét, trọn bộ Hình + Khung' },
-        ];
-        galleryEl.innerHTML = `
-          <div class="overflow-hidden rounded-3xl border border-champagne/30 bg-gradient-to-br from-surface via-carbon to-obsidian p-5 shadow-spatial sm:p-8">
-            <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center">
-              <div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-champagne/15 px-3 py-1 text-[11px] font-bold text-champagne">
-                  <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-                  <span>Chọn nhanh khổ ảnh cần in</span>
-                </span>
-                <h3 class="mt-2 text-xl font-extrabold text-white sm:text-2xl">Các khổ in ảnh chủ đạo tại Ảnh Màu Trường Giang</h3>
-                <p class="mt-1 text-xs text-silver sm:text-sm">Chạm vào khổ ảnh bạn cần để tạo tin nhắn hỏi giá &amp; đặt in nhanh qua Zalo.</p>
-              </div>
-              <a href="${escapeHtml(getZaloUrl())}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-2xl border border-blue-400/35 bg-zalo/20 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-zalo sm:text-sm">
-                <i data-lucide="message-circle" class="h-4 w-4"></i>
-                <span>Nhắn Zalo nhận báo giá nhanh</span>
-              </a>
-            </div>
-            <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              ${popularSizes.map((item) => `
-                <button type="button" data-quick-size="${escapeHtml(item.size)}" class="group flex flex-col items-start rounded-2xl border border-white/10 bg-obsidian/70 p-4 text-left transition hover:-translate-y-0.5 hover:border-champagne/50 hover:bg-surface">
-                  <div class="flex w-full items-center justify-between gap-2">
-                    <span class="text-lg font-extrabold text-white group-hover:text-champagne">${escapeHtml(item.size)}</span>
-                    <span class="rounded-full border border-champagne/30 bg-champagne/10 px-2.5 py-0.5 text-[10px] font-bold text-champagne">${escapeHtml(item.tag)}</span>
-                  </div>
-                  <p class="mt-1.5 text-xs text-silver">${escapeHtml(item.desc)}</p>
-                  <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-champagne">
-                    <span>Đặt in khổ này</span>
-                    <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition group-hover:translate-x-0.5"></i>
-                  </span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-        galleryEl.querySelectorAll('[data-quick-size]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openBookingModalWithDetails('In ảnh', btn.getAttribute('data-quick-size'), '');
-          });
-        });
+        galleryEl.replaceChildren();
       }
     }
-
-    function formatPriceCell(v) {
-      return v ? Number(v).toLocaleString('vi-VN') : '';
-    }
-
-    let retailTableExpanded = false;
 
     function renderRetailPriceTable() {
-      const head = document.getElementById('retail-price-head');
-      const body = document.getElementById('retail-price-body');
-      if (!head || !body) return;
-      const rp = appData.retailPrices || DEFAULT_RETAIL_PRICES;
-      head.innerHTML = `<tr>
-        <th class="sticky left-0 z-10 bg-carbon px-3 py-3 text-left">Khổ (cm)</th>
-        ${rp.finishes.map((f) => `<th class="px-3 py-3">${escapeHtml(f)}</th>`).join('')}
-      </tr>`;
-      // GIAO DIỆN MỚI: mặc định hiện 11 khổ đầu (đến 30x45) cho trang gọn
-      // Mặc định thu gọn (ảnh bảng giá đã ở ngay trên), bấm nút để mở bảng dạng chữ
-      const showAll = retailTableExpanded;
-      const rows = rp.rows;
-      const tableWrap = document.getElementById('retail-table-wrap');
-      if (tableWrap) tableWrap.classList.toggle('hidden', !showAll);
-      const moreBtn = document.getElementById('retail-price-more');
-      if (moreBtn) {
-        moreBtn.classList.remove('hidden');
-        moreBtn.querySelector('span').textContent = showAll ? 'Thu gọn bảng giá' : `Xem bảng giá dạng chữ (${rp.rows.length} khổ, dễ đọc trên điện thoại)`;
-      }
-      body.innerHTML = rows.map((r) => `<tr class="hover:bg-white/[0.04]">
-        <td class="sticky left-0 z-10 bg-carbon px-3 py-2.5 text-left font-bold text-champagne">${escapeHtml(r.size.replace('x', '×'))}</td>
-        ${rp.finishes.map((_, i) => `<td class="px-3 py-2.5 font-semibold text-white">${formatPriceCell(r.prices[i])}</td>`).join('')}
-      </tr>`).join('');
+      const { finishes, rows } = appData.retailPrices;
+      const table = (label, sizes, start, end) => {
+        const headers = finishes.slice(start, end);
+        return `<div class="overflow-x-auto rounded-xl border border-white/10" role="region" aria-label="${label}" tabindex="0">
+          <table class="w-full text-right text-sm tabular-nums" aria-label="${label}">
+            <thead class="bg-champagne/10 text-champagne">
+              <tr><th scope="col" class="sticky left-0 bg-carbon px-2 py-3 text-left whitespace-nowrap sm:px-4">Khổ (cm)</th>
+                ${headers.map((f) => `<th scope="col" class="px-2 py-3 sm:px-4">${escapeHtml(f)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              ${sizes.map((r) => `<tr class="even:bg-white/[0.025] hover:bg-champagne/10">
+                <th scope="row" class="sticky left-0 bg-carbon px-2 py-2.5 text-left text-champagne sm:px-4">${escapeHtml(r.size.replace('x', '×'))}</th>
+                ${r.prices.slice(start, end).map((v) => `<td class="px-2 py-2.5 font-semibold text-white sm:px-4">${v ? Number(v).toLocaleString('vi-VN') : '—'}</td>`).join('')}
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      };
+      const print = rows.filter((r) => r.prices.slice(0, 2).some(Boolean));
+      const wood = rows.filter((r) => r.prices.slice(2).some(Boolean));
+      const half = Math.ceil(print.length / 2);
+      document.getElementById('print-prices').innerHTML = [print.slice(0, half), print.slice(half)]
+        .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, 0, 2)).join('');
+      document.getElementById('wood-prices').innerHTML = table('Ép gỗ', wood, 2);
     }
 
-    // Giá in lẻ / ép gỗ của công cụ ước tính lấy thẳng từ bảng giá khách lẻ, để chỉ phải sửa giá ở một chỗ.
-    const RETAIL_FINISH_FOR_CALC = { in_le: 'In', ep_go: 'Ép gỗ' };
-
     function retailPriceFor(type, size) {
-      const finish = type === 'khung_hinh' ? calcState.frame : RETAIL_FINISH_FOR_CALC[type];
+      const finish = type === 'ep_go' ? calcState.wood : type === 'in_le' ? 'In' : null;
+      if (!finish) return null;
       const rp = appData.retailPrices;
-      if (!finish || !rp) return null;
-      const col = rp.finishes.indexOf(finish);
       const row = rp.rows.find((r) => r.size === size);
-      if (col < 0 || !row) return 0;
-      return Number(row.prices[col] || 0);
+      return Number(row?.prices[rp.finishes.indexOf(finish)] || 0);
     }
 
     function renderCalcSizeOptions() {
       const sel = document.getElementById('calc-size-select');
       if (!sel) return;
       const rp = appData.retailPrices || DEFAULT_RETAIL_PRICES;
+      const wood = calcState.type === 'ep_go';
+      const woodSelect = document.getElementById('calc-wood-select');
+      document.getElementById('calc-wood-wrap').classList.toggle('hidden', !wood);
+      woodSelect.replaceChildren(...rp.finishes.slice(2).map((name) => new Option(name, name)));
+      woodSelect.value = calcState.wood;
+      const sizes = rp.rows.filter((r) => wood ? r.prices.slice(2).some(Boolean) : r.prices[0]);
       const hints = { '10x15': 'Phổ biến', '13x18': 'Để bàn', '15x21': 'Khổ A5', '20x30': 'Khổ A4', '30x45': 'Treo tường', '40x60': 'Khổ lớn', '60x90': 'Phóng lớn' };
-      sel.innerHTML = rp.rows.map((r) => {
+      sel.innerHTML = sizes.map((r) => {
         const label = `${r.size.replace('x', ' × ')} cm${hints[r.size] ? ` (${hints[r.size]})` : ''}`;
         return `<option value="${escapeHtml(r.size)}">${escapeHtml(label)}</option>`;
       }).join('');
-      if (!rp.rows.some((r) => r.size === calcState.size)) calcState.size = rp.rows[0] ? rp.rows[0].size : '10x15';
+      if (!sizes.some((r) => r.size === calcState.size)) calcState.size = sizes[0]?.size || '';
       sel.value = calcState.size;
     }
 
@@ -3161,7 +3119,7 @@
         : 'Chưa có';
     }
 
-    let calcState = { type: 'in_le', size: '10x15', qty: 1, frame: 'Bọc viền' };
+    let calcState = { type: 'in_le', size: '10x15', qty: 1, frame: 'Bọc viền', wood: 'Ép gỗ' };
 
     // Các mức khuyến mãi in số lượng nhiều (đồng bộ với mục Khuyến mãi)
     const PROMO_RULES = [
@@ -3220,6 +3178,7 @@
     }
 
     function calcTypeLabel() {
+      if (calcState.type === 'ep_go') return calcState.wood;
       return calcState.type === 'khung_hinh' ? `Hình + Khung (${calcState.frame})` : CALC_TYPE_LABELS[calcState.type];
     }
 
@@ -4545,7 +4504,7 @@
       document.getElementById('admin-price-meta-form').addEventListener('submit', (e) => {
         e.preventDefault();
         if (!appData.priceShowcase) appData.priceShowcase = clone(DEFAULT_DATA.priceShowcase);
-        appData.priceShowcase.title = document.getElementById('price-showcase-title-input').value.trim() || 'Bảng Giá In Hình Chính Thức';
+        appData.priceShowcase.title = document.getElementById('price-showcase-title-input').value.trim() || 'Bảng giá in ảnh và ép gỗ';
         appData.priceShowcase.note = document.getElementById('price-showcase-note-input').value.trim();
         saveData();
         renderAll();
@@ -4615,17 +4574,11 @@
         showToast('Đã gỡ ảnh banner khuyến mãi.');
       });
 
-      // GIAO DIỆN MỚI: mở / thu gọn bảng giá chữ
-      document.getElementById('retail-price-more').addEventListener('click', () => {
-        retailTableExpanded = !retailTableExpanded;
-        renderRetailPriceTable();
-        if (!retailTableExpanded) document.getElementById('retail-price-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-
       // Quick Price Estimator listeners
       document.querySelectorAll('.calc-type-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           calcState.type = btn.getAttribute('data-calc-type');
+          renderCalcSizeOptions();
           renderCalculator();
         });
       });
@@ -4634,6 +4587,10 @@
           calcState.frame = btn.getAttribute('data-calc-frame');
           renderCalculator();
         });
+      });
+      document.getElementById('calc-wood-select').addEventListener('change', (e) => {
+        calcState.wood = e.target.value;
+        renderCalculator();
       });
       const calcSizeEl = document.getElementById('calc-size-select');
       if (calcSizeEl) {

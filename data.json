@@ -149,6 +149,7 @@
       "description": "Thiết kế và in bìa album chắc chắn, đẹp mắt cho album cưới, album gia đình và kỷ yếu.",
       "icon": "book-open",
       "images": [
+        "img/site/svc-in-bia-album-04.jpg",
         "img/site/svc-in-bia-album-01.jpg",
         "img/site/svc-in-bia-album-02.jpg",
         "img/site/svc-in-bia-album-03.jpg"
@@ -366,7 +367,7 @@
       ]
     }
   },
-  "updatedAt": 1797479000000,
+  "updatedAt": 1797480000000,
   "retailPrices": {
     "finishes": [
       "In",

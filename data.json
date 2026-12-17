@@ -99,7 +99,8 @@
         "img/site/svc-in-anh-23.jpg",
         "img/site/svc-in-anh-24.jpg",
         "img/site/svc-in-anh-25.jpg",
-        "img/site/svc-in-anh-26.jpg"
+        "img/site/svc-in-anh-26.jpg",
+        "img/site/svc-in-anh-video.mp4"
       ]
     },
     {
@@ -369,7 +370,7 @@
       ]
     }
   },
-  "updatedAt": 1797482000000,
+  "updatedAt": 1797483000000,
   "retailPrices": {
     "finishes": [
       "In",

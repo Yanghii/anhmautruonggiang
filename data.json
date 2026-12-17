@@ -177,8 +177,11 @@
       "icon": "history",
       "images": [
         "img/site/svc-phuc-hoi-truoc-sau.jpg",
+        "img/site/svc-phuc-hoi-truoc-sau-2.jpg",
         "img/site/svc-phuc-hoi-sau.jpg",
-        "img/site/svc-phuc-hoi-truoc.jpg"
+        "img/site/svc-phuc-hoi-truoc.jpg",
+        "img/site/svc-phuc-hoi-sau-2.jpg",
+        "img/site/svc-phuc-hoi-truoc-2.jpg"
       ]
     },
     {
@@ -333,10 +336,22 @@
     },
     "restore": {
       "before": "img/site/ba-restore-before.jpg?v=2",
-      "after": "img/site/ba-restore-after.jpg?v=2"
+      "after": "img/site/ba-restore-after.jpg?v=2",
+      "samples": [
+        {
+          "label": "Mẫu 1 · Ảnh cũ mờ ố",
+          "before": "img/site/ba-restore-before.jpg?v=2",
+          "after": "img/site/ba-restore-after.jpg?v=2"
+        },
+        {
+          "label": "Mẫu 2 · Ảnh phai màu",
+          "before": "img/site/ba-restore-2-before.jpg",
+          "after": "img/site/ba-restore-2-after.jpg"
+        }
+      ]
     }
   },
-  "updatedAt": 1797475000000,
+  "updatedAt": 1797476000000,
   "retailPrices": {
     "finishes": [
       "In",

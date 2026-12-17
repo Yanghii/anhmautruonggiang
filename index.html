@@ -112,12 +112,187 @@
       background-clip: text;
     }
 
-    .hero-bg-fallback {
+    /* Ánh sáng phòng ảnh và dải phim */
+    #site-header {
+      background: rgba(12, 13, 22, .94);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px #02050c55;
+    }
+    #brand-logo-link { min-width: 0; }
+    #brand-logo-link .studio-mark {
+      background: #090807 url('img/site/hero-cover.jpg') 50% 30.5% / 181% auto no-repeat;
+    }
+    #hero-section {
+      isolation: isolate;
       background:
-        radial-gradient(ellipse 60% 50% at 18% 22%, rgba(229, 185, 122, 0.14), transparent 60%),
-        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(229, 185, 122, 0.09), transparent 55%),
-        radial-gradient(ellipse 55% 45% at 50% 95%, rgba(194, 141, 73, 0.10), transparent 60%),
-        #060608;
+        radial-gradient(ellipse 52% 85% at 86% 32%, #aa583b99, transparent 78%),
+        radial-gradient(ellipse 55% 65% at 57% 95%, #8e416d55, transparent 75%),
+        radial-gradient(ellipse 50% 78% at 8% 22%, #194158aa, transparent 76%),
+        linear-gradient(122deg, #0c1724, #111321 45%, #261828 75%, #151522);
+    }
+    .studio-light, .studio-light::before, .studio-light::after, .studio-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .studio-light { overflow: hidden; }
+    #hero-section.studio-paused *, #hero-section.studio-paused *::after {
+      animation-play-state: paused;
+    }
+    .studio-light::before {
+      content: '';
+      background: url('img/site/film-light.svg') center / 100% 100% no-repeat;
+    }
+    @media (min-width: 1024px) {
+      .studio-light::before { mask-image: linear-gradient(90deg, transparent 43%, #000 51%); }
+    }
+    @media (min-width: 1024px) and (max-width: 1120px) {
+      #header-store-name { font-size: 24px; }
+      .studio-actions > * { padding-inline: 11px; }
+    }
+    .studio-light::after {
+      content: '';
+      background:
+        radial-gradient(circle at 0% 49%, #68e5ff28 0 1.7%, transparent 2.3%),
+        radial-gradient(circle at 6% 7%, #ffd49922 0 .8%, transparent 1.1%),
+        radial-gradient(circle at 93% 62%, #ffb26530 0 1.9%, transparent 2.6%),
+        radial-gradient(circle at 90% 68%, #ffd08a36 0 .65%, transparent 1%),
+        radial-gradient(circle at 86% 63%, #ffa46129 0 .9%, transparent 1.35%),
+        radial-gradient(circle at 60% 12%, #ffe09344 0 .5%, transparent .9%),
+        radial-gradient(ellipse 33% 37% at 67% 44%, #ffbb5c66, transparent),
+        linear-gradient(118deg, transparent 43%, #fff4c415 56%, transparent 65%);
+      animation: studio-light 12s ease-in-out infinite alternate;
+    }
+    @keyframes studio-light {
+      from { transform: translate(-1%, -2%); opacity: .65; }
+      to { transform: translate(2%, 3%); opacity: 1; }
+    }
+    .studio-dust i {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffedc3;
+      box-shadow: 0 0 7px 1px #ffb35899;
+      width: var(--dot); height: var(--dot);
+      animation: dust-rise var(--period) ease-in-out var(--delay) infinite alternate;
+    }
+    @keyframes dust-rise {
+      from { opacity: .08; transform: translateY(16px); }
+      53% { opacity: .88; }
+      to { opacity: .18; transform: translate(14px, -45px); }
+    }
+    #hero-desc { text-wrap: pretty; }
+    #hero-desc, #hero-section .text-silver { color: #d5d8e2; }
+    #hero-section .studio-steps {
+      background: linear-gradient(100deg, #0c1c2ae6, #201a2ce6, #34212ae6);
+    }
+    #hero-section .studio-steps li + li { border-left: 1px solid #ffebcf24; padding-left: 6%; }
+    #hero-visual-container { position: relative; margin: auto; max-width: 540px; }
+    .print-stack {
+      width: 100%; aspect-ratio: 1.23;
+      position: relative; isolation: isolate; touch-action: pan-y pinch-zoom;
+      animation: print-float 7s ease-in-out infinite;
+    }
+    @keyframes print-float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .studio-print {
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      width: 56%; height: 88%; position: absolute; left: 22%; top: 5%;
+      border-radius: 4px; overflow: hidden; padding: 2.1% 2.1% 0;
+      box-shadow: 0 20px 38px #08020c66, 0 2px 5px #08020c45;
+      background: linear-gradient(125deg, #fffdf6, #f7eddb);
+      transform: rotate(-5deg); z-index: 2;
+      transition: transform .65s cubic-bezier(.22,1,.36,1), filter .45s;
+    }
+    .studio-print[data-place="left"] { transform: translate(-40%, 0) rotate(-18deg) scale(.81); }
+    .studio-print[data-place="right"] { transform: translate(42%, -3%) rotate(15deg) scale(.85); }
+    .studio-print:not([data-place="front"]) { z-index: 1; filter: brightness(.88); }
+    .studio-print img { width: 100%; height: 86%; object-fit: cover; object-position: center; user-select: none; }
+    .studio-print figcaption {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: .45em;
+      white-space: nowrap; color: #493021; font: italic 600 clamp(15px, 1.5vw, 18px) 'Playfair Display', Georgia, serif;
+    }
+    .studio-print:not([data-place="front"]) figcaption { opacity: 0; }
+    .studio-print figcaption::before, .studio-print figcaption::after {
+      content: ''; width: 7%; height: 1px; background: #ad7c47a1;
+    }
+    .studio-print[data-place="front"]::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(114deg, transparent 35%, #fffcdf55 48%, transparent 61%);
+      animation: print-gloss 8s ease-in-out infinite;
+    }
+    @keyframes print-gloss {
+      0%, 14% { transform: translateX(-105%); }
+      42%, 100% { transform: translateX(105%); }
+    }
+    .print-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+    .print-controls button {
+      display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffdeaf66;
+      border-radius: 50%; color: #ffe5b6; background: #110f1b77; transition: background .2s;
+    }
+    .print-controls button:hover { background: #794736; }
+    .print-dots { display: flex; align-items: center; gap: 7px; }
+    .print-dots i { width: 6px; height: 6px; border-radius: 8px; background: #ffffff65; transition: width .4s; }
+    .print-dots i.current { width: 23px; background: #ffcf89; }
+    #top > section:not(#hero-section) {
+      background-color: #0b101b;
+      background-image:
+        radial-gradient(ellipse 55% 700px at 0% 0%, #1b5d7452, transparent 85%),
+        radial-gradient(ellipse 50% 620px at 100% 65%, #7739464d, transparent 84%),
+        radial-gradient(#fce4c112 .9px, transparent 1px);
+      background-size: auto, auto, 24px 24px;
+    }
+    #top > section:nth-of-type(even):not(#hero-section) {
+      background-color: #15131d;
+      background-image:
+        radial-gradient(ellipse 65% 620px at 10% 0%, #90463152, transparent 81%),
+        radial-gradient(ellipse 55% 720px at 98% 95%, #2c4f785c, transparent 85%),
+        radial-gradient(#fce4c112 .9px, transparent 1px);
+    }
+    #promotions-grid article { background: linear-gradient(130deg,#2b2330f5,#121524f5); }
+    #promotions-grid article:nth-child(2), #promotions-grid article:nth-child(3) {
+      background: linear-gradient(130deg,#182c3af5,#121524f5);
+    }
+    #promotions-grid article:hover { box-shadow: 0 12px 35px #e3af641f; }
+    #gia-in-anh, #gia-ep-go, #uoc-tinh-gia { background: #121621f7; }
+    @media (max-width: 1023px) {
+      .studio-light::before { inset: 19% -12% 0 -51%; }
+      #hero-section .hero-grid { text-align: center; gap: 0; justify-items: center; grid-template-columns: minmax(0, 1fr); }
+      .hero-grid > :first-child { display: contents; }
+      .hero-grid .studio-actions { width: 100%; max-width: 530px; justify-content: center; }
+      .hero-grid .studio-trust { order: 2; width: 100%; max-width: 540px; margin-top: 22px; }
+      .hero-grid .studio-gallery { margin-top: 30px; width: 100%; }
+      #hero-section .studio-steps li + li { padding-left: 2%; }
+      #hero-section .studio-intro { padding-top: 32px; padding-bottom: 32px; }
+    }
+    @media (max-width: 639px) {
+      #header-store-name { font-size: clamp(16px, 5vw, 20px); }
+      #hero-title { font-size: clamp(32px, 8.8vw, 44px); }
+      #hero-desc { margin-top: 12px; font-size: 14px; }
+      .hero-grid .studio-actions { grid-template-columns: 1fr 1fr; margin-top: 20px; gap: 8px; }
+      .studio-actions > :not(#hero-zalo-btn) { padding-inline: 6px; font-size: 13px; }
+      #hero-zalo-btn { grid-column: 1 / -1; min-height: 40px; padding: 6px; }
+      #hero-section .studio-intro { padding-block: 22px; }
+      .hero-grid .studio-gallery { margin-top: 18px; }
+      .hero-grid #open-booking-hero { background: #1b1119ad; color: #ffe6bd; }
+      .hero-grid #hero-zalo-btn { background: #082b50c9; }
+      .studio-light { background: linear-gradient(#0c172480, #0c17244a 39%, transparent 65%); }
+      .hero-grid .studio-label { margin-bottom: 15px; font-size: 13px; }
+      .hero-grid .studio-trust { font-size: 12px; }
+      #hero-visual-container { max-width: 405px; }
+      .studio-light::before { inset: 35% -15% 11% -76%; }
+      .studio-print figcaption { font-size: clamp(12px, 3.45vw, 14px); }
+      .print-controls { margin-top: 2px; }
+      .print-controls button { width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-section *, #hero-section *::before, #hero-section *::after {
+        animation: none !important; transition: none !important;
+      }
+      .studio-dust i { opacity: .4; }
+      .studio-print[data-place="front"]::after { display: none; }
     }
 
     .service-tabs-wrap {
@@ -284,20 +459,7 @@
   <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b border-champagne/25 bg-obsidian shadow-[0_8px_32px_rgba(0,0,0,0.75)] transition-all duration-300">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5">
       <a id="brand-logo-link" href="#top" class="group flex items-center gap-2.5 sm:gap-3">
-        <!-- Modern TG Monogram SVG -->
-        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-champagne/40 bg-gradient-to-br from-surface to-obsidian shadow-goldGlow transition duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
-          <svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true">
-            <defs>
-              <linearGradient id="tgGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFF2D6" />
-                <stop offset="55%" stop-color="#E5B97A" />
-                <stop offset="100%" stop-color="#B87E38" />
-              </linearGradient>
-            </defs>
-            <path d="M5 10h15v3.5h-5.6V30h-3.8V13.5H5V10z" fill="url(#tgGold)" />
-            <path d="M29.5 18.6H35v8.2c-1.5 1.9-3.9 3.2-6.8 3.2-5.2 0-8.9-3.7-8.9-9.1 0-5.4 3.8-9.2 9.2-9.2 3.4 0 5.9 1.4 7.3 3.7l-3 2c-.9-1.4-2.3-2.2-4.2-2.2-3.3 0-5.4 2.3-5.4 5.7 0 3.5 2.1 5.8 5.4 5.8 1.6 0 2.9-.6 3.7-1.5v-3.2h-2.8v-3.4z" fill="url(#tgGold)" />
-          </svg>
-        </span>
+        <span aria-hidden="true" class="studio-mark h-11 w-11 shrink-0 rounded-2xl border border-champagne/40 shadow-goldGlow transition duration-300 group-hover:scale-105 sm:h-12 sm:w-12"></span>
         <div class="min-w-0">
           <span id="header-store-name" class="block truncate text-[20px] font-extrabold leading-tight tracking-tight text-gradient-gold sm:text-2xl lg:text-[28px]">Ảnh Màu Trường Giang</span>
           <span id="header-store-location" class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne sm:text-xs">Phước Hải</span>
@@ -362,16 +524,13 @@
   </header>
 
   <main id="top" class="pt-[72px] sm:pt-[80px]">
-    <!-- Spatial Studio Hero -->
-    <section id="hero-section" class="hero-bg-fallback relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(229,185,122,0.06)_1px,transparent_1px)] [background-size:28px_28px] opacity-40"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/30 via-transparent to-obsidian"></div>
-
-      <div class="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-9 sm:px-6 sm:pb-24 sm:pt-20">
-        <div class="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
+    <section id="hero-section" class="relative overflow-hidden">
+      <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
+      <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-9 sm:px-6 sm:pb-20 sm:pt-16">
+        <div class="hero-grid grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           <!-- Left Display Typography -->
           <div class="lg:col-span-6">
-            <div class="anim-hero anim-delay-1 mb-5 inline-flex items-center gap-2.5 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-sm font-extrabold tracking-tight text-champagne backdrop-blur-md sm:px-5 sm:text-base">
+            <div class="studio-label anim-hero anim-delay-1 mb-5 inline-flex items-center gap-2.5 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-sm font-extrabold tracking-tight text-champagne backdrop-blur-md sm:px-5 sm:text-base">
               <span class="relative flex h-2 w-2">
                 <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-champagne opacity-75"></span>
                 <span class="relative inline-flex h-2 w-2 rounded-full bg-champagne"></span>
@@ -389,7 +548,7 @@
             </p>
 
             <!-- Customer-first Action Buttons -->
-            <div class="anim-hero anim-delay-4 mt-7 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+            <div class="studio-actions anim-hero anim-delay-4 mt-7 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               <a href="#bang-gia" class="btn-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-champagne to-champagneDark px-5 py-3 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
                 <i data-lucide="receipt-text" class="h-4 w-4"></i>
                 <span>Xem bảng giá</span>
@@ -405,11 +564,11 @@
             </div>
 
             <!-- Quick Trust Strip -->
-            <div class="anim-hero anim-delay-5 mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:mt-10 sm:gap-5">
-              <div>
-                <p class="text-lg font-extrabold tracking-tight text-white sm:text-2xl">Zalo HD</p>
-                <p class="mt-0.5 text-[11px] text-silver sm:text-xs">Gửi ảnh giữ nét gốc</p>
-              </div>
+            <div class="studio-trust anim-hero anim-delay-5 mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:mt-10 sm:gap-5">
+              <a href="#gui-anh" class="group">
+                <p class="text-lg font-extrabold tracking-tight text-white group-hover:text-champagne sm:text-2xl">Zalo HD</p>
+                <p class="mt-0.5 text-[11px] text-silver sm:text-xs">Cách gửi ảnh nét</p>
+              </a>
               <div>
                 <p class="text-lg font-extrabold tracking-tight text-champagne sm:text-2xl">25.000đ</p>
                 <p class="mt-0.5 text-[11px] text-silver sm:text-xs">Ảnh thẻ / bộ, lấy liền</p>
@@ -421,9 +580,8 @@
             </div>
           </div>
 
-          <!-- Right 3D Spatial Interactive Card -->
-          <div class="anim-hero anim-delay-3 lg:col-span-6">
-            <div id="hero-visual-container" class="tilt-card relative overflow-hidden rounded-[2rem] border border-white/15 bg-carbon/80 shadow-spatial backdrop-blur-xl">
+          <div class="studio-gallery anim-hero anim-delay-3 lg:col-span-6">
+            <div id="hero-visual-container" role="region" aria-label="Ảnh mẫu của tiệm">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -431,7 +589,7 @@
       </div>
 
       <!-- 3 bước đặt in -->
-      <div class="relative z-10 border-y border-white/10 bg-white/[0.03] backdrop-blur-md">
+      <div class="studio-steps relative z-10 border-y border-white/10">
         <ol class="mx-auto grid max-w-6xl grid-cols-3 gap-2 px-3 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
           <li><a href="#dich-vu" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">1</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Chọn dịch vụ</strong><span class="hidden text-xs text-silver sm:block">Xem giá &amp; khổ ảnh bên dưới</span></span></a></li>
           <li><a href="#gui-anh" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">2</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Gửi ảnh Zalo HD</strong><span class="hidden text-xs text-silver sm:block">Tiệm kiểm tra nét &amp; báo giá</span></span></a></li>
@@ -2109,7 +2267,6 @@
     let resetArmed = false;
     let lightboxState = { title: '', images: [], captions: null, index: 0, zoom: 1 };
     let touchStartX = 0;
-    let threeAnimId = null;
 
     function clone(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -2401,12 +2558,91 @@
       });
     }
 
-    /* Lightweight Hero Ambient Effect (Three.js removed for fast load & clean readability) */
-    function initThreeHero() {}
+    function initStudioLight() {
+      const dust = document.querySelector('.studio-dust');
+      if (!dust) return;
+      const dots = document.createDocumentFragment();
+      for (let n = 0; n < 42; n++) {
+        const dot = document.createElement('i');
+        dot.style.left = (n * 37.2 % 100) + '%';
+        dot.style.top = ((n * 47.3 + n * n) % 100) + '%';
+        dot.style.setProperty('--dot', (n % 3 + 1) + 'px');
+        dot.style.setProperty('--period', (7 + n % 8) + 's');
+        dot.style.setProperty('--delay', (-n * .83) + 's');
+        dots.appendChild(dot);
+      }
+      dust.replaceChildren(dots);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          entry.target.classList.toggle('studio-paused', !entry.isIntersecting);
+        });
+        observer.observe(document.getElementById('hero-section'));
+      }
+    }
+
+    function renderStudioPrints(box) {
+      if (box.querySelector('.print-stack')) {
+        box.querySelectorAll('figcaption').forEach(el => { el.textContent = appData.store.name; });
+        return;
+      }
+      const prints = [
+        ['18', 'Những tấm ảnh in viền trắng trên tay'],
+        ['15', 'Ảnh in hoa màu cam giữa những tấm ảnh kỷ niệm'],
+        ['17', 'Bộ ảnh in nghệ thuật đặt trên nền đá rêu'],
+      ];
+      box.innerHTML = `
+        <div class="print-stack" aria-hidden="true">
+          ${prints.map(([file], i) => `
+            <figure class="studio-print">
+              <img src="img/site/svc-in-anh-${file}.jpg" fetchpriority="${i ? 'auto' : 'high'}" alt="" draggable="false">
+              <figcaption>${escapeHtml(appData.store.name)}</figcaption>
+            </figure>`).join('')}
+        </div>
+        <div class="print-controls">
+          <button type="button" aria-label="Ảnh trước"><i data-lucide="chevron-left"></i></button>
+          <span class="print-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sr-only" aria-live="polite"></span>
+          <button type="button" aria-label="Ảnh tiếp theo"><i data-lucide="chevron-right"></i></button>
+        </div>`;
+      const stack = box.querySelector('.print-stack');
+      const cards = stack.querySelectorAll('figure');
+      const dots = box.querySelectorAll('.print-dots i');
+      const [prev, next] = box.querySelectorAll('button');
+      let current = 0;
+      function turn(step) {
+        current = (current + step + prints.length) % prints.length;
+        cards.forEach((card, i) => {
+          card.dataset.place = ['front', 'right', 'left'][(i - current + prints.length) % prints.length];
+          dots[i].classList.toggle('current', current === i);
+        });
+        box.querySelector('[aria-live]').textContent = `Ảnh ${current + 1} trong ${prints.length}. ${prints[current][1]}`;
+      }
+      prev.addEventListener('click', () => turn(-1));
+      next.addEventListener('click', () => turn(1));
+      let start;
+      stack.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        start = e.clientX;
+        stack.setPointerCapture(e.pointerId);
+      });
+      stack.addEventListener('pointercancel', () => { start = null; });
+      stack.addEventListener('pointerup', e => {
+        if (!e.isPrimary || start == null) return;
+        const dx = e.clientX - start;
+        start = null;
+        if (Math.abs(dx) > 32) {
+          turn(dx < 0 ? 1 : -1);
+        } else if (Math.abs(dx) < 8) {
+          const card = document.elementFromPoint(e.clientX, e.clientY)?.closest('.studio-print');
+          if (card && stack.contains(card)) turn(card.dataset.place === 'left' ? -1 : 1);
+        }
+      });
+      turn(0);
+    }
 
     function bindTiltCards() {
       const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (isTouch) return;
+      if (isTouch || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       document.querySelectorAll('.tilt-card').forEach((card) => {
         if (card.dataset.tiltBound) return;
         card.dataset.tiltBound = '1';
@@ -2459,7 +2695,9 @@
       const heroBox = document.getElementById('hero-visual-container');
       const zaloDisplay = formatPhoneDisplay(s.zalo);
 
-      if (s.heroImage) {
+      if (s.heroImage === 'img/site/hero-cover.jpg') {
+        renderStudioPrints(heroBox);
+      } else if (s.heroImage) {
         heroBox.innerHTML = `
           <div class="card-glare"></div>
           <div class="tilt-inner p-3 sm:p-4">
@@ -4066,7 +4304,7 @@
         document.head.appendChild(vaScript);
       }
       initScrollReveal();
-      initThreeHero();
+      initStudioLight();
 
       const progressEl = document.getElementById('scroll-progress');
       const scrollTopBtn = document.getElementById('scroll-top-btn');

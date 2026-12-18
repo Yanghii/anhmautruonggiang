@@ -69,13 +69,13 @@
       "description": "In ảnh các khổ sắc nét, giấy ảnh bền màu, phù hợp lưu giữ ảnh gia đình, kỷ niệm và du lịch.",
       "icon": "image",
       "images": [
-        "img/site/svc-in-anh-01.webp",
-        "img/site/svc-in-anh-02.webp",
-        "img/site/svc-in-anh-03.webp",
-        "img/site/svc-in-anh-04.webp",
-        "img/site/svc-in-anh-05.webp",
-        "img/site/svc-in-anh-06.webp",
-        "img/site/svc-in-anh-07.webp",
+        "img/site/svc-in-anh-01.webp?v=2",
+        "img/site/svc-in-anh-02.webp?v=2",
+        "img/site/svc-in-anh-03.webp?v=2",
+        "img/site/svc-in-anh-04.webp?v=2",
+        "img/site/svc-in-anh-05.webp?v=2",
+        "img/site/svc-in-anh-06.webp?v=2",
+        "img/site/svc-in-anh-07.webp?v=2",
         "img/site/svc-in-anh-video.mp4",
         "img/site/svc-in-anh-video-2.mp4"
       ]
@@ -356,7 +356,7 @@
       ]
     }
   },
-  "updatedAt": 1797595600000,
+  "updatedAt": 1797597100000,
   "retailPrices": {
     "finishes": [
       "In",

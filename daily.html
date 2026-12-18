@@ -125,6 +125,16 @@
     #media > * { width:100%; height: min(65dvh,700px); object-fit:contain }
     #counter { font-size:14px; color:var(--gold) }
     @media print { #mau { display:none } }
+    #combo { grid-column:1/-1; padding:14px 16px; margin-top:14px; border:1px solid #f1c68955; border-radius:12px; background:#191e2e }
+    #combo dl { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0 }
+    #combo dl div { display:flex; align-items:baseline; gap:12px }
+    #combo dt { font-size:14px }
+    #combo dd { margin:0; font-weight:750; color:var(--gold) }
+    @media(max-width:720px) {
+      #combo dl { display:grid; gap:5px }
+      #combo dl div { justify-content:space-between }
+    }
+    @media print { #combo, #combo dd { background:white; color:black } }
   </style>
 </head>
 <body>
@@ -147,6 +157,14 @@
     </div>
   </nav>
   <main class="wrap">
+    <section id="combo" aria-labelledby="combo-title">
+      <h2 id="combo-title">Combo in ảnh đại lý · 13×18 cm</h2>
+      <dl>
+        <div><dt>50 tấm</dt><dd>200.000đ</dd></div>
+        <div><dt>100 tấm</dt><dd>370.000đ</dd></div>
+        <div><dt>In thêm</dt><dd>+500đ/tấm</dd></div>
+      </dl>
+    </section>
     <section id="in">
       <h2>In ảnh và ép plastic</h2>
       <div class="sheet">

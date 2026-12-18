@@ -188,5 +188,61 @@
     <p>Cần báo giá khổ khác? Nhắn tiệm qua Zalo.</p>
     <a class="zalo" href="https://zalo.me/0888191504">Zalo 0888 191 504</a>
   </footer>
+  <script>
+    // Tự tải bảng giá đại lý mới nhất từ app quản lý; mất kết nối thì giữ nguyên bảng dự phòng phía trên.
+    (async function syncAgentPrices() {
+      const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').trim().toLowerCase();
+      const isBasic = (name) => {
+        const t = fold(name);
+        if (!t || /\bdnp\b/.test(t)) return false;
+        if (/plastic/.test(t)) return true;
+        if (/(ep go|boc vien|vien|trang guong|pha le|titan|\bhd\b|\b5k\b)/.test(t)) return false;
+        return t === 'in' || /^in\s/.test(t);
+      };
+      const shortHeader = (name) => {
+        const t = String(name || '').trim();
+        if (fold(t) === 'in') return 'In ảnh';
+        return t.replace(/^Ép\s+HD\s+/i, 'HD ').replace(/^HD\s+8K\s+/i, '');
+      };
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const money = (v) => (Number(v) > 0 ? Math.round(Number(v)).toLocaleString('vi-VN') : '—');
+      const renderTable = (selector, finishes, rows, colIdx) => {
+        const table = document.querySelector(selector);
+        if (!table || !colIdx.length) return;
+        const thead = table.querySelector('thead');
+        const tbody = table.querySelector('tbody');
+        if (!thead || !tbody) return;
+        thead.innerHTML = '<tr><th scope="col">Khổ (cm)</th>' + colIdx.map((i) => `<th scope="col">${esc(shortHeader(finishes[i]))}</th>`).join('') + '</tr>';
+        tbody.innerHTML = rows.map((r) => (
+          `<tr><th scope="row">${esc(String(r.size || '').replace(/x/gi, '×'))}</th>` +
+          colIdx.map((i) => `<td>${money(r.prices?.[i])}</td>`).join('') +
+          '</tr>'
+        )).join('');
+      };
+      try {
+        const res = await fetch('https://quanly.anhmautruonggiang.com/api/public-agent-prices', { credentials: 'omit' });
+        if (!res.ok) return;
+        const { agentPrices } = await res.json();
+        if (!agentPrices || !Array.isArray(agentPrices.finishes) || !Array.isArray(agentPrices.rows) || !agentPrices.rows.length) return;
+        const { finishes, rows } = agentPrices;
+        const basicIdx = [];
+        const woodIdx = [];
+        finishes.forEach((f, i) => {
+          if (isBasic(f)) basicIdx.push(i);
+          else woodIdx.push(i);
+        });
+        const printRows = rows.filter((r) => basicIdx.some((i) => Number(r.prices?.[i]) > 0));
+        const woodRows = rows.filter((r) => woodIdx.some((i) => Number(r.prices?.[i]) > 0));
+        if (basicIdx.length && printRows.length) renderTable('#in table', finishes, printRows, basicIdx);
+        if (woodIdx.length && woodRows.length) {
+          renderTable('#go table', finishes, woodRows, woodIdx);
+          const swipe = document.querySelector('#go .swipe');
+          if (swipe) swipe.textContent = `Vuốt ngang để xem đủ ${woodIdx.length} loại →`;
+        }
+      } catch {
+        // Giữ nguyên bảng giá dự phòng khi mất kết nối.
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -2902,7 +2902,8 @@
         const hasVideo = hasPhotos && item.images.some(isVideoSrc);
         const firstImage = hasPhotos ? (item.images.find((s) => !isVideoSrc(s)) || item.images[0]) : '';
         const cover = firstImage;
-        const priceLabel = item.price ? escapeHtml(item.price) : 'Nhắn Zalo báo giá';
+        const effectivePrice = effectiveServicePrice(item);
+        const priceLabel = effectivePrice ? escapeHtml(effectivePrice) : 'Nhắn Zalo báo giá';
         const editionNo = String(idx + 1).padStart(2, '0');
         const delayMs = Math.min(idx * 45, 320);
 
@@ -2949,7 +2950,7 @@
                 <div class="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-3.5">
                   <div class="min-w-0">
                     <span class="hidden truncate text-[10px] font-bold uppercase tracking-wider text-silver/80 sm:block">${escapeHtml(item.unit || 'Giá tham khảo')}</span>
-                    <span class="block truncate text-sm font-bold ${item.price ? 'text-champagne' : 'text-silver/75'}">${priceLabel}</span>
+                    <span class="block truncate text-sm font-bold ${effectivePrice ? 'text-champagne' : 'text-silver/75'}">${priceLabel}</span>
                   </div>
                   <button
                     type="button"
@@ -3000,15 +3001,17 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map((s) => `
+      tbody.innerHTML = filtered.map((s) => {
+        const sp = effectiveServicePrice(s);
+        return `
         <tr class="transition-colors duration-150 hover:bg-white/[0.04]">
           <td class="px-6 py-4 font-semibold text-white">${escapeHtml(s.title)}</td>
           <td class="px-6 py-4">
             <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-silver">${escapeHtml(CATEGORY_LABELS[s.category] || '')}</span>
           </td>
           <td class="px-6 py-4 text-xs text-silver">${escapeHtml(s.unit || '—')}</td>
-          <td class="px-6 py-4 font-semibold ${s.price ? 'text-champagne' : 'italic text-silver/65'}">
-            ${s.price ? escapeHtml(s.price) : 'Nhắn Zalo báo giá'}
+          <td class="px-6 py-4 font-semibold ${sp ? 'text-champagne' : 'italic text-silver/65'}">
+            ${sp ? escapeHtml(sp) : 'Nhắn Zalo báo giá'}
           </td>
           <td class="px-6 py-4 text-right">
             <button type="button" data-table-book="${escapeHtml(s.title)}" class="table-book-btn rounded-xl border border-champagne/35 bg-champagne/10 px-3.5 py-1.5 text-xs font-semibold text-champagne transition hover:bg-champagne hover:text-obsidian">
@@ -3016,9 +3019,12 @@
             </button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
-      mobileList.innerHTML = filtered.map((s) => `
+      mobileList.innerHTML = filtered.map((s) => {
+        const sp = effectiveServicePrice(s);
+        return `
         <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-surface p-4">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -3026,15 +3032,16 @@
               <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-silver">${escapeHtml(CATEGORY_LABELS[s.category] || '')}</span>
             </div>
             <p class="mt-0.5 text-xs text-silver">${escapeHtml(s.unit || 'Theo yêu cầu')}</p>
-            <p class="mt-1 text-sm font-bold ${s.price ? 'text-champagne' : 'italic text-silver/70'}">
-              ${s.price ? escapeHtml(s.price) : 'Nhắn Zalo báo giá'}
+            <p class="mt-1 text-sm font-bold ${sp ? 'text-champagne' : 'italic text-silver/70'}">
+              ${sp ? escapeHtml(sp) : 'Nhắn Zalo báo giá'}
             </p>
           </div>
           <button type="button" data-table-book="${escapeHtml(s.title)}" class="table-book-btn min-h-[38px] shrink-0 rounded-xl bg-champagne px-3.5 py-2 text-xs font-bold text-obsidian active:scale-95 hover:bg-white">
             Đặt ngay
           </button>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       document.querySelectorAll('.table-book-btn').forEach((btn) => {
         btn.addEventListener('click', () => openBookingModal(btn.getAttribute('data-table-book')));
@@ -3042,6 +3049,132 @@
     }
 
     let publicCombos = [];
+    // Bảng giá khách lẻ & ưu đãi tải trực tiếp từ app quản lý (không ghi đè localStorage; lỗi mạng thì giữ dữ liệu dự phòng trong data.json).
+    let livePublicPrices = null;
+
+    const DEFAULT_PRINT_OFFER = {
+      sizes: ['6x9', '7x10', '9x12', '10x15', '13x18', '15x21'],
+      tiers: [
+        { minQty: 50, percent: 10 },
+        { minQty: 100, percent: 15, sizePrices: { '10x15': 2000, '13x18': 2500 } },
+        { minQty: 200, percent: 20, sizePrices: { '10x15': 2000, '13x18': 2400 } },
+      ],
+    };
+
+    function foldPriceLabel(s) {
+      return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').trim().toLowerCase();
+    }
+
+    function normalizeSizeKey(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/[×*]/g, 'x');
+    }
+
+    function isPrintBasicFinish(name) {
+      const t = foldPriceLabel(name);
+      if (!t || /\bdnp\b/.test(t)) return false;
+      if (/plastic/.test(t)) return true;
+      if (/(ep go|boc vien|vien|trang guong|pha le|titan|\bhd\b|\b5k\b)/.test(t)) return false;
+      return t === 'in' || /^in\s/.test(t);
+    }
+
+    function splitPriceColumns(rp) {
+      const finishes = rp?.finishes || [];
+      const basicIdx = [];
+      const woodIdx = [];
+      finishes.forEach((f, i) => {
+        if (isPrintBasicFinish(f)) basicIdx.push(i);
+        else woodIdx.push(i);
+      });
+      return { basicIdx, woodIdx };
+    }
+
+    function effectiveRetailPrices() {
+      const live = livePublicPrices?.retailPrices;
+      if (live && Array.isArray(live.finishes) && live.finishes.length && Array.isArray(live.rows) && live.rows.length) {
+        return live;
+      }
+      return appData.retailPrices || DEFAULT_RETAIL_PRICES;
+    }
+
+    function effectivePrintOffer() {
+      if (livePublicPrices !== null) return livePublicPrices.printOffer || null;
+      return DEFAULT_PRINT_OFFER;
+    }
+
+    function effectiveIdPhotoPrice() {
+      if (livePublicPrices && Number(livePublicPrices.idPhotoPrice) > 0) {
+        return Number(livePublicPrices.idPhotoPrice);
+      }
+      const prices = appData.calculatorPrices || DEFAULT_DATA.calculatorPrices;
+      return Number((prices.anh_the && prices.anh_the['1bo']) || 25000);
+    }
+
+    function minPriceInColumns(rp, cols) {
+      let best = Infinity;
+      for (const r of rp?.rows || []) {
+        for (const i of cols) {
+          const v = Number(r?.prices?.[i]);
+          if (Number.isFinite(v) && v > 0 && v < best) best = v;
+        }
+      }
+      return Number.isFinite(best) ? best : 0;
+    }
+
+    function effectiveServicePrice(service) {
+      if (!service) return '';
+      if (livePublicPrices) {
+        if (service.id === 'chup-anh-the' && Number(livePublicPrices.idPhotoPrice) > 0) {
+          return `${formatVnd(livePublicPrices.idPhotoPrice)}/bộ`;
+        }
+        const rp = effectiveRetailPrices();
+        const { basicIdx, woodIdx } = splitPriceColumns(rp);
+        if (service.id === 'in-anh') {
+          const printCols = basicIdx.filter((i) => !/plastic/.test(foldPriceLabel(rp.finishes[i])));
+          const min = minPriceInColumns(rp, printCols.length ? printCols : basicIdx.slice(0, 1));
+          if (min > 0) return `Từ ${formatVnd(min)}/tấm`;
+        }
+        if (service.id === 'ep-plastic') {
+          const plasticCols = basicIdx.filter((i) => /plastic/.test(foldPriceLabel(rp.finishes[i])));
+          const min = minPriceInColumns(rp, plasticCols);
+          if (min > 0) return `Từ ${formatVnd(min)}/tấm`;
+        }
+        if (service.id === 'ep-anh-go') {
+          const min = minPriceInColumns(rp, woodIdx);
+          if (min > 0) return `Từ ${formatVnd(min)}/tấm`;
+        }
+      }
+      return service.price || '';
+    }
+
+    async function loadPublicPrices() {
+      // Không cần đăng nhập. Khi mất kết nối, web giữ nguyên bảng giá dự phòng sẵn trong data.json.
+      try {
+        const response = await fetch('https://quanly.anhmautruonggiang.com/api/public-prices', {
+          credentials: 'omit',
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!data || typeof data !== 'object') return;
+        const hasRetail = data.retailPrices && Array.isArray(data.retailPrices.finishes) && Array.isArray(data.retailPrices.rows) && data.retailPrices.rows.length > 0;
+        const hasOfferKey = Object.prototype.hasOwnProperty.call(data, 'printOffer');
+        const idPhotoPrice = Number(data.idPhotoPrice) > 0 ? Math.round(Number(data.idPhotoPrice)) : null;
+        if (!hasRetail && !hasOfferKey && !idPhotoPrice) return;
+        livePublicPrices = {
+          retailPrices: hasRetail ? data.retailPrices : null,
+          printOffer: hasOfferKey ? data.printOffer : DEFAULT_PRINT_OFFER,
+          idPhotoPrice,
+        };
+        renderRetailPriceTable();
+        renderPrintDiscountBox();
+        renderCalcSizeOptions();
+        renderCalculator();
+        renderServices();
+        renderPriceTable();
+        if (window.lucide) lucide.createIcons();
+      } catch {
+        // Giữ nguyên bảng giá dự phòng trong data.json nếu không gọi được app quản lý.
+      }
+    }
 
     function comboLabel(combo) {
       const name = /^combo\b/i.test(combo.name) ? combo.name : 'Combo ' + combo.name;
@@ -3173,10 +3306,63 @@
       }
     }
 
+    function renderPrintDiscountBox() {
+      const box = document.getElementById('print-discount');
+      if (!box) return;
+      const offer = effectivePrintOffer();
+      const tiers = Array.isArray(offer?.tiers) ? [...offer.tiers].filter((t) => Number(t.minQty) > 0).sort((a, b) => a.minQty - b.minQty) : [];
+      if (!offer || !tiers.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const sizes = Array.isArray(offer.sizes) ? offer.sizes.map((s) => String(s).replace(/x/gi, '×')) : [];
+      const sizeText = sizes.length > 1
+        ? `Chỉ giảm tiền in ảnh lẻ khổ ${sizes.slice(0, -1).join(', ')} và ${sizes[sizes.length - 1]} cm.`
+        : sizes.length === 1
+          ? `Chỉ giảm tiền in ảnh lẻ khổ ${sizes[0]} cm.`
+          : 'Chỉ giảm tiền in ảnh lẻ cùng khổ.';
+      const cards = tiers.map((t, i) => {
+        const next = tiers[i + 1];
+        const range = next
+          ? `${t.minQty}–${next.minQty - 1} tấm`
+          : t.minQty < 500
+            ? `${t.minQty}–499 tấm`
+            : `Từ ${t.minQty} tấm`;
+        const val = Number(t.percent) > 0 ? `Giảm ${t.percent}%` : 'Giá ưu đãi riêng';
+        return `<div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">${escapeHtml(range)}</dt><dd class="mt-1 font-bold text-champagne">${escapeHtml(val)}</dd></div>`;
+      });
+      if (tiers[tiers.length - 1].minQty < 500) {
+        cards.push('<div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">Từ 500 tấm</dt><dd class="mt-1 font-bold text-champagne">Liên hệ tiệm</dd></div>');
+      }
+      const specialNotes = [];
+      tiers.forEach((t, i) => {
+        const sp = t.sizePrices && typeof t.sizePrices === 'object' ? Object.entries(t.sizePrices).filter(([, v]) => Number(v) > 0) : [];
+        if (!sp.length) return;
+        const next = tiers[i + 1];
+        const range = next ? `${t.minQty}–${next.minQty - 1} tấm` : t.minQty < 500 ? `${t.minQty}–499 tấm` : `từ ${t.minQty} tấm`;
+        const parts = sp.map(([k, v]) => `khổ ${String(k).replace(/x/gi, '×')} chỉ ${formatVnd(v)}/tấm`);
+        specialNotes.push(`${range}: ${parts.join(', ')}`);
+      });
+      const noteLine = (specialNotes.length ? `Ưu đãi riêng (${specialNotes.join('; ')}). ` : '') + 'Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên.';
+      const colsClass = cards.length <= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-bold text-champagne">Ưu đãi in nhiều cùng khổ</h4>
+          <a href="#uoc-tinh-gia" class="text-sm font-semibold text-champagne underline underline-offset-4">Tính tiền in</a>
+        </div>
+        <p class="mt-2 text-sm text-white">${escapeHtml(sizeText)}</p>
+        <dl class="my-3 grid grid-cols-2 gap-2 text-center ${colsClass}">${cards.join('')}</dl>
+        <p class="text-xs leading-relaxed text-silver">${escapeHtml(noteLine)}</p>
+      `;
+    }
+
     function renderRetailPriceTable() {
-      const { finishes, rows } = appData.retailPrices;
-      const table = (label, sizes, start, end) => {
-        const headers = finishes.slice(start, end);
+      const rp = effectiveRetailPrices();
+      const { finishes, rows } = rp;
+      const { basicIdx, woodIdx } = splitPriceColumns(rp);
+      const table = (label, sizes, colIndices) => {
+        const headers = colIndices.map((i) => finishes[i]);
         return `<div class="overflow-x-auto rounded-xl border border-white/10" role="region" aria-label="${label}" tabindex="0">
           <table class="w-full text-right text-sm tabular-nums" aria-label="${label}">
             <thead class="bg-champagne/10 text-champagne">
@@ -3187,38 +3373,53 @@
             <tbody class="divide-y divide-white/10">
               ${sizes.map((r) => `<tr class="even:bg-white/[0.025] hover:bg-champagne/10">
                 <th scope="row" class="sticky left-0 bg-carbon px-2 py-2.5 text-left text-champagne sm:px-4">${escapeHtml(r.size.replace('x', '×'))}</th>
-                ${r.prices.slice(start, end).map((v) => `<td class="px-2 py-2.5 font-semibold text-white sm:px-4">${v ? Number(v).toLocaleString('vi-VN') : '—'}</td>`).join('')}
+                ${colIndices.map((i) => {
+                  const v = r.prices[i];
+                  return `<td class="px-2 py-2.5 font-semibold text-white sm:px-4">${v ? Number(v).toLocaleString('vi-VN') : '—'}</td>`;
+                }).join('')}
               </tr>`).join('')}
             </tbody>
           </table>
         </div>`;
       };
-      const print = rows.filter((r) => r.prices.slice(0, 2).some(Boolean));
-      const wood = rows.filter((r) => r.prices.slice(2).some(Boolean));
+      const print = rows.filter((r) => basicIdx.some((i) => Boolean(r.prices[i])));
+      const wood = rows.filter((r) => woodIdx.some((i) => Boolean(r.prices[i])));
       const half = Math.ceil(print.length / 2);
       document.getElementById('print-prices').innerHTML = [print.slice(0, half), print.slice(half)]
-        .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, 0, 2)).join('');
-      document.getElementById('wood-prices').innerHTML = table('Ép gỗ', wood, 2);
+        .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, basicIdx)).join('');
+      document.getElementById('wood-prices').innerHTML = woodIdx.length && wood.length
+        ? table('Ép gỗ', wood, woodIdx)
+        : '<p class="text-sm text-silver">Đang cập nhật bảng giá ép gỗ.</p>';
     }
 
     function retailPriceFor(type, size) {
-      const finish = type === 'ep_go' ? calcState.wood : type === 'in_le' ? 'In' : null;
-      if (!finish) return null;
-      const rp = appData.retailPrices;
-      const row = rp.rows.find((r) => r.size === size);
-      return Number(row?.prices[rp.finishes.indexOf(finish)] || 0);
+      if (type !== 'ep_go' && type !== 'in_le') return null;
+      const rp = effectiveRetailPrices();
+      const row = rp.rows.find((r) => normalizeSizeKey(r.size) === normalizeSizeKey(size));
+      if (!row) return 0;
+      if (type === 'in_le') {
+        const { basicIdx } = splitPriceColumns(rp);
+        const col = basicIdx.find((i) => !/plastic/.test(foldPriceLabel(rp.finishes[i]))) ?? basicIdx[0];
+        return col != null ? Number(row.prices[col] || 0) : 0;
+      }
+      const idx = rp.finishes.indexOf(calcState.wood);
+      return idx >= 0 ? Number(row.prices[idx] || 0) : 0;
     }
 
     function renderCalcSizeOptions() {
       const sel = document.getElementById('calc-size-select');
       if (!sel) return;
-      const rp = appData.retailPrices || DEFAULT_RETAIL_PRICES;
+      const rp = effectiveRetailPrices();
+      const { basicIdx, woodIdx } = splitPriceColumns(rp);
       const wood = calcState.type === 'ep_go';
       const woodSelect = document.getElementById('calc-wood-select');
-      document.getElementById('calc-wood-wrap').classList.toggle('hidden', !wood);
-      woodSelect.replaceChildren(...rp.finishes.slice(2).map((name) => new Option(name, name)));
+      const woodNames = woodIdx.map((i) => rp.finishes[i]);
+      document.getElementById('calc-wood-wrap').classList.toggle('hidden', !wood || !woodNames.length);
+      woodSelect.replaceChildren(...woodNames.map((name) => new Option(name, name)));
+      if (woodNames.length && !woodNames.includes(calcState.wood)) calcState.wood = woodNames[0];
       woodSelect.value = calcState.wood;
-      const sizes = rp.rows.filter((r) => wood ? r.prices.slice(2).some(Boolean) : r.prices[0]);
+      const printCol = basicIdx.find((i) => !/plastic/.test(foldPriceLabel(rp.finishes[i]))) ?? basicIdx[0] ?? 0;
+      const sizes = rp.rows.filter((r) => wood ? woodIdx.some((i) => Boolean(r.prices[i])) : Boolean(r.prices[printCol]));
       const hints = { '10x15': 'Phổ biến', '13x18': 'Để bàn', '15x21': 'Khổ A5', '20x30': 'Khổ A4', '30x45': 'Treo tường', '40x60': 'Khổ lớn', '60x90': 'Phóng lớn' };
       sel.innerHTML = sizes.map((r) => {
         const label = `${r.size.replace('x', ' × ')} cm${hints[r.size] ? ` (${hints[r.size]})` : ''}`;
@@ -3439,18 +3640,34 @@
 
     let calcState = { type: 'in_le', size: '10x15', qty: 1, frame: 'Bọc viền', wood: 'Ép gỗ' };
 
-    // Tính riêng từng khổ in lẻ. Giá ưu đãi cũ và giảm theo số lượng không cộng dồn.
-    const BULK_PRINT_SIZES = new Set(['6x9', '7x10', '9x12', '10x15', '13x18', '15x21']);
-    const SPECIAL_PRINT_PRICES = { '10x15': 2000, '13x18': 2500 };
-
+    // Tính riêng từng khổ in lẻ theo ưu đãi đồng bộ từ app quản lý (không cộng dồn).
     function printOffer({ type, size, qty }, unitPrice) {
-      if (type !== 'in_le' || !BULK_PRINT_SIZES.has(size) || !unitPrice) return null;
+      if (type !== 'in_le' || !unitPrice) return null;
+      const offer = effectivePrintOffer();
+      const tiers = Array.isArray(offer?.tiers) ? [...offer.tiers].filter((t) => Number(t.minQty) > 0).sort((a, b) => a.minQty - b.minQty) : [];
+      if (!offer || !tiers.length) return null;
+      const key = normalizeSizeKey(size);
+      const allowed = Array.isArray(offer.sizes) && offer.sizes.length ? offer.sizes.map(normalizeSizeKey) : null;
+      if (allowed && !allowed.includes(key)) return null;
       if (qty >= 500) return { quote: true };
-      const percent = qty >= 200 ? 20 : qty >= 100 ? 15 : qty >= 50 ? 10 : 0;
-      const tierPrice = Math.round(unitPrice * (100 - percent) / 100);
-      const special = qty >= 100 && SPECIAL_PRINT_PRICES[size];
-      const price = special ? Math.min(tierPrice, special) : tierPrice;
-      return { price, label: price < tierPrice ? 'Giá ưu đãi riêng' : 'Giảm ' + percent + '%' };
+      const lowest = tiers[0];
+      const matched = [...tiers].reverse().find((t) => qty >= Number(t.minQty));
+      if (!matched) {
+        return { price: unitPrice, label: '', lowestQty: lowest.minQty, lowestPercent: Number(lowest.percent) || 0 };
+      }
+      const percent = Number(matched.percent) || 0;
+      const tierPrice = percent > 0 ? Math.round(unitPrice * (100 - percent) / 100) : unitPrice;
+      const specialEntry = matched.sizePrices && typeof matched.sizePrices === 'object'
+        ? Object.entries(matched.sizePrices).find(([k, v]) => normalizeSizeKey(k) === key && Number(v) > 0)
+        : null;
+      const special = specialEntry ? Number(specialEntry[1]) : 0;
+      const price = special > 0 ? Math.min(tierPrice, special, unitPrice) : Math.min(tierPrice, unitPrice);
+      return {
+        price,
+        label: special > 0 && price <= special && price < tierPrice ? 'Giá ưu đãi riêng' : percent > 0 ? 'Giảm ' + percent + '%' : 'Giá ưu đãi riêng',
+        lowestQty: lowest.minQty,
+        lowestPercent: Number(lowest.percent) || 0,
+      };
     }
 
     let activeBaTab = (appData.beforeAfter && appData.beforeAfter.idphoto && appData.beforeAfter.idphoto.before) ? 'idphoto' : 'restore';
@@ -3534,7 +3751,7 @@
       const prices = appData.calculatorPrices || DEFAULT_DATA.calculatorPrices;
       const fromRetail = retailPriceFor(calcState.type, calcState.size);
       const unitPrice = calcState.type === 'anh_the'
-        ? Number((prices.anh_the && prices.anh_the['1bo']) || 25000)
+        ? effectiveIdPhotoPrice()
         : fromRetail !== null
           ? fromRetail
           : Number((prices[calcState.type] && prices[calcState.type][calcState.size]) || 0);
@@ -3575,9 +3792,12 @@
         return;
       }
       totalEl.textContent = formatVnd(price * calcState.qty);
+      const promoHint = offer && offer.lowestQty
+        ? (offer.lowestPercent > 0 ? ` In từ ${offer.lowestQty} tấm cùng khổ được giảm ${offer.lowestPercent}%.` : ` In từ ${offer.lowestQty} tấm cùng khổ có giá ưu đãi.`)
+        : '';
       hintEl.textContent = saved > 0
         ? `Đơn giá từ ${formatVnd(unitPrice)} còn ${formatVnd(price)}/tấm.`
-        : `${formatVnd(price)}/${unitWord}.${offer ? ' In từ 50 tấm cùng khổ được giảm 10%.' : ''}`;
+        : `${formatVnd(price)}/${unitWord}.${promoHint}`;
     }
 
     function renderBeforeAfter() {
@@ -3989,6 +4209,7 @@
       renderShopVideo();
       renderPriceShowcase();
       renderRetailPriceTable();
+      renderPrintDiscountBox();
       renderCalcSizeOptions();
       renderCalculator();
       renderPromotions();
@@ -4366,6 +4587,7 @@
       renderAll();
       syncLivePublishedData();
       loadPublicCombos();
+      loadPublicPrices();
       if (window.location.protocol === 'https:' && !window.location.hostname.includes('localhost')) {
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
         const vaScript = document.createElement('script');

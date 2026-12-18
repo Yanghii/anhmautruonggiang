@@ -10,133 +10,557 @@
   <link rel="icon" href="/img/favicon.png">
   <style>
     * { box-sizing: border-box }
-    :root { color-scheme:dark; --gold:#f1c689; --muted:#c2c4d0; --line:#ffffff18 }
-    body { margin:0; background:#0c1120; color:#fffaf2; font:16px/1.5 system-ui,sans-serif }
-    a { color:inherit; text-decoration:none }
-    a:focus-visible, [tabindex]:focus-visible { outline:3px solid #ffd594; outline-offset:3px }
-    .wrap { width:min(1360px,95%); margin:auto }
-    header { background: url('/img/site/film-light.svg') right center/54% 100% no-repeat,
-      radial-gradient(ellipse at top right,#98483472,transparent 56%),
-      linear-gradient(123deg,#153a50,#111326 60%,#342130); border-bottom:1px solid #ffce853d }
-    .brand { display:flex; align-items:center; gap:9px; font-weight:700; padding:11px 0 }
-    .mark { width:38px; height:38px; border-radius:14px; border:1px solid #efc28588; background:#080809 url('/img/site/hero-cover.jpg') center 30.5%/181% no-repeat }
-    .brand small { color:var(--gold); font-size:10px; display:block; letter-spacing:.28em }
-    .zalo { background:var(--gold); color:#241707; padding:10px 16px; font-size:14px; font-weight:750; border-radius:12px }
-    .brand .zalo { margin-left:auto }
-    .zalo:hover { background:#ffdfae }
-    h1 { font-size:clamp(23px,3vw,32px); line-height:1.2; margin:0 0 4px; letter-spacing:-.04em }
-    em { color:var(--gold); font-family:Georgia,serif }
-    p { margin:0; color:var(--muted); font-size:13px }
-    header p { color:#f6e6d4; padding-bottom:12px }
-    nav { position:sticky; top:0; z-index:3; background:#0c1120f5; backdrop-filter:blur(12px); border-bottom:1px solid var(--line) }
-    nav .wrap { display:flex; gap:8px; padding:5px 0 }
-    nav a { font-weight:650; font-size:13px; padding:7px 14px; color:var(--gold); border:1px solid #efc28555; border-radius:12px }
-    nav a:hover, body:has(#mau:target) a[href="#mau"], body:not(:has(#go:target,#mau:target)) a[href="#in"], body:has(#go:target) a[href="#go"] { background:#f1c6891f; border-color:var(--gold) }
-    main { padding-bottom:18px }
-    section { scroll-margin-top:50px; padding-top:14px; min-width:0 }
-    h2 { margin:0 0 7px; font-size:clamp(16px,2vw,19px); letter-spacing:-.02em }
-    .sheet { overflow-x:auto; border:1px solid #f1c68944; border-radius:11px; background:#141c2b; scrollbar-color:#8b704e #161e2e }
-    table { border-spacing:0; width:100%; font-size:14px; line-height:1.3; text-align:right; font-variant-numeric:tabular-nums }
-    th, td { padding:5px 9px; border-bottom:1px solid var(--line); white-space:nowrap }
-    th { color:var(--gold); font-weight:650 }
-    thead { background:#302937 }
-    thead th { white-space:normal; font-size:13px; padding-block:7px; line-height:1.2 }
-    th:first-child { position:sticky; left:0; text-align:left; border-right:1px solid var(--line); background:#1b2334 }
-    thead th:first-child { background:#302937 }
-    tbody tr:last-child > td, tbody tr:last-child th { border-bottom:0 }
-    tbody tr:nth-child(even) { background:#ffffff09 }
-    tbody tr:hover, tbody tr:hover th { background:#343043 }
-    #in table { table-layout:fixed }
-    #go table { min-width:615px; table-layout:fixed }
-    #go th, #go td { padding-inline:5px }
-    #go th:first-child { width:11% }
-    #go p { margin:6px 0 0 }
-    .swipe { margin:0 0 5px; font-size:12px }
-    .swipe { display:none; color:var(--gold) }
-    footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding:15px 0 24px }
-    footer a { white-space:nowrap }
-    @media screen and (min-width:1220px) {
-      nav { display:block }
-      main { display:grid; grid-template-columns:31% minmax(0,1fr); gap:18px; align-items:start }
-      thead tr { height:44px }
-      tbody th, tbody td { padding-block:3.5px }
-      #in th:first-child { width:30% }
+    :root {
+      color-scheme: dark;
+      --bg: #0b101e;
+      --surface: #131b2c;
+      --surface-2: #182236;
+      --size-col: #172034;
+      --head-top: #352c42;
+      --head-bot: #242136;
+      --gold: #f3c98b;
+      --gold-bright: #ffe0ad;
+      --text: #fffaf2;
+      --muted: #b9becf;
+      --line: #ffffff1a;
+      --line-soft: #ffffff0e;
+      --gold-line: #f3c98b4d;
     }
-    @media screen and (max-width:1219px) {
-      header .wrap { display:grid; grid-template-columns:1fr auto; align-items:center }
-      .brand { grid-column:1/-1 }
-      header p { font-size:12px }
-      header h1 { margin-bottom:10px }
+    html { scroll-behavior: smooth }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 80% 40% at 85% 0%, #7d3f351e, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 10% 18%, #1d4a6b24, transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    @media (max-width:650px) {
-      header { background-size:46% 58%, auto, auto; background-position:right bottom, center, center }
-      .brand { gap:7px; font-size:14px; padding:7px 0 }
-      header .wrap { display:block }
-      header h1 { margin-bottom:3px }
-      .swipe { display:block }
-      .brand small { display:none }
-      .mark { width:36px; height:36px; flex-shrink:0 }
-      .zalo { padding:8px 12px; font-size:13px; white-space:nowrap }
-      .phone { display:none }
-      nav a { flex:1; padding:7px 3px; text-align:center; border-radius:9px }
-      table { font-size:13px }
-      th,td { padding:4px 9px }
-      thead th { font-size:12px; padding-block:6px }
-      #go .sheet { scroll-snap-type:x mandatory; scroll-padding-left:62px }
-      #go table { width:100% }
-      #go thead th:not(:first-child) { scroll-snap-align:start }
-      #go th, #go td { padding-inline:4px }
-      #go th:first-child { width:62px }
-      section { padding-top:11px }
-      header p { padding-bottom:8px; text-shadow:0 1px 3px #000 }
-      footer { flex-direction:column; align-items:start }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #ffd594;
+      outline-offset: 3px;
     }
+    .wrap { width: min(1560px, 95%); margin: auto }
+
+    /* Header */
+    header {
+      background:
+        url('/img/site/film-light.svg') right center/48% 100% no-repeat,
+        radial-gradient(ellipse at top right, #98483472, transparent 56%),
+        linear-gradient(123deg, #153a50, #111326 60%, #342130);
+      border-bottom: 1px solid #ffce8544;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 750;
+      font-size: 16px;
+      padding: 12px 0 8px;
+    }
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid #efc28588;
+      background: #080809 url('/img/site/hero-cover.jpg') center 30.5%/181% no-repeat;
+      flex-shrink: 0;
+    }
+    .brand small {
+      color: var(--gold);
+      font-size: 10px;
+      display: block;
+      letter-spacing: .28em;
+      font-weight: 700;
+    }
+    .zalo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #f9d89f, #eab76d);
+      color: #241707;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #00000040;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .brand .zalo { margin-left: auto }
+    .zalo:hover { filter: brightness(1.07); transform: translateY(-1px) }
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      padding-bottom: 13px;
+    }
+    h1 {
+      font-size: clamp(26px, 2.8vw, 38px);
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: -.03em;
+    }
+    em { color: var(--gold); font-family: Georgia, serif }
+    p { margin: 0; color: var(--muted); font-size: 14.5px }
+    header p { color: #f6e6d4; font-size: clamp(14px, 1.1vw, 16px) }
+
+    /* Sticky tab bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #0b101ef2;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    nav a[role="tab"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 750;
+      font-size: 15px;
+      padding: 10px 20px;
+      color: #d7dce9;
+      border: 1px solid #ffffff22;
+      border-radius: 12px;
+      background: #141d2ec0;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    nav a[role="tab"]:hover {
+      border-color: #f3c98b88;
+      color: var(--gold-bright);
+      background: #1d273c;
+    }
+    nav a[role="tab"].is-active {
+      background: linear-gradient(180deg, #f6d398, #e6b368);
+      border-color: #ffe2b3;
+      color: #211406;
+      box-shadow: 0 4px 18px #f3c98b38;
+    }
+    .tab-pill {
+      font-size: 12px;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff16;
+      color: var(--gold);
+    }
+    nav a[role="tab"].is-active .tab-pill {
+      background: #21140620;
+      color: #211406;
+    }
+    .nav-unit {
+      margin-left: auto;
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .nav-unit b { color: var(--gold); font-weight: 750 }
+
+    /* Main & Tab Panels */
+    main {
+      flex: 1;
+      padding: 24px 0 32px;
+    }
+    .tab-panel {
+      display: none;
+      animation: panelIn .18s ease-out;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 0 0 16px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .sec-title::before {
+      content: "";
+      width: 5px;
+      height: 28px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold-bright), #c98f46);
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(23px, 2vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-weight: 800;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: #f3c98b1c;
+      border: 1px solid #f3c98b4d;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .sheet {
+      overflow-x: auto;
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 16px 40px #04071075, inset 0 1px 0 #ffffff14;
+      scrollbar-color: #9e7f56 #151e30;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: clamp(19px, 1.55vw, 24px);
+      line-height: 1.25;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th + th, th + td, td + td {
+      border-left: 1px solid var(--line-soft);
+    }
+    thead tr {
+      background: linear-gradient(180deg, var(--head-top), var(--head-bot));
+    }
+    thead th {
+      white-space: normal;
+      font-size: clamp(16px, 1.2vw, 19.5px);
+      font-weight: 750;
+      color: var(--gold-bright);
+      padding-block: 17px;
+      line-height: 1.25;
+      border-bottom: 2px solid #f3c98b5c;
+      vertical-align: middle;
+    }
+    th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      text-align: left;
+      color: var(--gold);
+      font-weight: 800;
+      border-right: 1px solid #f3c98b3c;
+      background: var(--size-col);
+    }
+    thead th:first-child {
+      z-index: 3;
+      background: linear-gradient(180deg, #3e324c, #29243b);
+      color: var(--gold-bright);
+    }
+    tbody td {
+      color: var(--text);
+      font-weight: 600;
+    }
+    tbody td.na {
+      color: #ffffff38;
+      font-weight: 400;
+      text-align: center;
+    }
+    tbody tr { transition: background .12s ease }
+    tbody tr:nth-child(even) { background: #ffffff08 }
+    tbody tr:nth-child(even) th:first-child { background: #1c273e }
+    tbody tr:last-child > td,
+    tbody tr:last-child > th { border-bottom: 0 }
+    tbody tr:hover,
+    tbody tr:hover td {
+      background: #332e47;
+    }
+    tbody tr:hover th:first-child {
+      background: #3d3550;
+      color: var(--gold-bright);
+      box-shadow: inset 4px 0 0 var(--gold);
+    }
+    tbody tr:hover td { color: #ffffff }
+    tbody tr:hover td.na { color: #ffffff52 }
+
+    /* Tab 1: In ảnh & ép plastic — 2 balanced halves on desktop */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .split-grid table { table-layout: fixed }
+    .split-grid th:first-child { width: 32% }
+    .split-grid th, .split-grid td { padding: 14px 22px }
+
+    /* Tab 2: Ép gỗ — full width spacious table */
+    #go table { table-layout: fixed; min-width: 960px }
+    #go th, #go td { padding: 16px 16px }
+    #go th:first-child { width: 126px }
+    #go .sheet { scroll-padding-left: 126px }
+    .table-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 12px;
+      padding: 0 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .table-foot strong { color: var(--gold); font-weight: 700 }
+    .swipe {
+      display: none;
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Tab 3: Combo album */
+    .combo-card {
+      border: 1px solid #f3c98b66;
+      border-radius: 20px;
+      padding: 28px 30px;
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, #8a4b3d38, transparent 58%),
+        linear-gradient(135deg, #241d35, #141c2f 60%, #221d2d);
+      box-shadow: 0 16px 42px #04071075, inset 0 1px 0 #ffd99a28;
+    }
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .combo-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 26px 28px;
+      border-radius: 16px;
+      background: #101727d4;
+      border: 1px solid #ffffff1e;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .combo-item:hover {
+      border-color: #f3c98b88;
+      transform: translateY(-2px);
+    }
+    .combo-item.featured {
+      background: linear-gradient(180deg, #2f243d, #171e31);
+      border-color: #f3c98b80;
+      box-shadow: 0 10px 28px #00000040;
+    }
+    .combo-name {
+      font-size: clamp(19px, 1.5vw, 23px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .combo-price {
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 850;
+      color: var(--gold-bright);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Tab 4: Mẫu sản phẩm & dịch vụ */
+    #mau > p { font-size: 15.5px; margin-bottom: 4px }
+    #catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(43%, 250px), 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    #mau button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: #172133;
+      border: 1px solid #f3c98b44;
+      border-radius: 15px;
+      padding: 0;
+      overflow: hidden;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    #mau button:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    #catalog button { text-align: left; display: flex; flex-direction: column }
+    #catalog img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #101521 }
+    #catalog b { padding: 13px 15px 3px; font-size: 16px }
+    #catalog span { padding: 0 15px 13px; color: var(--gold); font-size: 14px; font-weight: 650 }
+    #viewer {
+      width: min(94vw, 900px);
+      background: #101521;
+      color: white;
+      border: 1px solid #ffffff30;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    #viewer::backdrop { background: #03060bea }
+    body:has(#viewer[open]) { overflow: hidden }
+    #viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 6px }
+    #viewer button { min-width: 44px; height: 44px; font-size: 22px }
+    #media { margin: 12px 0; background: #060a10; display: grid; place-items: center }
+    #media > * { width: 100%; height: min(65dvh, 700px); object-fit: contain }
+    #counter { font-size: 14px; color: var(--gold) }
+
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 18px 0 26px;
+    }
+    footer p { font-size: 15px }
+    footer a { white-space: nowrap }
+
+    /* Responsive adjustments */
+    @media screen and (min-width: 1120px) {
+      #go table { min-width: 0; width: 100% }
+    }
+    @media screen and (max-width: 1119px) {
+      .nav-unit { display: none }
+      .swipe { display: block }
+    }
+    @media screen and (max-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      #in-left .sheet {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: 0;
+        box-shadow: none;
+      }
+      #in-right .sheet {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top: 1px solid var(--line);
+      }
+      #in-right thead { display: none }
+      .combo-grid { grid-template-columns: 1fr; gap: 14px }
+      .combo-item {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        padding: 18px 20px;
+      }
+      .combo-desc { flex-basis: 100%; order: 3 }
+    }
+    @media (hover: none), (max-width: 920px) {
+      .hover-hint { display: none }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: 94% }
+      header {
+        background-size: 50% 60%, auto, auto;
+        background-position: right bottom, center, center;
+      }
+      .brand { gap: 8px; font-size: 14.5px; padding: 9px 0 6px }
+      .brand small { display: none }
+      .mark { width: 36px; height: 36px }
+      .zalo { padding: 8px 13px; font-size: 13px; white-space: nowrap }
+      .phone { display: none }
+      .hero-row { padding-bottom: 10px }
+      header p { font-size: 13px; text-shadow: 0 1px 3px #000 }
+      nav .wrap { padding: 7px 0 }
+      .tabs { width: 100%; display: flex; gap: 6px }
+      nav a[role="tab"] {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 6px;
+        font-size: 12.5px;
+        border-radius: 9px;
+        white-space: nowrap;
+      }
+      .tab-pill { display: none }
+      main { padding: 16px 0 24px }
+      .sec-head { margin-bottom: 10px }
+      .sec-title::before { height: 22px; width: 4px }
+      h2 { font-size: 20px }
+      .badge { font-size: 12px; padding: 4px 10px }
+      table { font-size: 16.5px }
+      thead th { font-size: 13.5px; padding-block: 12px }
+      th, td, .split-grid th, .split-grid td { padding: 10px 12px }
+      #go .sheet {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 80px;
+      }
+      #go table { min-width: 740px }
+      #go thead th:not(:first-child) { scroll-snap-align: start }
+      #go th, #go td { padding: 11px 9px }
+      #go th:first-child {
+        width: 80px;
+        box-shadow: 6px 0 14px #060a1485;
+      }
+      .combo-card { padding: 16px }
+      .combo-price { font-size: 26px }
+      footer { flex-direction: column; align-items: flex-start }
+    }
+
+    /* Print all price tables cleanly */
     @media print {
-      * { color:#111 !important; background:none !important; border-color:#999 !important }
-      nav,.zalo,.mark,.swipe,footer { display:none }
-      .wrap { width:100% }
-      .sheet { overflow:visible }
-      #go table { min-width:0 }
-      thead th { font-size:10pt }
-      td,th { padding:3pt; font-size:10pt; white-space:normal }
-      section { break-inside:avoid }
+      * { color: #111 !important; background: none !important; border-color: #999 !important; box-shadow: none !important }
+      nav, .zalo, .mark, .swipe, .hover-hint, #mau, footer { display: none !important }
+      .wrap { width: 100% }
+      .tab-panel { display: block !important; margin-bottom: 16pt; break-inside: avoid }
+      .sheet { overflow: visible; border-radius: 0 }
+      #go table { min-width: 0 }
+      thead th { font-size: 10pt }
+      td, th, .split-grid th, .split-grid td, #go th, #go td { padding: 4pt 6pt; font-size: 10pt; white-space: normal }
+      .combo-grid { grid-template-columns: repeat(3, 1fr) }
+      .combo-price { font-size: 14pt }
     }
-    #mau { grid-column:1/-1; padding:24px 0 }
-    #catalog { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(43%,235px),1fr)); gap:14px; margin-top:16px }
-    #mau button { font:inherit; color:inherit; cursor:pointer; background:#192333; border:1px solid #f1c68944; border-radius:14px; padding:0; overflow:hidden }
-    #mau button:hover { border-color:var(--gold) }
-    #catalog button { text-align:left; display:flex; flex-direction:column }
-    #catalog img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#101521 }
-    #catalog b { padding:12px 12px 3px; font-size:15px }
-    #catalog span { padding:0 12px 12px; color:var(--gold); font-size:13px }
-    #viewer { width:min(94vw,900px); background:#101521; color:white; border:1px solid #ffffff30; border-radius:18px; padding:14px }
-    #viewer::backdrop { background:#03060bea }
-    body:has(#viewer[open]) { overflow:hidden }
-    #viewer .bar { display:flex; justify-content:space-between; align-items:center; gap:6px }
-    #viewer button { min-width:44px; height:44px; font-size:22px }
-    #media { margin:12px 0; background:#060a10; display:grid; place-items:center }
-    #media > * { width:100%; height: min(65dvh,700px); object-fit:contain }
-    #counter { font-size:14px; color:var(--gold) }
-    @media print { #mau { display:none } }
-    #combo { scroll-margin-top:65px }
-    #combo th, #combo td { position:static; white-space:normal; background:#252339; color:#fffaf2; text-align:left; padding:10px }
-    #combo td { color:var(--gold); text-align:right; white-space:nowrap; font-weight:750 }
-    #combo #combo-title { background:#423345; color:var(--gold); font-size:1.12em; line-height:1.35 }
-    #combo span { display:block; font-size:.86em; color:#fffaf2; margin-top:4px }
-    @media screen {
-      table { font-size:clamp(16px,1.5vw,19px) }
-      thead th { font-size:clamp(15px,1.35vw,17px); padding-block:11px }
-      th, td, tbody th, tbody td { padding-block:9px }
-      h2 { font-size:clamp(21px,2vw,26px) }
-      #go table { min-width:800px; width:100% }
-      #go th:first-child { width:96px }
-      #go .sheet { scroll-padding-left:96px }
-      #in th, #in td { padding-inline:6px }
-      #in th:first-child { width:31% }
-      #in #combo th { width:auto }
-      #in #combo-title { padding:13px }
-    }
-    @media screen and (max-width:849px) { .swipe { display:block } }
   </style>
 </head>
 <body>
@@ -147,80 +571,140 @@
         <div>Ảnh Màu Trường Giang<small>ZIONPRINT</small></div>
         <a class="zalo" href="https://zalo.me/0888191504">Zalo<span class="phone"> 0888 191 504</span></a>
       </div>
-      <h1>Bảng giá <em>đại lý</em></h1>
-      <p>Giá theo tấm hoặc combo (VNĐ) · Khổ ảnh (cm)</p>
+      <div class="hero-row">
+        <h1>Bảng giá <em>đại lý</em></h1>
+        <p>Đơn giá theo tấm hoặc combo (VNĐ) · Khổ ảnh tính theo cm</p>
+      </div>
     </div>
   </header>
-  <nav aria-label="Bảng giá và mẫu">
+
+  <nav aria-label="Chuyển mục bảng giá và mẫu">
     <div class="wrap">
-      <a href="#in">In &amp; plastic</a>
-      <a href="#go">Ép gỗ</a>
-      <a href="#mau">Xem mẫu</a>
+      <div class="tabs" role="tablist">
+        <a role="tab" id="tab-in" href="#in" data-tab="in" aria-controls="in" aria-selected="true" class="is-active">In &amp; plastic <span class="tab-pill" id="pill-in">20 khổ</span></a>
+        <a role="tab" id="tab-go" href="#go" data-tab="go" aria-controls="go" aria-selected="false">Ép gỗ <span class="tab-pill" id="pill-go">7 loại</span></a>
+        <a role="tab" id="tab-combo" href="#combo" data-tab="combo" aria-controls="combo" aria-selected="false">Combo album</a>
+        <a role="tab" id="tab-mau" href="#mau" data-tab="mau" aria-controls="mau" aria-selected="false">Xem mẫu</a>
+      </div>
+      <span class="nav-unit">Đơn vị: <b>VNĐ</b> · Khổ ảnh: <b>cm</b></span>
     </div>
   </nav>
+
   <main class="wrap">
-    <section id="in">
-      <h2>In ảnh và ép plastic</h2>
-      <div class="sheet">
-      <table aria-label="In ảnh và ép plastic">
-        <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">In ảnh</th><th scope="col">Ép plastic</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">4×6</th><td>500</td><td>1.000</td></tr>
-          <tr><th scope="row">6×9</th><td>1.000</td><td>2.000</td></tr>
-          <tr><th scope="row">7×10</th><td>1.500</td><td>2.500</td></tr>
-          <tr><th scope="row">9×12</th><td>1.200</td><td>3.000</td></tr>
-          <tr><th scope="row">10×15</th><td>1.500</td><td>3.500</td></tr>
-          <tr><th scope="row">13×18</th><td>2.500</td><td>3.500</td></tr>
-          <tr><th scope="row">15×21</th><td>4.000</td><td>6.000</td></tr>
-          <tr><th scope="row">20×25</th><td>10.000</td><td>15.000</td></tr>
-          <tr><th scope="row">20×30</th><td>12.000</td><td>18.000</td></tr>
-          <tr><th scope="row">25×35</th><td>15.000</td><td>23.000</td></tr>
-          <tr><th scope="row">30×40</th><td>20.000</td><td>30.000</td></tr>
-          <tr><th scope="row">30×45</th><td>25.000</td><td>35.000</td></tr>
-          <tr><th scope="row">35×50</th><td>40.000</td><td>60.000</td></tr>
-          <tr><th scope="row">40×60</th><td>50.000</td><td>70.000</td></tr>
-          <tr><th scope="row">50×70</th><td>60.000</td><td>80.000</td></tr>
-          <tr><th scope="row">50×75</th><td>70.000</td><td>90.000</td></tr>
-          <tr><th scope="row">60×80</th><td>80.000</td><td>100.000</td></tr>
-          <tr><th scope="row">60×90</th><td>100.000</td><td>120.000</td></tr>
-          <tr><th scope="row">60×120</th><td>—</td><td>—</td></tr>
-          <tr><th scope="row">70×110</th><td>120.000</td><td>180.000</td></tr>
-          <tr><th scope="row">80×120</th><td>150.000</td><td>220.000</td></tr>
-        </tbody>
-        <tfoot id="combo" aria-labelledby="combo-title">
-          <tr><th id="combo-title" colspan="3">Combo in hình + album in bìa cá nhân hóa <span>Khổ hình 13×18 cm</span></th></tr>
-          <tr><th colspan="2" scope="row">50 tấm + album</th><td>200.000đ</td></tr>
-          <tr><th colspan="2" scope="row">100 tấm + album</th><td>370.000đ</td></tr>
-          <tr><th colspan="2" scope="row">In thêm mỗi tấm</th><td>+500đ</td></tr>
-        </tfoot>
-      </table>
+    <section id="in" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-in">
+      <div class="sec-head">
+        <div class="sec-title"><h2>In ảnh &amp; ép plastic</h2></div>
+        <span class="badge" id="in-count">20 khổ · VNĐ / tấm</span>
+      </div>
+      <div class="split-grid">
+        <div id="in-left">
+          <div class="sheet">
+            <table aria-label="In ảnh và ép plastic (khổ nhỏ và vừa)">
+              <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">In ảnh</th><th scope="col">Ép plastic</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4×6</th><td>500</td><td>1.000</td></tr>
+                <tr><th scope="row">6×9</th><td>1.000</td><td>2.000</td></tr>
+                <tr><th scope="row">7×10</th><td>1.500</td><td>2.500</td></tr>
+                <tr><th scope="row">9×12</th><td>1.200</td><td>3.000</td></tr>
+                <tr><th scope="row">10×15</th><td>1.500</td><td>3.500</td></tr>
+                <tr><th scope="row">13×18</th><td>2.500</td><td>3.500</td></tr>
+                <tr><th scope="row">15×21</th><td>4.000</td><td>6.000</td></tr>
+                <tr><th scope="row">20×25</th><td>10.000</td><td>15.000</td></tr>
+                <tr><th scope="row">20×30</th><td>12.000</td><td>18.000</td></tr>
+                <tr><th scope="row">25×35</th><td>15.000</td><td>23.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="in-right">
+          <div class="sheet">
+            <table aria-label="In ảnh và ép plastic (khổ lớn)">
+              <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">In ảnh</th><th scope="col">Ép plastic</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">30×40</th><td>20.000</td><td>30.000</td></tr>
+                <tr><th scope="row">30×45</th><td>25.000</td><td>35.000</td></tr>
+                <tr><th scope="row">35×50</th><td>40.000</td><td>60.000</td></tr>
+                <tr><th scope="row">40×60</th><td>50.000</td><td>70.000</td></tr>
+                <tr><th scope="row">50×70</th><td>60.000</td><td>80.000</td></tr>
+                <tr><th scope="row">50×75</th><td>70.000</td><td>90.000</td></tr>
+                <tr><th scope="row">60×80</th><td>80.000</td><td>100.000</td></tr>
+                <tr><th scope="row">60×90</th><td>100.000</td><td>120.000</td></tr>
+                <tr><th scope="row">70×110</th><td>120.000</td><td>180.000</td></tr>
+                <tr><th scope="row">80×120</th><td>150.000</td><td>220.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="table-foot">
+        <span>Giá tính theo từng tấm (VNĐ) · Khổ ảnh tính theo cm.</span>
+        <span class="hover-hint">Chọn tab <strong>Ép gỗ</strong> hoặc <strong>Combo album</strong> phía trên để xem thêm.</span>
       </div>
     </section>
-    <section id="go">
-      <h2>Ép gỗ</h2>
-      <span class="swipe">Vuốt ngang để xem đủ 7 loại →</span>
+
+    <section id="go" class="tab-panel" role="tabpanel" aria-labelledby="tab-go">
+      <div class="sec-head">
+        <div class="sec-title"><h2>Ép gỗ</h2></div>
+        <span class="badge" id="go-count">7 loại · VNĐ / tấm</span>
+      </div>
+      <span class="swipe">← Vuốt ngang để xem đủ 7 loại →</span>
       <div class="sheet" role="region" aria-label="Giá ép gỗ theo khổ ảnh" tabindex="0">
-      <table aria-label="Ép gỗ">
-        <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">HD chống trầy</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">13×18</th><td>20.000</td><td>25.000</td><td>25.000</td><td>35.000</td><td>30.000</td><td>35.000</td><td>35.000</td></tr>
-          <tr><th scope="row">15×21</th><td>25.000</td><td>25.000</td><td>30.000</td><td>40.000</td><td>35.000</td><td>40.000</td><td>40.000</td></tr>
-          <tr><th scope="row">20×30</th><td>45.000</td><td>50.000</td><td>55.000</td><td>80.000</td><td>—</td><td>90.000</td><td>90.000</td></tr>
-          <tr><th scope="row">25×35</th><td>55.000</td><td>65.000</td><td>75.000</td><td>90.000</td><td>—</td><td>110.000</td><td>135.000</td></tr>
-          <tr><th scope="row">30×45</th><td>70.000</td><td>80.000</td><td>95.000</td><td>180.000</td><td>—</td><td>165.000</td><td>200.000</td></tr>
-          <tr><th scope="row">35×50</th><td>90.000</td><td>100.000</td><td>125.000</td><td>200.000</td><td>—</td><td>200.000</td><td>220.000</td></tr>
-          <tr><th scope="row">40×60</th><td>110.000</td><td>125.000</td><td>145.000</td><td>220.000</td><td>200.000</td><td>220.000</td><td>245.000</td></tr>
-          <tr><th scope="row">50×75</th><td>135.000</td><td>155.000</td><td>180.000</td><td>245.000</td><td>220.000</td><td>245.000</td><td>265.000</td></tr>
-          <tr><th scope="row">60×90</th><td>165.000</td><td>185.000</td><td>200.000</td><td>245.000</td><td>245.000</td><td>265.000</td><td>310.000</td></tr>
-          <tr><th scope="row">60×120</th><td>235.000</td><td>275.000</td><td>310.000</td><td>360.000</td><td>330.000</td><td>355.000</td><td>420.000</td></tr>
-          <tr><th scope="row">70×110</th><td>275.000</td><td>355.000</td><td>385.000</td><td>465.000</td><td>—</td><td>475.000</td><td>520.000</td></tr>
-        </tbody>
-      </table>
+        <table aria-label="Ép gỗ">
+          <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">HD chống trầy</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">13×18</th><td>20.000</td><td>25.000</td><td>25.000</td><td>35.000</td><td>30.000</td><td>35.000</td><td>35.000</td></tr>
+            <tr><th scope="row">15×21</th><td>25.000</td><td>25.000</td><td>30.000</td><td>40.000</td><td>35.000</td><td>40.000</td><td>40.000</td></tr>
+            <tr><th scope="row">20×30</th><td>45.000</td><td>50.000</td><td>55.000</td><td>80.000</td><td class="na">—</td><td>90.000</td><td>90.000</td></tr>
+            <tr><th scope="row">25×35</th><td>55.000</td><td>65.000</td><td>75.000</td><td>90.000</td><td class="na">—</td><td>110.000</td><td>135.000</td></tr>
+            <tr><th scope="row">30×45</th><td>70.000</td><td>80.000</td><td>95.000</td><td>180.000</td><td class="na">—</td><td>165.000</td><td>200.000</td></tr>
+            <tr><th scope="row">35×50</th><td>90.000</td><td>100.000</td><td>125.000</td><td>200.000</td><td class="na">—</td><td>200.000</td><td>220.000</td></tr>
+            <tr><th scope="row">40×60</th><td>110.000</td><td>125.000</td><td>145.000</td><td>220.000</td><td>200.000</td><td>220.000</td><td>245.000</td></tr>
+            <tr><th scope="row">50×75</th><td>135.000</td><td>155.000</td><td>180.000</td><td>245.000</td><td>220.000</td><td>245.000</td><td>265.000</td></tr>
+            <tr><th scope="row">60×90</th><td>165.000</td><td>185.000</td><td>200.000</td><td>245.000</td><td>245.000</td><td>265.000</td><td>310.000</td></tr>
+            <tr><th scope="row">60×120</th><td>235.000</td><td>275.000</td><td>310.000</td><td>360.000</td><td>330.000</td><td>355.000</td><td>420.000</td></tr>
+            <tr><th scope="row">70×110</th><td>275.000</td><td>355.000</td><td>385.000</td><td>465.000</td><td class="na">—</td><td>475.000</td><td>520.000</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p>Dấu “—” chỉ khổ chưa có giá niêm yết.</p>
+      <div class="table-foot">
+        <span>Dấu <strong>“—”</strong> chỉ khổ chưa có giá niêm yết.</span>
+        <span class="hover-hint">Rê chuột lên từng dòng để dóng hàng dễ hơn.</span>
+      </div>
     </section>
-    <section id="mau">
-      <h2>Mẫu sản phẩm &amp; dịch vụ</h2>
+
+    <section id="combo" class="tab-panel" role="tabpanel" aria-labelledby="tab-combo">
+      <div class="sec-head">
+        <div class="sec-title"><h2 id="combo-title">Combo in hình + album in bìa cá nhân hóa</h2></div>
+        <span class="badge">Khổ hình 13×18 cm</span>
+      </div>
+      <div class="combo-card">
+        <div class="combo-grid">
+          <div class="combo-item">
+            <span class="combo-name">50 tấm + album</span>
+            <strong class="combo-price">200.000đ</strong>
+            <span class="combo-desc">Bao gồm in 50 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item featured">
+            <span class="combo-name">100 tấm + album</span>
+            <strong class="combo-price">370.000đ</strong>
+            <span class="combo-desc">Bao gồm in 100 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item">
+            <span class="combo-name">In thêm mỗi tấm</span>
+            <strong class="combo-price">+500đ</strong>
+            <span class="combo-desc">Áp dụng cho mỗi tấm in thêm cùng gói combo</span>
+          </div>
+        </div>
+      </div>
+      <div class="table-foot">
+        <span>Giá đã bao gồm in ảnh khổ 13×18 cm và album in bìa thiết kế riêng.</span>
+      </div>
+    </section>
+
+    <section id="mau" class="tab-panel" role="tabpanel" aria-labelledby="tab-mau">
+      <div class="sec-head">
+        <div class="sec-title"><h2>Mẫu sản phẩm &amp; dịch vụ</h2></div>
+      </div>
       <p>Chọn một nhóm để xem mẫu. Với dịch vụ chưa có trong bảng giá, gửi tên và số mẫu qua Zalo để nhận giá đại lý.</p>
       <div id="catalog"></div>
       <dialog id="viewer" aria-labelledby="sampleName">
@@ -235,6 +719,54 @@
       </dialog>
     </section>
   </main>
+
+  <footer class="wrap">
+    <p>Cần báo giá khổ khác? Nhắn tiệm qua Zalo.</p>
+    <a class="zalo" href="https://zalo.me/0888191504">Zalo 0888 191 504</a>
+  </footer>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('nav a[role="tab"]')];
+      const panels = [...document.querySelectorAll('main > section.tab-panel')];
+      const validIds = new Set(panels.map(p => p.id));
+
+      function activate(id, updateHash = true) {
+        const target = validIds.has(id) ? id : 'in';
+        tabs.forEach(tab => {
+          const active = tab.dataset.tab === target;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach(panel => {
+          panel.classList.toggle('is-active', panel.id === target);
+        });
+        if (updateHash && location.hash !== '#' + target) {
+          history.replaceState(null, '', '#' + target);
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', e => {
+          e.preventDefault();
+          activate(tab.dataset.tab, true);
+          const navTop = document.querySelector('nav')?.offsetTop || 0;
+          if (window.scrollY > navTop + 40) window.scrollTo({ top: navTop, behavior: 'smooth' });
+        });
+        tab.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          activate(next.dataset.tab, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => activate(location.hash.slice(1), false));
+      activate(location.hash.slice(1), false);
+    })();
+  </script>
+
   <script>
     (() => {
       const byId = id => document.getElementById(id);
@@ -297,10 +829,7 @@
         .catch(() => render(fallback));
     })();
   </script>
-  <footer class="wrap">
-    <p>Cần báo giá khổ khác? Nhắn tiệm qua Zalo.</p>
-    <a class="zalo" href="https://zalo.me/0888191504">Zalo 0888 191 504</a>
-  </footer>
+
   <script>
     // Tự tải bảng giá đại lý mới nhất từ app quản lý; mất kết nối thì giữ nguyên bảng dự phòng phía trên.
     (async function syncAgentPrices() {
@@ -308,8 +837,8 @@
       const isBasic = (name) => {
         const t = fold(name);
         if (!t || /\bdnp\b/.test(t)) return false;
+        if (/(ep\s*.*go|\bgo\b|boc vien|vien|trang guong|pha le|titan|\bhd\b|\b5k\b)/.test(t)) return false;
         if (/plastic/.test(t)) return true;
-        if (/(ep go|boc vien|vien|trang guong|pha le|titan|\bhd\b|\b5k\b)/.test(t)) return false;
         return t === 'in' || /^in\s/.test(t);
       };
       const shortHeader = (name) => {
@@ -328,7 +857,10 @@
         thead.innerHTML = '<tr><th scope="col">Khổ (cm)</th>' + colIdx.map((i) => `<th scope="col">${esc(shortHeader(finishes[i]))}</th>`).join('') + '</tr>';
         tbody.innerHTML = rows.map((r) => (
           `<tr><th scope="row">${esc(String(r.size || '').replace(/x/gi, '×'))}</th>` +
-          colIdx.map((i) => `<td>${money(r.prices?.[i])}</td>`).join('') +
+          colIdx.map((i) => {
+            const val = Number(r.prices?.[i]);
+            return val > 0 ? `<td>${money(val)}</td>` : '<td class="na">—</td>';
+          }).join('') +
           '</tr>'
         )).join('');
       };
@@ -336,7 +868,7 @@
         const snapshot = await fetch('/shop-prices.json', { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null).catch(() => null);
         if (snapshot?.album?.length === 3 && snapshot.album.every(v => Number.isSafeInteger(v) && v > 0)) {
-          document.querySelectorAll('#combo td').forEach((cell, i) => {
+          document.querySelectorAll('#combo .combo-price').forEach((cell, i) => {
             cell.textContent = (i === 2 ? '+' : '') + money(snapshot.album[i]) + 'đ';
           });
         }
@@ -354,14 +886,29 @@
         const printRows = rows.filter((r) => basicIdx.some((i) => Number(r.prices?.[i]) > 0));
         const woodRows = rows.filter((r) => woodIdx.some((i) => Number(r.prices?.[i]) > 0));
         if (basicIdx.length && printRows.length) {
-          renderTable('#in table', finishes, printRows, basicIdx);
-          document.getElementById('combo-title').colSpan = basicIdx.length + 1;
-          document.querySelectorAll('#combo th[scope="row"]').forEach(th => th.colSpan = basicIdx.length);
+          const mid = Math.ceil(printRows.length / 2);
+          renderTable('#in-left table', finishes, printRows.slice(0, mid), basicIdx);
+          const rightBox = document.getElementById('in-right');
+          const rightRows = printRows.slice(mid);
+          if (rightRows.length) {
+            if (rightBox) rightBox.hidden = false;
+            renderTable('#in-right table', finishes, rightRows, basicIdx);
+          } else if (rightBox) {
+            rightBox.hidden = true;
+          }
+          const inCount = document.getElementById('in-count');
+          if (inCount) inCount.textContent = `${printRows.length} khổ · VNĐ / tấm`;
+          const pillIn = document.getElementById('pill-in');
+          if (pillIn) pillIn.textContent = `${printRows.length} khổ`;
         }
         if (woodIdx.length && woodRows.length) {
           renderTable('#go table', finishes, woodRows, woodIdx);
+          const goCount = document.getElementById('go-count');
+          if (goCount) goCount.textContent = `${woodIdx.length} loại · VNĐ / tấm`;
+          const pillGo = document.getElementById('pill-go');
+          if (pillGo) pillGo.textContent = `${woodIdx.length} loại`;
           const swipe = document.querySelector('#go .swipe');
-          if (swipe) swipe.textContent = `Vuốt ngang để xem đủ ${woodIdx.length} loại →`;
+          if (swipe) swipe.textContent = `← Vuốt ngang để xem đủ ${woodIdx.length} loại →`;
         }
       } catch {
         // Giữ nguyên bảng giá dự phòng khi mất kết nối.

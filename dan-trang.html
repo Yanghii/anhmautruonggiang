@@ -1482,9 +1482,33 @@ function autoDpi(sh) {
   for (const sl of sh.slots) for (const c of slotCells(sl)) {
     const G = geom(c.it, c.it.iw, c.it.ih, c.w, c.h); need = Math.max(need, (G.side ? G.ch : G.cw) / (G.pw / 25.4));
   }
-  need = Math.min(1200, Math.ceil(need));
+  need = Math.min(1200, Math.ceil(need)); const raw = need;
   const lim = Math.min(16000 / (sh.w / 25.4), 16000 / (sh.h / 25.4), Math.sqrt(180e6 / ((sh.w / 25.4) * (sh.h / 25.4))));
-  return { dpi: Math.floor(Math.min(need, lim)), capped: need > lim };
+  return { dpi: Math.floor(Math.min(need, lim)), capped: need > lim, need: raw };
+}
+// Chia 1 đoạn giấy cuộn thành nhiều đoạn ngắn, mỗi đoạn vừa giới hạn trình duyệt ở dpi mong muốn (tối đa 600)
+function jpgTargetDpi(sh) { return S.dpi === 'auto' ? Math.max(300, Math.min(600, autoDpi(sh).need)) : +S.dpi; }
+function splitForJpg(sh) {
+  const s = jpgTargetDpi(sh) / 25.4, W = Math.round(sh.w * s);
+  const hMax = Math.min(16000, Math.floor(180e6 / W)) / s - 0.5; // chiều dài tối đa (mm) của 1 file
+  if (W > 16000 || sh.h <= hMax || !sh.slots.length) return [sh];
+  const E = 1e-3, cuts = [];
+  for (const sl of sh.slots) {
+    const b = sl.y + sl.h, nx = sh.slots.filter(o => o.y >= b - E).map(o => o.y);
+    if (!nx.length) continue;
+    const c = (b + Math.min(...nx)) / 2;
+    if (!sh.slots.some(o => o.y < c - E && o.y + o.h > c + E)) cuts.push(c);
+  }
+  const cs = [...new Set(cuts.map(c => +c.toFixed(3)))].sort((a, b) => a - b).concat([sh.h]), out = [];
+  let y0 = 0;
+  while (y0 < sh.h - E) {
+    const ok = cs.filter(c => c > y0 + E && c - y0 <= hMax + E);
+    const y1 = ok.length ? ok[ok.length - 1] : cs.find(c => c > y0 + E); // hàng ảnh quá cao thì đành giữ nguyên
+    const slots = sh.slots.filter(o => o.y >= y0 - E && o.y + o.h <= y1 + E).map(o => ({ ...o, y: o.y - y0 }));
+    if (slots.length) out.push({ w: sh.w, h: y1 - y0, slots });
+    y0 = y1;
+  }
+  return out.length ? out : [sh];
 }
 async function renderJpg(sh) {
   const a = S.dpi === 'auto' ? autoDpi(sh) : { dpi: S.dpi, capped: false }, dpi = a.dpi, s = dpi / 25.4;
@@ -1494,7 +1518,7 @@ async function renderJpg(sh) {
   await drawSheet(c.getContext('2d'), sh, s, fullBitmap);
   const u8 = new Uint8Array(await (await toBlob(c, 'image/jpeg', 0.96)).arrayBuffer());
   c.width = c.height = 0;
-  return { jpg: setJpegDpi(u8, dpi), dpi, capped: a.capped };
+  return { jpg: setJpegDpi(u8, dpi), dpi, capped: a.capped && dpi < Math.min(600, a.need || 600) };
 }
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -1560,13 +1584,17 @@ async function exportAll(kind) {
       if (isFinite(r.minDpi)) note = S.dpi === 'auto' ? ` Ảnh giữ nguyên điểm ảnh gốc (thấp nhất ${Math.round(r.minDpi)} dpi theo cỡ in).` : ` Mỗi ảnh đúng ${S.dpi} dpi, kích thước 100%.`;
     } else {
       const out = []; let capped = false;
-      for (let i = 0; i < n; i++) { step(i); const r = await renderJpg(layout.sheets[i]); out.push(r); capped = capped || r.capped; await new Promise(r => setTimeout(r, 0)); }
+      // Giấy cuộn: đoạn dài quá giới hạn trình duyệt thì tự chia nhỏ (cắt ở khe giữa các hàng ảnh) để JPG vẫn đủ 600 dpi
+      const parts = [];
+      layout.sheets.forEach(sh => parts.push(...(layout.paper.roll ? splitForJpg(sh) : [sh])));
+      for (let i = 0; i < parts.length; i++) { $('#expMsg').textContent = `Đang xử lý file JPG ${i + 1}/${parts.length}…`; $('#prog').style.width = (i / parts.length * 100) + '%'; const r = await renderJpg(parts[i]); out.push(r); capped = capped || r.capped; await new Promise(r => setTimeout(r, 0)); }
       releaseFull();
       const base = baseName();
       if (out.length === 1) await put(new Blob([out[0].jpg], { type: 'image/jpeg' }), base + '.jpg');
       else if (dir) for (let i = 0; i < out.length; i++) await writeTo(dir, new Blob([out[i].jpg], { type: 'image/jpeg' }), `${base}_${String(i + 1).padStart(2, '0')}.jpg`);
       else download(makeZip(out.map((p, i) => ({ name: `${base}_${String(i + 1).padStart(2, '0')}.jpg`, data: p.jpg }))), base + '.zip');
-      note = ` JPG ${[...new Set(out.map(o => o.dpi))].join(' / ')} dpi.` + ' Kích thước vẫn đúng từng mm.' + (capped ? ' (Đoạn giấy lớn nên app tự hạ dpi cho vừa giới hạn trình duyệt, ảnh vẫn rất nét. Muốn giữ đủ 100% điểm ảnh gốc thì xuất PDF.)' : '');
+      note = (parts.length > n ? ` ${n} ${un} dài quá nên app tự chia thành <b>${parts.length} file</b> ngắn hơn (cắt ở khe giữa các hàng ảnh), mỗi file in thành 1 đoạn riêng.` : '') +
+        ` JPG ${[...new Set(out.map(o => o.dpi))].join(' / ')} dpi.` + ' Kích thước vẫn đúng từng mm.' + (capped ? ' (Đoạn giấy lớn nên app tự hạ dpi cho vừa giới hạn trình duyệt, ảnh vẫn rất nét. Muốn giữ đủ 100% điểm ảnh gốc thì xuất PDF.)' : '');
     }
     $('#expMsg').innerHTML = `✓ Xong ${n} ${un}.${note}${dir ? ` Đã lưu vào thư mục <b>${esc(dir.where || dir.name)}</b>.` : ''} Khi in chọn <b>Kích thước thật / 100%</b>, tắt “Vừa trang”.`;
     $('#cta').classList.add('on');

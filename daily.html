@@ -31,7 +31,7 @@
     nav { position:sticky; top:0; z-index:3; background:#0c1120f5; backdrop-filter:blur(12px); border-bottom:1px solid var(--line) }
     nav .wrap { display:flex; gap:8px; padding:5px 0 }
     nav a { font-weight:650; font-size:13px; padding:7px 14px; color:var(--gold); border:1px solid #efc28555; border-radius:12px }
-    nav a:hover, body:not(:has(#go:target)) a[href="#in"], body:has(#go:target) a[href="#go"] { background:#f1c6891f; border-color:var(--gold) }
+    nav a:hover, body:has(#mau:target) a[href="#mau"], body:not(:has(#go:target,#mau:target)) a[href="#in"], body:has(#go:target) a[href="#go"] { background:#f1c6891f; border-color:var(--gold) }
     main { padding-bottom:18px }
     section { scroll-margin-top:50px; padding-top:14px; min-width:0 }
     h2 { margin:0 0 7px; font-size:clamp(16px,2vw,19px); letter-spacing:-.02em }
@@ -56,7 +56,7 @@
     footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding:15px 0 24px }
     footer a { white-space:nowrap }
     @media screen and (min-width:1030px) {
-      nav { display:none }
+      nav { display:block }
       main { display:grid; grid-template-columns:29% minmax(0,1fr); gap:18px; align-items:start }
       thead tr { height:44px }
       tbody th, tbody td { padding-block:3.5px }
@@ -108,6 +108,23 @@
       td,th { padding:3pt; font-size:9pt; white-space:normal }
       section { break-inside:avoid }
     }
+    #mau { grid-column:1/-1; padding:24px 0 }
+    #catalog { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(43%,235px),1fr)); gap:14px; margin-top:16px }
+    #mau button { font:inherit; color:inherit; cursor:pointer; background:#192333; border:1px solid #f1c68944; border-radius:14px; padding:0; overflow:hidden }
+    #mau button:hover { border-color:var(--gold) }
+    #catalog button { text-align:left; display:flex; flex-direction:column }
+    #catalog img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#101521 }
+    #catalog b { padding:12px 12px 3px; font-size:15px }
+    #catalog span { padding:0 12px 12px; color:var(--gold); font-size:13px }
+    #viewer { width:min(94vw,900px); background:#101521; color:white; border:1px solid #ffffff30; border-radius:18px; padding:14px }
+    #viewer::backdrop { background:#03060bea }
+    body:has(#viewer[open]) { overflow:hidden }
+    #viewer .bar { display:flex; justify-content:space-between; align-items:center; gap:6px }
+    #viewer button { min-width:44px; height:44px; font-size:22px }
+    #media { margin:12px 0; background:#060a10; display:grid; place-items:center }
+    #media > * { width:100%; height: min(65dvh,700px); object-fit:contain }
+    #counter { font-size:14px; color:var(--gold) }
+    @media print { #mau { display:none } }
   </style>
 </head>
 <body>
@@ -122,10 +139,11 @@
       <p>Đơn giá mỗi tấm (VNĐ) · Khổ ảnh (cm)</p>
     </div>
   </header>
-  <nav aria-label="Chọn bảng giá">
+  <nav aria-label="Bảng giá và mẫu">
     <div class="wrap">
-      <a href="#in">In ảnh và ép plastic</a>
+      <a href="#in">In &amp; plastic</a>
       <a href="#go">Ép gỗ</a>
+      <a href="#mau">Xem mẫu</a>
     </div>
   </nav>
   <main class="wrap">
@@ -183,7 +201,84 @@
       </div>
       <p>Dấu “—” chỉ khổ chưa có giá niêm yết.</p>
     </section>
+    <section id="mau">
+      <h2>Mẫu sản phẩm &amp; dịch vụ</h2>
+      <p>Chọn một nhóm để xem mẫu. Với dịch vụ chưa có trong bảng giá, gửi tên và số mẫu qua Zalo để nhận giá đại lý.</p>
+      <div id="catalog"></div>
+      <dialog id="viewer" aria-labelledby="sampleName">
+        <div class="bar"><strong id="sampleName"></strong><button aria-label="Đóng" id="closeSample">×</button></div>
+        <div id="media"></div>
+        <div class="bar">
+          <button id="prevSample" aria-label="Mẫu trước">‹</button>
+          <span id="counter" aria-live="polite"></span>
+          <button id="nextSample" aria-label="Mẫu sau">›</button>
+          <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener">Hỏi giá Zalo</a>
+        </div>
+      </dialog>
+    </section>
   </main>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const catalog = byId('catalog');
+      const viewer = byId('viewer');
+      const media = byId('media');
+      const video = src => /\.mp4(?:\?|$)/i.test(src);
+      let current, index;
+      function show(n) {
+        const count = current.images.length;
+        index = (n + count) % count;
+        const src = current.images[index];
+        const item = document.createElement(video(src) ? 'video' : 'img');
+        if (video(src)) {
+          item.controls = true;
+          item.playsInline = true;
+        } else item.alt = current.title + ' · Mẫu ' + (index + 1);
+        item.src = src;
+        media.replaceChildren(item);
+        byId('sampleName').textContent = current.title;
+        byId('counter').textContent = 'Mẫu ' + (index + 1) + '/' + count;
+        byId('prevSample').hidden = byId('nextSample').hidden = count === 1;
+      }
+      byId('closeSample').onclick = () => viewer.close();
+      viewer.onclose = () => { if (!viewer.open) media.replaceChildren(); };
+      byId('prevSample').onclick = () => show(index - 1);
+      byId('nextSample').onclick = () => show(index + 1);
+      viewer.onkeydown = e => {
+        if (e.target.tagName === 'VIDEO') return;
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      };
+      function render(services) {
+        const cards = document.createDocumentFragment();
+        for (const {title, images} of services) {
+          if (!Array.isArray(images) || !images.length) continue;
+          const card = document.createElement('button');
+          const cover = document.createElement('img');
+          cover.alt = '';
+          cover.loading = 'lazy';
+          cover.src = images.find(src => !video(src)) || '/img/site/hero-cover.jpg';
+          const name = document.createElement('b');
+          name.textContent = title;
+          const link = document.createElement('span');
+          link.textContent = 'Xem ' + images.length + ' mẫu →';
+          card.append(cover, name, link);
+          card.onclick = () => {
+            current = {title, images};
+            show(0);
+            viewer.showModal();
+          };
+          cards.append(card);
+        }
+        if (cards.childElementCount) catalog.replaceChildren(cards);
+      }
+      // Only titles and media belong in the dealer catalog.
+      const fallback = [{"title":"In ảnh","images":["img/site/svc-in-anh-01.jpg","img/site/svc-in-anh-02.jpg","img/site/svc-in-anh-03.jpg","img/site/svc-in-anh-04.jpg","img/site/svc-in-anh-05.jpg","img/site/svc-in-anh-06.jpg","img/site/svc-in-anh-07.jpg","img/site/svc-in-anh-08.jpg","img/site/svc-in-anh-09.jpg","img/site/svc-in-anh-10.jpg","img/site/svc-in-anh-11.jpg","img/site/svc-in-anh-12.jpg","img/site/svc-in-anh-13.jpg","img/site/svc-in-anh-14.jpg","img/site/svc-in-anh-15.jpg","img/site/svc-in-anh-16.jpg","img/site/svc-in-anh-17.jpg","img/site/svc-in-anh-18.jpg","img/site/svc-in-anh-19.jpg","img/site/svc-in-anh-20.jpg","img/site/svc-in-anh-21.jpg","img/site/svc-in-anh-22.jpg","img/site/svc-in-anh-23.jpg","img/site/svc-in-anh-24.jpg","img/site/svc-in-anh-25.jpg","img/site/svc-in-anh-26.jpg","img/site/svc-in-anh-video.mp4"]},{"title":"In bạt hiflex","images":["img/site/svc-in-bat-hiflex-01.jpg","img/site/svc-in-bat-hiflex-02.jpg","img/site/svc-in-bat-hiflex-03.jpg","img/site/svc-in-bat-hiflex-video.mp4"]},{"title":"In decan","images":["img/site/svc-in-decan-real-01.jpg"]},{"title":"In PP","images":["img/site/svc-in-pp-real-01.jpg","img/site/svc-in-pp-video.mp4"]},{"title":"In bìa album","images":["img/site/svc-in-bia-album-04.jpg","img/site/svc-in-bia-album-01.jpg","img/site/svc-in-bia-album-02.jpg","img/site/svc-in-bia-album-03.jpg"]},{"title":"Chụp ảnh thẻ","images":["img/site/svc-chup-anh-the-truoc-sau.jpg","img/site/svc-anh-the-xanh.jpg","img/site/svc-anh-the-trang.jpg","img/site/svc-anh-the-goc.jpg"]},{"title":"Phục hồi ảnh cũ","images":["img/site/svc-phuc-hoi-truoc-sau.jpg","img/site/svc-phuc-hoi-truoc-sau-2.jpg","img/site/svc-phuc-hoi-truoc-sau-3.jpg","img/site/svc-phuc-hoi-sau.jpg","img/site/svc-phuc-hoi-truoc.jpg","img/site/svc-phuc-hoi-sau-2.jpg","img/site/svc-phuc-hoi-truoc-2.jpg","img/site/svc-phuc-hoi-sau-3.jpg","img/site/svc-phuc-hoi-truoc-3.jpg"]},{"title":"Khung ảnh trang trí","images":["img/site/svc-khung-anh-trang-tri-01.jpg"]},{"title":"Khung ảnh thờ","images":["img/site/svc-khung-anh-tho-01.jpg","img/site/svc-khung-anh-tho-02.jpg","img/site/svc-khung-anh-tho-03.jpg","img/site/svc-khung-anh-tho-04.jpg","img/site/svc-khung-anh-tho-05.jpg","img/site/svc-khung-anh-tho-06.jpg","img/site/svc-khung-anh-tho-07.jpg","img/site/svc-khung-anh-tho-08.jpg"]},{"title":"Ép ảnh gỗ","images":["img/site/svc-ep-anh-go-01.jpg","img/site/svc-ep-anh-go-02.jpg","img/site/svc-ep-anh-go-03.jpg","img/site/svc-ep-anh-go-04.jpg","img/site/svc-ep-anh-go-05.jpg","img/site/svc-ep-anh-go-06.jpg","img/site/svc-ep-anh-go-07.jpg","img/site/svc-ep-anh-go-08.jpg","img/site/svc-ep-anh-go-09.jpg","img/site/svc-ep-anh-go-10.jpg","img/site/svc-ep-anh-go-11.jpg","img/site/svc-ep-anh-go-12.jpg"]},{"title":"In thiệp cưới","images":["img/site/svc-in-thiep-cuoi-01.jpg","img/site/svc-in-thiep-cuoi-02.jpg","img/site/svc-in-thiep-cuoi-03.jpg","img/site/svc-in-thiep-cuoi-04.jpg","img/site/svc-in-thiep-cuoi-05.jpg","img/site/svc-in-thiep-cuoi-06.jpg","img/site/svc-in-thiep-cuoi-07.jpg","img/site/svc-in-thiep-cuoi-08.jpg","img/site/svc-in-thiep-cuoi-09.jpg","img/site/svc-in-thiep-cuoi-10.jpg"]},{"title":"Ép plastic","images":["img/site/svc-ep-plastic-01.jpg"]},{"title":"Photocopy","images":["img/site/svc-photocopy-01.jpg","img/site/svc-photocopy-02.jpg"]},{"title":"In canvas","images":["img/site/svc-in-canvas-01.jpg"]}];
+      fetch('/data.json', {cache:'no-cache'}).then(r => r.json())
+        .then(data => render(data.services?.length ? data.services : fallback))
+        .catch(() => render(fallback));
+    })();
+  </script>
   <footer class="wrap">
     <p>Cần báo giá khổ khác? Nhắn tiệm qua Zalo.</p>
     <a class="zalo" href="https://zalo.me/0888191504">Zalo 0888 191 504</a>

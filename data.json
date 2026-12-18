@@ -76,26 +76,8 @@
         "img/site/svc-in-anh-05.webp",
         "img/site/svc-in-anh-06.webp",
         "img/site/svc-in-anh-07.webp",
-        "img/site/svc-in-anh-08.webp",
-        "img/site/svc-in-anh-09.webp",
-        "img/site/svc-in-anh-10.webp",
-        "img/site/svc-in-anh-11.webp",
-        "img/site/svc-in-anh-12.webp",
-        "img/site/svc-in-anh-13.webp",
-        "img/site/svc-in-anh-14.webp",
-        "img/site/svc-in-anh-15.webp",
-        "img/site/svc-in-anh-16.webp",
-        "img/site/svc-in-anh-17.webp",
-        "img/site/svc-in-anh-18.webp",
-        "img/site/svc-in-anh-19.webp",
-        "img/site/svc-in-anh-20.webp",
-        "img/site/svc-in-anh-21.webp",
-        "img/site/svc-in-anh-22.webp",
-        "img/site/svc-in-anh-23.webp",
-        "img/site/svc-in-anh-24.webp",
-        "img/site/svc-in-anh-25.webp",
-        "img/site/svc-in-anh-26.webp",
-        "img/site/svc-in-anh-video.mp4"
+        "img/site/svc-in-anh-video.mp4",
+        "img/site/svc-in-anh-video-2.mp4"
       ]
     },
     {
@@ -374,7 +356,7 @@
       ]
     }
   },
-  "updatedAt": 1797594016734,
+  "updatedAt": 1797595600000,
   "retailPrices": {
     "finishes": [
       "In",

@@ -275,6 +275,7 @@
         <div class="exp">
           <button class="primary" id="btnPdf" title="Giữ nguyên điểm ảnh gốc, đúng 100% kích thước. Mở bằng Adobe Reader / Photoshop để in">⬇ Xuất PDF để in</button>
           <button id="btnJpg" title="Mỗi đoạn / tờ là 1 file JPG, đủ nét để không thu nhỏ ảnh, đúng 100% kích thước">⬇ Xuất JPG</button>
+          <button id="btnCut" title="File SVG chỉ có đường cắt, cùng khổ và vị trí với file in, dùng cho máy cắt bế">✂ Xuất file cắt</button>
           <button id="btnFill" hidden></button>
           <div id="saveBox" hidden>📍 Lưu vào
             <select id="saveTo">
@@ -372,6 +373,15 @@
       <div class="hint">Chọn mép giấy mà <b>máy in bắt đầu in</b> (máy in từ phải qua thì chọn <b>Mép phải</b>). Giấy thừa dồn hết về bên kia, dễ cắt bỏ / dùng lại.</div>
       <label class="chk"><input type="checkbox" id="cutMarks" checked><span>Dấu cắt ở mép giấy<small>Vạch đen nhỏ ngoài mép, chỉ đúng chỗ đặt dao cắt.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutGuide" checked><span>Đường canh cắt mờ<small>Nét xám rất mảnh quanh ảnh có bo trắng, bo góc, khung Polaroid… để canh cắt cho dễ.</small></span></label>
+    </div>
+
+    <div class="sec">
+      <h3>✂️ Máy cắt bế</h3>
+      <label class="chk"><input type="checkbox" id="bleedOn"><span>Tràn lề cho máy cắt<small>Hình in lấn ra ngoài đường cắt một chút, máy cắt lệch nhẹ cũng không lộ viền trắng.</small></span></label>
+      <div class="row" id="rowBleed" hidden><label>Tràn ra</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="bleed" data-step="0.5" value="1,5"><span class="unit">mm</span>
+        <span class="qk"><button data-bleed="1">1</button><button data-bleed="1.5">1,5</button><button data-bleed="2">2</button></span></div>
+      <div class="hint" id="bleedHint" hidden>Khe hở giữa 2 ảnh tự nới ra ít nhất <b id="bleedGap"></b> mm để phần tràn không đè lên ảnh bên cạnh. Ảnh có bo trắng thì phần tràn là màu trắng.</div>
+      <div class="hint">Bấm <b>✂ Xuất file cắt</b> (cạnh nút Xuất JPG) để lấy file <b>SVG đường cắt</b>: cùng khổ, cùng vị trí với file in, có đủ bo góc. Mở bằng phần mềm của máy cắt (Silhouette Studio, Graphtec, CorelDRAW, Illustrator…) và đặt chồng khít lên file in. Các mép trùng nhau chỉ cắt 1 lần.</div>
     </div>
 
     <div class="sec">
@@ -488,7 +498,8 @@ const S = {
   order: 'save', align: 'right', marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
   saveTo: 'download', subName: 'Dàn trang',
-  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
+  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6,
+  bleedOn: false, bleed: 1.5
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
 if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
@@ -520,6 +531,8 @@ function syncUI() {
   setNum($('#border'), S.border); $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot;
   $('#cutMarks').checked = S.cutMarks; $('#cutGuide').checked = S.cutGuide; setNum($('#radius'), S.radius); if (document.activeElement !== $('#segCount')) $('#segCount').value = S.segCount;
   $('#dpi').value = String(S.dpi);
+  $('#bleedOn').checked = S.bleedOn; setNum($('#bleed'), S.bleed);
+  $('#rowBleed').hidden = $('#bleedHint').hidden = !S.bleedOn; $('#bleedGap').textContent = String(2 * S.bleed).replace('.', ',');
   $('#style').value = S.style; $('#capFont').value = S.capFont; $('#frameColor').value = S.frameColor;
   if (document.activeElement !== $('#caption')) $('#caption').value = S.caption;
   document.querySelectorAll('#unitSeg button').forEach(b => b.classList.toggle('on', b.dataset.u === S.unit));
@@ -569,9 +582,10 @@ function readUI() {
   S.autoRot = $('#autoRot').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
   S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 9.6))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
   S.dpi = $('#dpi').value === 'auto' ? 'auto' : +$('#dpi').value;
+  S.bleedOn = $('#bleedOn').checked; S.bleed = Math.min(5, Math.max(0, num($('#bleed').value, 1.5)));
   S.style = $('#style').value; S.caption = $('#caption').value; S.capFont = $('#capFont').value; S.frameColor = $('#frameColor').value;
 }
-['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi',
+['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi', '#bleedOn', '#bleed',
   '#border', '#rollTrim', '#sortBy', '#style', '#caption', '#capFont', '#frameColor']
   .forEach(id => $(id).addEventListener('input', () => { readUI(); syncUI(); save(); relayout(); }));
 const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
@@ -579,7 +593,7 @@ const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
 });
 document.querySelectorAll('.qk button').forEach(b => b.addEventListener('click', () => {
   const d = b.dataset;
-  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad; if (d.trim) $('#rollTrim').value = d.trim;
+  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad; if (d.trim) $('#rollTrim').value = d.trim; if (d.bleed) $('#bleed').value = d.bleed;
   readUI(); syncUI(); save(); relayout();
 }));
 segBind('#unitSeg', 'unit', 'u'); document.querySelector('#unitSeg').addEventListener('click', () => setTimeout(() => { try { renderItems(); } catch (e) {} }, 0));
@@ -654,15 +668,20 @@ function makePieces() {
   return out;
 }
 // Toạ độ các ô ảnh của 1 miếng đã đặt trên giấy (mm)
-function slotCells(sl) {
+// withBleed: ảnh không bo trắng thì nới ô ảnh ra thêm phần tràn lề (chỉ khi vẽ / xuất file in)
+function slotCells(sl, withBleed) {
   const R = outerR(sl);
-  if (sl.pc.plain) { const b = Math.min(S.border, sl.w / 3, sl.h / 3); return [{ x: sl.x + b, y: sl.y + b, w: sl.w - 2 * b, h: sl.h - 2 * b, it: sl.pc.its[0], r: Math.max(0, R - b) }]; }
+  if (sl.pc.plain) {
+    const b = Math.min(S.border, sl.w / 3, sl.h / 3), e = withBleed && b <= 0 ? bleedMM() : 0;
+    return [{ x: sl.x + b - e, y: sl.y + b - e, w: sl.w - 2 * b + 2 * e, h: sl.h - 2 * b + 2 * e, it: sl.pc.its[0], r: e ? 0 : Math.max(0, R - b) }];
+  }
   return sl.pc.cells.map(c => ({ x: sl.x + c.x, y: sl.y + c.y, w: c.w, h: c.h, it: c.it, r: 0 }));
 }
 const outerR = sl => Math.min(S.radius, sl.w / 2, sl.h / 2);
+const bleedMM = () => S.bleedOn ? Math.max(0, +S.bleed || 0) : 0;
 const isDark = hex => parseInt(hex.slice(1, 3), 16) * .3 + parseInt(hex.slice(3, 5), 16) * .59 + parseInt(hex.slice(5, 7), 16) * .11 < 110;
 // Có vẽ đường canh cắt mờ quanh miếng này không (ảnh có bo trắng / bo góc / khung sáng màu)
-const guideOn = sl => S.cutGuide && (sl.pc.plain ? (S.border > 0 || S.radius > 0) : !isDark(S.frameColor));
+const guideOn = sl => S.cutGuide && !bleedMM() && (sl.pc.plain ? (S.border > 0 || S.radius > 0) : !isDark(S.frameColor));
 function rrect(ctx, x, y, w, h, r) {
   r = Math.max(0, Math.min(r, w / 2, h / 2)); ctx.beginPath();
   if (!r) { ctx.rect(x, y, w, h); return; }
@@ -727,7 +746,7 @@ const box = rs => {
   return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y };
 };
 function computeLayout() {
-  const P = paperMM(), m = S.margin, g = S.gap;
+  const P = paperMM(), BL = bleedMM(), m = Math.max(S.margin, BL), g = Math.max(S.gap, 2 * BL);
   const UW = P.w - 2 * m + g, UH = P.h - 2 * m + g;
   const pieces = makePieces();
   const res = { paper: P, sheets: [], over: new Set(), cap: 0, total: pieces.length, uniform: false };
@@ -844,16 +863,16 @@ function drawCaption(ctx, X, Y, W, H) {
   ctx.fillText(t, X + W / 2, Y + H / 2); ctx.restore();
 }
 // Vẽ cả tờ. s = pixel / mm. getSrc(it) trả về ảnh nguồn.
-async function drawSheet(ctx, sh, s, getSrc) {
+async function drawSheet(ctx, sh, s, getSrc, pv) {
   const px = v => Math.round(v * s);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, px(sh.w), px(sh.h));
   for (const sl of sh.slots) {
     const R = outerR(sl);
     if (!sl.pc.plain) {
-      ctx.fillStyle = S.frameColor; rrect(ctx, px(sl.x), px(sl.y), px(sl.x + sl.w) - px(sl.x), px(sl.y + sl.h) - px(sl.y), R * s); ctx.fill();
+      const e = bleedMM(); ctx.fillStyle = S.frameColor; rrect(ctx, px(sl.x - e), px(sl.y - e), px(sl.x + sl.w + e) - px(sl.x - e), px(sl.y + sl.h + e) - px(sl.y - e), e ? 0 : R * s); ctx.fill();
       const c = sl.pc.cap; drawCaption(ctx, px(sl.x + c.x), px(sl.y + c.y), px(c.w), px(c.h));
     }
-    for (const c of slotCells(sl)) {
+    for (const c of slotCells(sl, true)) {
       const x0 = px(c.x), y0 = px(c.y), x1 = px(c.x + c.w), y1 = px(c.y + c.h);
       drawCell(ctx, await getSrc(c.it), c.it, x0, y0, x1 - x0, y1 - y0, c.r * s);
     }
@@ -865,6 +884,12 @@ async function drawSheet(ctx, sh, s, getSrc) {
   }
   const lw = Math.max(1, 0.15 * s);
   for (const L of cutLines(sh)) { ctx.strokeStyle = L.c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(L.x1 * s, L.y1 * s); ctx.lineTo(L.x2 * s, L.y2 * s); ctx.stroke(); }
+  // Chỉ trên màn hình: nét hồng đứt = đường máy cắt bế sẽ cắt (không có trong file in)
+  if (pv && bleedMM()) {
+    ctx.save(); ctx.strokeStyle = '#ff2d95'; ctx.lineWidth = Math.max(1, 0.25 * s); ctx.setLineDash([Math.max(3, 1.5 * s), Math.max(2, s)]);
+    for (const sl of sh.slots) { rrect(ctx, sl.x * s, sl.y * s, sl.w * s, sl.h * s, outerR(sl) * s); ctx.stroke(); }
+    ctx.restore();
+  }
 }
 // Đường cắt (mm) – dùng cho cả ảnh xem trước, JPG và PDF (vẽ dạng nét vector)
 function cutLines(sh) {
@@ -939,7 +964,7 @@ function drawPreviews() {
     const d = document.createElement('div'); d.className = 'sheet'; d.id = 'sh' + i;
     const c = document.createElement('canvas'), s = (pw * dpr) / sh.w;
     c.width = Math.round(sh.w * s); c.height = Math.round(sh.h * s);
-    drawSheet(c.getContext('2d'), sh, s, it => it.thumb).then(() => {
+    drawSheet(c.getContext('2d'), sh, s, it => it.thumb, true).then(() => {
       if (tb.hidden) return;
       const t = document.createElement('div'); t.className = 'tb';
       const tc = document.createElement('canvas'), k = 192 / c.height; tc.width = Math.max(1, Math.round(c.width * k)); tc.height = 192;
@@ -970,7 +995,7 @@ function openZoom(i) {
   const k = Math.min(innerWidth * .92 / sh.w, innerHeight * .82 / sh.h) * dpr;
   c.width = Math.round(sh.w * k); c.height = Math.round(sh.h * k);
   c.style.width = c.width / dpr + 'px';
-  drawSheet(c.getContext('2d'), sh, k, it => it.thumb);
+  drawSheet(c.getContext('2d'), sh, k, it => it.thumb, true);
   $('#zoomTitle').textContent = `${unitName()} ${zoomI + 1}/${layout.sheets.length} · ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()}`;
   $('#zoomModal').classList.add('on');
 }
@@ -1372,7 +1397,7 @@ async function buildPdf(onStep) {
     // sắp theo ảnh để giải mã mỗi ảnh gốc ít lần nhất
     for (const sl of sh.slots) {
       if (!sl.pc.plain) {
-        ops.push(`${rgb(S.frameColor)} rg ${rrPdf(sl.x, sl.y, sl.w, sl.h, outerR(sl))} f`);
+        const e = bleedMM(); ops.push(`${rgb(S.frameColor)} rg ${rrPdf(sl.x - e, sl.y - e, sl.w + 2 * e, sl.h + 2 * e, e ? 0 : outerR(sl))} f`);
         const cp = sl.pc.cap;
         if (S.caption.trim()) {
           const k = `cap|${cp.w}|${cp.h}|${S.caption}|${S.capFont}|${S.frameColor}`;
@@ -1380,7 +1405,7 @@ async function buildPdf(onStep) {
           place(idx, sl.x + cp.x, sl.y + cp.y, cp.w, cp.h);
         }
       }
-      for (const c of slotCells(sl)) {
+      for (const c of slotCells(sl, true)) {
         const it = c.it, k = [it.id, c.w.toFixed(3), c.h.toFixed(3), c.r.toFixed(2), it.rot, it.fit || S.fit, S.autoRot, it.fx.toFixed(4), it.fy.toFixed(4), it.adj.b, it.adj.c, it.adj.s].join('|');
         let idx = imgKey.get(k);
         if (idx === undefined) { const im = await nativeCrop(it, c.w, c.h); idx = addImg(k, im); minDpi = Math.min(minDpi, im.dpi); }
@@ -1495,7 +1520,7 @@ async function exportAll(kind) {
   try { dir = await outDir(); }
   catch (e) { if (e.name !== 'AbortError') $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
   const put = async (blob, name) => { if (dir) await writeTo(dir, blob, name); else download(blob, name); };
-  const btns = ['#btnPdf', '#btnJpg']; btns.forEach(b => $(b).disabled = true);
+  const btns = ['#btnPdf', '#btnJpg', '#btnCut']; btns.forEach(b => $(b).disabled = true);
   const n = layout.sheets.length, un = unitName().toLowerCase();
   const step = i => { $('#expMsg').textContent = `Đang xử lý ${un} ${i + 1}/${n} (${S.dpi === 'auto' ? 'giữ nguyên ảnh gốc' : S.dpi + ' dpi'})…`; $('#prog').style.width = (i / n * 100) + '%'; };
   try {
@@ -1519,6 +1544,49 @@ async function exportAll(kind) {
   } catch (e) { releaseFull(); $('#expMsg').textContent = '⚠️ ' + e.message; }
   $('#prog').style.width = '0'; btns.forEach(b => $(b).disabled = false);
 }
+/* ---------- File cắt cho máy cắt bế (SVG, đơn vị mm, cùng khổ với file in) ---------- */
+function cutSvg(sh) {
+  const f = v => (Math.round(v * 1000) / 1000).toString(), K = v => Math.round(v * 1000) / 1000, paths = [];
+  const H = new Map(), V = new Map(); // mép thẳng: gộp các đoạn trùng / nối nhau để mỗi mép chỉ cắt 1 lần
+  const addSeg = (map, k, a, b) => { k = K(k); if (!map.has(k)) map.set(k, []); map.get(k).push([Math.min(a, b), Math.max(a, b)]); };
+  for (const sl of sh.slots) {
+    const r = outerR(sl), x = sl.x, y = sl.y, w = sl.w, h = sl.h;
+    if (r > 0.01) {
+      paths.push(`M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}` +
+        `H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`);
+    } else { addSeg(H, y, x, x + w); addSeg(H, y + h, x, x + w); addSeg(V, x, y, y + h); addSeg(V, x + w, y, y + h); }
+  }
+  const merge = (map, horiz) => {
+    for (const [k, segs] of [...map.entries()].sort((a, b) => a[0] - b[0])) {
+      segs.sort((a, b) => a[0] - b[0]); const out = [];
+      for (const s of segs) { const l = out[out.length - 1]; if (l && s[0] <= l[1] + 0.01) l[1] = Math.max(l[1], s[1]); else out.push(s.slice()); }
+      for (const [a, b] of out) paths.push(horiz ? `M${f(a)} ${f(k)}H${f(b)}` : `M${f(k)} ${f(a)}V${f(b)}`);
+    }
+  };
+  merge(H, true); merge(V, false);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<!-- Trường Giang · Dàn Trang Tự Động: đường cắt, khổ ${f(sh.w)} x ${f(sh.h)} mm, đặt chồng khít lên file in -->\n` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${f(sh.w)}mm" height="${f(sh.h)}mm" viewBox="0 0 ${f(sh.w)} ${f(sh.h)}">\n` +
+    `<g id="CutContour" fill="none" stroke="#ff0000" stroke-width="0.1">\n${paths.map(d => `<path d="${d}"/>`).join('\n')}\n</g>\n</svg>\n`;
+}
+async function exportCut() {
+  if (!layout || !layout.sheets.length) return;
+  let dir = null;
+  try { dir = await outDir(); }
+  catch (e) { if (e.name !== 'AbortError') $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
+  try {
+    const base = baseName() + '_duong-cat', n = layout.sheets.length, un = unitName().toLowerCase();
+    const files = layout.sheets.map((sh, i) => ({ name: n === 1 ? base + '.svg' : `${base}_${String(i + 1).padStart(2, '0')}.svg`, data: enc(cutSvg(sh)) }));
+    const svgBlob = d => new Blob([d], { type: 'image/svg+xml' });
+    if (dir) for (const fl of files) await writeTo(dir, svgBlob(fl.data), fl.name);
+    else if (n === 1) download(svgBlob(files[0].data), files[0].name);
+    else download(makeZip(files), base + '.zip');
+    $('#expMsg').innerHTML = `✓ Xong file cắt cho ${n} ${un} (SVG, đơn vị mm${bleedMM() ? `, ảnh tràn lề ${String(bleedMM()).replace('.', ',')} mm` : ''}).${dir ? ` Đã lưu vào <b>${esc(dir.where || dir.name)}</b>.` : ''} Mở bằng phần mềm máy cắt, đặt <b>chồng khít góc trên trái</b> với file in cùng số ${un}.` +
+      (bleedMM() ? '' : ' Mẹo: bật <b>Tràn lề cho máy cắt</b> để mép ảnh không bị lộ viền trắng khi cắt lệch.');
+    try { window.va('event', { name: 'dantrang_export', data: { kind: 'cut', sheets: n, style: S.style } }); } catch (e) {}
+  } catch (e) { $('#expMsg').textContent = '⚠️ ' + e.message; }
+}
+$('#btnCut').onclick = exportCut;
 $('#btnPdf').onclick = () => exportAll('pdf');
 $('#btnJpg').onclick = () => exportAll('jpg');
 $('#ctaClose').onclick = () => $('#cta').classList.remove('on');
@@ -1539,7 +1607,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('resize', relayout);
 updateSaveBox();
-window.__dt = { S, get items() { return items; }, get layout() { return layout; }, buildPdf, renderJpg };
+window.__dt = { S, get items() { return items; }, get layout() { return layout; }, buildPdf, renderJpg, cutSvg };
 render();
 
 </script>

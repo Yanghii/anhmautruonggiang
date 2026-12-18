@@ -408,6 +408,82 @@
       color: var(--muted);
       line-height: 1.45;
     }
+    .combo-perks {
+      margin-top: 24px;
+      padding: 22px 24px;
+      border-radius: 16px;
+      border: 1px solid #f3c98b78;
+      background:
+        radial-gradient(ellipse 60% 100% at 0% 0%, #f3c98b22, transparent 65%),
+        linear-gradient(125deg, #271f33f2, #141c2ef5 58%, #221b2cf2);
+      box-shadow: inset 0 1px 0 #ffe0ad40, 0 12px 32px #04070f66;
+    }
+    .combo-perks-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe0ad, #e5b97a);
+      color: #16110a;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .combo-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .combo-perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 13px;
+      background: #0d1322cc;
+      border: 1px solid #f3c98b30;
+    }
+    .combo-perk-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #f3c98b24;
+      border: 1px solid #f3c98b75;
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+    .combo-perk strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .combo-perk span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .combo-perks-tagline {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f3c98b30;
+      font-size: 16px;
+      font-weight: 750;
+      color: var(--gold-bright);
+      text-align: center;
+      line-height: 1.5;
+    }
 
     /* Tab 4: Mẫu sản phẩm & dịch vụ */
     #mau > p { font-size: 15.5px; margin-bottom: 4px }
@@ -518,6 +594,9 @@
       }
       #in-right thead { display: none }
       .combo-grid { grid-template-columns: 1fr; gap: 14px }
+      .combo-perks-grid { grid-template-columns: 1fr; gap: 10px }
+      .combo-perks { padding: 18px 16px }
+      .combo-perks-tagline { font-size: 15px; text-align: left }
       .combo-item {
         flex-direction: row;
         align-items: center;
@@ -724,6 +803,33 @@
             <strong class="combo-price">+500đ</strong>
             <span class="combo-desc">Tính theo số tấm chứa tăng thêm trong album (chưa gồm tiền in hình)</span>
           </div>
+        </div>
+        <div class="combo-perks">
+          <span class="combo-perks-head">★ Đặc quyền trọn gói dành riêng cho Đại lý</span>
+          <div class="combo-perks-grid">
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Miễn phí lọc ảnh từ mã số</strong>
+                <span>Gửi danh sách mã số, tiệm tự lọc chuẩn xác từng tấm không sót ảnh.</span>
+              </div>
+            </div>
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Miễn phí xếp ảnh vào album</strong>
+                <span>Lồng sẵn ngay ngắn, đúng thứ tự từng khoảnh khắc của buổi chụp.</span>
+              </div>
+            </div>
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Miễn phí giao hàng tận nơi</strong>
+                <span>Đóng gói chỉn chu, hỗ trợ miễn phí ship thẳng đến tận tay đại lý.</span>
+              </div>
+            </div>
+          </div>
+          <p class="combo-perks-tagline">✦ Tiệm lo trọn khâu hậu kỳ — Đại lý chỉ cần nhận hàng, kiểm tra và giao ngay cho khách!</p>
         </div>
       </div>
       <div class="table-foot">

@@ -54,7 +54,7 @@
     "gmail": "gtran1206@gmail.com",
     "facebook": "https://www.facebook.com/trancaotruonggiang1206",
     "mapsUrl": "https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8",
-    "heroImage": "img/site/hero-cover.jpg",
+    "heroImage": "img/site/hero-cover.webp",
     "zaloQrImage": "",
     "siteUrl": "https://anhmautruonggiang.com",
     "videoUrl": "https://www.facebook.com/share/r/1BxQKBW3bK/"
@@ -69,32 +69,32 @@
       "description": "In ảnh các khổ sắc nét, giấy ảnh bền màu, phù hợp lưu giữ ảnh gia đình, kỷ niệm và du lịch.",
       "icon": "image",
       "images": [
-        "img/site/svc-in-anh-01.jpg",
-        "img/site/svc-in-anh-02.jpg",
-        "img/site/svc-in-anh-03.jpg",
-        "img/site/svc-in-anh-04.jpg",
-        "img/site/svc-in-anh-05.jpg",
-        "img/site/svc-in-anh-06.jpg",
-        "img/site/svc-in-anh-07.jpg",
-        "img/site/svc-in-anh-08.jpg",
-        "img/site/svc-in-anh-09.jpg",
-        "img/site/svc-in-anh-10.jpg",
-        "img/site/svc-in-anh-11.jpg",
-        "img/site/svc-in-anh-12.jpg",
-        "img/site/svc-in-anh-13.jpg",
-        "img/site/svc-in-anh-14.jpg",
-        "img/site/svc-in-anh-15.jpg",
-        "img/site/svc-in-anh-16.jpg",
-        "img/site/svc-in-anh-17.jpg",
-        "img/site/svc-in-anh-18.jpg",
-        "img/site/svc-in-anh-19.jpg",
-        "img/site/svc-in-anh-20.jpg",
-        "img/site/svc-in-anh-21.jpg",
-        "img/site/svc-in-anh-22.jpg",
-        "img/site/svc-in-anh-23.jpg",
-        "img/site/svc-in-anh-24.jpg",
-        "img/site/svc-in-anh-25.jpg",
-        "img/site/svc-in-anh-26.jpg",
+        "img/site/svc-in-anh-01.webp",
+        "img/site/svc-in-anh-02.webp",
+        "img/site/svc-in-anh-03.webp",
+        "img/site/svc-in-anh-04.webp",
+        "img/site/svc-in-anh-05.webp",
+        "img/site/svc-in-anh-06.webp",
+        "img/site/svc-in-anh-07.webp",
+        "img/site/svc-in-anh-08.webp",
+        "img/site/svc-in-anh-09.webp",
+        "img/site/svc-in-anh-10.webp",
+        "img/site/svc-in-anh-11.webp",
+        "img/site/svc-in-anh-12.webp",
+        "img/site/svc-in-anh-13.webp",
+        "img/site/svc-in-anh-14.webp",
+        "img/site/svc-in-anh-15.webp",
+        "img/site/svc-in-anh-16.webp",
+        "img/site/svc-in-anh-17.webp",
+        "img/site/svc-in-anh-18.webp",
+        "img/site/svc-in-anh-19.webp",
+        "img/site/svc-in-anh-20.webp",
+        "img/site/svc-in-anh-21.webp",
+        "img/site/svc-in-anh-22.webp",
+        "img/site/svc-in-anh-23.webp",
+        "img/site/svc-in-anh-24.webp",
+        "img/site/svc-in-anh-25.webp",
+        "img/site/svc-in-anh-26.webp",
         "img/site/svc-in-anh-video.mp4"
       ]
     },
@@ -107,9 +107,9 @@
       "description": "In bạt hiflex bền ngoài trời, màu sắc tươi, dùng làm băng rôn, phông nền, bảng hiệu, biển quảng cáo. Miễn phí thiết kế khi đặt in.",
       "icon": "flag",
       "images": [
-        "img/site/svc-in-bat-hiflex-01.jpg",
-        "img/site/svc-in-bat-hiflex-02.jpg",
-        "img/site/svc-in-bat-hiflex-03.jpg",
+        "img/site/svc-in-bat-hiflex-01.webp",
+        "img/site/svc-in-bat-hiflex-02.webp",
+        "img/site/svc-in-bat-hiflex-03.webp",
         "img/site/svc-in-bat-hiflex-video.mp4"
       ]
     },
@@ -122,7 +122,7 @@
       "description": "In decan dán kính, dán tường, dán xe, tem nhãn sản phẩm — bám chắc, màu sắc rõ nét. Miễn phí thiết kế khi đặt in.",
       "icon": "sticker",
       "images": [
-        "img/site/svc-in-decan-real-01.jpg"
+        "img/site/svc-in-decan-real-01.webp"
       ]
     },
     {
@@ -134,7 +134,7 @@
       "description": "In PP (giấy PP) sắc nét cho poster, standee, tranh treo tường, ảnh khổ lớn trong nhà. Miễn phí thiết kế khi đặt in.",
       "icon": "image",
       "images": [
-        "img/site/svc-in-pp-real-01.jpg",
+        "img/site/svc-in-pp-real-01.webp",
         "img/site/svc-in-pp-video.mp4"
       ]
     },
@@ -147,10 +147,10 @@
       "description": "Thiết kế và in bìa album chắc chắn, đẹp mắt cho album cưới, album gia đình và kỷ yếu.",
       "icon": "book-open",
       "images": [
-        "img/site/svc-in-bia-album-04.jpg",
-        "img/site/svc-in-bia-album-01.jpg",
-        "img/site/svc-in-bia-album-02.jpg",
-        "img/site/svc-in-bia-album-03.jpg"
+        "img/site/svc-in-bia-album-04.webp",
+        "img/site/svc-in-bia-album-01.webp",
+        "img/site/svc-in-bia-album-02.webp",
+        "img/site/svc-in-bia-album-03.webp"
       ]
     },
     {
@@ -163,10 +163,10 @@
       "icon": "user-square-2",
       "featured": true,
       "images": [
-        "img/site/svc-chup-anh-the-truoc-sau.jpg",
-        "img/site/svc-anh-the-xanh.jpg",
-        "img/site/svc-anh-the-trang.jpg",
-        "img/site/svc-anh-the-goc.jpg"
+        "img/site/svc-chup-anh-the-truoc-sau.webp",
+        "img/site/svc-anh-the-xanh.webp",
+        "img/site/svc-anh-the-trang.webp",
+        "img/site/svc-anh-the-goc.webp"
       ]
     },
     {
@@ -178,15 +178,15 @@
       "description": "Khôi phục ảnh bị mờ, ố vàng, trầy xước hoặc rách cũ mà vẫn giữ nguyên đường nét và thần thái gốc.",
       "icon": "history",
       "images": [
-        "img/site/svc-phuc-hoi-truoc-sau.jpg",
-        "img/site/svc-phuc-hoi-truoc-sau-2.jpg",
-        "img/site/svc-phuc-hoi-truoc-sau-3.jpg",
-        "img/site/svc-phuc-hoi-sau.jpg",
-        "img/site/svc-phuc-hoi-truoc.jpg",
-        "img/site/svc-phuc-hoi-sau-2.jpg",
-        "img/site/svc-phuc-hoi-truoc-2.jpg",
-        "img/site/svc-phuc-hoi-sau-3.jpg",
-        "img/site/svc-phuc-hoi-truoc-3.jpg"
+        "img/site/svc-phuc-hoi-truoc-sau.webp",
+        "img/site/svc-phuc-hoi-truoc-sau-2.webp",
+        "img/site/svc-phuc-hoi-truoc-sau-3.webp",
+        "img/site/svc-phuc-hoi-sau.webp",
+        "img/site/svc-phuc-hoi-truoc.webp",
+        "img/site/svc-phuc-hoi-sau-2.webp",
+        "img/site/svc-phuc-hoi-truoc-2.webp",
+        "img/site/svc-phuc-hoi-sau-3.webp",
+        "img/site/svc-phuc-hoi-truoc-3.webp"
       ]
     },
     {
@@ -198,7 +198,7 @@
       "description": "Báo giá và hình mẫu là trọn bộ hình in sắc nét + khung trang trí để bàn hoặc treo tường, nhận về trưng ngay.",
       "icon": "frame",
       "images": [
-        "img/site/svc-khung-anh-trang-tri-01.jpg"
+        "img/site/svc-khung-anh-trang-tri-01.webp"
       ]
     },
     {
@@ -210,14 +210,14 @@
       "description": "Báo giá và hình mẫu là trọn bộ hình thờ (hỗ trợ chỉnh sửa, phục hồi) + khung gỗ chạm trổ trang nghiêm.",
       "icon": "award",
       "images": [
-        "img/site/svc-khung-anh-tho-01.jpg",
-        "img/site/svc-khung-anh-tho-02.jpg",
-        "img/site/svc-khung-anh-tho-03.jpg",
-        "img/site/svc-khung-anh-tho-04.jpg",
-        "img/site/svc-khung-anh-tho-05.jpg",
-        "img/site/svc-khung-anh-tho-06.jpg",
-        "img/site/svc-khung-anh-tho-07.jpg",
-        "img/site/svc-khung-anh-tho-08.jpg"
+        "img/site/svc-khung-anh-tho-01.webp",
+        "img/site/svc-khung-anh-tho-02.webp",
+        "img/site/svc-khung-anh-tho-03.webp",
+        "img/site/svc-khung-anh-tho-04.webp",
+        "img/site/svc-khung-anh-tho-05.webp",
+        "img/site/svc-khung-anh-tho-06.webp",
+        "img/site/svc-khung-anh-tho-07.webp",
+        "img/site/svc-khung-anh-tho-08.webp"
       ]
     },
     {
@@ -229,18 +229,18 @@
       "description": "Trọn bộ hình in sắc nét ép trực tiếp lên cốt gỗ chắc chắn, bề mặt phẳng mịn, chống ẩm và bền màu lâu dài.",
       "icon": "layers",
       "images": [
-        "img/site/svc-ep-anh-go-01.jpg",
-        "img/site/svc-ep-anh-go-02.jpg",
-        "img/site/svc-ep-anh-go-03.jpg",
-        "img/site/svc-ep-anh-go-04.jpg",
-        "img/site/svc-ep-anh-go-05.jpg",
-        "img/site/svc-ep-anh-go-06.jpg",
-        "img/site/svc-ep-anh-go-07.jpg",
-        "img/site/svc-ep-anh-go-08.jpg",
-        "img/site/svc-ep-anh-go-09.jpg",
-        "img/site/svc-ep-anh-go-10.jpg",
-        "img/site/svc-ep-anh-go-11.jpg",
-        "img/site/svc-ep-anh-go-12.jpg"
+        "img/site/svc-ep-anh-go-01.webp",
+        "img/site/svc-ep-anh-go-02.webp",
+        "img/site/svc-ep-anh-go-03.webp",
+        "img/site/svc-ep-anh-go-04.webp",
+        "img/site/svc-ep-anh-go-05.webp",
+        "img/site/svc-ep-anh-go-06.webp",
+        "img/site/svc-ep-anh-go-07.webp",
+        "img/site/svc-ep-anh-go-08.webp",
+        "img/site/svc-ep-anh-go-09.webp",
+        "img/site/svc-ep-anh-go-10.webp",
+        "img/site/svc-ep-anh-go-11.webp",
+        "img/site/svc-ep-anh-go-12.webp"
       ]
     },
     {
@@ -252,16 +252,16 @@
       "description": "Nhiều mẫu thiệp cưới từ truyền thống đến hiện đại, hỗ trợ lên nội dung và duyệt mẫu trước khi in.",
       "icon": "heart",
       "images": [
-        "img/site/svc-in-thiep-cuoi-01.jpg",
-        "img/site/svc-in-thiep-cuoi-02.jpg",
-        "img/site/svc-in-thiep-cuoi-03.jpg",
-        "img/site/svc-in-thiep-cuoi-04.jpg",
-        "img/site/svc-in-thiep-cuoi-05.jpg",
-        "img/site/svc-in-thiep-cuoi-06.jpg",
-        "img/site/svc-in-thiep-cuoi-07.jpg",
-        "img/site/svc-in-thiep-cuoi-08.jpg",
-        "img/site/svc-in-thiep-cuoi-09.jpg",
-        "img/site/svc-in-thiep-cuoi-10.jpg"
+        "img/site/svc-in-thiep-cuoi-01.webp",
+        "img/site/svc-in-thiep-cuoi-02.webp",
+        "img/site/svc-in-thiep-cuoi-03.webp",
+        "img/site/svc-in-thiep-cuoi-04.webp",
+        "img/site/svc-in-thiep-cuoi-05.webp",
+        "img/site/svc-in-thiep-cuoi-06.webp",
+        "img/site/svc-in-thiep-cuoi-07.webp",
+        "img/site/svc-in-thiep-cuoi-08.webp",
+        "img/site/svc-in-thiep-cuoi-09.webp",
+        "img/site/svc-in-thiep-cuoi-10.webp"
       ]
     },
     {
@@ -273,7 +273,7 @@
       "description": "Ép plastic phẳng đẹp, trong suốt giúp bảo vệ giấy tờ, bằng cấp và hình ảnh khỏi ẩm ướt, nhàu rách.",
       "icon": "shield-check",
       "images": [
-        "img/site/svc-ep-plastic-01.jpg"
+        "img/site/svc-ep-plastic-01.webp"
       ]
     },
     {
@@ -285,8 +285,8 @@
       "description": "Photocopy tài liệu, hồ sơ, giấy tờ cá nhân rõ chữ, sắc nét và lấy liền nhanh chóng.",
       "icon": "printer",
       "images": [
-        "img/site/svc-photocopy-01.jpg",
-        "img/site/svc-photocopy-02.jpg"
+        "img/site/svc-photocopy-01.webp",
+        "img/site/svc-photocopy-02.webp"
       ]
     },
     {
@@ -298,7 +298,7 @@
       "description": "In tranh vải canvas sắc nét, căng khung gỗ chắc chắn, treo phòng khách, phòng ngủ hay làm quà tặng đều đẹp.",
       "icon": "sparkles",
       "images": [
-        "img/site/svc-in-canvas-01.jpg"
+        "img/site/svc-in-canvas-01.webp"
       ]
     }
   ],
@@ -336,45 +336,45 @@
   },
   "beforeAfter": {
     "idphoto": {
-      "before": "img/site/ba-idphoto-before.jpg",
-      "after": "img/site/ba-idphoto-after-blue.jpg",
+      "before": "img/site/ba-idphoto-before.webp",
+      "after": "img/site/ba-idphoto-after-blue.webp",
       "samples": [
         {
           "label": "Nền xanh · Chuẩn hồ sơ",
-          "before": "img/site/ba-idphoto-before.jpg",
-          "after": "img/site/ba-idphoto-after-blue.jpg"
+          "before": "img/site/ba-idphoto-before.webp",
+          "after": "img/site/ba-idphoto-after-blue.webp"
         },
         {
           "label": "Nền trắng · Hộ chiếu / Visa",
-          "before": "img/site/ba-idphoto-before.jpg",
-          "after": "img/site/ba-idphoto-after-white.jpg"
+          "before": "img/site/ba-idphoto-before.webp",
+          "after": "img/site/ba-idphoto-after-white.webp"
         }
       ]
     },
     "restore": {
-      "before": "img/site/ba-restore-before.jpg?v=2",
-      "after": "img/site/ba-restore-after.jpg?v=2",
+      "before": "img/site/ba-restore-before.webp?v=2",
+      "after": "img/site/ba-restore-after.webp?v=2",
       "samples": [
         {
           "label": "Mẫu 1 · Ảnh cũ mờ ố",
-          "before": "img/site/ba-restore-before.jpg?v=2",
-          "after": "img/site/ba-restore-after.jpg?v=2"
+          "before": "img/site/ba-restore-before.webp?v=2",
+          "after": "img/site/ba-restore-after.webp?v=2"
         },
         {
           "label": "Mẫu 2 · Ảnh phai màu",
-          "before": "img/site/ba-restore-2-before.jpg",
-          "after": "img/site/ba-restore-2-after.jpg"
+          "before": "img/site/ba-restore-2-before.webp",
+          "after": "img/site/ba-restore-2-after.webp"
         },
         {
           "label": "Mẫu 3 · Ảnh đôi cháy sáng",
-          "before": "img/site/ba-restore-3-before.jpg",
-          "after": "img/site/ba-restore-3-after.jpg",
+          "before": "img/site/ba-restore-3-before.webp",
+          "after": "img/site/ba-restore-3-after.webp",
           "aspect": "3/2"
         }
       ]
     }
   },
-  "updatedAt": 1797584900000,
+  "updatedAt": 1797594016734,
   "retailPrices": {
     "finishes": [
       "In",

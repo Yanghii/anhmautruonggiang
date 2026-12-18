@@ -14,7 +14,7 @@
     body { margin:0; background:#0c1120; color:#fffaf2; font:16px/1.5 system-ui,sans-serif }
     a { color:inherit; text-decoration:none }
     a:focus-visible, [tabindex]:focus-visible { outline:3px solid #ffd594; outline-offset:3px }
-    .wrap { width:min(1120px,95%); margin:auto }
+    .wrap { width:min(1360px,95%); margin:auto }
     header { background: url('/img/site/film-light.svg') right center/54% 100% no-repeat,
       radial-gradient(ellipse at top right,#98483472,transparent 56%),
       linear-gradient(123deg,#153a50,#111326 60%,#342130); border-bottom:1px solid #ffce853d }
@@ -55,14 +55,14 @@
     .swipe { display:none; color:var(--gold) }
     footer { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line); padding:15px 0 24px }
     footer a { white-space:nowrap }
-    @media screen and (min-width:1030px) {
+    @media screen and (min-width:1220px) {
       nav { display:block }
-      main { display:grid; grid-template-columns:29% minmax(0,1fr); gap:18px; align-items:start }
+      main { display:grid; grid-template-columns:31% minmax(0,1fr); gap:18px; align-items:start }
       thead tr { height:44px }
       tbody th, tbody td { padding-block:3.5px }
       #in th:first-child { width:30% }
     }
-    @media screen and (max-width:1029px) {
+    @media screen and (max-width:1219px) {
       header .wrap { display:grid; grid-template-columns:1fr auto; align-items:center }
       .brand { grid-column:1/-1 }
       header p { font-size:12px }
@@ -82,9 +82,8 @@
       table { font-size:13px }
       th,td { padding:4px 9px }
       thead th { font-size:12px; padding-block:6px }
-      /* Keep whole price columns beside the fixed 62px size column. */
       #go .sheet { scroll-snap-type:x mandatory; scroll-padding-left:62px }
-      #go table { min-width:0; width:calc(175% - 46.5px) }
+      #go table { width:100% }
       #go thead th:not(:first-child) { scroll-snap-align:start }
       #go th, #go td { padding-inline:4px }
       #go th:first-child { width:62px }
@@ -92,20 +91,14 @@
       header p { padding-bottom:8px; text-shadow:0 1px 3px #000 }
       footer { flex-direction:column; align-items:start }
     }
-    @media screen and (max-width:355px) {
-      #go table { width:calc(233.3333% - 82.6667px) }
-    }
-    @media screen and (min-width:500px) and (max-width:650px) {
-      #go table { width:calc(140% - 24.8px) }
-    }
     @media print {
       * { color:#111 !important; background:none !important; border-color:#999 !important }
       nav,.zalo,.mark,.swipe,footer { display:none }
       .wrap { width:100% }
       .sheet { overflow:visible }
       #go table { min-width:0 }
-      thead th { font-size:9pt }
-      td,th { padding:3pt; font-size:9pt; white-space:normal }
+      thead th { font-size:10pt }
+      td,th { padding:3pt; font-size:10pt; white-space:normal }
       section { break-inside:avoid }
     }
     #mau { grid-column:1/-1; padding:24px 0 }
@@ -125,16 +118,25 @@
     #media > * { width:100%; height: min(65dvh,700px); object-fit:contain }
     #counter { font-size:14px; color:var(--gold) }
     @media print { #mau { display:none } }
-    #combo { grid-column:1/-1; padding:14px 16px; margin-top:14px; border:1px solid #f1c68955; border-radius:12px; background:#191e2e }
-    #combo dl { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0 }
-    #combo dl div { display:flex; align-items:baseline; gap:12px }
-    #combo dt { font-size:14px }
-    #combo dd { margin:0; font-weight:750; color:var(--gold) }
-    @media(max-width:720px) {
-      #combo dl { display:grid; gap:5px }
-      #combo dl div { justify-content:space-between }
+    #combo { scroll-margin-top:65px }
+    #combo th, #combo td { position:static; white-space:normal; background:#252339; color:#fffaf2; text-align:left; padding:10px }
+    #combo td { color:var(--gold); text-align:right; white-space:nowrap; font-weight:750 }
+    #combo #combo-title { background:#423345; color:var(--gold); font-size:1.12em; line-height:1.35 }
+    #combo span { display:block; font-size:.86em; color:#fffaf2; margin-top:4px }
+    @media screen {
+      table { font-size:clamp(16px,1.5vw,19px) }
+      thead th { font-size:clamp(15px,1.35vw,17px); padding-block:11px }
+      th, td, tbody th, tbody td { padding-block:9px }
+      h2 { font-size:clamp(21px,2vw,26px) }
+      #go table { min-width:800px; width:100% }
+      #go th:first-child { width:96px }
+      #go .sheet { scroll-padding-left:96px }
+      #in th, #in td { padding-inline:6px }
+      #in th:first-child { width:31% }
+      #in #combo th { width:auto }
+      #in #combo-title { padding:13px }
     }
-    @media print { #combo, #combo dd { background:white; color:black } }
+    @media screen and (max-width:849px) { .swipe { display:block } }
   </style>
 </head>
 <body>
@@ -146,7 +148,7 @@
         <a class="zalo" href="https://zalo.me/0888191504">Zalo<span class="phone"> 0888 191 504</span></a>
       </div>
       <h1>Bảng giá <em>đại lý</em></h1>
-      <p>Đơn giá mỗi tấm (VNĐ) · Khổ ảnh (cm)</p>
+      <p>Giá theo tấm hoặc combo (VNĐ) · Khổ ảnh (cm)</p>
     </div>
   </header>
   <nav aria-label="Bảng giá và mẫu">
@@ -157,14 +159,6 @@
     </div>
   </nav>
   <main class="wrap">
-    <section id="combo" aria-labelledby="combo-title">
-      <h2 id="combo-title">Combo in ảnh đại lý · 13×18 cm</h2>
-      <dl>
-        <div><dt>50 tấm</dt><dd>200.000đ</dd></div>
-        <div><dt>100 tấm</dt><dd>370.000đ</dd></div>
-        <div><dt>In thêm</dt><dd>+500đ/tấm</dd></div>
-      </dl>
-    </section>
     <section id="in">
       <h2>In ảnh và ép plastic</h2>
       <div class="sheet">
@@ -193,6 +187,12 @@
           <tr><th scope="row">70×110</th><td>120.000</td><td>180.000</td></tr>
           <tr><th scope="row">80×120</th><td>150.000</td><td>220.000</td></tr>
         </tbody>
+        <tfoot id="combo" aria-labelledby="combo-title">
+          <tr><th id="combo-title" colspan="3">Combo in hình + album in bìa cá nhân hóa <span>Khổ hình 13×18 cm</span></th></tr>
+          <tr><th colspan="2" scope="row">50 tấm + album</th><td>200.000đ</td></tr>
+          <tr><th colspan="2" scope="row">100 tấm + album</th><td>370.000đ</td></tr>
+          <tr><th colspan="2" scope="row">In thêm mỗi tấm</th><td>+500đ</td></tr>
+        </tfoot>
       </table>
       </div>
     </section>

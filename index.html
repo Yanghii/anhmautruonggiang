@@ -3146,14 +3146,16 @@
       return service.price || '';
     }
 
+    // Một lần đọc cho cả bảng giá và combo. Máy tiệm được ưu tiên khi đã đăng.
+    const shopPrices = fetch('/shop-prices.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
     async function loadPublicPrices() {
       // Không cần đăng nhập. Khi mất kết nối, web giữ nguyên bảng giá dự phòng sẵn trong data.json.
       try {
-        const response = await fetch('https://quanly.anhmautruonggiang.com/api/public-prices', {
-          credentials: 'omit',
-        });
-        if (!response.ok) return;
-        const data = await response.json();
+        const snapshot = await shopPrices;
+        const data = snapshot?.retailPrices?.rows?.length ? snapshot :
+          await fetch('https://quanly.anhmautruonggiang.com/api/public-prices', { credentials: 'omit' })
+            .then(r => r.ok ? r.json() : {});
         if (!data || typeof data !== 'object') return;
         const hasRetail = data.retailPrices && Array.isArray(data.retailPrices.finishes) && Array.isArray(data.retailPrices.rows) && data.retailPrices.rows.length > 0;
         const hasOfferKey = Object.prototype.hasOwnProperty.call(data, 'printOffer');
@@ -3184,11 +3186,10 @@
     async function loadPublicCombos() {
       // Không cần đăng nhập. Khi mất kết nối, khách vẫn đặt các dịch vụ khác bình thường.
       try {
-        const response = await fetch('https://quanly.anhmautruonggiang.com/api/public-combos', {
-          credentials: 'omit',
-        });
-        if (!response.ok) return;
-        const { combos } = await response.json();
+        const snapshot = await shopPrices;
+        const { combos } = snapshot?.retailPrices?.rows?.length ? snapshot :
+          await fetch('https://quanly.anhmautruonggiang.com/api/public-combos', { credentials: 'omit' })
+            .then(r => r.ok ? r.json() : {});
         if (!Array.isArray(combos) || !combos.length) return;
         const grid = document.getElementById('combo-grid');
         grid.innerHTML = combos.map(combo => `

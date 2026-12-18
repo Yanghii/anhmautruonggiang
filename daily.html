@@ -333,9 +333,16 @@
         )).join('');
       };
       try {
-        const res = await fetch('https://quanly.anhmautruonggiang.com/api/public-agent-prices', { credentials: 'omit' });
-        if (!res.ok) return;
-        const { agentPrices } = await res.json();
+        const snapshot = await fetch('/shop-prices.json', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null).catch(() => null);
+        if (snapshot?.album?.length === 3 && snapshot.album.every(v => Number.isSafeInteger(v) && v > 0)) {
+          document.querySelectorAll('#combo td').forEach((cell, i) => {
+            cell.textContent = (i === 2 ? '+' : '') + money(snapshot.album[i]) + 'đ';
+          });
+        }
+        const { agentPrices } = snapshot?.agentPrices?.rows?.length ? snapshot :
+          await fetch('https://quanly.anhmautruonggiang.com/api/public-agent-prices', { credentials: 'omit' })
+            .then(r => r.ok ? r.json() : {});
         if (!agentPrices || !Array.isArray(agentPrices.finishes) || !Array.isArray(agentPrices.rows) || !agentPrices.rows.length) return;
         const { finishes, rows } = agentPrices;
         const basicIdx = [];
@@ -346,7 +353,11 @@
         });
         const printRows = rows.filter((r) => basicIdx.some((i) => Number(r.prices?.[i]) > 0));
         const woodRows = rows.filter((r) => woodIdx.some((i) => Number(r.prices?.[i]) > 0));
-        if (basicIdx.length && printRows.length) renderTable('#in table', finishes, printRows, basicIdx);
+        if (basicIdx.length && printRows.length) {
+          renderTable('#in table', finishes, printRows, basicIdx);
+          document.getElementById('combo-title').colSpan = basicIdx.length + 1;
+          document.querySelectorAll('#combo th[scope="row"]').forEach(th => th.colSpan = basicIdx.length);
+        }
         if (woodIdx.length && woodRows.length) {
           renderTable('#go table', finishes, woodRows, woodIdx);
           const swipe = document.querySelector('#go .swipe');

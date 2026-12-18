@@ -114,6 +114,86 @@
     p { margin: 0; color: var(--muted); font-size: 14.5px }
     header p { color: #f6e6d4; font-size: clamp(14px, 1.1vw, 16px) }
 
+    /* 3 dịch vụ chủ đạo đại lý */
+    .pillars-wrap {
+      padding: 16px 0 4px;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #f3c98b44;
+      background:
+        radial-gradient(ellipse 80% 100% at 100% 0%, #f3c98b18, transparent 62%),
+        linear-gradient(135deg, #1b2238f2, #101727f5);
+      box-shadow: 0 10px 26px #04070f66, inset 0 1px 0 #ffffff14;
+      text-align: left;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .pillar:hover {
+      transform: translateY(-2px);
+      border-color: #f3c98baa;
+      box-shadow: 0 14px 32px #04070f88, 0 0 0 1px #f3c98b33;
+    }
+    .pillar.is-active {
+      border-color: var(--gold);
+      background:
+        radial-gradient(ellipse 80% 100% at 100% 0%, #f3c98b2c, transparent 62%),
+        linear-gradient(135deg, #2b2139f5, #141c2ef7);
+      box-shadow: 0 14px 34px #04070f88, 0 0 24px #f3c98b26, inset 0 1px 0 #ffe0ad40;
+    }
+    .pillar-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      border: 1px solid #f3c98b55;
+      background: #0a0f1a;
+    }
+    .pillar-body { min-width: 0; flex: 1 }
+    .pillar-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
+      color: #1a1106;
+      font-size: 10.5px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pillar-title {
+      display: block;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 850;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .pillar-price {
+      display: block;
+      margin-top: 2px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .pillar-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
     /* Sticky tab bar */
     nav {
       position: sticky;
@@ -520,7 +600,26 @@
       transform: translateY(-3px);
       box-shadow: 0 16px 34px #04070f99;
     }
-    #catalog button { text-align: left; display: flex; flex-direction: column }
+    #catalog button { position: relative; text-align: left; display: flex; flex-direction: column }
+    #catalog button.is-featured {
+      border-color: #f3c98baa;
+      background: linear-gradient(180deg, #252038, #141c2f);
+      box-shadow: 0 12px 30px #04070f77, inset 0 1px 0 #ffe0ad33;
+    }
+    #catalog .sample-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
+      color: #181006;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px #00000066;
+    }
     #catalog img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #101521 }
     #catalog b { padding: 14px 16px 4px; font-size: 18px }
     #catalog span { padding: 0 16px 15px; color: var(--gold); font-size: 14.5px; font-weight: 650 }
@@ -604,6 +703,10 @@
         border-top: 1px solid var(--line);
       }
       #in-right thead { display: none }
+      .pillars { grid-template-columns: 1fr; gap: 10px }
+      .pillar { padding: 10px 12px; gap: 12px }
+      .pillar-thumb { width: 68px; height: 68px }
+      .pillar-title { font-size: 15.5px }
       .combo-grid { grid-template-columns: 1fr; gap: 14px }
       .combo-perks-grid { grid-template-columns: 1fr; gap: 10px }
       .combo-perks { padding: 18px 16px }
@@ -671,7 +774,7 @@
     /* Print all price tables cleanly */
     @media print {
       * { color: #111 !important; background: none !important; border-color: #999 !important; box-shadow: none !important }
-      nav, .zalo, .mark, .swipe, .hover-hint, #mau, footer { display: none !important }
+      nav, .pillars-wrap, .zalo, .mark, .swipe, .hover-hint, #mau, footer { display: none !important }
       .wrap { width: 100% }
       .tab-panel { display: block !important; margin-bottom: 16pt; break-inside: avoid }
       .sheet { overflow: visible; border-radius: 0 }
@@ -697,6 +800,40 @@
       </div>
     </div>
   </header>
+
+  <section class="pillars-wrap" aria-label="3 dịch vụ chủ đạo dành cho đại lý">
+    <div class="wrap">
+      <div class="pillars">
+        <a href="#in" class="pillar is-active" data-pillar-tab="in">
+          <img class="pillar-thumb" src="/img/site/svc-in-anh-01.webp" alt="In hình đại lý" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ Chủ đạo</span>
+            <strong class="pillar-title">In hình đại lý</strong>
+            <span class="pillar-price">Từ 500đ / tấm · 20 khổ</span>
+            <span class="pillar-sub">Khổ 4×6 → 80×120 cm · Máy Canon PRO chuẩn màu</span>
+          </div>
+        </a>
+        <a href="#combo" class="pillar" data-pillar-tab="combo">
+          <img class="pillar-thumb" src="/img/site/combo-album-01.webp" alt="Combo in hình và album in bìa cá nhân hóa" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ Nổi bật</span>
+            <strong class="pillar-title">In album bìa cá nhân hóa</strong>
+            <span class="pillar-price">Từ 200.000đ / combo</span>
+            <span class="pillar-sub">50–100 tấm + album bìa riêng · Miễn phí lọc, xếp &amp; ship</span>
+          </div>
+        </a>
+        <a href="#go" class="pillar" data-pillar-tab="go">
+          <img class="pillar-thumb" src="/img/site/svc-ep-anh-go-01.webp" alt="Ép ảnh gỗ cao cấp" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ 7 dòng ép gỗ</span>
+            <strong class="pillar-title">Ép gỗ cao cấp</strong>
+            <span class="pillar-price">Từ 20.000đ / tấm</span>
+            <span class="pillar-sub">Ép gỗ, viền, HD chống trầy, 5K &amp; Titan 834 / 007 / 403</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <nav aria-label="Chuyển mục bảng giá và mẫu">
     <div class="wrap">
@@ -884,6 +1021,7 @@
   <script>
     (() => {
       const tabs = [...document.querySelectorAll('nav a[role="tab"]')];
+      const pillars = [...document.querySelectorAll('.pillar[data-pillar-tab]')];
       const panels = [...document.querySelectorAll('main > section.tab-panel')];
       const validIds = new Set(panels.map(p => p.id));
 
@@ -894,6 +1032,9 @@
           tab.classList.toggle('is-active', active);
           tab.setAttribute('aria-selected', String(active));
         });
+        pillars.forEach(p => {
+          p.classList.toggle('is-active', p.dataset.pillarTab === target);
+        });
         panels.forEach(panel => {
           panel.classList.toggle('is-active', panel.id === target);
         });
@@ -901,6 +1042,15 @@
           history.replaceState(null, '', '#' + target);
         }
       }
+
+      pillars.forEach(pillar => {
+        pillar.addEventListener('click', e => {
+          e.preventDefault();
+          activate(pillar.dataset.pillarTab, true);
+          const navTop = document.querySelector('nav')?.offsetTop || 0;
+          window.scrollTo({ top: navTop, behavior: 'smooth' });
+        });
+      });
 
       tabs.forEach((tab, idx) => {
         tab.addEventListener('click', e => {
@@ -970,10 +1120,30 @@
         if (e.key === 'ArrowRight') show(index + 1);
       };
       function render(services) {
+        const priority = { 'in ảnh': 0, 'in bìa album': 1, 'ép ảnh gỗ': 2 };
+        const sorted = [...services].sort((a, b) => {
+          const pa = priority[String(a.title || '').trim().toLowerCase()] ?? 99;
+          const pb = priority[String(b.title || '').trim().toLowerCase()] ?? 99;
+          return pa - pb;
+        });
         const cards = document.createDocumentFragment();
-        for (const {title, images} of services) {
-          if (!Array.isArray(images) || !images.length) continue;
+        for (const item of sorted) {
+          const title = item.title;
+          const isAlbum = String(title || '').trim().toLowerCase() === 'in bìa album';
+          const baseImages = Array.isArray(item.images) ? item.images : [];
+          const images = isAlbum
+            ? ['img/site/combo-album-01.webp', 'img/site/combo-album-02.webp', ...baseImages.filter(s => !s.includes('combo-album-'))]
+            : baseImages;
+          if (!images.length) continue;
+          const featured = Object.prototype.hasOwnProperty.call(priority, String(title || '').trim().toLowerCase());
           const card = document.createElement('button');
+          if (featured) {
+            card.className = 'is-featured';
+            const tag = document.createElement('div');
+            tag.className = 'sample-tag';
+            tag.textContent = '★ Chủ đạo đại lý';
+            card.append(tag);
+          }
           const cover = document.createElement('img');
           cover.alt = '';
           cover.loading = 'lazy';

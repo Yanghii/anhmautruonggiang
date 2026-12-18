@@ -410,75 +410,86 @@
     }
     .combo-perks {
       margin-top: 24px;
-      padding: 22px 24px;
-      border-radius: 16px;
+      padding: 24px 26px;
+      border-radius: 18px;
       border: 1px solid #f3c98b78;
       background:
-        radial-gradient(ellipse 60% 100% at 0% 0%, #f3c98b22, transparent 65%),
-        linear-gradient(125deg, #271f33f2, #141c2ef5 58%, #221b2cf2);
-      box-shadow: inset 0 1px 0 #ffe0ad40, 0 12px 32px #04070f66;
+        radial-gradient(ellipse 60% 100% at 0% 0%, #f3c98b24, transparent 62%),
+        radial-gradient(ellipse 50% 90% at 100% 100%, #e5b97a16, transparent 60%),
+        linear-gradient(135deg, #241c31f5, #121a2df7 55%, #1f192bf5);
+      box-shadow: inset 0 1px 0 #ffe0ad48, 0 16px 38px #04070f78;
     }
     .combo-perks-head {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
+      gap: 7px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ffe0ad, #e5b97a);
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
       color: #16110a;
       font-size: 12px;
       font-weight: 850;
       letter-spacing: .06em;
       text-transform: uppercase;
+      box-shadow: 0 4px 16px #e5b97a40;
     }
+    .combo-perks-head svg { width: 14px; height: 14px; flex: 0 0 auto }
     .combo-perks-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+      gap: 16px;
+      margin-top: 18px;
     }
     .combo-perk {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 15px 16px;
-      border-radius: 13px;
-      background: #0d1322cc;
-      border: 1px solid #f3c98b30;
+      gap: 13px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #131c30e6, #0c1220f0);
+      border: 1px solid #f3c98b38;
+      box-shadow: inset 0 1px 0 #ffffff12;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .combo-perk:hover {
+      border-color: #f3c98b88;
+      transform: translateY(-2px);
     }
     .combo-perk-icon {
       flex: 0 0 auto;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      display: grid;
-      place-items: center;
-      background: #f3c98b24;
-      border: 1px solid #f3c98b75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe0ad33, #e5b97a18);
+      border: 1.5px solid #f3c98b99;
       color: var(--gold-bright);
-      font-size: 14px;
-      font-weight: 900;
-      margin-top: 1px;
+      box-shadow: 0 0 14px #f3c98b30;
     }
+    .combo-perk-icon svg { width: 16px; height: 16px; display: block }
     .combo-perk strong {
       display: block;
       font-size: 16px;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .combo-perk span {
       display: block;
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .combo-perks-tagline {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid #f3c98b30;
-      font-size: 16px;
+      margin-top: 18px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid #f3c98b44;
+      background: linear-gradient(90deg, #f3c98b14, #ffe0ad22 50%, #f3c98b14);
+      font-size: 15.5px;
       font-weight: 750;
       color: var(--gold-bright);
       text-align: center;
@@ -805,31 +816,40 @@
           </div>
         </div>
         <div class="combo-perks">
-          <span class="combo-perks-head">★ Đặc quyền trọn gói dành riêng cho Đại lý</span>
+          <span class="combo-perks-head">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <span>Đặc quyền trọn gói dành riêng cho Đại lý</span>
+          </span>
           <div class="combo-perks-grid">
             <div class="combo-perk">
-              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
               <div>
                 <strong>Miễn phí lọc ảnh từ mã số</strong>
                 <span>Gửi danh sách mã số, tiệm tự lọc chuẩn xác từng tấm không sót ảnh.</span>
               </div>
             </div>
             <div class="combo-perk">
-              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
               <div>
                 <strong>Miễn phí xếp ảnh vào album</strong>
                 <span>Lồng sẵn ngay ngắn, đúng thứ tự từng khoảnh khắc của buổi chụp.</span>
               </div>
             </div>
             <div class="combo-perk">
-              <span class="combo-perk-icon" aria-hidden="true">✓</span>
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
               <div>
                 <strong>Miễn phí giao hàng tận nơi</strong>
                 <span>Đóng gói chỉn chu, hỗ trợ miễn phí ship thẳng đến tận tay đại lý.</span>
               </div>
             </div>
           </div>
-          <p class="combo-perks-tagline">✦ Tiệm lo trọn khâu hậu kỳ — Đại lý chỉ cần nhận hàng, kiểm tra và giao ngay cho khách!</p>
+          <p class="combo-perks-tagline">Tiệm lo trọn khâu hậu kỳ — Đại lý chỉ cần nhận hàng, kiểm tra và giao ngay cho khách!</p>
         </div>
       </div>
       <div class="table-foot">

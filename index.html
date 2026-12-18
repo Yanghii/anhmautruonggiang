@@ -610,6 +610,10 @@
             <h2 class="mt-2 text-2xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
               Chương Trình Khuyến Mãi Đang Áp Dụng
             </h2>
+            <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-champagne/90 sm:text-sm">
+              <i data-lucide="clock" class="h-4 w-4 shrink-0"></i>
+              <span>Thời hạn áp dụng: đến hết Tết Âm lịch</span>
+            </p>
           </div>
           <button id="quick-manage-promo-btn" type="button" class="hidden min-h-[42px] items-center gap-2 self-start rounded-xl border border-champagne/40 bg-champagne/10 px-4 py-2 text-xs font-bold text-champagne transition hover:bg-champagne hover:text-obsidian sm:self-auto">
             <i data-lucide="gift" class="h-4 w-4"></i>
@@ -717,7 +721,7 @@
                 <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">200–499 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 20%</dd></div>
                 <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">Từ 500 tấm</dt><dd class="mt-1 font-bold text-champagne">Liên hệ tiệm</dd></div>
               </dl>
-              <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên.</p>
+              <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên. Áp dụng đến hết Tết Âm lịch.</p>
             </aside>
             <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
           </section>
@@ -2003,7 +2007,7 @@
           badge: "IN NHIỀU GIẢM ĐẾN 20%",
           title: "In từ 50 tấm cùng khổ được giảm giá",
           description: "50–99 tấm giảm 10%, 100–199 tấm giảm 15%, 200–499 tấm giảm 20%. Từ 500 tấm, liên hệ tiệm để nhận báo giá riêng.",
-          condition: "Chỉ giảm tiền in ảnh lẻ các khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm. Không cộng dồn ưu đãi.",
+          condition: "Áp dụng đến hết Tết Âm lịch • Chỉ giảm tiền in ảnh lẻ các khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm. Không cộng dồn ưu đãi.",
           active: true,
           image: "",
         },
@@ -3345,7 +3349,7 @@
         const parts = sp.map(([k, v]) => `khổ ${String(k).replace(/x/gi, '×')} chỉ ${formatVnd(v)}/tấm`);
         specialNotes.push(`${range}: ${parts.join(', ')}`);
       });
-      const noteLine = (specialNotes.length ? `Ưu đãi riêng (${specialNotes.join('; ')}). ` : '') + 'Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên.';
+      const noteLine = (specialNotes.length ? `Ưu đãi riêng (${specialNotes.join('; ')}). ` : '') + 'Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên. Áp dụng đến hết Tết Âm lịch.';
       const colsClass = cards.length <= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
       box.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">

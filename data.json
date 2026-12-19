@@ -135,7 +135,8 @@
         "img/site/svc-in-bia-album-04.webp",
         "img/site/svc-in-bia-album-01.webp",
         "img/site/svc-in-bia-album-02.webp",
-        "img/site/svc-in-bia-album-03.webp"
+        "img/site/svc-in-bia-album-03.webp",
+        "img/site/svc-in-bia-album-video.mp4"
       ]
     },
     {
@@ -234,7 +235,8 @@
         "img/site/svc-ep-anh-go-09.webp",
         "img/site/svc-ep-anh-go-10.webp",
         "img/site/svc-ep-anh-go-11.webp",
-        "img/site/svc-ep-anh-go-12.webp"
+        "img/site/svc-ep-anh-go-12.webp",
+        "img/site/svc-ep-anh-go-video.mp4"
       ]
     },
     {
@@ -368,7 +370,7 @@
       ]
     }
   },
-  "updatedAt": 1797675595751,
+  "updatedAt": 1797676001475,
   "retailPrices": {
     "finishes": [
       "In",

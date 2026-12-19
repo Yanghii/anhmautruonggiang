@@ -708,7 +708,7 @@
       gap: 20px;
       margin-top: 18px;
     }
-    #mau button {
+    #mau button, #viewer button {
       font: inherit;
       color: inherit;
       cursor: pointer;
@@ -719,7 +719,7 @@
       overflow: hidden;
       transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
     }
-    #mau button:hover {
+    #mau button:hover, #viewer button:hover {
       border-color: var(--gold);
       transform: translateY(-3px);
       box-shadow: 0 16px 34px #04070f99;
@@ -743,6 +743,56 @@
       letter-spacing: .04em;
       text-transform: uppercase;
       box-shadow: 0 4px 12px #00000066;
+    }
+    #catalog .video-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #090e1ad9;
+      border: 1px solid #f3c98b88;
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px #00000066;
+    }
+    .sample-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #f3c98b66;
+      background: #f3c98b18;
+      color: var(--gold-bright);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .sample-quick-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #121722;
+      transform: translateY(-1px);
+    }
+    #jumpVideo {
+      padding: 0 14px;
+      font-size: 13.5px !important;
+      font-weight: 800;
+      border-radius: 999px !important;
+      border: 1px solid #f3c98b88 !important;
+      background: #f3c98b1f !important;
+      color: var(--gold-bright) !important;
+      white-space: nowrap;
+    }
+    #jumpVideo:hover {
+      background: var(--gold) !important;
+      color: #121722 !important;
     }
     #catalog img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #101521 }
     #catalog b { padding: 14px 16px 4px; font-size: 18px }
@@ -904,7 +954,7 @@
     /* Print all price tables cleanly */
     @media print {
       * { color: #111 !important; background: none !important; border-color: #999 !important; box-shadow: none !important }
-      nav, .pillars-wrap, .zalo, .mark, .swipe, .hover-hint, #mau, footer { display: none !important }
+      nav, .pillars-wrap, .zalo, .mark, .swipe, .hover-hint, .sample-quick-btn, #mau, #viewer, footer { display: none !important }
       .wrap { width: 100% }
       .tab-panel { display: block !important; margin-bottom: 16pt; break-inside: avoid }
       .sheet { overflow: visible; border-radius: 0 }
@@ -1060,7 +1110,7 @@
       </div>
       <div class="table-foot">
         <span>Giá tính theo từng tấm (VNĐ) · Khổ ảnh tính theo cm.</span>
-        <span class="hover-hint">Chọn tab <strong>Ép gỗ</strong> hoặc <strong>Combo album</strong> phía trên để xem thêm.</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="In ảnh">▶ Xem ảnh &amp; video mẫu In ảnh</button>
       </div>
     </section>
 
@@ -1090,7 +1140,7 @@
       </div>
       <div class="table-foot">
         <span>Dấu <strong>“—”</strong> chỉ khổ chưa có giá niêm yết.</span>
-        <span class="hover-hint">Rê chuột lên từng dòng để dóng hàng dễ hơn.</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="Ép ảnh gỗ">▶ Xem ảnh &amp; video mẫu Ép gỗ</button>
       </div>
     </section>
 
@@ -1156,6 +1206,7 @@
       </div>
       <div class="table-foot">
         <span>Giá gói 50 tấm &amp; 100 tấm đã bao gồm in ảnh khổ 13×18 cm và album in bìa thiết kế riêng. Mức +500đ là phụ thu tăng số tấm chứa trong album (không phải giá in hình).</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="In bìa album">▶ Xem ảnh &amp; video mẫu Album</button>
       </div>
     </section>
 
@@ -1165,17 +1216,19 @@
       </div>
       <p>Chọn một nhóm để xem mẫu. Với dịch vụ chưa có trong bảng giá, gửi tên và số mẫu qua Zalo để nhận giá đại lý.</p>
       <div id="catalog"></div>
-      <dialog id="viewer" aria-labelledby="sampleName">
-        <div class="bar"><strong id="sampleName"></strong><button aria-label="Đóng" id="closeSample">×</button></div>
-        <div id="media"></div>
-        <div class="bar">
-          <button id="prevSample" aria-label="Mẫu trước">‹</button>
-          <span id="counter" aria-live="polite"></span>
-          <button id="nextSample" aria-label="Mẫu sau">›</button>
-          <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener">Hỏi giá Zalo</a>
-        </div>
-      </dialog>
     </section>
+
+    <dialog id="viewer" aria-labelledby="sampleName">
+      <div class="bar"><strong id="sampleName"></strong><button aria-label="Đóng" id="closeSample">×</button></div>
+      <div id="media"></div>
+      <div class="bar">
+        <button id="prevSample" aria-label="Mẫu trước">‹</button>
+        <span id="counter" aria-live="polite"></span>
+        <button id="nextSample" aria-label="Mẫu sau">›</button>
+        <button id="jumpVideo" type="button" hidden>▶ Xem video</button>
+        <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener">Hỏi giá Zalo</a>
+      </div>
+    </dialog>
   </main>
 
   <footer class="wrap">
@@ -1249,12 +1302,22 @@
       const media = byId('media');
       const video = src => /\.mp4(?:\?|$)/i.test(src);
       let current, index;
+      const catalogMap = new Map();
+      function openSample(title, startAtVideo = false) {
+        const entry = catalogMap.get(String(title || '').trim().toLowerCase());
+        if (!entry) return;
+        current = entry;
+        const vidIdx = startAtVideo ? entry.images.findIndex(video) : -1;
+        show(vidIdx >= 0 ? vidIdx : 0);
+        viewer.showModal();
+      }
       function show(n) {
         const count = current.images.length;
         index = (n + count) % count;
         const src = current.images[index];
-        const item = document.createElement(video(src) ? 'video' : 'img');
-        if (video(src)) {
+        const isVid = video(src);
+        const item = document.createElement(isVid ? 'video' : 'img');
+        if (isVid) {
           item.controls = true;
           item.playsInline = true;
         } else {
@@ -1266,9 +1329,28 @@
         media.scrollTop = 0;
         media.scrollLeft = 0;
         media.replaceChildren(item);
-        byId('sampleName').textContent = current.title;
-        byId('counter').textContent = 'Mẫu ' + (index + 1) + '/' + count;
+        byId('sampleName').textContent = isVid ? current.title + ' (Video)' : current.title;
+        byId('counter').textContent = (isVid ? '▶ Video · ' : 'Mẫu ') + (index + 1) + '/' + count;
         byId('prevSample').hidden = byId('nextSample').hidden = count === 1;
+        const vidIndexes = current.images.map((s, i) => (video(s) ? i : -1)).filter(i => i >= 0);
+        const jumpBtn = byId('jumpVideo');
+        if (jumpBtn) {
+          jumpBtn.hidden = !vidIndexes.length;
+          if (vidIndexes.length) {
+            if (!isVid) {
+              jumpBtn.textContent = vidIndexes.length > 1 ? `▶ Xem video (${vidIndexes.length})` : '▶ Xem video';
+              jumpBtn.onclick = () => show(vidIndexes[0]);
+            } else if (vidIndexes.length > 1) {
+              const nextVid = vidIndexes[(vidIndexes.indexOf(index) + 1) % vidIndexes.length];
+              jumpBtn.textContent = '▶ Video tiếp';
+              jumpBtn.onclick = () => show(nextVid);
+            } else {
+              jumpBtn.textContent = '🖼 Xem ảnh mẫu';
+              const firstImg = current.images.findIndex(s => !video(s));
+              jumpBtn.onclick = () => show(firstImg >= 0 ? firstImg : 0);
+            }
+          }
+        }
       }
       byId('closeSample').onclick = () => viewer.close();
       viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
@@ -1294,16 +1376,20 @@
           const pb = priority[String(b.title || '').trim().toLowerCase()] ?? 99;
           return pa - pb;
         });
+        catalogMap.clear();
         const cards = document.createDocumentFragment();
         for (const item of sorted) {
           const title = item.title;
-          const isAlbum = String(title || '').trim().toLowerCase() === 'in bìa album';
+          const key = String(title || '').trim().toLowerCase();
+          const isAlbum = key === 'in bìa album';
           const baseImages = Array.isArray(item.images) ? item.images : [];
           const images = isAlbum
             ? ['img/site/combo-album-01.webp', 'img/site/combo-album-02.webp', ...baseImages.filter(s => !s.includes('combo-album-'))]
             : baseImages;
           if (!images.length) continue;
-          const featured = Object.prototype.hasOwnProperty.call(priority, String(title || '').trim().toLowerCase());
+          catalogMap.set(key, { title, images });
+          const hasVideo = images.some(video);
+          const featured = Object.prototype.hasOwnProperty.call(priority, key);
           const card = document.createElement('button');
           if (featured) {
             card.className = 'is-featured';
@@ -1312,6 +1398,12 @@
             tag.textContent = '★ Chủ đạo đại lý';
             card.append(tag);
           }
+          if (hasVideo) {
+            const vtag = document.createElement('div');
+            vtag.className = 'video-tag';
+            vtag.textContent = '▶ Có video';
+            card.append(vtag);
+          }
           const cover = document.createElement('img');
           cover.alt = '';
           cover.loading = 'lazy';
@@ -1319,7 +1411,7 @@
           const name = document.createElement('b');
           name.textContent = title;
           const link = document.createElement('span');
-          link.textContent = 'Xem ' + images.length + ' mẫu →';
+          link.textContent = hasVideo ? 'Xem ' + images.length + ' mẫu (có video) →' : 'Xem ' + images.length + ' mẫu →';
           card.append(cover, name, link);
           card.onclick = () => {
             current = {title, images};
@@ -1329,9 +1421,12 @@
           cards.append(card);
         }
         if (cards.childElementCount) catalog.replaceChildren(cards);
+        document.querySelectorAll('[data-open-sample]').forEach(btn => {
+          btn.onclick = () => openSample(btn.dataset.openSample, true);
+        });
       }
       // Only titles and media belong in the dealer catalog.
-      const fallback = [{"title":"In ảnh","images":["img/site/svc-in-anh-01.webp?v=2","img/site/svc-in-anh-02.webp?v=2","img/site/svc-in-anh-03.webp?v=2","img/site/svc-in-anh-04.webp?v=2","img/site/svc-in-anh-05.webp?v=2","img/site/svc-in-anh-06.webp?v=2","img/site/svc-in-anh-07.webp?v=2","img/site/svc-in-anh-video.mp4","img/site/svc-in-anh-video-2.mp4"]},{"title":"In bạt hiflex","images":["img/site/svc-in-bat-hiflex-01.webp","img/site/svc-in-bat-hiflex-02.webp","img/site/svc-in-bat-hiflex-03.webp","img/site/svc-in-bat-hiflex-video.mp4"]},{"title":"In decan","images":["img/site/svc-in-decan-real-01.webp"]},{"title":"In PP","images":["img/site/svc-in-pp-real-01.webp","img/site/svc-in-pp-video.mp4"]},{"title":"In bìa album","images":["img/site/svc-in-bia-album-05.webp","img/site/svc-in-bia-album-06.webp","img/site/svc-in-bia-album-07.webp","img/site/svc-in-bia-album-04.webp","img/site/svc-in-bia-album-01.webp","img/site/svc-in-bia-album-02.webp","img/site/svc-in-bia-album-03.webp"]},{"title":"Chụp ảnh thẻ","images":["img/site/svc-chup-anh-the-truoc-sau.webp","img/site/svc-anh-the-xanh.webp","img/site/svc-anh-the-trang.webp","img/site/svc-anh-the-goc.webp"]},{"title":"Phục hồi ảnh cũ","images":["img/site/svc-phuc-hoi-truoc-sau.webp","img/site/svc-phuc-hoi-truoc-sau-2.webp","img/site/svc-phuc-hoi-truoc-sau-3.webp","img/site/svc-phuc-hoi-sau.webp","img/site/svc-phuc-hoi-truoc.webp","img/site/svc-phuc-hoi-sau-2.webp","img/site/svc-phuc-hoi-truoc-2.webp","img/site/svc-phuc-hoi-sau-3.webp","img/site/svc-phuc-hoi-truoc-3.webp"]},{"title":"Khung ảnh trang trí","images":["img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-khung-anh-trang-tri-01.webp"]},{"title":"Khung ảnh thờ","images":["img/site/svc-khung-anh-tho-01.webp","img/site/svc-khung-anh-tho-02.webp","img/site/svc-khung-anh-tho-03.webp","img/site/svc-khung-anh-tho-04.webp","img/site/svc-khung-anh-tho-05.webp","img/site/svc-khung-anh-tho-06.webp","img/site/svc-khung-anh-tho-07.webp","img/site/svc-khung-anh-tho-08.webp"]},{"title":"Ép ảnh gỗ","images":["img/site/svc-ep-anh-go-13.webp","img/site/svc-ep-anh-go-14.webp","img/site/svc-ep-anh-go-15.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-ep-anh-go-01.webp","img/site/svc-ep-anh-go-02.webp","img/site/svc-ep-anh-go-03.webp","img/site/svc-ep-anh-go-04.webp","img/site/svc-ep-anh-go-05.webp","img/site/svc-ep-anh-go-06.webp","img/site/svc-ep-anh-go-07.webp","img/site/svc-ep-anh-go-08.webp","img/site/svc-ep-anh-go-09.webp","img/site/svc-ep-anh-go-10.webp","img/site/svc-ep-anh-go-11.webp","img/site/svc-ep-anh-go-12.webp"]},{"title":"In thiệp cưới","images":["img/site/svc-in-thiep-cuoi-01.webp","img/site/svc-in-thiep-cuoi-02.webp","img/site/svc-in-thiep-cuoi-03.webp","img/site/svc-in-thiep-cuoi-04.webp","img/site/svc-in-thiep-cuoi-05.webp","img/site/svc-in-thiep-cuoi-06.webp","img/site/svc-in-thiep-cuoi-07.webp","img/site/svc-in-thiep-cuoi-08.webp","img/site/svc-in-thiep-cuoi-09.webp","img/site/svc-in-thiep-cuoi-10.webp"]},{"title":"Ép plastic","images":["img/site/svc-ep-plastic-01.webp"]},{"title":"Photocopy","images":["img/site/svc-photocopy-01.webp","img/site/svc-photocopy-02.webp"]},{"title":"In canvas","images":["img/site/svc-in-canvas-01.webp"]}];
+      const fallback = [{"title":"In ảnh","images":["img/site/svc-in-anh-01.webp?v=2","img/site/svc-in-anh-02.webp?v=2","img/site/svc-in-anh-03.webp?v=2","img/site/svc-in-anh-04.webp?v=2","img/site/svc-in-anh-05.webp?v=2","img/site/svc-in-anh-06.webp?v=2","img/site/svc-in-anh-07.webp?v=2","img/site/svc-in-anh-video.mp4","img/site/svc-in-anh-video-2.mp4"]},{"title":"In bạt hiflex","images":["img/site/svc-in-bat-hiflex-01.webp","img/site/svc-in-bat-hiflex-02.webp","img/site/svc-in-bat-hiflex-03.webp","img/site/svc-in-bat-hiflex-video.mp4"]},{"title":"In decan","images":["img/site/svc-in-decan-real-01.webp"]},{"title":"In PP","images":["img/site/svc-in-pp-real-01.webp","img/site/svc-in-pp-video.mp4"]},{"title":"In bìa album","images":["img/site/svc-in-bia-album-05.webp","img/site/svc-in-bia-album-06.webp","img/site/svc-in-bia-album-07.webp","img/site/svc-in-bia-album-04.webp","img/site/svc-in-bia-album-01.webp","img/site/svc-in-bia-album-02.webp","img/site/svc-in-bia-album-03.webp","img/site/svc-in-bia-album-video.mp4"]},{"title":"Chụp ảnh thẻ","images":["img/site/svc-chup-anh-the-truoc-sau.webp","img/site/svc-anh-the-xanh.webp","img/site/svc-anh-the-trang.webp","img/site/svc-anh-the-goc.webp"]},{"title":"Phục hồi ảnh cũ","images":["img/site/svc-phuc-hoi-truoc-sau.webp","img/site/svc-phuc-hoi-truoc-sau-2.webp","img/site/svc-phuc-hoi-truoc-sau-3.webp","img/site/svc-phuc-hoi-sau.webp","img/site/svc-phuc-hoi-truoc.webp","img/site/svc-phuc-hoi-sau-2.webp","img/site/svc-phuc-hoi-truoc-2.webp","img/site/svc-phuc-hoi-sau-3.webp","img/site/svc-phuc-hoi-truoc-3.webp"]},{"title":"Khung ảnh trang trí","images":["img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-khung-anh-trang-tri-01.webp"]},{"title":"Khung ảnh thờ","images":["img/site/svc-khung-anh-tho-01.webp","img/site/svc-khung-anh-tho-02.webp","img/site/svc-khung-anh-tho-03.webp","img/site/svc-khung-anh-tho-04.webp","img/site/svc-khung-anh-tho-05.webp","img/site/svc-khung-anh-tho-06.webp","img/site/svc-khung-anh-tho-07.webp","img/site/svc-khung-anh-tho-08.webp"]},{"title":"Ép ảnh gỗ","images":["img/site/svc-ep-anh-go-13.webp","img/site/svc-ep-anh-go-14.webp","img/site/svc-ep-anh-go-15.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-ep-anh-go-01.webp","img/site/svc-ep-anh-go-02.webp","img/site/svc-ep-anh-go-03.webp","img/site/svc-ep-anh-go-04.webp","img/site/svc-ep-anh-go-05.webp","img/site/svc-ep-anh-go-06.webp","img/site/svc-ep-anh-go-07.webp","img/site/svc-ep-anh-go-08.webp","img/site/svc-ep-anh-go-09.webp","img/site/svc-ep-anh-go-10.webp","img/site/svc-ep-anh-go-11.webp","img/site/svc-ep-anh-go-12.webp","img/site/svc-ep-anh-go-video.mp4"]},{"title":"In thiệp cưới","images":["img/site/svc-in-thiep-cuoi-01.webp","img/site/svc-in-thiep-cuoi-02.webp","img/site/svc-in-thiep-cuoi-03.webp","img/site/svc-in-thiep-cuoi-04.webp","img/site/svc-in-thiep-cuoi-05.webp","img/site/svc-in-thiep-cuoi-06.webp","img/site/svc-in-thiep-cuoi-07.webp","img/site/svc-in-thiep-cuoi-08.webp","img/site/svc-in-thiep-cuoi-09.webp","img/site/svc-in-thiep-cuoi-10.webp"]},{"title":"Ép plastic","images":["img/site/svc-ep-plastic-01.webp"]},{"title":"Photocopy","images":["img/site/svc-photocopy-01.webp","img/site/svc-photocopy-02.webp"]},{"title":"In canvas","images":["img/site/svc-in-canvas-01.webp"]}];
       fetch('/data.json', {cache:'no-cache'}).then(r => r.json())
         .then(data => render(data.services?.length ? data.services : fallback))
         .catch(() => render(fallback));

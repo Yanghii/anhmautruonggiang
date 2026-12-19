@@ -261,15 +261,18 @@
       </a>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
         <a class="btn-ghost" href="/">Trang chủ</a>
-        <a class="btn-ghost" href="/daily">Bảng giá đại lý</a>
+        <a class="btn-ghost" id="price-nav-link" href="/#bang-gia">Bảng giá in ảnh</a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <div class="hero-head">
-      <h1>Đặt in &amp; gửi ảnh gốc trực tiếp (không bị nén)</h1>
-      <p>Chọn ảnh gốc từ điện thoại hoặc máy tính → hệ thống tự tính giá theo bảng giá tiệm → tạo đơn thẳng vào hệ thống quản lý &amp; hiện mã VietQR thanh toán (tiệm duyệt thủ công). Ảnh gốc lưu an toàn trên Cloudflare R2 và tự động xoá sau <strong>7 ngày kể từ khi đơn đã thu đủ</strong>.</p>
+      <div id="agent-mode-badge" class="hidden" style="display: none; margin-bottom: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(243, 201, 139, 0.16); border: 1px solid rgba(243, 201, 139, 0.45); color: var(--gold-bright); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">★ Bảng giá Đại lý · Studio / Thợ ảnh</span>
+      </div>
+      <h1 id="page-heading">Đặt in &amp; gửi ảnh gốc trực tiếp (không bị nén)</h1>
+      <p id="page-desc">Chọn ảnh gốc từ điện thoại hoặc máy tính → hệ thống tự tính giá theo bảng giá tiệm → tạo đơn thẳng vào hệ thống quản lý &amp; hiện mã VietQR thanh toán (tiệm duyệt thủ công). Ảnh gốc lưu an toàn trên Cloudflare R2 và tự động xoá sau <strong>7 ngày kể từ khi đơn đã thu đủ</strong>.</p>
     </div>
 
     <div id="api-alert" class="alert err"></div>
@@ -279,15 +282,8 @@
       <!-- Cột trái: Ảnh & Dịch vụ -->
       <div class="fields">
         <section class="card gold">
-          <h2><span class="step-no">1</span> Chọn đối tượng &amp; dịch vụ</h2>
+          <h2><span class="step-no">1</span> Chọn dịch vụ &amp; khổ ảnh</h2>
           <div class="fields">
-            <div>
-              <label>Bảng giá áp dụng</label>
-              <div class="seg" id="customer-type-seg">
-                <button type="button" data-ctype="le" class="active">Khách lẻ</button>
-                <button type="button" data-ctype="daily">Đại lý / Thợ ảnh</button>
-              </div>
-            </div>
             <div>
               <label>Loại dịch vụ</label>
               <div class="seg" id="service-type-seg">
@@ -345,8 +341,8 @@
           <h2><span class="step-no">3</span> Thông tin nhận hàng &amp; tạo đơn</h2>
           <form id="order-form" class="fields">
             <div>
-              <label for="cust-name">Họ tên / Tên Studio *</label>
-              <input id="cust-name" type="text" required placeholder="VD: Nguyễn Văn A hoặc Studio Minh" />
+              <label for="cust-name" id="cust-name-label">Họ tên của bạn *</label>
+              <input id="cust-name" type="text" required placeholder="VD: Nguyễn Văn A" />
             </div>
             <div>
               <label for="cust-phone">Số điện thoại / Zalo *</label>
@@ -517,6 +513,15 @@
         $('combo-row').classList.toggle('hidden', state.serviceType !== 'combo_album');
         $('size-col').classList.toggle('hidden', state.serviceType === 'anh_the' || state.serviceType === 'combo_album');
 
+        const isDaily = state.customerType === 'daily';
+        const p50 = isDaily ? 200000 : 250000;
+        const p100 = isDaily ? 370000 : 450000;
+        const comboSel = $('combo-select');
+        if (comboSel && comboSel.options.length >= 2) {
+          comboSel.options[0].textContent = `Gói 50 tấm 13×18 + album in bìa (${vnd(p50)})`;
+          comboSel.options[1].textContent = `Gói 100 tấm 13×18 + album in bìa (${vnd(p100)})`;
+        }
+
         const woodSel = $('wood-select');
         woodSel.innerHTML = woodNames.map((n) => `<option value="${n}">${n}</option>`).join('');
         if (!woodNames.includes(state.wood) && woodNames.length) state.wood = woodNames[0];
@@ -641,16 +646,19 @@
         renderSummary();
       }
 
+      // Tách biệt hoàn toàn chế độ Khách lẻ (/dat-in) và Đại lý (/dat-in?loai=daily)
+      if (state.customerType === 'daily') {
+        document.title = 'Đặt In Đại Lý & Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang';
+        const badge = $('agent-mode-badge');
+        if (badge) { badge.classList.remove('hidden'); badge.style.display = 'block'; }
+        $('page-heading').textContent = 'Đặt in đại lý & gửi ảnh gốc trực tiếp (không bị nén)';
+        $('price-nav-link').href = '/daily';
+        $('price-nav-link').textContent = 'Bảng giá đại lý';
+        $('cust-name-label').textContent = 'Tên Studio / Thợ ảnh *';
+        $('cust-name').placeholder = 'VD: Studio Minh / Nguyễn Văn A';
+      }
+
       // Bind segmented controls
-      document.querySelectorAll('#customer-type-seg button').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.ctype === state.customerType);
-        btn.onclick = () => {
-          state.customerType = btn.dataset.ctype;
-          document.querySelectorAll('#customer-type-seg button').forEach((b) => b.classList.toggle('active', b === btn));
-          refreshOptions();
-          renderSummary();
-        };
-      });
       document.querySelectorAll('#service-type-seg button').forEach((btn) => {
         btn.onclick = () => {
           state.serviceType = btn.dataset.stype;

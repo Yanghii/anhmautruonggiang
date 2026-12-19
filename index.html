@@ -172,7 +172,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=20261219" />
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=20261219b" />
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
@@ -621,6 +621,7 @@
         <a href="#khuyen-mai" class="nav-pill-link">Khuyến mãi</a>
         <a href="#dich-vu" class="nav-pill-link">Dịch vụ</a>
         <a href="#bang-gia" class="nav-pill-link bg-champagne/10 font-bold text-champagne ring-1 ring-champagne/25 hover:bg-champagne/20">Bảng giá in hình</a>
+        <a href="/dat-in" class="nav-pill-link font-bold text-white hover:text-champagne">Gửi ảnh trực tiếp</a>
         <a href="#gui-anh" class="nav-pill-link">Cách gửi ảnh</a>
         <a href="#lien-he" class="nav-pill-link">Bản đồ &amp; Liên hệ</a>
       </nav>
@@ -660,6 +661,10 @@
         <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl bg-champagne/10 px-3.5 py-3 font-bold text-champagne active:bg-champagne/20 hover:bg-champagne/20">
           <span>Bảng giá in hình (Chủ đạo)</span>
           <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
+        </a>
+        <a href="/dat-in" class="mobile-nav-link flex items-center justify-between rounded-xl border border-champagne/35 bg-champagne/15 px-3.5 py-3 font-bold text-white active:bg-champagne/25 hover:bg-champagne/25">
+          <span>Đặt in &amp; gửi ảnh gốc trực tiếp (không cần Zalo)</span>
+          <i data-lucide="upload-cloud" class="h-4 w-4 text-champagne"></i>
         </a>
         <a href="#gui-anh" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 active:bg-white/10 hover:bg-white/10">
           <span>Hướng dẫn gửi ảnh Zalo HD &amp; Drive</span>
@@ -724,14 +729,15 @@
 
             <!-- Customer-first Action Buttons -->
             <div class="studio-actions anim-hero anim-delay-4 mt-7 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
-              <a href="#bang-gia" class="btn-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-champagne to-champagneDark px-5 py-3 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
+              <a href="/dat-in" class="btn-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-champagne to-champagneDark px-5 py-3 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
+                <i data-lucide="upload-cloud" class="h-4 w-4"></i>
+                <span>Gửi ảnh &amp; đặt in ngay</span>
+              </a>
+              <a href="#bang-gia" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-champagne/45 bg-champagne/10 px-4 py-3 text-sm font-bold text-champagne backdrop-blur-md transition active:scale-95 hover:-translate-y-0.5 hover:bg-champagne hover:text-obsidian">
                 <i data-lucide="receipt-text" class="h-4 w-4"></i>
                 <span>Xem bảng giá</span>
               </a>
-              <button id="open-booking-hero" type="button" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-champagne/45 bg-champagne/10 px-4 py-3 text-sm font-bold text-champagne backdrop-blur-md transition active:scale-95 hover:-translate-y-0.5 hover:bg-champagne hover:text-obsidian">
-                <i data-lucide="send" class="h-4 w-4"></i>
-                <span>Đặt in ngay</span>
-              </button>
+              <button id="open-booking-hero" type="button" class="hidden" aria-hidden="true"></button>
               <a id="hero-zalo-btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-blue-400/40 bg-zalo/20 px-4 py-3 text-sm font-bold text-white backdrop-blur-md transition active:scale-95 hover:-translate-y-0.5 hover:bg-zalo">
                 <i data-lucide="message-circle" class="h-4 w-4"></i>
                 <span>Zalo 0888 191 504</span>
@@ -1079,7 +1085,26 @@
           </p>
         </div>
 
-        <div class="mt-9 grid gap-6 lg:grid-cols-2">
+        <!-- Direct Upload Spotlight Banner -->
+        <div class="reveal mt-8 overflow-hidden rounded-3xl border border-champagne/45 bg-gradient-to-r from-[#231b2b] via-[#131929] to-[#1d1725] p-5 shadow-goldGlow sm:p-7">
+          <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FFE3B3] to-champagne px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-obsidian">
+                <span>★ Cách nhanh nhất — Không cần qua Zalo</span>
+              </span>
+              <h3 class="mt-2.5 text-xl font-extrabold text-white sm:text-2xl">Tải ảnh gốc &amp; đặt in trực tiếp ngay trên web</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-silver sm:text-sm">
+                Chọn nhiều ảnh gốc từ điện thoại/máy tính (giữ 100% độ nét không bị nén), tự tính tiền theo bảng giá tiệm, thanh toán VietQR tiện lợi và có link theo dõi tiến độ đơn. Ảnh gốc tự động xoá sau 7 ngày kể từ khi đơn thu đủ.
+              </p>
+            </div>
+            <a href="/dat-in" class="btn-shine inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-6 py-3 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
+              <i data-lucide="upload-cloud" class="h-4 w-4"></i>
+              <span>Tải ảnh &amp; đặt in ngay</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
           <!-- Card 1: Zalo HD -->
           <div class="tilt-card reveal rounded-3xl border border-blue-400/25 bg-surface/90 p-6 shadow-spatial sm:p-7">
             <div class="card-glare"></div>
@@ -1488,6 +1513,7 @@
       <p>Điện thoại / Zalo: <a href="tel:0888191504" class="hover:text-white">0888 191 504</a> · Email: <a href="mailto:gtran1206@gmail.com" class="hover:text-white">gtran1206@gmail.com</a></p>
       <p>Giờ mở cửa: Thứ 2 – Thứ 7, 7:00 – 19:00 (Chủ nhật nghỉ)</p>
       <nav aria-label="Dịch vụ nổi bật" class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 font-medium text-champagne/90 sm:justify-start">
+        <a href="/dat-in" class="underline-offset-2 hover:text-white hover:underline">Đặt in &amp; tải ảnh trực tiếp</a>
         <a href="/chup-anh-the-phuoc-hai" class="underline-offset-2 hover:text-white hover:underline">Chụp ảnh thẻ 25k Phước Hải</a>
         <a href="/phuc-hoi-anh-cu-phuoc-hai" class="underline-offset-2 hover:text-white hover:underline">Phục hồi ảnh cũ &amp; ảnh thờ</a>
         <a href="/in-bat-quang-cao-phuoc-hai" class="underline-offset-2 hover:text-white hover:underline">In bạt quảng cáo khổ lớn</a>

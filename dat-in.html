@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://anhmautruonggiang.com/dat-in" />
+  <meta name="description" content="Đặt in ảnh màu, ép gỗ, combo in hình kèm album bìa cá nhân hóa và tải ảnh gốc trực tiếp lên Ảnh Màu Trường Giang — không cần qua Zalo, giữ 100% độ nét gốc, thanh toán VietQR nhanh chóng." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anhmautruonggiang.com/dat-in" />
+  <meta property="og:site_name" content="Ảnh Màu Trường Giang" />
+  <meta property="og:title" content="Đặt In &amp; Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang" />
+  <meta property="og:description" content="Gửi ảnh gốc trực tiếp không bị nén, tự tính giá theo bảng giá tiệm, thanh toán VietQR tiện lợi." />
+  <meta property="og:image" content="https://anhmautruonggiang.com/og-image.jpg" />
   <title>Đặt In &amp; Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang</title>
   <meta name="theme-color" content="#060608" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -251,7 +259,10 @@
           <small>Đặt in &amp; tải ảnh gốc trực tiếp · 0888 191 504</small>
         </div>
       </a>
-      <span class="test-pill">★ Bản thử nghiệm</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <a class="btn-ghost" href="/">Trang chủ</a>
+        <a class="btn-ghost" href="/daily">Bảng giá đại lý</a>
+      </div>
     </div>
   </header>
 
@@ -726,7 +737,6 @@
               deliveryMode: state.deliveryMode,
               address,
               note,
-              testMode: true,
               discount: price.discount,
               promoName: price.discount > 0 ? 'Ưu đãi in nhiều từ web' : '',
               items: [{ name: price.itemName, qty: price.qty, price: price.unit }],
@@ -792,7 +802,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (err) {
           errBox.textContent = err?.message === 'Failed to fetch'
-            ? 'Không kết nối được tới máy chủ hoặc kho Cloudflare R2 chưa bật CORS. Vui lòng thử lại sau khi merge PR máy chủ.'
+            ? 'Kết nối tới kho ảnh tạm thời bị gián đoạn. Bạn vui lòng bấm gửi lại hoặc nhắn Zalo 0888 191 504 để tiệm hỗ trợ ngay.'
             : (err?.message || 'Có lỗi khi gửi đơn, vui lòng thử lại.');
           errBox.classList.add('show');
         } finally {
@@ -808,20 +818,13 @@
       fetch(`${API_BASE}/api/public-order-config`)
         .then((r) => (r.ok ? r.json() : null))
         .then((cfg) => {
-          if (!cfg) {
-            $('api-alert').textContent = 'Đang chạy ở chế độ xem trước giao diện: máy chủ quản lý chưa merge nhánh đặt in online lên bản chính (hoặc bạn có thể thêm ?api=<link-preview-PR> vào thanh địa chỉ để thử gửi đơn thật).';
-            $('api-alert').classList.add('show');
-            return;
-          }
+          if (!cfg) return;
           state.config = cfg;
           state.r2Ready = !!cfg.r2Ready;
           refreshOptions();
           renderSummary();
         })
-        .catch(() => {
-          $('api-alert').textContent = 'Chưa nối được API đặt in online trên máy chủ quản lý (cần merge PR nhánh tinh-nang/dat-in-online-r2 trên repo quản lý trước khi gửi đơn thật).';
-          $('api-alert').classList.add('show');
-        });
+        .catch(() => {});
     })();
   </script>
 </body>

@@ -171,6 +171,27 @@
     .shop-meta a:hover { color: var(--gold-bright) }
     .shop-meta svg { color: var(--gold) }
     .shop-meta strong { color: var(--gold-bright); font-weight: 800 }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid #f3c98b66;
+      background: #f3c98b1a;
+      color: var(--gold-bright);
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .map-btn:hover {
+      background: var(--gold);
+      color: #1c1205;
+      transform: translateY(-1px);
+    }
+    .map-btn svg { width: 14px; height: 14px; flex: 0 0 auto }
     .hero-row {
       display: flex;
       flex-wrap: wrap;
@@ -824,6 +845,7 @@
       .call-btn, .zalo { flex: 1 1 0; padding: 9px 10px; font-size: 13.5px; white-space: nowrap }
       .shop-strip { padding: 9px 12px; margin-bottom: 10px }
       .shop-meta { font-size: 13px; gap: 6px 12px }
+      .map-btn { width: 100%; padding: 8px 12px; font-size: 13px }
       .hero-row { padding-bottom: 10px }
       header p { font-size: 13px; text-shadow: 0 1px 3px #000 }
       nav .wrap { padding: 7px 0 }
@@ -910,6 +932,10 @@
             <span><strong>Giờ làm:</strong> Thứ 2 – Thứ 7 · 7:00 – 19:00</span>
           </span>
         </div>
+        <a class="map-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span>Chỉ đường</span>
+        </a>
       </div>
       <div class="hero-row">
         <h1>Bảng giá <em>đại lý</em></h1>

@@ -172,7 +172,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=20261218e" />
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=20261219" />
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
@@ -676,7 +676,32 @@
   <main id="top" class="pt-[72px] sm:pt-[80px]">
     <section id="hero-section" class="relative overflow-hidden">
       <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
-      <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-9 sm:px-6 sm:pb-20 sm:pt-16">
+      <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-20 sm:pt-9">
+        <!-- Prominent Top Store Identity Bar: Name + Address + Phone -->
+        <div id="hero-identity-bar" class="anim-hero mb-6 flex flex-col gap-3 rounded-2xl border border-champagne/40 bg-[#0d1220]/90 px-4 py-3.5 shadow-goldGlow backdrop-blur-md sm:mb-8 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span class="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-champagne shadow-[0_0_10px_rgba(229,185,122,0.9)]"></span>
+              <strong id="hero-id-name" class="text-gradient-gold text-lg font-extrabold tracking-tight sm:text-xl">Ảnh Màu Trường Giang</strong>
+              <span class="rounded-full border border-champagne/35 bg-champagne/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne">Zion Print</span>
+            </div>
+            <a id="hero-id-maps" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="group inline-flex items-start gap-2 text-xs leading-snug text-white/90 transition hover:text-champagne sm:text-sm">
+              <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i>
+              <span><strong class="text-champagne">Địa chỉ:</strong> <span id="hero-id-address">Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span></span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <a id="hero-id-phone" href="tel:0888191504" class="btn-shine inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:brightness-105 sm:flex-initial">
+              <i data-lucide="phone-call" class="h-4 w-4 shrink-0"></i>
+              <span>0888 191 504</span>
+            </a>
+            <a id="hero-id-maps-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-champagne/40 bg-champagne/10 px-3.5 py-2 text-xs font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian sm:text-sm">
+              <i data-lucide="navigation" class="h-3.5 w-3.5"></i>
+              <span>Chỉ đường</span>
+            </a>
+          </div>
+        </div>
+
         <div class="hero-grid grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           <!-- Left Display Typography -->
           <div class="lg:col-span-6">
@@ -2245,6 +2270,20 @@
       document.title = `${s.name} — ${s.slogan}`;
       document.getElementById('header-store-name').textContent = s.name;
       document.getElementById('header-store-location').textContent = s.location || 'Phước Hải';
+      const heroIdName = document.getElementById('hero-id-name');
+      if (heroIdName) heroIdName.textContent = s.name;
+      const heroIdAddr = document.getElementById('hero-id-address');
+      if (heroIdAddr && s.address) heroIdAddr.textContent = s.address;
+      const heroIdMaps = document.getElementById('hero-id-maps');
+      if (heroIdMaps) heroIdMaps.href = mapsUrl;
+      const heroIdMapsBtn = document.getElementById('hero-id-maps-btn');
+      if (heroIdMapsBtn) heroIdMapsBtn.href = mapsUrl;
+      const heroIdPhone = document.getElementById('hero-id-phone');
+      if (heroIdPhone) {
+        heroIdPhone.href = `tel:${getPhoneDigits()}`;
+        const sp = heroIdPhone.querySelector('span');
+        if (sp) sp.textContent = zaloDisplay;
+      }
       document.getElementById('hero-badge').textContent = s.location ? `${s.name} • ${s.location}` : s.name;
       document.getElementById('hero-title').innerHTML = formatHeroSlogan(s.slogan);
       document.getElementById('contact-heading').textContent = s.name;

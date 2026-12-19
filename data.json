@@ -129,6 +129,9 @@
       "description": "Thiết kế và in bìa album chắc chắn, đẹp mắt cho album cưới, album gia đình và kỷ yếu.",
       "icon": "book-open",
       "images": [
+        "img/site/svc-in-bia-album-05.webp",
+        "img/site/svc-in-bia-album-06.webp",
+        "img/site/svc-in-bia-album-07.webp",
         "img/site/svc-in-bia-album-04.webp",
         "img/site/svc-in-bia-album-01.webp",
         "img/site/svc-in-bia-album-02.webp",
@@ -180,6 +183,9 @@
       "description": "Báo giá và hình mẫu là trọn bộ hình in sắc nét + khung trang trí để bàn hoặc treo tường, nhận về trưng ngay.",
       "icon": "frame",
       "images": [
+        "img/site/svc-ep-anh-go-17.webp",
+        "img/site/svc-ep-anh-go-16.webp",
+        "img/site/svc-ep-anh-go-18.webp",
         "img/site/svc-khung-anh-trang-tri-01.webp"
       ]
     },
@@ -211,6 +217,12 @@
       "description": "Trọn bộ hình in sắc nét ép trực tiếp lên cốt gỗ chắc chắn, bề mặt phẳng mịn, chống ẩm và bền màu lâu dài.",
       "icon": "layers",
       "images": [
+        "img/site/svc-ep-anh-go-13.webp",
+        "img/site/svc-ep-anh-go-14.webp",
+        "img/site/svc-ep-anh-go-15.webp",
+        "img/site/svc-ep-anh-go-16.webp",
+        "img/site/svc-ep-anh-go-17.webp",
+        "img/site/svc-ep-anh-go-18.webp",
         "img/site/svc-ep-anh-go-01.webp",
         "img/site/svc-ep-anh-go-02.webp",
         "img/site/svc-ep-anh-go-03.webp",
@@ -356,7 +368,7 @@
       ]
     }
   },
-  "updatedAt": 1797597100000,
+  "updatedAt": 1797675595751,
   "retailPrices": {
     "finishes": [
       "In",

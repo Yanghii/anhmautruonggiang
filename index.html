@@ -710,6 +710,10 @@
               <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i>
               <span><strong class="text-champagne">Địa chỉ:</strong> <span id="hero-id-address">Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span></span>
             </a>
+            <p id="open-status" class="flex items-center gap-2 text-xs font-semibold text-silver sm:text-sm">
+              <span id="open-status-dot" class="inline-flex h-2 w-2 shrink-0 rounded-full bg-silver"></span>
+              <span id="open-status-text">Thứ 2 – Thứ 7, 7:00 – 19:00</span>
+            </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
             <a id="hero-id-phone" href="tel:0888191504" class="btn-shine inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:brightness-105 sm:flex-initial">
@@ -1666,7 +1670,7 @@
 
   <!-- Mobile Sticky Bottom Dock (4 thumb-friendly items) -->
   <nav aria-label="Điều hướng nhanh điện thoại" class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-carbon/95 px-2.5 pt-2 shadow-bottomBar backdrop-blur-xl md:hidden">
-    <div class="mx-auto grid max-w-md grid-cols-4 items-center gap-1.5">
+    <div class="mx-auto grid max-w-md grid-cols-5 items-center gap-1">
       <a href="#bang-gia" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-champagne active:bg-white/10 hover:text-white">
         <i data-lucide="receipt-text" class="h-4 w-4 text-champagne"></i>
         <span>Bảng giá</span>
@@ -1677,7 +1681,11 @@
       </a>
       <a id="bottom-zalo-link" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-blue-300 active:bg-white/10 hover:text-white">
         <i data-lucide="message-circle" class="h-4 w-4 text-blue-400"></i>
-        <span>Zalo</span>
+        <span>Gửi ảnh Zalo</span>
+      </a>
+      <a id="bottom-maps-link" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-silver active:bg-white/10 hover:text-white">
+        <i data-lucide="navigation" class="h-4 w-4 text-champagne"></i>
+        <span>Chỉ đường</span>
       </a>
       <button id="open-booking-bottom" type="button" class="btn-shine inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-champagne px-2.5 py-2 text-xs font-bold text-obsidian shadow-goldGlow active:scale-95">
         <i data-lucide="send" class="h-3.5 w-3.5"></i>
@@ -2471,6 +2479,7 @@
       if (heroIdMaps) heroIdMaps.href = mapsUrl;
       const heroIdMapsBtn = document.getElementById('hero-id-maps-btn');
       if (heroIdMapsBtn) heroIdMapsBtn.href = mapsUrl;
+      const bottomMaps = document.getElementById('bottom-maps-link'); if (bottomMaps) bottomMaps.href = mapsUrl;
       const heroIdPhone = document.getElementById('hero-id-phone');
       if (heroIdPhone) {
         heroIdPhone.href = `tel:${getPhoneDigits()}`;
@@ -2607,6 +2616,46 @@
       });
     }
 
+    // Quyền lợi ngắn hiện dưới từng dịch vụ để khách khỏi phải nhắn hỏi.
+    const SERVICE_PERKS = {
+      'in-anh': ['Tiệm kiểm tra độ nét trước khi in', 'In nhiều cùng khổ giảm đến 20%'],
+      'in-bat-hiflex': ['Miễn phí thiết kế', 'Duyệt mẫu qua Zalo rồi mới in'],
+      'in-decan': ['Miễn phí thiết kế', 'Duyệt mẫu qua Zalo rồi mới in'],
+      'in-pp': ['Miễn phí thiết kế', 'Duyệt mẫu qua Zalo rồi mới in'],
+      'in-bia-album': ['Duyệt mẫu bìa trước khi in'],
+      'chup-anh-the': ['Lấy liền tại tiệm · 1 bộ 4 tấm 4×6', 'Chỉnh da tự nhiên, đúng chuẩn hồ sơ'],
+      'phuc-hoi-anh-cu': ['Gửi bản xem trước, duyệt rồi mới in', 'Giữ đúng nét mặt người trong ảnh'],
+      'khung-anh-trang-tri': ['Giá trọn bộ Hình + Khung, không phát sinh'],
+      'khung-anh-tho': ['Giá trọn bộ Hình + Khung, không phát sinh', 'Hỗ trợ chỉnh sửa, phục hồi ảnh'],
+      'ep-anh-go': ['Giá trọn bộ hình in + cốt gỗ', 'Nhắn Zalo để tiệm hẹn giờ lấy'],
+      'in-thiep-cuoi': ['Duyệt mẫu trước khi in'],
+      'ep-plastic': ['Lấy liền tại tiệm'],
+      'photocopy': ['Lấy liền tại tiệm'],
+    };
+
+    // Hiện "Đang mở cửa / Đã đóng cửa" theo giờ Việt Nam (Thứ 2 – Thứ 7, 7:00 – 19:00).
+    function renderOpenStatus() {
+      const dot = document.getElementById('open-status-dot');
+      const text = document.getElementById('open-status-text');
+      if (!dot || !text) return;
+      const OPEN_H = 7, CLOSE_H = 19;
+      const vn = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+      const day = vn.getDay(); // 0 = Chủ nhật
+      const mins = vn.getHours() * 60 + vn.getMinutes();
+      const workDay = day >= 1 && day <= 6;
+      const isOpen = workDay && mins >= OPEN_H * 60 && mins < CLOSE_H * 60;
+      let msg;
+      if (isOpen) msg = `Đang mở cửa · đóng lúc ${CLOSE_H}:00`;
+      else if (workDay && mins < OPEN_H * 60) msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng nay`;
+      else if (day === 6 || day === 0) msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng thứ 2`;
+      else msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng mai`;
+      text.textContent = msg;
+      text.className = isOpen ? 'text-emerald-300' : 'text-silver';
+      dot.className = `inline-flex h-2 w-2 shrink-0 rounded-full ${isOpen ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-rose-400'}`;
+    }
+    renderOpenStatus();
+    setInterval(renderOpenStatus, 60000);
+
     function renderServices() {
       const grid = document.getElementById('services-grid');
       const items = activeFilter === 'all'
@@ -2667,7 +2716,8 @@
 
               <div class="flex flex-1 flex-col px-1 pb-1 pt-3 sm:px-2 sm:pb-2 sm:pt-4">
                 <h3 class="text-base font-bold leading-snug tracking-tight text-white transition-colors group-hover:text-champagne sm:text-lg">${escapeHtml(item.title)}</h3>
-                <p class="line-clamp-3 mt-1 flex-1 text-xs leading-relaxed text-silver sm:mt-1.5 sm:text-sm">${escapeHtml(item.description)}</p>
+                <p class="line-clamp-3 mt-1 text-xs leading-relaxed text-silver sm:mt-1.5 sm:text-sm">${escapeHtml(item.description)}</p>
+                <ul class="mt-2 flex-1 space-y-1">${(SERVICE_PERKS[item.id] || []).map((t) => `<li class="flex items-start gap-1.5 text-[11px] font-semibold leading-snug text-white/90 sm:text-xs"><i data-lucide="check" class="mt-0.5 h-3 w-3 shrink-0 text-champagne"></i><span>${escapeHtml(t)}</span></li>`).join('')}</ul>
 
                 <div class="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:pt-3.5">
                   <div class="min-w-0">
@@ -2844,8 +2894,9 @@
 
     function effectiveServicePrice(service) {
       if (!service) return '';
-      if (livePublicPrices) {
-        if (service.id === 'chup-anh-the' && Number(livePublicPrices.idPhotoPrice) > 0) {
+      // Giá "Từ ..." luôn lấy theo bảng giá đang hiện, để không lệch với bảng.
+      {
+        if (service.id === 'chup-anh-the' && Number(livePublicPrices?.idPhotoPrice) > 0) {
           return `${formatVnd(livePublicPrices.idPhotoPrice)}/bộ`;
         }
         const rp = effectiveRetailPrices();

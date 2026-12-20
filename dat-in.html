@@ -272,7 +272,7 @@
         <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(243, 201, 139, 0.16); border: 1px solid rgba(243, 201, 139, 0.45); color: var(--gold-bright); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">★ Bảng giá Đại lý · Studio / Thợ ảnh</span>
       </div>
       <h1 id="page-heading">Đặt in &amp; gửi ảnh gốc trực tiếp (không bị nén)</h1>
-      <p id="page-desc">Chọn ảnh gốc từ điện thoại hoặc máy tính → hệ thống tự tính giá theo bảng giá tiệm → tạo đơn thẳng vào hệ thống quản lý &amp; hiện mã VietQR thanh toán (tiệm duyệt thủ công). Ảnh gốc lưu an toàn trên Cloudflare R2 và tự động xoá sau <strong>7 ngày kể từ khi đơn đã thu đủ</strong>.</p>
+      <p id="page-desc">Chọn ảnh gốc từ điện thoại hoặc máy tính → web tự tính tiền theo bảng giá tiệm → gửi đơn cho tiệm và hiện mã VietQR để chuyển khoản (tiệm kiểm tra rồi xác nhận). Ảnh của bạn được lưu riêng tư và tự động xoá sau <strong>7 ngày kể từ khi đơn đã thu đủ</strong>.</p>
     </div>
 
     <div id="api-alert" class="alert err"></div>
@@ -388,7 +388,7 @@
             </div>
 
             <div class="policy-note">
-              Thanh toán chuyển khoản VietQR sau khi tải ảnh xong (tiệm duyệt thủ công, hoặc trả tiền khi nhận tại tiệm). Ảnh gốc tự động xoá sau 7 ngày kể từ khi đơn đã thu đủ tiền.
+              Chuyển khoản VietQR sau khi tải ảnh xong (tiệm kiểm tra rồi xác nhận), hoặc trả tiền khi nhận tại tiệm. Ảnh gốc tự động xoá sau 7 ngày kể từ khi đơn đã thu đủ tiền.
             </div>
           </form>
         </section>
@@ -398,7 +398,7 @@
     <!-- Màn hình thành công + VietQR -->
     <section id="success-panel" class="card gold success-panel">
       <div class="alert ok show">
-        <strong>Đã gửi đơn và tải ảnh gốc thành công!</strong> Đơn hàng của bạn đã đổ thẳng vào hệ thống quản lý của Ảnh Màu Trường Giang.
+        <strong>Đã gửi đơn và tải ảnh gốc thành công!</strong> Tiệm Ảnh Màu Trường Giang đã nhận được đơn của bạn.
       </div>
 
       <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
@@ -416,7 +416,7 @@
       <div id="qr-section" class="qr-box">
         <div id="vietqr-canvas"></div>
         <div class="bank-info">
-          <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);">Quét mã VietQR chuyển khoản (duyệt thủ công)</div>
+          <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);">Quét mã VietQR để chuyển khoản</div>
           <div>Ngân hàng: <strong id="res-bank-name">—</strong></div>
           <div>Số tài khoản: <strong id="res-bank-acc">—</strong></div>
           <div>Chủ tài khoản: <strong id="res-bank-holder">—</strong></div>
@@ -441,16 +441,27 @@
       const FALLBACK_RETAIL = {
         finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
         rows: [
+          { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
           { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
           { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
           { size: '9x12', prices: [2000, 3000, null, null, null, null, null, null, null] },
           { size: '10x15', prices: [2500, 3500, null, null, null, null, null, null, null] },
           { size: '13x18', prices: [3000, 4000, 39000, 49000, 59000, 79000, 59000, 69000, 79000] },
           { size: '15x21', prices: [5000, 8000, 49000, 49000, 59000, 89000, 79000, 89000, 89000] },
+          { size: '20x25', prices: [19000, 29000, 49000, 79000, 79000, null, null, null, null] },
           { size: '20x30', prices: [19000, 29000, 79000, 89000, 99000, 149000, null, 149000, 179000] },
+          { size: '25x35', prices: [29000, 39000, 99000, 119000, 139000, 179000, null, 209000, 259000] },
+          { size: '30x40', prices: [39000, 49000, 99000, 129000, 149000, null, null, null, null] },
           { size: '30x45', prices: [49000, 59000, 129000, 149000, 169000, 319000, null, 239000, 359000] },
+          { size: '35x50', prices: [69000, 89000, 169000, 189000, 229000, 359000, null, 359000, 399000] },
           { size: '40x60', prices: [79000, 99000, 209000, 239000, 269000, 399000, 359000, 379000, 439000] },
+          { size: '50x70', prices: [99000, 129000, 249000, 299000, 319000, null, null, 399000, null] },
+          { size: '50x75', prices: [119000, 149000, 259000, 309000, 339000, 409000, 369000, 429000, 439000] },
+          { size: '60x80', prices: [129000, 179000, null, null, null, null, null, null, null] },
           { size: '60x90', prices: [149000, 199000, 339000, 379000, 409000, 409000, 409000, 519000, 519000] },
+          { size: '60x120', prices: [null, null, 389000, 459000, 519000, 599000, 549000, 589000, 699000] },
+          { size: '70x110', prices: [199000, 279000, 479000, 569000, 619000, 769000, null, 789000, 859000] },
+          { size: '80x120', prices: [249000, 299000, 599000, 649000, 699000, null, null, null, null] },
         ],
       };
       const FALLBACK_AGENT = {
@@ -518,7 +529,7 @@
 
         const isDaily = state.customerType === 'daily';
         const p50 = isDaily ? 200000 : 250000;
-        const p100 = isDaily ? 370000 : 450000;
+        const p100 = isDaily ? 370000 : 399000;
         const comboSel = $('combo-select');
         if (comboSel && comboSel.options.length >= 2) {
           comboSel.options[0].textContent = `Gói 50 tấm 13×18 + album in bìa (${vnd(p50)})`;
@@ -547,7 +558,7 @@
         }
         if (state.serviceType === 'combo_album') {
           const is100 = state.comboPack === '100';
-          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? 450000 : 250000);
+          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? 399000 : 250000);
           return {
             itemName: `Combo ${is100 ? '100' : '50'} tấm 13×18 + album in bìa cá nhân hóa`,
             unit,
@@ -735,7 +746,7 @@
         btn.disabled = true;
         pWrap.classList.add('show');
         pBar.style.width = '5%';
-        pText.textContent = 'Đang tạo đơn trong hệ thống quản lý…';
+        pText.textContent = 'Đang gửi đơn cho tiệm…';
 
         try {
           const initRes = await fetch(`${API_BASE}/api/public-order-init`, {
@@ -771,7 +782,7 @@
                 done += 1;
                 const pct = Math.round(10 + (done / uploads.length) * 85);
                 pBar.style.width = `${pct}%`;
-                pText.textContent = `Đang tải ảnh gốc lên Cloudflare R2: ${done}/${uploads.length} ảnh (${pct}%)`;
+                pText.textContent = `Đang tải ảnh lên: ${done}/${uploads.length} ảnh (${pct}%)`;
               }
             };
             await Promise.all([worker(), worker(), worker()]);

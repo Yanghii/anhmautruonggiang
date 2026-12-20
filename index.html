@@ -587,7 +587,19 @@
       }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
-  </style>
+  
+    /* Combo Trọn Gói Cưới */
+    .wedding-combo{background:linear-gradient(180deg,#1d1622 0%,#0B0C10 70%)}
+    .wedding-glow{top:-6rem;left:50%;width:42rem;max-width:100%;height:18rem;transform:translateX(-50%);border-radius:9999px;background:rgba(212,175,55,.15);filter:blur(64px)}
+    .wedding-card{border-radius:2rem;background:linear-gradient(135deg,#2a1f2f,#141a2b 55%,#251c2c)}
+    .wedding-ribbon{right:0;border-bottom-left-radius:1rem}
+    .wedding-card{padding-top:3.25rem}
+    .wedding-card .mt-auto{margin-top:auto}
+    .wedding-old{text-decoration:line-through;opacity:.75}
+    .wedding-price-sm{font-size:1.875rem;line-height:1.1}
+    .wedding-price{font-size:2.5rem;line-height:1}
+    @media (min-width:640px){.wedding-price{font-size:3.75rem}}
+</style>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -618,6 +630,7 @@
 
       <!-- Desktop Nav -->
       <nav class="hidden items-center gap-1 text-[13px] font-medium text-silver lg:flex xl:gap-1.5 xl:text-sm">
+        <a href="#combo-cuoi" class="nav-pill-link font-bold text-champagne">Combo cưới</a>
         <a href="#khuyen-mai" class="nav-pill-link">Khuyến mãi</a>
         <a href="#dich-vu" class="nav-pill-link">Dịch vụ</a>
         <a href="#bang-gia" class="nav-pill-link bg-champagne/10 font-bold text-champagne ring-1 ring-champagne/25 hover:bg-champagne/20">Bảng giá in hình</a>
@@ -650,6 +663,10 @@
     <!-- Mobile Nav -->
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-carbon/95 px-4 py-3 backdrop-blur-xl lg:hidden">
       <div class="flex flex-col gap-1 text-sm font-medium text-white/85">
+        <a href="#combo-cuoi" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 font-bold text-champagne active:bg-white/10 hover:bg-white/10">
+          <span>Combo cưới: Pre-wedding &amp; Ảnh tiệc</span>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
+        </a>
         <a href="#khuyen-mai" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 active:bg-white/10 hover:bg-white/10">
           <span>Ưu đãi &amp; Khuyến mãi</span>
           <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
@@ -776,6 +793,98 @@
           <li><a href="#gui-anh" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">2</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Gửi ảnh Zalo HD</strong><span class="hidden text-xs text-silver sm:block">Tiệm kiểm tra nét &amp; báo giá</span></span></a></li>
           <li><a href="#lien-he" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">3</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Nhận ảnh tại tiệm</strong><span id="hero-step-hours" class="hidden text-xs text-silver sm:block">Thứ 2 – Thứ 7, 7:00 – 19:00</span></span></a></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Combo mùa cưới (12/2026). Pre-wedding theo giá khách lẻ, giá gốc gạch ngang: tráng gương bọc viền = 60x90 409k + 5 x 13x18 59k = 704k, giảm còn 599k; tráng gương gọng Titan (Titan 007) = 519k + 5 x 69k = 864k, giảm còn 799k. Ảnh tiệc = 100 tấm 13x18 + album bìa cá nhân hoá: 399k. -->
+    <section id="combo-cuoi" aria-labelledby="combo-cuoi-heading" class="wedding-combo relative scroll-mt-24 overflow-hidden border-b border-champagne/30 py-14 sm:py-20">
+      <div aria-hidden="true" class="wedding-glow pointer-events-none absolute"></div>
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-champagne/50 bg-champagne/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-champagne">
+            <i data-lucide="heart" class="h-3.5 w-3.5"></i>
+            <span>Combo mùa cưới · Ưu đãi</span>
+          </span>
+          <h2 id="combo-cuoi-heading" class="text-gradient-gold mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Combo Cưới Trọn Gói</h2>
+          <p class="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-silver sm:text-base">Chọn combo ảnh pre-wedding cho cổng và bàn tiệc, combo in ảnh ngày cưới thành album, hoặc đặt cả hai.</p>
+        </div>
+
+        <div class="mt-8 grid gap-5 lg:grid-cols-2">
+          <!-- Combo Pre-wedding -->
+          <article class="wedding-card reveal relative flex flex-col overflow-hidden border-2 border-champagne/60 p-5 shadow-goldGlow sm:p-7">
+            <div class="wedding-ribbon absolute top-0 bg-gradient-to-r from-[#FFE3B3] to-champagne px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-obsidian">Ưu đãi</div>
+            <figure class="overflow-hidden rounded-2xl border border-champagne/35 bg-obsidian">
+              <img src="img/site/svc-ep-anh-go-13.webp" alt="Ảnh cổng cưới và ảnh để bàn tráng gương gọng Titan" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 hover:scale-105" />
+            </figure>
+            <h3 class="text-gradient-gold mt-5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">Combo Pre-wedding</h3>
+            <p class="mt-1.5 text-sm text-silver">Ảnh cổng và 5 ảnh để bàn làm cùng một loại tráng gương chống trầy, sáng bóng. Có 2 loại để chọn:</p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-champagne/40 bg-obsidian/70 p-4">
+                <p class="text-sm font-bold text-white">Tráng gương bọc viền</p>
+                <p class="wedding-price-sm mt-1 font-extrabold tracking-tight text-champagne">599.000đ</p>
+                <p class="text-xs font-semibold text-silver"><span class="wedding-old">704.000đ</span> · tiết kiệm 105.000đ</p>
+                <button id="combo-prewedding-bv-order-btn" type="button" class="btn-shine mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2.5 text-sm font-extrabold text-obsidian transition active:scale-95">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Đặt loại bọc viền</span>
+                </button>
+              </div>
+              <div class="rounded-2xl border-2 border-champagne bg-obsidian/70 p-4">
+                <p class="text-sm font-bold text-white">Tráng gương gọng Titan</p>
+                <p class="wedding-price-sm mt-1 font-extrabold tracking-tight text-champagne">799.000đ</p>
+                <p class="text-xs font-semibold text-silver"><span class="wedding-old">864.000đ</span> · tiết kiệm 65.000đ</p>
+                <button id="combo-prewedding-titan-order-btn" type="button" class="btn-shine mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2.5 text-sm font-extrabold text-obsidian transition active:scale-95">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Đặt loại gọng Titan</span>
+                </button>
+              </div>
+            </div>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian">1</span>
+                <div><p class="font-bold text-white">1 ảnh cổng cưới khổ lớn 60×90 cm</p><p class="mt-0.5 text-xs text-silver">Ảnh cưới lớn đặt ở cổng chào hoặc bàn tiếp khách ngày cưới</p></div>
+              </li>
+              <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian">5</span>
+                <div><p class="font-bold text-white">5 ảnh để bàn 13×18 cm</p><p class="mt-0.5 text-xs text-silver">Trang trí bàn tiệc và phòng cưới</p></div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Combo In Ảnh Tiệc -->
+          <article class="wedding-card reveal relative flex flex-col overflow-hidden border-2 border-champagne/60 p-5 shadow-goldGlow sm:p-7">
+            <div class="wedding-ribbon absolute top-0 bg-gradient-to-r from-[#FFE3B3] to-champagne px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-obsidian">Ưu đãi</div>
+            <figure class="overflow-hidden rounded-2xl border border-champagne/35 bg-obsidian">
+              <img src="img/site/combo-album-01.webp" alt="Album ảnh tiệc cưới in bìa cá nhân hoá" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-500 hover:scale-105" />
+            </figure>
+            <h3 class="text-gradient-gold mt-5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">Combo In Ảnh Tiệc</h3>
+            <p class="mt-1.5 text-sm text-silver">In ảnh ngày cưới kèm <strong class="text-white">album in bìa thiết kế riêng</strong> theo ảnh &amp; tên cô dâu chú rể</p>
+            <p class="mt-4 flex flex-wrap items-end gap-2"><span class="wedding-price font-extrabold tracking-tight text-champagne">399.000đ</span><span class="pb-1 text-sm font-semibold text-silver">/ combo</span></p>
+            <ul class="mt-4 grid gap-3">
+              <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-[11px] font-extrabold text-obsidian">100</span>
+                <div><p class="font-bold text-white">In 100 tấm 13×18 cm</p><p class="mt-0.5 text-xs text-silver">Miễn phí lọc ảnh từ mã số và xếp ảnh vào album</p></div>
+              </li>
+              <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian">1</span>
+                <div><p class="font-bold text-white">1 album bìa cá nhân hoá</p><p class="mt-0.5 text-xs text-silver">Miễn phí thiết kế bìa</p></div>
+              </li>
+            </ul>
+            <div class="mt-auto flex flex-wrap gap-2.5 pt-5">
+              <button id="combo-tiec-order-btn" type="button" class="btn-shine inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-5 py-3 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                <span>Đặt Combo In Ảnh Tiệc</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="reveal mt-5 flex flex-col items-center gap-3 rounded-2xl border border-champagne/30 bg-champagne/10 p-4 text-center sm:flex-row sm:justify-between sm:text-left">
+          <p class="text-sm font-bold text-champagne">Miễn phí ship khu vực Bà Rịa – Vũng Tàu cũ · Tư vấn chọn ảnh tận tình</p>
+          <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-champagne/40 hover:text-champagne">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span>Tư vấn qua Zalo</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -2795,6 +2904,8 @@
       }
     }
 
+    const WEDDING_COMBO_LABELS = { preweddingBv: 'Combo Pre-wedding tráng gương bọc viền — 599.000đ', preweddingTitan: 'Combo Pre-wedding tráng gương gọng Titan — 799.000đ', tiec: 'Combo In Ảnh Tiệc — 399.000đ' };
+
     function renderSelectOptions() {
       const optionsHtml = appData.services
         .map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`)
@@ -2809,6 +2920,10 @@
           publicCombos.forEach(combo => group.append(new Option(comboLabel(combo))));
           select.append(group);
         }
+        const weddingGroup = document.createElement('optgroup');
+        weddingGroup.label = 'Combo mùa cưới';
+        Object.values(WEDDING_COMBO_LABELS).forEach(label => weddingGroup.append(new Option(label)));
+        select.append(weddingGroup);
         if (previous && Array.from(select.options).some(o => o.value === previous)) select.value = previous;
       }
     }
@@ -3977,6 +4092,14 @@
         centerpieceOrderBtn.addEventListener('click', () => openBookingModal('In ảnh'));
       }
 
+      [
+        ['combo-prewedding-bv-order-btn', 'preweddingBv', 'Combo Pre-wedding: 1 ảnh cổng cưới 60x90 + 5 ảnh để bàn 13x18, tráng gương bọc viền'],
+        ['combo-prewedding-titan-order-btn', 'preweddingTitan', 'Combo Pre-wedding: 1 ảnh cổng cưới 60x90 + 5 ảnh để bàn 13x18, tráng gương gọng Titan'],
+        ['combo-tiec-order-btn', 'tiec', 'Combo In Ảnh Tiệc: in 100 tấm 13x18 + album bìa cá nhân hoá'],
+      ].forEach(([id, key, note]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => openBookingModalWithDetails(WEDDING_COMBO_LABELS[key], '', note));
+      });
       const comboAlbumOrderBtn = document.getElementById('combo-album-order-btn');
       if (comboAlbumOrderBtn) {
         comboAlbumOrderBtn.addEventListener('click', () => {

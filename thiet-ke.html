@@ -6,6 +6,10 @@
 <title>Trường Giang Design Studio</title>
 <meta name="description" content="Trường Giang Design Studio – công cụ hỗ trợ thiết kế banner, poster, ảnh thẻ cho tiệm in ảnh Trường Giang tại xã Phước Hải, TP. Hồ Chí Minh.">
 <link rel="canonical" href="https://anhmautruonggiang.com/thiet-ke">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <meta name="claude:search" content="Công cụ hỗ trợ thiết kế banner, bạt, poster cho tiệm in: soạn prompt chống lộ AI cho ChatGPT và Gemini, nhận ảnh về rồi tách nền, tách lớp màu, tạo đường cắt decal (SVG, DXF) và làm nét, phóng to ảnh. Giao diện tiếng Việt, nền trắng, điểm nhấn vàng đồng, gồm bốn thẻ làm việc như một studio thiết kế mini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -474,7 +478,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
 const busy=(on,m)=>{$('#busy').style.display=on?'grid':'none';if(m)$('#busyTxt').textContent=m};
 const tick=()=>new Promise(r=>setTimeout(r,30));
-const SHOP={phone:'0888191504',addr:'Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)'};
+const SHOP={phone:'0888191504',addr:'Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)'};
 
 /* ---------- dữ liệu mẫu ---------- */
 const SIZES=[

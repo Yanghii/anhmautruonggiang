@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://anhmautruonggiang.com/dat-in" />
+  <meta name="description" content="Đặt in ảnh màu, ép gỗ, combo in hình kèm album bìa cá nhân hóa và tải ảnh gốc trực tiếp lên Ảnh Màu Trường Giang — không cần qua Zalo, giữ 100% độ nét gốc, thanh toán VietQR nhanh chóng." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anhmautruonggiang.com/dat-in" />
+  <meta property="og:site_name" content="Ảnh Màu Trường Giang" />
+  <meta property="og:title" content="Đặt In &amp; Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang" />
+  <meta property="og:description" content="Gửi ảnh gốc trực tiếp không bị nén, tự tính giá theo bảng giá tiệm, thanh toán VietQR tiện lợi." />
+  <meta property="og:image" content="https://anhmautruonggiang.com/og-image.jpg" />
+  <title>Đặt In &amp; Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang</title>
+  <meta name="theme-color" content="#060608" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #07090f;
+      --surface: #121622;
+      --surface-2: #181e2e;
+      --gold: #E5B97A;
+      --gold-bright: #FFE3B3;
+      --gold-dark: #C28D49;
+      --text: #F5F5F7;
+      --muted: #A6A6B2;
+      --line: rgba(255, 255, 255, 0.11);
+      --gold-line: rgba(229, 185, 122, 0.38);
+      --ok: #34d399;
+      --err: #f87171;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 60% 45% at 85% 0%, rgba(229, 185, 122, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 10% 10%, rgba(30, 88, 122, 0.22), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .wrap { width: min(1040px, 94%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 10, 17, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .head-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--gold-line); background: #0d1018; padding: 3px; flex-shrink: 0; }
+    .brand strong { display: block; font-size: 17px; color: var(--gold-bright); line-height: 1.2; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .test-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(229, 185, 122, 0.14);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    main { padding: 24px 0 64px; display: grid; gap: 18px; }
+    .hero-head h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
+    .hero-head p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(24, 29, 44, 0.94), rgba(14, 18, 29, 0.97));
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 50px -24px rgba(0, 0, 0, 0.8);
+    }
+    .card.gold { border-color: var(--gold-line); }
+    .card h2 { margin: 0 0 14px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .step-no {
+      width: 26px; height: 26px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161006; font-size: 13px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg button {
+      min-height: 44px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+      border: 1px solid var(--line); background: #0c101b; color: var(--text); font-weight: 700; font-size: 13.5px;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .seg button.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161006;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed rgba(229, 185, 122, 0.45);
+      border-radius: 18px;
+      background: rgba(229, 185, 122, 0.05);
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .dropzone.drag { background: rgba(229, 185, 122, 0.14); border-color: var(--gold-bright); }
+    .dropzone strong { display: block; font-size: 15.5px; color: var(--gold-bright); }
+    .dropzone span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .thumbs {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .thumb {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0a0d16;
+      aspect-ratio: 1;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .rm {
+      position: absolute; top: 4px; right: 4px;
+      width: 24px; height: 24px; border-radius: 999px; border: 0;
+      background: rgba(0, 0, 0, 0.78); color: #fff; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .thumb .cap {
+      position: absolute; inset-inline: 0; bottom: 0;
+      padding: 3px 5px; font-size: 10px; background: rgba(0, 0, 0, 0.72);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .file-summary {
+      margin-top: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; color: var(--muted);
+    }
+
+    .fields { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--line);
+      background: #0b0f1a; color: var(--text); font-size: 15px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .summary-box {
+      border-radius: 16px;
+      border: 1px solid var(--gold-line);
+      background: linear-gradient(145deg, #211a14, #101420);
+      padding: 16px;
+    }
+    .sum-line { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 5px 0; color: var(--muted); }
+    .sum-line strong { color: var(--text); }
+    .sum-total {
+      margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--gold-line);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    }
+    .sum-total span { font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+    .sum-total strong { font-size: 28px; font-weight: 900; color: var(--gold-bright); }
+    .save-pill { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--ok); }
+
+    .btn-primary {
+      width: 100%; min-height: 50px; border: 0; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+      color: #161006; font-size: 15.5px; font-weight: 850;
+      box-shadow: 0 10px 28px rgba(229, 185, 122, 0.35);
+      transition: transform .15s, opacity .15s;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      min-height: 42px; padding: 0 14px; border-radius: 11px; cursor: pointer;
+      border: 1px solid var(--gold-line); background: rgba(229, 185, 122, 0.1); color: var(--gold-bright);
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .progress-wrap { margin-top: 12px; display: none; }
+    .progress-wrap.show { display: block; }
+    .bar-bg { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width .2s; }
+    .progress-text { margin-top: 6px; font-size: 12.5px; color: var(--gold-bright); font-weight: 600; }
+
+    .alert {
+      padding: 12px 14px; border-radius: 13px; font-size: 13.5px; line-height: 1.5; display: none;
+    }
+    .alert.show { display: block; }
+    .alert.err { background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .alert.ok { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+
+    .success-panel { display: none; }
+    .success-panel.show { display: block; }
+    .qr-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+      margin-top: 16px; padding: 18px; border-radius: 18px;
+      border: 1px solid var(--gold-line); background: #0c101b;
+    }
+    #vietqr-canvas {
+      width: 210px; height: 210px; padding: 10px; background: #fff; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bank-info { flex: 1; min-width: 220px; display: grid; gap: 6px; font-size: 14px; }
+    .bank-info strong { color: var(--gold-bright); }
+    .policy-note {
+      margin-top: 12px; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px; color: var(--muted); line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head-in">
+      <a class="brand" href="/">
+        <img src="/img/favicon-96.png" alt="Logo Ảnh Màu Trường Giang" />
+        <div>
+          <strong>Ảnh Màu Trường Giang</strong>
+          <small>Đặt in &amp; tải ảnh gốc trực tiếp · 0888 191 504</small>
+        </div>
+      </a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <a class="btn-ghost" href="/">Trang chủ</a>
+        <a class="btn-ghost" id="price-nav-link" href="/#bang-gia">Bảng giá in ảnh</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-head">
+      <div id="agent-mode-badge" class="hidden" style="display: none; margin-bottom: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(243, 201, 139, 0.16); border: 1px solid rgba(243, 201, 139, 0.45); color: var(--gold-bright); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">★ Bảng giá Đại lý · Studio / Thợ ảnh</span>
+      </div>
+      <h1 id="page-heading">Đặt in &amp; gửi ảnh gốc trực tiếp (không bị nén)</h1>
+      <p id="page-desc">Chọn ảnh gốc từ điện thoại hoặc máy tính → web tự tính tiền theo bảng giá tiệm → gửi đơn cho tiệm và hiện mã VietQR để chuyển khoản (tiệm kiểm tra rồi xác nhận). Ảnh của bạn được lưu riêng tư và tự động xoá sau <strong>7 ngày kể từ khi đơn đã thu đủ</strong>.</p>
+    </div>
+
+    <div id="api-alert" class="alert err"></div>
+
+    <!-- Form đặt in -->
+    <div id="order-workspace" class="grid-2">
+      <!-- Cột trái: Ảnh & Dịch vụ -->
+      <div class="fields">
+        <section class="card gold">
+          <h2><span class="step-no">1</span> Chọn dịch vụ &amp; khổ ảnh</h2>
+          <div class="fields">
+            <div>
+              <label>Loại dịch vụ</label>
+              <div class="seg" id="service-type-seg">
+                <button type="button" data-stype="in_le" class="active">In ảnh lẻ</button>
+                <button type="button" data-stype="ep_go">Ép gỗ</button>
+                <button type="button" data-stype="combo_album">Combo ảnh + album bìa</button>
+                <button type="button" data-stype="anh_the">In ảnh thẻ (25k/bộ)</button>
+              </div>
+            </div>
+
+            <div id="wood-row" class="hidden">
+              <label for="wood-select">Loại ép gỗ</label>
+              <select id="wood-select"></select>
+            </div>
+
+            <div id="combo-row" class="hidden">
+              <label for="combo-select">Chọn gói Combo 13×18 + album in bìa cá nhân hóa</label>
+              <select id="combo-select">
+                <option value="50">Gói 50 tấm 13×18 + album in bìa</option>
+                <option value="100">Gói 100 tấm 13×18 + album in bìa</option>
+              </select>
+            </div>
+
+            <div class="row-2">
+              <div id="size-col">
+                <label for="size-select">Khổ ảnh (cm)</label>
+                <select id="size-select"></select>
+              </div>
+              <div>
+                <label for="qty-input">Số lượng (tấm / bộ)</label>
+                <input id="qty-input" type="number" min="1" max="5000" value="1" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="step-no">2</span> Chọn ảnh gốc cần in (tối đa 300 ảnh/đơn)</h2>
+          <div id="dropzone" class="dropzone">
+            <strong>Bấm chọn ảnh hoặc kéo thả ảnh vào đây</strong>
+            <span>Giữ nguyên 100% độ phân giải gốc (JPG, PNG, WebP, HEIC iPhone · tối đa 50 MB/tệp)</span>
+            <input id="file-input" type="file" accept="image/*,.heic,.heif" multiple />
+          </div>
+          <div class="file-summary">
+            <span id="file-count-label">Chưa chọn ảnh nào</span>
+            <button id="clear-files-btn" type="button" class="btn-ghost hidden">Xoá hết ảnh</button>
+          </div>
+          <div id="thumbs" class="thumbs"></div>
+        </section>
+      </div>
+
+      <!-- Cột phải: Thông tin khách & Gửi đơn -->
+      <div class="fields">
+        <section class="card gold">
+          <h2><span class="step-no">3</span> Thông tin nhận hàng &amp; tạo đơn</h2>
+          <form id="order-form" class="fields">
+            <div>
+              <label for="cust-name" id="cust-name-label">Họ tên của bạn *</label>
+              <input id="cust-name" type="text" required placeholder="VD: Nguyễn Văn A" />
+            </div>
+            <div>
+              <label for="cust-phone">Số điện thoại / Zalo *</label>
+              <input id="cust-phone" type="tel" required placeholder="VD: 0909 123 456" />
+            </div>
+            <div>
+              <label>Hình thức nhận hàng</label>
+              <div class="seg" id="delivery-seg">
+                <button type="button" data-dmode="pickup" class="active">Lấy tại tiệm (Phước Hải)</button>
+                <button type="button" data-dmode="ship">Giao tận nơi</button>
+              </div>
+            </div>
+            <div id="addr-row" class="hidden">
+              <label for="cust-addr">Địa chỉ giao hàng *</label>
+              <input id="cust-addr" type="text" placeholder="Số nhà, ấp/đường, xã/phường..." />
+            </div>
+            <div>
+              <label for="cust-note">Ghi chú thêm (không bắt buộc)</label>
+              <textarea id="cust-note" placeholder="VD: In viền trắng, chữ in bìa album, mã số cần lọc, ngày cần lấy..."></textarea>
+            </div>
+
+            <div class="summary-box">
+              <div class="sum-line"><span>Dịch vụ</span><strong id="sum-service">In ảnh lẻ · 10×15 cm</strong></div>
+              <div class="sum-line"><span>Đơn giá × Số lượng</span><strong id="sum-unit">2.500đ × 1</strong></div>
+              <div class="sum-line"><span>Ảnh đính kèm</span><strong id="sum-files">0 ảnh gốc</strong></div>
+              <div id="sum-discount-row" class="sum-line hidden"><span>Ưu đãi số lượng</span><strong id="sum-discount" style="color: var(--ok);">-0đ</strong></div>
+              <div class="sum-total">
+                <span>Tổng tạm tính</span>
+                <strong id="sum-total">2.500đ</strong>
+              </div>
+              <div id="sum-save-hint" class="save-pill hidden"></div>
+            </div>
+
+            <div id="submit-err" class="alert err"></div>
+
+            <button id="submit-btn" type="submit" class="btn-primary">
+              Gửi đơn &amp; Tải ảnh gốc lên tiệm
+            </button>
+
+            <div id="progress-wrap" class="progress-wrap">
+              <div class="bar-bg"><div id="progress-bar" class="bar-fill"></div></div>
+              <div id="progress-text" class="progress-text">Đang khởi tạo đơn hàng…</div>
+            </div>
+
+            <div class="policy-note">
+              Chuyển khoản VietQR sau khi tải ảnh xong (tiệm kiểm tra rồi xác nhận), hoặc trả tiền khi nhận tại tiệm. Ảnh gốc tự động xoá sau 7 ngày kể từ khi đơn đã thu đủ tiền.
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- Màn hình thành công + VietQR -->
+    <section id="success-panel" class="card gold success-panel">
+      <div class="alert ok show">
+        <strong>Đã gửi đơn và tải ảnh gốc thành công!</strong> Tiệm Ảnh Màu Trường Giang đã nhận được đơn của bạn.
+      </div>
+
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div>
+          <div style="font-size: 13px; color: var(--muted);">Mã đơn hàng của bạn</div>
+          <div id="res-code" style="font-size: 30px; font-weight: 900; color: var(--gold-bright);">—</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a id="res-track-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost">Theo dõi tiến độ đơn</a>
+          <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="btn-ghost">Nhắn Zalo 0888 191 504</a>
+          <button id="new-order-btn" type="button" class="btn-ghost">Tạo đơn mới</button>
+        </div>
+      </div>
+
+      <div id="qr-section" class="qr-box">
+        <div id="vietqr-canvas"></div>
+        <div class="bank-info">
+          <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);">Quét mã VietQR để chuyển khoản</div>
+          <div>Ngân hàng: <strong id="res-bank-name">—</strong></div>
+          <div>Số tài khoản: <strong id="res-bank-acc">—</strong></div>
+          <div>Chủ tài khoản: <strong id="res-bank-holder">—</strong></div>
+          <div>Số tiền: <strong id="res-amount" style="font-size: 18px;">—</strong></div>
+          <div>Nội dung CK: <strong id="res-note">—</strong></div>
+          <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button id="copy-acc-btn" type="button" class="btn-ghost">Chép STK</button>
+            <button id="copy-note-btn" type="button" class="btn-ghost">Chép nội dung CK</button>
+          </div>
+          <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--muted);">Chuyển khoản xong tiệm sẽ kiểm tra và duyệt đơn thủ công, hoặc bạn có thể thanh toán trực tiếp khi nhận hàng.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const qs = new URLSearchParams(location.search);
+      // Hỗ trợ truyền ?api=https://... để test bản Preview của hệ thống quản lý trước khi merge lên main.
+      const API_BASE = (qs.get('api') || 'https://quanly.anhmautruonggiang.com').replace(/\/+$/, '');
+
+      const FALLBACK_RETAIL = {
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        rows: [
+          { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
+          { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
+          { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
+          { size: '9x12', prices: [2000, 3000, null, null, null, null, null, null, null] },
+          { size: '10x15', prices: [2500, 3500, null, null, null, null, null, null, null] },
+          { size: '13x18', prices: [3000, 4000, 39000, 49000, 59000, 79000, 59000, 69000, 79000] },
+          { size: '15x21', prices: [5000, 8000, 49000, 49000, 59000, 89000, 79000, 89000, 89000] },
+          { size: '20x25', prices: [19000, 29000, 49000, 79000, 79000, null, null, null, null] },
+          { size: '20x30', prices: [19000, 29000, 79000, 89000, 99000, 149000, null, 149000, 179000] },
+          { size: '25x35', prices: [29000, 39000, 99000, 119000, 139000, 179000, null, 209000, 259000] },
+          { size: '30x40', prices: [39000, 49000, 99000, 129000, 149000, null, null, null, null] },
+          { size: '30x45', prices: [49000, 59000, 129000, 149000, 169000, 319000, null, 239000, 359000] },
+          { size: '35x50', prices: [69000, 89000, 169000, 189000, 229000, 359000, null, 359000, 399000] },
+          { size: '40x60', prices: [79000, 99000, 209000, 239000, 269000, 399000, 359000, 379000, 439000] },
+          { size: '50x70', prices: [99000, 129000, 249000, 299000, 319000, null, null, 399000, null] },
+          { size: '50x75', prices: [119000, 149000, 259000, 309000, 339000, 409000, 369000, 429000, 439000] },
+          { size: '60x80', prices: [129000, 179000, null, null, null, null, null, null, null] },
+          { size: '60x90', prices: [149000, 199000, 339000, 379000, 409000, 409000, 409000, 519000, 519000] },
+          { size: '60x120', prices: [null, null, 389000, 459000, 519000, 599000, 549000, 589000, 699000] },
+          { size: '70x110', prices: [199000, 279000, 479000, 569000, 619000, 769000, null, 789000, 859000] },
+          { size: '80x120', prices: [249000, 299000, 599000, 649000, 699000, null, null, null, null] },
+        ],
+      };
+      const FALLBACK_AGENT = {
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        rows: [
+          { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
+          { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
+          { size: '9x12', prices: [1200, 3000, null, null, null, null, null, null, null] },
+          { size: '10x15', prices: [1500, 3500, null, null, null, null, null, null, null] },
+          { size: '13x18', prices: [2500, 3500, 20000, 25000, 25000, 35000, 30000, 35000, 35000] },
+          { size: '15x21', prices: [4000, 6000, 25000, 25000, 30000, 40000, 35000, 40000, 40000] },
+          { size: '20x30', prices: [12000, 18000, 45000, 50000, 55000, 80000, null, 90000, 90000] },
+          { size: '30x45', prices: [25000, 35000, 70000, 80000, 95000, 180000, null, 165000, 200000] },
+          { size: '40x60', prices: [50000, 70000, 110000, 125000, 145000, 220000, 200000, 220000, 245000] },
+          { size: '60x90', prices: [100000, 120000, 165000, 185000, 200000, 245000, 245000, 265000, 310000] },
+        ],
+      };
+
+      const state = {
+        customerType: qs.get('loai') === 'daily' ? 'daily' : 'le',
+        serviceType: 'in_le',
+        wood: 'Ép gỗ',
+        size: '10x15',
+        comboPack: '50',
+        qty: 1,
+        deliveryMode: 'pickup',
+        files: [], // { file, url }
+        config: null,
+        r2Ready: false,
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const vnd = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
+      const sizeMb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+
+      function currentTable() {
+        if (state.customerType === 'daily') {
+          return relabel(state.config?.agent?.agentPrices?.rows?.length ? state.config.agent.agentPrices : FALLBACK_AGENT);
+        }
+        return relabel(state.config?.retail?.retailPrices?.rows?.length ? state.config.retail.retailPrices : FALLBACK_RETAIL);
+      }
+
+      // Đổi chữ "HD" trong tên loại ép gỗ thành "tráng gương" (theo yêu cầu chủ tiệm 12/2026).
+      const hdToTrangGuong = (n) => String(n || '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương').replace(/chống trầy$/i, 'chống trầy bọc viền');
+      const relabel = (tbl) => ({ ...tbl, finishes: (tbl.finishes || []).map(hdToTrangGuong) });
+      function splitCols(tbl) {
+        const finishes = tbl.finishes || [];
+        const basic = [];
+        const wood = [];
+        finishes.forEach((f, i) => {
+          const t = String(f || '').toLowerCase();
+          if (t === 'in' || t.startsWith('in ') || t.includes('plastic')) basic.push(i);
+          else wood.push(i);
+        });
+        return { basic, wood };
+      }
+
+      function refreshOptions() {
+        const tbl = currentTable();
+        const { basic, wood } = splitCols(tbl);
+        const woodNames = wood.map((i) => tbl.finishes[i]);
+        $('wood-row').classList.toggle('hidden', state.serviceType !== 'ep_go');
+        $('combo-row').classList.toggle('hidden', state.serviceType !== 'combo_album');
+        $('size-col').classList.toggle('hidden', state.serviceType === 'anh_the' || state.serviceType === 'combo_album');
+
+        const isDaily = state.customerType === 'daily';
+        const p50 = isDaily ? 200000 : 250000;
+        const p100 = isDaily ? 370000 : 399000;
+        const comboSel = $('combo-select');
+        if (comboSel && comboSel.options.length >= 2) {
+          comboSel.options[0].textContent = `Gói 50 tấm 13×18 + album in bìa (${vnd(p50)})`;
+          comboSel.options[1].textContent = `Gói 100 tấm 13×18 + album in bìa (${vnd(p100)})`;
+        }
+
+        const woodSel = $('wood-select');
+        woodSel.innerHTML = woodNames.map((n) => `<option value="${n}">${n}</option>`).join('');
+        if (!woodNames.includes(state.wood) && woodNames.length) state.wood = woodNames[0];
+        woodSel.value = state.wood;
+
+        const sizeSel = $('size-select');
+        const colIdx = state.serviceType === 'ep_go' ? tbl.finishes.indexOf(state.wood) : (basic[0] ?? 0);
+        const rows = (tbl.rows || []).filter((r) => colIdx >= 0 && r.prices[colIdx] > 0);
+        sizeSel.innerHTML = rows.map((r) => `<option value="${r.size}">${r.size.replace('x', ' × ')} cm (${vnd(r.prices[colIdx])})</option>`).join('');
+        if (!rows.some((r) => r.size === state.size) && rows.length) state.size = rows[0].size;
+        sizeSel.value = state.size;
+      }
+
+      function computePrice() {
+        const tbl = currentTable();
+        const qty = Math.max(1, Math.round(Number(state.qty) || 1));
+        if (state.serviceType === 'anh_the') {
+          const unit = state.config?.retail?.idPhotoPrice || 25000;
+          return { itemName: 'In ảnh thẻ lấy liền', unit, qty, discount: 0, total: unit * qty, hint: '' };
+        }
+        if (state.serviceType === 'combo_album') {
+          const is100 = state.comboPack === '100';
+          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? 399000 : 250000);
+          return {
+            itemName: `Combo ${is100 ? '100' : '50'} tấm 13×18 + album in bìa cá nhân hóa`,
+            unit,
+            qty,
+            discount: 0,
+            total: unit * qty,
+            hint: 'Miễn phí lọc ảnh từ mã số · Miễn phí xếp ảnh vào album · Miễn phí ship',
+          };
+        }
+        const { basic } = splitCols(tbl);
+        const colIdx = state.serviceType === 'ep_go' ? tbl.finishes.indexOf(state.wood) : (basic[0] ?? 0);
+        const row = (tbl.rows || []).find((r) => r.size === state.size);
+        const unit = colIdx >= 0 && row ? Number(row.prices[colIdx]) || 0 : 0;
+        const sub = unit * qty;
+        let discount = 0;
+        let hint = '';
+        // Ưu đãi số lượng khách lẻ (khổ 6x9..15x21)
+        const promoSizes = new Set(['6x9', '7x10', '9x12', '10x15', '13x18', '15x21']);
+        if (state.customerType === 'le' && state.serviceType === 'in_le' && promoSizes.has(state.size)) {
+          let pct = 0;
+          if (qty >= 200) pct = 20;
+          else if (qty >= 100) pct = 15;
+          else if (qty >= 50) pct = 10;
+          if (pct > 0) {
+            discount = Math.round((sub * pct) / 100);
+            hint = `Đã giảm ${pct}% ưu đãi in nhiều (tiết kiệm ${vnd(discount)})`;
+          }
+          if (qty >= 100 && qty <= 499 && state.size === '10x15') {
+            const special = 2000 * qty;
+            if (sub - special > discount) {
+              discount = sub - special;
+              hint = `Áp dụng giá tốt nhất 2.000đ/tấm (tiết kiệm ${vnd(discount)})`;
+            }
+          }
+          if (qty >= 100 && qty <= 199 && state.size === '13x18') {
+            const special = 2500 * qty;
+            if (sub - special > discount) {
+              discount = sub - special;
+              hint = `Áp dụng giá tốt nhất 2.500đ/tấm (tiết kiệm ${vnd(discount)})`;
+            }
+          }
+        }
+        const label = state.serviceType === 'ep_go'
+          ? `${state.wood} ${state.size.replace('x', '×')}`
+          : `In ảnh ${state.size.replace('x', '×')}`;
+        return { itemName: label, unit, qty, discount, total: Math.max(0, sub - discount), hint };
+      }
+
+      function renderSummary() {
+        const p = computePrice();
+        $('sum-service').textContent = p.itemName;
+        $('sum-unit').textContent = `${vnd(p.unit)} × ${p.qty}`;
+        const totalBytes = state.files.reduce((s, f) => s + (f.file.size || 0), 0);
+        $('sum-files').textContent = state.files.length ? `${state.files.length} ảnh (${sizeMb(totalBytes)})` : 'Chưa đính kèm ảnh';
+        $('sum-discount-row').classList.toggle('hidden', p.discount <= 0);
+        $('sum-discount').textContent = `-${vnd(p.discount)}`;
+        $('sum-total').textContent = vnd(p.total);
+        $('sum-save-hint').classList.toggle('hidden', !p.hint);
+        $('sum-save-hint').textContent = p.hint;
+      }
+
+      function renderFiles() {
+        const box = $('thumbs');
+        box.innerHTML = '';
+        state.files.forEach((entry, idx) => {
+          const el = document.createElement('div');
+          el.className = 'thumb';
+          el.innerHTML = `<img src="${entry.url}" alt="" /><button type="button" class="rm" aria-label="Bỏ ảnh">×</button><div class="cap">${entry.file.name}</div>`;
+          el.querySelector('.rm').onclick = () => {
+            URL.revokeObjectURL(entry.url);
+            state.files.splice(idx, 1);
+            if (state.files.length > 0 && state.serviceType === 'in_le') {
+              state.qty = state.files.length;
+              $('qty-input').value = state.qty;
+            }
+            renderFiles();
+            renderSummary();
+          };
+          box.appendChild(el);
+        });
+        const totalBytes = state.files.reduce((s, f) => s + (f.file.size || 0), 0);
+        $('file-count-label').textContent = state.files.length
+          ? `Đã chọn ${state.files.length} ảnh gốc (${sizeMb(totalBytes)})`
+          : 'Chưa chọn ảnh nào';
+        $('clear-files-btn').classList.toggle('hidden', !state.files.length);
+      }
+
+      function addFiles(fileList) {
+        const incoming = Array.from(fileList || []).filter((f) => f && (f.type.startsWith('image/') || /\.(heic|heif|jpg|jpeg|png|webp)$/i.test(f.name)));
+        for (const f of incoming) {
+          if (state.files.length >= 300) break;
+          state.files.push({ file: f, url: URL.createObjectURL(f) });
+        }
+        if (state.files.length > 0 && (state.serviceType === 'in_le' || state.serviceType === 'ep_go')) {
+          state.qty = state.files.length;
+          $('qty-input').value = state.qty;
+        }
+        renderFiles();
+        renderSummary();
+      }
+
+      // Tách biệt hoàn toàn chế độ Khách lẻ (/dat-in) và Đại lý (/dat-in?loai=daily)
+      if (state.customerType === 'daily') {
+        document.title = 'Đặt In Đại Lý & Tải Ảnh Gốc Trực Tiếp — Ảnh Màu Trường Giang';
+        const badge = $('agent-mode-badge');
+        if (badge) { badge.classList.remove('hidden'); badge.style.display = 'block'; }
+        $('page-heading').textContent = 'Đặt in đại lý & gửi ảnh gốc trực tiếp (không bị nén)';
+        $('price-nav-link').href = '/daily';
+        $('price-nav-link').textContent = 'Bảng giá đại lý';
+        $('cust-name-label').textContent = 'Tên Studio / Thợ ảnh *';
+        $('cust-name').placeholder = 'VD: Studio Minh / Nguyễn Văn A';
+      }
+
+      // Bind segmented controls
+      document.querySelectorAll('#service-type-seg button').forEach((btn) => {
+        btn.onclick = () => {
+          state.serviceType = btn.dataset.stype;
+          document.querySelectorAll('#service-type-seg button').forEach((b) => b.classList.toggle('active', b === btn));
+          if (state.serviceType === 'combo_album' || state.serviceType === 'anh_the') {
+            state.qty = 1;
+            $('qty-input').value = 1;
+          } else if (state.files.length > 0) {
+            state.qty = state.files.length;
+            $('qty-input').value = state.qty;
+          }
+          refreshOptions();
+          renderSummary();
+        };
+      });
+      document.querySelectorAll('#delivery-seg button').forEach((btn) => {
+        btn.onclick = () => {
+          state.deliveryMode = btn.dataset.dmode;
+          document.querySelectorAll('#delivery-seg button').forEach((b) => b.classList.toggle('active', b === btn));
+          $('addr-row').classList.toggle('hidden', state.deliveryMode !== 'ship');
+          $('cust-addr').required = state.deliveryMode === 'ship';
+        };
+      });
+
+      $('wood-select').onchange = (e) => { state.wood = e.target.value; refreshOptions(); renderSummary(); };
+      $('size-select').onchange = (e) => { state.size = e.target.value; renderSummary(); };
+      $('combo-select').onchange = (e) => { state.comboPack = e.target.value; renderSummary(); };
+      $('qty-input').oninput = (e) => { state.qty = Math.max(1, Number(e.target.value) || 1); renderSummary(); };
+
+      $('file-input').onchange = (e) => { addFiles(e.target.files); e.target.value = ''; };
+      $('clear-files-btn').onclick = () => {
+        state.files.forEach((f) => URL.revokeObjectURL(f.url));
+        state.files = [];
+        renderFiles();
+        renderSummary();
+      };
+      const dz = $('dropzone');
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+      dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag'); addFiles(e.dataTransfer.files); });
+
+      async function uploadOneWithRetry(url, file, tries = 3) {
+        let lastErr;
+        for (let i = 0; i < tries; i += 1) {
+          try {
+            const r = await fetch(url, { method: 'PUT', body: file });
+            if (r.ok) return true;
+            lastErr = new Error(`HTTP ${r.status}`);
+          } catch (e) {
+            lastErr = e;
+          }
+          await new Promise((r) => setTimeout(r, 700 * (i + 1)));
+        }
+        throw lastErr;
+      }
+
+      $('order-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const errBox = $('submit-err');
+        errBox.classList.remove('show');
+        const customer = $('cust-name').value.trim();
+        const phone = $('cust-phone').value.trim();
+        const address = $('cust-addr').value.trim();
+        const note = $('cust-note').value.trim();
+        const price = computePrice();
+
+        const btn = $('submit-btn');
+        const pWrap = $('progress-wrap');
+        const pBar = $('progress-bar');
+        const pText = $('progress-text');
+        btn.disabled = true;
+        pWrap.classList.add('show');
+        pBar.style.width = '5%';
+        pText.textContent = 'Đang gửi đơn cho tiệm…';
+
+        try {
+          const initRes = await fetch(`${API_BASE}/api/public-order-init`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              customer,
+              phone,
+              customerType: state.customerType,
+              deliveryMode: state.deliveryMode,
+              address,
+              note,
+              discount: price.discount,
+              promoName: price.discount > 0 ? 'Ưu đãi in nhiều từ web' : '',
+              items: [{ name: price.itemName, qty: price.qty, price: price.unit }],
+              files: state.files.map((f) => ({ name: f.file.name, size: f.file.size, type: f.file.type, spec: price.itemName })),
+            }),
+          });
+          const data = await initRes.json().catch(() => ({}));
+          if (!initRes.ok) throw new Error(data.error || `Máy chủ trả lỗi (${initRes.status}).`);
+
+          const uploads = data.uploads || [];
+          const uploadedKeys = [];
+          if (uploads.length > 0) {
+            let done = 0;
+            const queue = uploads.map((u, idx) => ({ u, file: state.files[idx]?.file }));
+            const worker = async () => {
+              while (queue.length) {
+                const job = queue.shift();
+                if (!job?.file) continue;
+                await uploadOneWithRetry(job.u.putUrl, job.file);
+                uploadedKeys.push(job.u.key);
+                done += 1;
+                const pct = Math.round(10 + (done / uploads.length) * 85);
+                pBar.style.width = `${pct}%`;
+                pText.textContent = `Đang tải ảnh lên: ${done}/${uploads.length} ảnh (${pct}%)`;
+              }
+            };
+            await Promise.all([worker(), worker(), worker()]);
+
+            pText.textContent = 'Đang xác nhận hoàn tất đơn hàng…';
+            await fetch(`${API_BASE}/api/public-order-complete`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderId: data.orderId, trackKey: data.trackKey, uploadedKeys }),
+            });
+          }
+
+          pBar.style.width = '100%';
+          pText.textContent = 'Hoàn tất!';
+
+          // Hiển thị màn hình kết quả + VietQR
+          $('order-workspace').classList.add('hidden');
+          $('success-panel').classList.add('show');
+          $('res-code').textContent = data.code;
+          $('res-track-link').href = data.trackUrl || '#';
+          $('res-amount').textContent = vnd(data.total);
+          $('res-note').textContent = data.transferNote || data.code;
+
+          if (data.bank && data.qrPayload) {
+            $('qr-section').classList.remove('hidden');
+            $('res-bank-name').textContent = data.bank.bankName || data.bank.bin;
+            $('res-bank-acc').textContent = data.bank.account;
+            $('res-bank-holder').textContent = data.bank.holder;
+            const qrWrap = $('vietqr-canvas');
+            qrWrap.innerHTML = '';
+            if (window.QRCode) {
+              new window.QRCode(qrWrap, { text: data.qrPayload, width: 190, height: 190, correctLevel: window.QRCode.CorrectLevel.M });
+            }
+            $('copy-acc-btn').onclick = () => navigator.clipboard?.writeText(data.bank.account);
+            $('copy-note-btn').onclick = () => navigator.clipboard?.writeText(data.transferNote || data.code);
+          } else {
+            $('qr-section').classList.add('hidden');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          errBox.textContent = err?.message === 'Failed to fetch'
+            ? 'Kết nối tới kho ảnh tạm thời bị gián đoạn. Bạn vui lòng bấm gửi lại hoặc nhắn Zalo 0888 191 504 để tiệm hỗ trợ ngay.'
+            : (err?.message || 'Có lỗi khi gửi đơn, vui lòng thử lại.');
+          errBox.classList.add('show');
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      $('new-order-btn').onclick = () => location.reload();
+
+      // Khởi tạo giá ngay từ fallback rồi đồng bộ giá thật từ hệ thống quản lý
+      refreshOptions();
+      renderSummary();
+      fetch(`${API_BASE}/api/public-order-config`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((cfg) => {
+          if (!cfg) return;
+          state.config = cfg;
+          state.r2Ready = !!cfg.r2Ready;
+          refreshOptions();
+          renderSummary();
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

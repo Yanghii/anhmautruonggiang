@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101521">
+  <title>Bảng giá đại lý • Ảnh Màu Trường Giang</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: dark;
+      --bg: #0b101e;
+      --surface: #131b2c;
+      --surface-2: #182236;
+      --size-col: #172034;
+      --head-top: #352c42;
+      --head-bot: #242136;
+      --gold: #f3c98b;
+      --gold-bright: #ffe0ad;
+      --text: #fffaf2;
+      --muted: #b9becf;
+      --line: #ffffff1a;
+      --line-soft: #ffffff0e;
+      --gold-line: #f3c98b4d;
+    }
+    html { scroll-behavior: smooth }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 80% 40% at 85% 0%, #7d3f351e, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 10% 18%, #1d4a6b24, transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #ffd594;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1560px, 95%); margin: auto }
+
+    /* Header */
+    header {
+      background:
+        url('/img/site/film-light.svg') right center/48% 100% no-repeat,
+        radial-gradient(ellipse at top right, #98483472, transparent 56%),
+        linear-gradient(123deg, #153a50, #111326 60%, #342130);
+      border-bottom: 1px solid #ffce8544;
+    }
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding: 16px 0 12px;
+    }
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+    .mark {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      border: 1.5px solid #f3c98baa;
+      background: #080809 url('/img/site/hero-cover.webp') center 30.5%/181% no-repeat;
+      box-shadow: 0 6px 22px #00000066, 0 0 18px #f3c98b2e;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      display: block;
+      font-size: clamp(22px, 2.3vw, 31px);
+      font-weight: 850;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+      background: linear-gradient(110deg, #fffdf8 0%, #f7dfbc 38%, #e5b97a 72%, #fff4e2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand small {
+      color: var(--gold);
+      font-size: 11px;
+      display: block;
+      margin-top: 2px;
+      letter-spacing: .22em;
+      font-weight: 750;
+    }
+    .brand-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid #f3c98b66;
+      background: #101727d9;
+      color: var(--gold-bright);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      box-shadow: 0 4px 14px #00000040;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .call-btn:hover {
+      border-color: var(--gold);
+      background: #1a243d;
+      transform: translateY(-1px);
+    }
+    .call-btn svg, .zalo svg, .shop-strip svg { width: 16px; height: 16px; flex: 0 0 auto }
+    .direct-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid #ffe0ad88;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px #1d4ed848;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .direct-order-btn:hover { filter: brightness(1.08); transform: translateY(-1px) }
+    .direct-order-btn svg { width: 16px; height: 16px; flex: 0 0 auto }
+    .zalo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(180deg, #ffe0ad, #e5b469);
+      color: #201305;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 850;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px #e5b97a38;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .zalo:hover { filter: brightness(1.06); transform: translateY(-1px) }
+    .shop-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      padding: 10px 15px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1px solid #f3c98b44;
+      background: linear-gradient(90deg, #0d1424d9, #1b1729d9 55%, #0e1626d9);
+      box-shadow: inset 0 1px 0 #ffe0ad28;
+    }
+    .shop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 14px;
+      color: #f4ece0;
+    }
+    .shop-meta a, .shop-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .shop-meta a:hover { color: var(--gold-bright) }
+    .shop-meta svg { color: var(--gold) }
+    .shop-meta strong { color: var(--gold-bright); font-weight: 800 }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid #f3c98b66;
+      background: #f3c98b1a;
+      color: var(--gold-bright);
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .map-btn:hover {
+      background: var(--gold);
+      color: #1c1205;
+      transform: translateY(-1px);
+    }
+    .map-btn svg { width: 14px; height: 14px; flex: 0 0 auto }
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      padding-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(22px, 2.2vw, 30px);
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -.02em;
+    }
+    em { color: var(--gold); font-family: Georgia, serif }
+    p { margin: 0; color: var(--muted); font-size: 14.5px }
+    header p { color: #f6e6d4; font-size: clamp(14px, 1.1vw, 16px) }
+    header .agent-note {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 7px 14px;
+      border: 1px solid var(--gold-line);
+      border-radius: 14px;
+      background: #f3c98b14;
+      color: var(--gold-bright);
+      font-size: clamp(13px, 1vw, 14.5px);
+      line-height: 1.45;
+    }
+
+    /* 3 dịch vụ chủ đạo đại lý */
+    .pillars-wrap {
+      padding: 16px 0 4px;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #f3c98b44;
+      background:
+        radial-gradient(ellipse 80% 100% at 100% 0%, #f3c98b18, transparent 62%),
+        linear-gradient(135deg, #1b2238f2, #101727f5);
+      box-shadow: 0 10px 26px #04070f66, inset 0 1px 0 #ffffff14;
+      text-align: left;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .pillar:hover {
+      transform: translateY(-2px);
+      border-color: #f3c98baa;
+      box-shadow: 0 14px 32px #04070f88, 0 0 0 1px #f3c98b33;
+    }
+    .pillar.is-active {
+      border-color: var(--gold);
+      background:
+        radial-gradient(ellipse 80% 100% at 100% 0%, #f3c98b2c, transparent 62%),
+        linear-gradient(135deg, #2b2139f5, #141c2ef7);
+      box-shadow: 0 14px 34px #04070f88, 0 0 24px #f3c98b26, inset 0 1px 0 #ffe0ad40;
+    }
+    .pillar-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      border: 1px solid #f3c98b55;
+      background: #0a0f1a;
+    }
+    .pillar-body { min-width: 0; flex: 1 }
+    .pillar-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
+      color: #1a1106;
+      font-size: 10.5px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pillar-title {
+      display: block;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 850;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .pillar-price {
+      display: block;
+      margin-top: 2px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .pillar-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Sticky tab bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #0b101ef2;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    nav a[role="tab"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 750;
+      font-size: 15px;
+      padding: 10px 20px;
+      color: #d7dce9;
+      border: 1px solid #ffffff22;
+      border-radius: 12px;
+      background: #141d2ec0;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    nav a[role="tab"]:hover {
+      border-color: #f3c98b88;
+      color: var(--gold-bright);
+      background: #1d273c;
+    }
+    nav a[role="tab"].is-active {
+      background: linear-gradient(180deg, #f6d398, #e6b368);
+      border-color: #ffe2b3;
+      color: #211406;
+      box-shadow: 0 4px 18px #f3c98b38;
+    }
+    .tab-pill {
+      font-size: 12px;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff16;
+      color: var(--gold);
+    }
+    nav a[role="tab"].is-active .tab-pill {
+      background: #21140620;
+      color: #211406;
+    }
+    .nav-unit {
+      margin-left: auto;
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .nav-unit b { color: var(--gold); font-weight: 750 }
+
+    /* Main & Tab Panels */
+    main {
+      flex: 1;
+      padding: 24px 0 32px;
+    }
+    .tab-panel {
+      display: none;
+      animation: panelIn .18s ease-out;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 0 0 16px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .sec-title::before {
+      content: "";
+      width: 5px;
+      height: 28px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold-bright), #c98f46);
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(23px, 2vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      font-weight: 800;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: #f3c98b1c;
+      border: 1px solid #f3c98b4d;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .sheet {
+      overflow-x: auto;
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 16px 40px #04071075, inset 0 1px 0 #ffffff14;
+      scrollbar-color: #9e7f56 #151e30;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: clamp(19px, 1.55vw, 24px);
+      line-height: 1.25;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th + th, th + td, td + td {
+      border-left: 1px solid var(--line-soft);
+    }
+    thead tr {
+      background: linear-gradient(180deg, var(--head-top), var(--head-bot));
+    }
+    thead th {
+      white-space: normal;
+      font-size: clamp(16px, 1.2vw, 19.5px);
+      font-weight: 750;
+      color: var(--gold-bright);
+      padding-block: 17px;
+      line-height: 1.25;
+      border-bottom: 2px solid #f3c98b5c;
+      vertical-align: middle;
+    }
+    th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      text-align: left;
+      color: var(--gold);
+      font-weight: 800;
+      border-right: 1px solid #f3c98b3c;
+      background: var(--size-col);
+    }
+    thead th:first-child {
+      z-index: 3;
+      background: linear-gradient(180deg, #3e324c, #29243b);
+      color: var(--gold-bright);
+    }
+    tbody td {
+      color: var(--text);
+      font-weight: 600;
+    }
+    tbody td.na {
+      color: #ffffff38;
+      font-weight: 400;
+      text-align: center;
+    }
+    tbody tr { transition: background .12s ease }
+    tbody tr:nth-child(even) { background: #ffffff08 }
+    tbody tr:nth-child(even) th:first-child { background: #1c273e }
+    tbody tr:last-child > td,
+    tbody tr:last-child > th { border-bottom: 0 }
+    tbody tr:hover,
+    tbody tr:hover td {
+      background: #332e47;
+    }
+    tbody tr:hover th:first-child {
+      background: #3d3550;
+      color: var(--gold-bright);
+      box-shadow: inset 4px 0 0 var(--gold);
+    }
+    tbody tr:hover td { color: #ffffff }
+    tbody tr:hover td.na { color: #ffffff52 }
+
+    /* Tab 1: In ảnh & ép plastic — 2 balanced halves on desktop */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .split-grid table { table-layout: fixed }
+    .split-grid th:first-child { width: 32% }
+    .split-grid th, .split-grid td { padding: 14px 22px }
+
+    /* Tab 2: Ép gỗ — full width spacious table */
+    #go table { table-layout: fixed; min-width: 960px }
+    #go th, #go td { padding: 16px 16px }
+    #go th:first-child { width: 126px }
+    #go .sheet { scroll-padding-left: 126px }
+    .table-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 12px;
+      padding: 0 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .table-foot strong { color: var(--gold); font-weight: 700 }
+    .swipe {
+      display: none;
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Tab 3: Combo album */
+    .combo-card {
+      border: 1px solid #f3c98b66;
+      border-radius: 20px;
+      padding: 28px 30px;
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, #8a4b3d38, transparent 58%),
+        linear-gradient(135deg, #241d35, #141c2f 60%, #221d2d);
+      box-shadow: 0 16px 42px #04071075, inset 0 1px 0 #ffd99a28;
+    }
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .combo-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 26px 28px;
+      border-radius: 16px;
+      background: #101727d4;
+      border: 1px solid #ffffff1e;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .combo-item:hover {
+      border-color: #f3c98b88;
+      transform: translateY(-2px);
+    }
+    .combo-item.featured {
+      background: linear-gradient(180deg, #2f243d, #171e31);
+      border-color: #f3c98b80;
+      box-shadow: 0 10px 28px #00000040;
+    }
+    .combo-name {
+      font-size: clamp(19px, 1.5vw, 23px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .combo-price {
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 850;
+      color: var(--gold-bright);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .combo-perks {
+      margin-top: 24px;
+      padding: 24px 26px;
+      border-radius: 18px;
+      border: 1px solid #f3c98b78;
+      background:
+        radial-gradient(ellipse 60% 100% at 0% 0%, #f3c98b24, transparent 62%),
+        radial-gradient(ellipse 50% 90% at 100% 100%, #e5b97a16, transparent 60%),
+        linear-gradient(135deg, #241c31f5, #121a2df7 55%, #1f192bf5);
+      box-shadow: inset 0 1px 0 #ffe0ad48, 0 16px 38px #04070f78;
+    }
+    .combo-perks-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
+      color: #16110a;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px #e5b97a40;
+    }
+    .combo-perks-head svg { width: 14px; height: 14px; flex: 0 0 auto }
+    .combo-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .combo-perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #131c30e6, #0c1220f0);
+      border: 1px solid #f3c98b38;
+      box-shadow: inset 0 1px 0 #ffffff12;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .combo-perk:hover {
+      border-color: #f3c98b88;
+      transform: translateY(-2px);
+    }
+    .combo-perk-icon {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe0ad33, #e5b97a18);
+      border: 1.5px solid #f3c98b99;
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px #f3c98b30;
+    }
+    .combo-perk-icon svg { width: 16px; height: 16px; display: block }
+    .combo-perk > div > strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .combo-perk > div > span {
+      display: block;
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .combo-perks-tagline {
+      margin-top: 18px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid #f3c98b44;
+      background: linear-gradient(90deg, #f3c98b14, #ffe0ad22 50%, #f3c98b14);
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--gold-bright);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Tab 4: Mẫu sản phẩm & dịch vụ */
+    #mau > p { font-size: 15.5px; margin-bottom: 4px }
+    #catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+    #mau button, #viewer button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: #172133;
+      border: 1px solid #f3c98b44;
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    #mau button:hover, #viewer button:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px #04070f99;
+    }
+    #catalog button { position: relative; text-align: left; display: flex; flex-direction: column }
+    #catalog button.is-featured {
+      border-color: #f3c98baa;
+      background: linear-gradient(180deg, #252038, #141c2f);
+      box-shadow: 0 12px 30px #04070f77, inset 0 1px 0 #ffe0ad33;
+    }
+    #catalog .sample-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe3b3, #e5b97a);
+      color: #181006;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px #00000066;
+    }
+    #catalog .video-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #090e1ad9;
+      border: 1px solid #f3c98b88;
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px #00000066;
+    }
+    .sample-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #f3c98b66;
+      background: #f3c98b18;
+      color: var(--gold-bright);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .sample-quick-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #121722;
+      transform: translateY(-1px);
+    }
+    #jumpVideo {
+      padding: 0 14px;
+      font-size: 13.5px !important;
+      font-weight: 800;
+      border-radius: 999px !important;
+      border: 1px solid #f3c98b88 !important;
+      background: #f3c98b1f !important;
+      color: var(--gold-bright) !important;
+      white-space: nowrap;
+    }
+    #jumpVideo:hover {
+      background: var(--gold) !important;
+      color: #121722 !important;
+    }
+    #catalog img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #101521 }
+    #catalog b { padding: 14px 16px 4px; font-size: 18px }
+    #catalog span { padding: 0 16px 15px; color: var(--gold); font-size: 14.5px; font-weight: 650 }
+    #viewer {
+      width: min(98vw, 1520px);
+      max-width: 98vw;
+      max-height: 96dvh;
+      margin: auto;
+      background: #0d121d;
+      color: white;
+      border: 1px solid #f3c98b40;
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 28px 80px #000000cc;
+    }
+    #viewer::backdrop { background: #020409f0; backdrop-filter: blur(6px) }
+    body:has(#viewer[open]) { overflow: hidden }
+    #viewer .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+    #viewer #sampleName { font-size: 17px }
+    #viewer button { min-width: 44px; height: 44px; font-size: 22px }
+    #media {
+      margin: 10px 0;
+      background: #05080e;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      max-height: 82dvh;
+    }
+    #media > * {
+      width: 100%;
+      height: min(82dvh, 960px);
+      object-fit: contain;
+      transition: transform .2s ease;
+    }
+    #media > img { cursor: zoom-in }
+    #media > img.zoomed {
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      min-width: 150%;
+      cursor: zoom-out;
+    }
+    #counter { font-size: 15px; font-weight: 650; color: var(--gold) }
+
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 18px 0 26px;
+    }
+    footer p { font-size: 15px }
+    footer a { white-space: nowrap }
+
+    /* Responsive adjustments */
+    @media screen and (min-width: 1120px) {
+      #go table { min-width: 0; width: 100% }
+    }
+    @media screen and (max-width: 1119px) {
+      .nav-unit { display: none }
+      .swipe { display: block }
+    }
+    @media screen and (max-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      #in-left .sheet {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: 0;
+        box-shadow: none;
+      }
+      #in-right .sheet {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top: 1px solid var(--line);
+      }
+      #in-right thead { display: none }
+      .pillars { grid-template-columns: 1fr; gap: 10px }
+      .pillar { padding: 10px 12px; gap: 12px }
+      .pillar-thumb { width: 68px; height: 68px }
+      .pillar-title { font-size: 15.5px }
+      .combo-grid { grid-template-columns: 1fr; gap: 14px }
+      .combo-perks-grid { grid-template-columns: 1fr; gap: 10px }
+      .combo-perks { padding: 18px 16px }
+      .combo-perks-tagline { font-size: 15px; text-align: left }
+      .combo-item {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        padding: 18px 20px;
+      }
+      .combo-desc { flex-basis: 100%; order: 3 }
+    }
+    @media (hover: none), (max-width: 920px) {
+      .hover-hint { display: none }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: 94% }
+      header {
+        background-size: 50% 60%, auto, auto;
+        background-position: right bottom, center, center;
+      }
+      .brand { gap: 10px; padding: 12px 0 8px }
+      .brand-id { gap: 10px }
+      .mark { width: 42px; height: 42px }
+      .brand-name { font-size: 20px }
+      .brand small { font-size: 10px; letter-spacing: .16em }
+      .brand-actions { width: 100% }
+      .call-btn, .zalo, .direct-order-btn { flex: 1 1 auto; padding: 9px 10px; font-size: 13.5px; white-space: nowrap }
+      .shop-strip { padding: 9px 12px; margin-bottom: 10px }
+      .shop-meta { font-size: 13px; gap: 6px 12px }
+      .map-btn { width: 100%; padding: 8px 12px; font-size: 13px }
+      .hero-row { padding-bottom: 10px }
+      header p { font-size: 13px; text-shadow: 0 1px 3px #000 }
+      nav .wrap { padding: 7px 0 }
+      .tabs { width: 100%; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+      .tabs::-webkit-scrollbar { display: none }
+      nav a[role="tab"] {
+        flex: 0 0 auto;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 9px;
+        white-space: nowrap;
+      }
+      .tab-pill { display: none }
+      main { padding: 16px 0 24px }
+      .sec-head { margin-bottom: 10px }
+      .sec-title::before { height: 22px; width: 4px }
+      h2 { font-size: 20px }
+      .badge { font-size: 12px; padding: 4px 10px }
+      table { font-size: 16.5px }
+      thead th { font-size: 13.5px; padding-block: 12px }
+      th, td, .split-grid th, .split-grid td { padding: 10px 12px }
+      #go .sheet {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 80px;
+      }
+      #go table { min-width: 740px }
+      #go thead th:not(:first-child) { scroll-snap-align: start }
+      #go th, #go td { padding: 11px 9px }
+      #go th:first-child {
+        width: 80px;
+        box-shadow: 6px 0 14px #060a1485;
+      }
+      .combo-card { padding: 16px }
+      .combo-price { font-size: 26px }
+      footer { flex-direction: column; align-items: flex-start }
+    }
+
+    /* Print all price tables cleanly */
+    @media print {
+      * { color: #111 !important; background: none !important; border-color: #999 !important; box-shadow: none !important }
+      nav, .pillars-wrap, .zalo, .mark, .swipe, .hover-hint, .sample-quick-btn, #mau, #viewer, footer { display: none !important }
+      .wrap { width: 100% }
+      .tab-panel { display: block !important; margin-bottom: 16pt; break-inside: avoid }
+      .sheet { overflow: visible; border-radius: 0 }
+      #go table { min-width: 0 }
+      thead th { font-size: 10pt }
+      td, th, .split-grid th, .split-grid td, #go th, #go td { padding: 4pt 6pt; font-size: 10pt; white-space: normal }
+      .combo-grid { grid-template-columns: repeat(3, 1fr) }
+      .combo-price { font-size: 14pt }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-id">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <strong class="brand-name">Ảnh Màu Trường Giang</strong>
+            <small>ZION PRINT · BẢNG GIÁ ĐẠI LÝ</small>
+          </div>
+        </div>
+        <div class="brand-actions">
+          <a class="direct-order-btn" href="/dat-in?loai=daily">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Đặt in &amp; gửi ảnh</span>
+          </a>
+          <a class="call-btn" href="tel:0888191504">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0888 191 504</span>
+          </a>
+          <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Zalo 0888 191 504</span>
+          </a>
+        </div>
+      </div>
+      <div class="shop-strip">
+        <div class="shop-meta">
+          <a href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><strong>Địa chỉ:</strong> Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span>
+          </a>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span><strong>Giờ làm:</strong> Thứ 2 – Thứ 7 · 7:00 – 19:00</span>
+          </span>
+        </div>
+        <a class="map-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span>Chỉ đường</span>
+        </a>
+      </div>
+      <div class="hero-row">
+        <h1>Bảng giá <em>đại lý</em></h1>
+        <p>Đơn giá theo tấm hoặc combo (VNĐ) · Khổ ảnh tính theo cm</p>
+      </div>
+      <p class="agent-note"><strong>Lưu ý:</strong> Giá đại lý chỉ áp dụng cho studio, thợ chụp ảnh (photo freelance), tiệm ảnh và cơ sở in ấn đặt in thường xuyên. Khách lẻ vui lòng xem <a href="/#bang-gia" style="color:inherit;text-decoration:underline">bảng giá khách lẻ</a>.</p>
+    </div>
+  </header>
+
+  <section class="pillars-wrap" aria-label="3 dịch vụ chủ đạo dành cho đại lý">
+    <div class="wrap">
+      <div class="pillars">
+        <a href="#in" class="pillar is-active" data-pillar-tab="in">
+          <img class="pillar-thumb" src="/img/site/svc-in-anh-01.webp?v=2" alt="In hình đại lý" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ Chủ đạo</span>
+            <strong class="pillar-title">In hình đại lý</strong>
+            <span class="pillar-price">Từ 500đ / tấm · 20 khổ</span>
+            <span class="pillar-sub">Khổ 4×6 → 80×120 cm · Máy Canon PRO chuẩn màu</span>
+          </div>
+        </a>
+        <a href="#combo" class="pillar" data-pillar-tab="combo">
+          <img class="pillar-thumb" src="/img/site/combo-album-01.webp" alt="Combo in hình và album in bìa cá nhân hóa" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ Nổi bật</span>
+            <strong class="pillar-title">In album bìa cá nhân hóa</strong>
+            <span class="pillar-price">Từ 200.000đ / combo</span>
+            <span class="pillar-sub">50–100 tấm + album bìa riêng · Miễn phí lọc, xếp &amp; ship (BR-VT cũ)</span>
+          </div>
+        </a>
+        <a href="#go" class="pillar" data-pillar-tab="go">
+          <img class="pillar-thumb" src="/img/site/svc-ep-anh-go-13.webp" alt="Ép ảnh gỗ cao cấp" loading="eager" decoding="async">
+          <div class="pillar-body">
+            <span class="pillar-tag">★ 7 dòng ép gỗ</span>
+            <strong class="pillar-title">Ép gỗ cao cấp</strong>
+            <span class="pillar-price">Từ 20.000đ / tấm</span>
+            <span class="pillar-sub">Ép gỗ, viền, tráng gương chống trầy bọc viền, 5K &amp; Titan 834 / 007 / 403</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Chuyển mục bảng giá và mẫu">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <a role="tab" id="tab-in" href="#in" data-tab="in" aria-controls="in" aria-selected="true" class="is-active">In &amp; plastic <span class="tab-pill" id="pill-in">20 khổ</span></a>
+        <a role="tab" id="tab-go" href="#go" data-tab="go" aria-controls="go" aria-selected="false">Ép gỗ <span class="tab-pill" id="pill-go">7 loại</span></a>
+        <a role="tab" id="tab-combo" href="#combo" data-tab="combo" aria-controls="combo" aria-selected="false">Combo album</a>
+        <a role="tab" id="tab-mau" href="#mau" data-tab="mau" aria-controls="mau" aria-selected="false">Các dịch vụ khác</a>
+      </div>
+      <span class="nav-unit">Đơn vị: <b>VNĐ</b> · Khổ ảnh: <b>cm</b></span>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="in" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-in">
+      <div class="sec-head">
+        <div class="sec-title"><h2>In ảnh &amp; ép plastic</h2></div>
+        <span class="badge" id="in-count">20 khổ · VNĐ / tấm</span>
+      </div>
+      <div class="split-grid">
+        <div id="in-left">
+          <div class="sheet">
+            <table aria-label="In ảnh và ép plastic (khổ nhỏ và vừa)">
+              <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">In ảnh</th><th scope="col">Ép plastic</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4×6</th><td>500</td><td>1.000</td></tr>
+                <tr><th scope="row">6×9</th><td>1.000</td><td>2.000</td></tr>
+                <tr><th scope="row">7×10</th><td>1.500</td><td>2.500</td></tr>
+                <tr><th scope="row">9×12</th><td>1.200</td><td>3.000</td></tr>
+                <tr><th scope="row">10×15</th><td>1.500</td><td>3.500</td></tr>
+                <tr><th scope="row">13×18</th><td>2.500</td><td>3.500</td></tr>
+                <tr><th scope="row">15×21</th><td>4.000</td><td>6.000</td></tr>
+                <tr><th scope="row">20×25</th><td>10.000</td><td>15.000</td></tr>
+                <tr><th scope="row">20×30</th><td>12.000</td><td>18.000</td></tr>
+                <tr><th scope="row">25×35</th><td>15.000</td><td>23.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="in-right">
+          <div class="sheet">
+            <table aria-label="In ảnh và ép plastic (khổ lớn)">
+              <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">In ảnh</th><th scope="col">Ép plastic</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">30×40</th><td>20.000</td><td>30.000</td></tr>
+                <tr><th scope="row">30×45</th><td>25.000</td><td>35.000</td></tr>
+                <tr><th scope="row">35×50</th><td>40.000</td><td>60.000</td></tr>
+                <tr><th scope="row">40×60</th><td>50.000</td><td>70.000</td></tr>
+                <tr><th scope="row">50×70</th><td>60.000</td><td>80.000</td></tr>
+                <tr><th scope="row">50×75</th><td>70.000</td><td>90.000</td></tr>
+                <tr><th scope="row">60×80</th><td>80.000</td><td>100.000</td></tr>
+                <tr><th scope="row">60×90</th><td>100.000</td><td>120.000</td></tr>
+                <tr><th scope="row">70×110</th><td>120.000</td><td>180.000</td></tr>
+                <tr><th scope="row">80×120</th><td>150.000</td><td>220.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="table-foot">
+        <span>Giá tính theo từng tấm (VNĐ) · Khổ ảnh tính theo cm.</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="In ảnh">▶ Xem ảnh &amp; video mẫu In ảnh</button>
+      </div>
+    </section>
+
+    <section id="go" class="tab-panel" role="tabpanel" aria-labelledby="tab-go">
+      <div class="sec-head">
+        <div class="sec-title"><h2>Ép gỗ</h2></div>
+        <span class="badge" id="go-count">7 loại · VNĐ / tấm</span>
+      </div>
+      <span class="swipe">← Vuốt ngang để xem đủ 7 loại →</span>
+      <div class="sheet" role="region" aria-label="Giá ép gỗ theo khổ ảnh" tabindex="0">
+        <table aria-label="Ép gỗ">
+          <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">Tráng gương chống trầy bọc viền</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">13×18</th><td>20.000</td><td>25.000</td><td>25.000</td><td>35.000</td><td>30.000</td><td>35.000</td><td>35.000</td></tr>
+            <tr><th scope="row">15×21</th><td>25.000</td><td>25.000</td><td>30.000</td><td>40.000</td><td>35.000</td><td>40.000</td><td>40.000</td></tr>
+            <tr><th scope="row">20×30</th><td>45.000</td><td>50.000</td><td>55.000</td><td>80.000</td><td class="na">—</td><td>90.000</td><td>90.000</td></tr>
+            <tr><th scope="row">25×35</th><td>55.000</td><td>65.000</td><td>75.000</td><td>90.000</td><td class="na">—</td><td>110.000</td><td>135.000</td></tr>
+            <tr><th scope="row">30×45</th><td>70.000</td><td>80.000</td><td>95.000</td><td>180.000</td><td class="na">—</td><td>165.000</td><td>200.000</td></tr>
+            <tr><th scope="row">35×50</th><td>90.000</td><td>100.000</td><td>125.000</td><td>200.000</td><td class="na">—</td><td>200.000</td><td>220.000</td></tr>
+            <tr><th scope="row">40×60</th><td>110.000</td><td>125.000</td><td>145.000</td><td>220.000</td><td>200.000</td><td>220.000</td><td>245.000</td></tr>
+            <tr><th scope="row">50×75</th><td>135.000</td><td>155.000</td><td>180.000</td><td>245.000</td><td>220.000</td><td>245.000</td><td>265.000</td></tr>
+            <tr><th scope="row">60×90</th><td>165.000</td><td>185.000</td><td>200.000</td><td>245.000</td><td>245.000</td><td>265.000</td><td>310.000</td></tr>
+            <tr><th scope="row">60×120</th><td>235.000</td><td>275.000</td><td>310.000</td><td>360.000</td><td>330.000</td><td>355.000</td><td>420.000</td></tr>
+            <tr><th scope="row">70×110</th><td>275.000</td><td>355.000</td><td>385.000</td><td>465.000</td><td class="na">—</td><td>475.000</td><td>520.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span>Dấu <strong>“—”</strong> chỉ khổ chưa có giá niêm yết.</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="Ép ảnh gỗ">▶ Xem ảnh &amp; video mẫu Ép gỗ</button>
+      </div>
+    </section>
+
+    <section id="combo" class="tab-panel" role="tabpanel" aria-labelledby="tab-combo">
+      <div class="sec-head">
+        <div class="sec-title"><h2 id="combo-title">Combo in hình + album in bìa cá nhân hóa</h2></div>
+        <span class="badge">Khổ hình 13×18 cm</span>
+      </div>
+      <div class="combo-card">
+        <div class="combo-grid">
+          <div class="combo-item">
+            <span class="combo-name">50 tấm + album</span>
+            <strong class="combo-price">200.000đ</strong>
+            <span class="combo-desc">Bao gồm in 50 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item featured">
+            <span class="combo-name">100 tấm + album</span>
+            <strong class="combo-price">370.000đ</strong>
+            <span class="combo-desc">Bao gồm in 100 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item">
+            <span class="combo-name">Thêm mỗi tấm chứa trong album</span>
+            <strong class="combo-price">+500đ</strong>
+            <span class="combo-desc">Tính theo số tấm chứa tăng thêm trong album (chưa gồm tiền in hình)</span>
+          </div>
+        </div>
+        <div class="combo-perks">
+          <span class="combo-perks-head">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <span>Đặc quyền trọn gói dành riêng cho Đại lý</span>
+          </span>
+          <div class="combo-perks-grid">
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Miễn phí lọc ảnh từ mã số</strong>
+                <span>Gửi danh sách mã số, tiệm tự lọc chuẩn xác từng tấm không sót ảnh.</span>
+              </div>
+            </div>
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Miễn phí xếp ảnh vào album</strong>
+                <span>Lồng sẵn ngay ngắn, đúng thứ tự từng khoảnh khắc của buổi chụp.</span>
+              </div>
+            </div>
+            <div class="combo-perk">
+              <span class="combo-perk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>Miễn phí giao hàng tận nơi</strong>
+                <span>Đóng gói chỉn chu, miễn phí ship tận tay đại lý trong khu vực Bà Rịa – Vũng Tàu cũ.</span>
+              </div>
+            </div>
+          </div>
+          <p class="combo-perks-tagline">Tiệm lo trọn khâu hậu kỳ — Đại lý chỉ cần nhận hàng, kiểm tra và giao ngay cho khách!</p>
+        </div>
+      </div>
+      <div class="table-foot">
+        <span>Giá gói 50 tấm &amp; 100 tấm đã bao gồm in ảnh khổ 13×18 cm và album in bìa thiết kế riêng. Mức +500đ là phụ thu tăng số tấm chứa trong album (không phải giá in hình).</span>
+        <button type="button" class="sample-quick-btn" data-open-sample="In bìa album">▶ Xem ảnh &amp; video mẫu Album</button>
+      </div>
+    </section>
+
+    <section id="mau" class="tab-panel" role="tabpanel" aria-labelledby="tab-mau">
+      <div class="sec-head">
+        <div class="sec-title"><h2>Các dịch vụ khác &amp; mẫu thực tế</h2></div>
+      </div>
+      <p>Chọn một nhóm để xem mẫu. Với dịch vụ chưa có trong bảng giá, gửi tên và số mẫu qua Zalo để nhận giá đại lý.</p>
+      <div id="catalog"></div>
+    </section>
+
+    <dialog id="viewer" aria-labelledby="sampleName">
+      <div class="bar"><strong id="sampleName"></strong><button aria-label="Đóng" id="closeSample">×</button></div>
+      <div id="media"></div>
+      <div class="bar">
+        <button id="prevSample" aria-label="Mẫu trước">‹</button>
+        <span id="counter" aria-live="polite"></span>
+        <button id="nextSample" aria-label="Mẫu sau">›</button>
+        <button id="jumpVideo" type="button" hidden>▶ Xem video</button>
+        <a class="zalo" href="https://zalo.me/0888191504" target="_blank" rel="noopener">Hỏi giá Zalo</a>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="wrap">
+    <p>Gửi ảnh gốc trực tiếp không bị nén hoặc nhắn tiệm qua Zalo.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a class="direct-order-btn" href="/dat-in?loai=daily">Đặt in &amp; gửi ảnh trực tiếp</a>
+      <a class="zalo" href="https://zalo.me/0888191504">Zalo 0888 191 504</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('nav a[role="tab"]')];
+      const pillars = [...document.querySelectorAll('.pillar[data-pillar-tab]')];
+      const panels = [...document.querySelectorAll('main > section.tab-panel')];
+      const validIds = new Set(panels.map(p => p.id));
+
+      function activate(id, updateHash = true) {
+        const target = validIds.has(id) ? id : 'in';
+        tabs.forEach(tab => {
+          const active = tab.dataset.tab === target;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        pillars.forEach(p => {
+          p.classList.toggle('is-active', p.dataset.pillarTab === target);
+        });
+        panels.forEach(panel => {
+          panel.classList.toggle('is-active', panel.id === target);
+        });
+        if (updateHash && location.hash !== '#' + target) {
+          history.replaceState(null, '', '#' + target);
+        }
+      }
+
+      pillars.forEach(pillar => {
+        pillar.addEventListener('click', e => {
+          e.preventDefault();
+          activate(pillar.dataset.pillarTab, true);
+          const navTop = document.querySelector('nav')?.offsetTop || 0;
+          window.scrollTo({ top: navTop, behavior: 'smooth' });
+        });
+      });
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', e => {
+          e.preventDefault();
+          activate(tab.dataset.tab, true);
+          const navTop = document.querySelector('nav')?.offsetTop || 0;
+          if (window.scrollY > navTop + 40) window.scrollTo({ top: navTop, behavior: 'smooth' });
+        });
+        tab.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          activate(next.dataset.tab, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => activate(location.hash.slice(1), false));
+      activate(location.hash.slice(1), false);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const catalog = byId('catalog');
+      const viewer = byId('viewer');
+      const media = byId('media');
+      const video = src => /\.mp4(?:\?|$)/i.test(src);
+      let current, index;
+      const catalogMap = new Map();
+      function openSample(title, startAtVideo = false) {
+        const entry = catalogMap.get(String(title || '').trim().toLowerCase());
+        if (!entry) return;
+        current = entry;
+        const vidIdx = startAtVideo ? entry.images.findIndex(video) : -1;
+        show(vidIdx >= 0 ? vidIdx : 0);
+        viewer.showModal();
+      }
+      function show(n) {
+        const count = current.images.length;
+        index = (n + count) % count;
+        const src = current.images[index];
+        const isVid = video(src);
+        const item = document.createElement(isVid ? 'video' : 'img');
+        if (isVid) {
+          item.controls = true;
+          item.playsInline = true;
+        } else {
+          item.alt = current.title + ' · Mẫu ' + (index + 1);
+          item.title = 'Bấm vào ảnh để phóng to / thu nhỏ';
+          item.onclick = () => item.classList.toggle('zoomed');
+        }
+        item.src = src;
+        media.scrollTop = 0;
+        media.scrollLeft = 0;
+        media.replaceChildren(item);
+        byId('sampleName').textContent = isVid ? current.title + ' (Video)' : current.title;
+        byId('counter').textContent = (isVid ? '▶ Video · ' : 'Mẫu ') + (index + 1) + '/' + count;
+        byId('prevSample').hidden = byId('nextSample').hidden = count === 1;
+        const vidIndexes = current.images.map((s, i) => (video(s) ? i : -1)).filter(i => i >= 0);
+        const jumpBtn = byId('jumpVideo');
+        if (jumpBtn) {
+          jumpBtn.hidden = !vidIndexes.length;
+          if (vidIndexes.length) {
+            if (!isVid) {
+              jumpBtn.textContent = vidIndexes.length > 1 ? `▶ Xem video (${vidIndexes.length})` : '▶ Xem video';
+              jumpBtn.onclick = () => show(vidIndexes[0]);
+            } else if (vidIndexes.length > 1) {
+              const nextVid = vidIndexes[(vidIndexes.indexOf(index) + 1) % vidIndexes.length];
+              jumpBtn.textContent = '▶ Video tiếp';
+              jumpBtn.onclick = () => show(nextVid);
+            } else {
+              jumpBtn.textContent = '🖼 Xem ảnh mẫu';
+              const firstImg = current.images.findIndex(s => !video(s));
+              jumpBtn.onclick = () => show(firstImg >= 0 ? firstImg : 0);
+            }
+          }
+        }
+      }
+      byId('closeSample').onclick = () => viewer.close();
+      viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+      viewer.onclose = () => { if (!viewer.open) media.replaceChildren(); };
+      byId('prevSample').onclick = () => show(index - 1);
+      byId('nextSample').onclick = () => show(index + 1);
+      let touchX = 0;
+      media.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+      media.addEventListener('touchend', e => {
+        if (media.querySelector('.zoomed')) return;
+        const dx = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(dx) > 45) show(dx < 0 ? index + 1 : index - 1);
+      }, { passive: true });
+      viewer.onkeydown = e => {
+        if (e.target.tagName === 'VIDEO') return;
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      };
+      function render(services) {
+        const priority = { 'in ảnh': 0, 'in bìa album': 1, 'ép ảnh gỗ': 2 };
+        const sorted = [...services].sort((a, b) => {
+          const pa = priority[String(a.title || '').trim().toLowerCase()] ?? 99;
+          const pb = priority[String(b.title || '').trim().toLowerCase()] ?? 99;
+          return pa - pb;
+        });
+        catalogMap.clear();
+        const cards = document.createDocumentFragment();
+        for (const item of sorted) {
+          const title = item.title;
+          const key = String(title || '').trim().toLowerCase();
+          const isAlbum = key === 'in bìa album';
+          const baseImages = Array.isArray(item.images) ? item.images : [];
+          const images = isAlbum
+            ? ['img/site/combo-album-01.webp', 'img/site/combo-album-02.webp', ...baseImages.filter(s => !s.includes('combo-album-'))]
+            : baseImages;
+          if (!images.length) continue;
+          catalogMap.set(key, { title, images });
+          const hasVideo = images.some(video);
+          const featured = Object.prototype.hasOwnProperty.call(priority, key);
+          const card = document.createElement('button');
+          if (featured) {
+            card.className = 'is-featured';
+            const tag = document.createElement('div');
+            tag.className = 'sample-tag';
+            tag.textContent = '★ Chủ đạo đại lý';
+            card.append(tag);
+          }
+          if (hasVideo) {
+            const vtag = document.createElement('div');
+            vtag.className = 'video-tag';
+            vtag.textContent = '▶ Có video';
+            card.append(vtag);
+          }
+          const cover = document.createElement('img');
+          cover.alt = '';
+          cover.loading = 'lazy';
+          cover.src = images.find(src => !video(src)) || '/img/site/hero-cover.webp';
+          const name = document.createElement('b');
+          name.textContent = title;
+          const link = document.createElement('span');
+          link.textContent = hasVideo ? 'Xem ' + images.length + ' mẫu (có video) →' : 'Xem ' + images.length + ' mẫu →';
+          card.append(cover, name, link);
+          card.onclick = () => {
+            current = {title, images};
+            show(0);
+            viewer.showModal();
+          };
+          cards.append(card);
+        }
+        if (cards.childElementCount) catalog.replaceChildren(cards);
+        document.querySelectorAll('[data-open-sample]').forEach(btn => {
+          btn.onclick = () => openSample(btn.dataset.openSample, true);
+        });
+      }
+      // Only titles and media belong in the dealer catalog.
+      const fallback = [{"title":"In ảnh","images":["img/site/svc-in-anh-01.webp?v=2","img/site/svc-in-anh-02.webp?v=2","img/site/svc-in-anh-03.webp?v=2","img/site/svc-in-anh-04.webp?v=2","img/site/svc-in-anh-05.webp?v=2","img/site/svc-in-anh-06.webp?v=2","img/site/svc-in-anh-07.webp?v=2","img/site/svc-in-anh-video.mp4","img/site/svc-in-anh-video-2.mp4"]},{"title":"In bạt hiflex","images":["img/site/svc-in-bat-hiflex-01.webp","img/site/svc-in-bat-hiflex-02.webp","img/site/svc-in-bat-hiflex-03.webp","img/site/svc-in-bat-hiflex-video.mp4"]},{"title":"In decan","images":["img/site/svc-in-decan-real-01.webp"]},{"title":"In PP","images":["img/site/svc-in-pp-real-01.webp","img/site/svc-in-pp-video.mp4"]},{"title":"In bìa album","images":["img/site/svc-in-bia-album-05.webp","img/site/svc-in-bia-album-06.webp","img/site/svc-in-bia-album-07.webp","img/site/svc-in-bia-album-04.webp","img/site/svc-in-bia-album-01.webp","img/site/svc-in-bia-album-02.webp","img/site/svc-in-bia-album-03.webp","img/site/svc-in-bia-album-video.mp4"]},{"title":"Chụp ảnh thẻ","images":["img/site/svc-chup-anh-the-truoc-sau.webp","img/site/svc-anh-the-xanh.webp","img/site/svc-anh-the-trang.webp","img/site/svc-anh-the-goc.webp"]},{"title":"Phục hồi ảnh cũ","images":["img/site/svc-phuc-hoi-truoc-sau.webp","img/site/svc-phuc-hoi-truoc-sau-2.webp","img/site/svc-phuc-hoi-truoc-sau-3.webp","img/site/svc-phuc-hoi-sau.webp","img/site/svc-phuc-hoi-truoc.webp","img/site/svc-phuc-hoi-sau-2.webp","img/site/svc-phuc-hoi-truoc-2.webp","img/site/svc-phuc-hoi-sau-3.webp","img/site/svc-phuc-hoi-truoc-3.webp"]},{"title":"Khung ảnh trang trí","images":["img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-khung-anh-trang-tri-01.webp"]},{"title":"Khung ảnh thờ","images":["img/site/svc-khung-anh-tho-01.webp","img/site/svc-khung-anh-tho-02.webp","img/site/svc-khung-anh-tho-03.webp","img/site/svc-khung-anh-tho-04.webp","img/site/svc-khung-anh-tho-05.webp","img/site/svc-khung-anh-tho-06.webp","img/site/svc-khung-anh-tho-07.webp","img/site/svc-khung-anh-tho-08.webp"]},{"title":"Ép ảnh gỗ","images":["img/site/svc-ep-anh-go-13.webp","img/site/svc-ep-anh-go-14.webp","img/site/svc-ep-anh-go-15.webp","img/site/svc-ep-anh-go-16.webp","img/site/svc-ep-anh-go-17.webp","img/site/svc-ep-anh-go-18.webp","img/site/svc-ep-anh-go-01.webp","img/site/svc-ep-anh-go-02.webp","img/site/svc-ep-anh-go-03.webp","img/site/svc-ep-anh-go-04.webp","img/site/svc-ep-anh-go-05.webp","img/site/svc-ep-anh-go-06.webp","img/site/svc-ep-anh-go-07.webp","img/site/svc-ep-anh-go-08.webp","img/site/svc-ep-anh-go-09.webp","img/site/svc-ep-anh-go-10.webp","img/site/svc-ep-anh-go-11.webp","img/site/svc-ep-anh-go-12.webp","img/site/svc-ep-anh-go-video.mp4"]},{"title":"In thiệp cưới","images":["img/site/svc-in-thiep-cuoi-01.webp","img/site/svc-in-thiep-cuoi-02.webp","img/site/svc-in-thiep-cuoi-03.webp","img/site/svc-in-thiep-cuoi-04.webp","img/site/svc-in-thiep-cuoi-05.webp","img/site/svc-in-thiep-cuoi-06.webp","img/site/svc-in-thiep-cuoi-07.webp","img/site/svc-in-thiep-cuoi-08.webp","img/site/svc-in-thiep-cuoi-09.webp","img/site/svc-in-thiep-cuoi-10.webp"]},{"title":"Ép plastic","images":["img/site/svc-ep-plastic-01.webp"]},{"title":"Photocopy","images":["img/site/svc-photocopy-01.webp","img/site/svc-photocopy-02.webp"]},{"title":"In canvas","images":["img/site/svc-in-canvas-01.webp"]}];
+      fetch('/data.json', {cache:'no-cache'}).then(r => r.json())
+        .then(data => render(data.services?.length ? data.services : fallback))
+        .catch(() => render(fallback));
+    })();
+  </script>
+
+  <script>
+    // Tự tải bảng giá đại lý mới nhất từ app quản lý; mất kết nối thì giữ nguyên bảng dự phòng phía trên.
+    (async function syncAgentPrices() {
+      const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').trim().toLowerCase();
+      const isBasic = (name) => {
+        const t = fold(name);
+        if (!t || /\bdnp\b/.test(t)) return false;
+        if (/(ep\s*.*go|\bgo\b|boc vien|vien|trang guong|pha le|titan|\bhd\b|\b5k\b)/.test(t)) return false;
+        if (/plastic/.test(t)) return true;
+        return t === 'in' || /^in\s/.test(t);
+      };
+      const shortHeader = (name) => {
+        const t = String(name || '').trim();
+        if (fold(t) === 'in') return 'In ảnh';
+        // Chữ "HD" đổi thành "tráng gương" (12/2026).
+        return t.replace(/^Ép\s+HD\s+/i, 'HD ').replace(/^HD\s+8K\s+/i, '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương').replace(/chống trầy$/i, 'chống trầy bọc viền');
+      };
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const money = (v) => (Number(v) > 0 ? Math.round(Number(v)).toLocaleString('vi-VN') : '—');
+      const renderTable = (selector, finishes, rows, colIdx) => {
+        const table = document.querySelector(selector);
+        if (!table || !colIdx.length) return;
+        const thead = table.querySelector('thead');
+        const tbody = table.querySelector('tbody');
+        if (!thead || !tbody) return;
+        thead.innerHTML = '<tr><th scope="col">Khổ (cm)</th>' + colIdx.map((i) => `<th scope="col">${esc(shortHeader(finishes[i]))}</th>`).join('') + '</tr>';
+        tbody.innerHTML = rows.map((r) => (
+          `<tr><th scope="row">${esc(String(r.size || '').replace(/x/gi, '×'))}</th>` +
+          colIdx.map((i) => {
+            const val = Number(r.prices?.[i]);
+            return val > 0 ? `<td>${money(val)}</td>` : '<td class="na">—</td>';
+          }).join('') +
+          '</tr>'
+        )).join('');
+      };
+      try {
+        const snapshot = await fetch('/shop-prices.json', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null).catch(() => null);
+        if (snapshot?.album?.length === 3 && snapshot.album.every(v => Number.isSafeInteger(v) && v > 0)) {
+          document.querySelectorAll('#combo .combo-price').forEach((cell, i) => {
+            cell.textContent = (i === 2 ? '+' : '') + money(snapshot.album[i]) + 'đ';
+          });
+        }
+        const { agentPrices } = snapshot?.agentPrices?.rows?.length ? snapshot :
+          await fetch('https://quanly.anhmautruonggiang.com/api/public-agent-prices', { credentials: 'omit' })
+            .then(r => r.ok ? r.json() : {});
+        if (!agentPrices || !Array.isArray(agentPrices.finishes) || !Array.isArray(agentPrices.rows) || !agentPrices.rows.length) return;
+        const { finishes, rows } = agentPrices;
+        const basicIdx = [];
+        const woodIdx = [];
+        finishes.forEach((f, i) => {
+          if (isBasic(f)) basicIdx.push(i);
+          else woodIdx.push(i);
+        });
+        const printRows = rows.filter((r) => basicIdx.some((i) => Number(r.prices?.[i]) > 0));
+        const woodRows = rows.filter((r) => woodIdx.some((i) => Number(r.prices?.[i]) > 0));
+        if (basicIdx.length && printRows.length) {
+          const mid = Math.ceil(printRows.length / 2);
+          renderTable('#in-left table', finishes, printRows.slice(0, mid), basicIdx);
+          const rightBox = document.getElementById('in-right');
+          const rightRows = printRows.slice(mid);
+          if (rightRows.length) {
+            if (rightBox) rightBox.hidden = false;
+            renderTable('#in-right table', finishes, rightRows, basicIdx);
+          } else if (rightBox) {
+            rightBox.hidden = true;
+          }
+          const inCount = document.getElementById('in-count');
+          if (inCount) inCount.textContent = `${printRows.length} khổ · VNĐ / tấm`;
+          const pillIn = document.getElementById('pill-in');
+          if (pillIn) pillIn.textContent = `${printRows.length} khổ`;
+        }
+        if (woodIdx.length && woodRows.length) {
+          renderTable('#go table', finishes, woodRows, woodIdx);
+          const goCount = document.getElementById('go-count');
+          if (goCount) goCount.textContent = `${woodIdx.length} loại · VNĐ / tấm`;
+          const pillGo = document.getElementById('pill-go');
+          if (pillGo) pillGo.textContent = `${woodIdx.length} loại`;
+          const swipe = document.querySelector('#go .swipe');
+          if (swipe) swipe.textContent = `← Vuốt ngang để xem đủ ${woodIdx.length} loại →`;
+        }
+      } catch {
+        // Giữ nguyên bảng giá dự phòng khi mất kết nối.
+      }
+    })();
+  </script>
+</body>
+</html>

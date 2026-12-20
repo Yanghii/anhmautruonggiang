@@ -13,8 +13,10 @@
 <meta property="og:url" content="https://anhmautruonggiang.com/dan-trang">
 <meta property="og:locale" content="vi_VN">
 <meta name="theme-color" content="#0f1116">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <style>
   :root{
     --bg:#0f1116; --bg2:#141720; --panel:#181b24; --card:#1f2330; --card2:#262b3a; --line:#2c3142; --text:#eef0f6; --muted:#9aa1b5;
@@ -237,7 +239,7 @@
   <!-- GIỮA: XEM TRƯỚC -->
   <main id="main" class="col">
     <section id="empty">
-      <img src="img/logo-truong-giang.png" alt="Trường Giang – Zion Print" style="width:min(180px,50vw);display:block;margin:0 auto">
+      <img src="img/logo-truong-giang.webp" alt="Trường Giang – Zion Print" style="width:min(180px,50vw);display:block;margin:0 auto">
       <h1>Dàn trang ảnh <span>tự động, chính xác từng mm</span></h1>
       <p class="lead">Thả thư mục ảnh vào, chọn cỡ in. App tự tính cách xếp <b>được nhiều ảnh nhất</b> trên giấy cuộn hoặc tờ A4, có <b>dấu cắt</b>, <b>bo trắng</b>, <b>bo góc</b>,
         kiểu <b>Polaroid · Instax · Photobooth</b>. Xuất <b>PDF / JPG giữ nguyên điểm ảnh gốc</b>, đúng 100% kích thước thật.</p>
@@ -255,7 +257,7 @@
         File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.<br>
         🔒 Ảnh xử lý ngay trên máy, <b>không tải lên mạng</b>. Dùng tốt nhất trên máy tính với Chrome / Edge.</p>
       <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
-      <p class="shopinfo">Tiệm in ảnh Trường Giang · Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 7h – 19h<br>
+      <p class="shopinfo">Tiệm in ảnh Trường Giang · Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 7h – 19h<br>
         Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a> · Góp ý cho app cũng nhắn Zalo nhé 🫶</p>
       <p class="shopinfo donate">App miễn phí, làm bằng cả tấm lòng 🥹 Thấy có ích thì <a href="#" id="donateLink2">mời em ly cà phê</a> nha ☕</p>
     </section>
@@ -273,6 +275,7 @@
         <div class="exp">
           <button class="primary" id="btnPdf" title="Giữ nguyên điểm ảnh gốc, đúng 100% kích thước. Mở bằng Adobe Reader / Photoshop để in">⬇ Xuất PDF để in</button>
           <button id="btnJpg" title="Mỗi đoạn / tờ là 1 file JPG, đủ nét để không thu nhỏ ảnh, đúng 100% kích thước">⬇ Xuất JPG</button>
+          <button id="btnCut" title="File SVG chỉ có đường cắt, cùng khổ và vị trí với file in, dùng cho máy cắt bế">✂ Xuất file cắt</button>
           <button id="btnFill" hidden></button>
           <div id="saveBox" hidden>📍 Lưu vào
             <select id="saveTo">
@@ -370,6 +373,26 @@
       <div class="hint">Chọn mép giấy mà <b>máy in bắt đầu in</b> (máy in từ phải qua thì chọn <b>Mép phải</b>). Giấy thừa dồn hết về bên kia, dễ cắt bỏ / dùng lại.</div>
       <label class="chk"><input type="checkbox" id="cutMarks" checked><span>Dấu cắt ở mép giấy<small>Vạch đen nhỏ ngoài mép, chỉ đúng chỗ đặt dao cắt.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutGuide" checked><span>Đường canh cắt mờ<small>Nét xám rất mảnh quanh ảnh có bo trắng, bo góc, khung Polaroid… để canh cắt cho dễ.</small></span></label>
+    </div>
+
+    <div class="sec">
+      <h3>✂️ Máy cắt bế</h3>
+      <div class="row"><label>Máy cắt</label><select id="cutter" style="flex:1">
+        <option value="none">Chỉ xuất file SVG đường cắt</option>
+        <option value="mimaki">Mimaki (dùng FineCut)</option>
+        <option value="graphtec" disabled>Graphtec – sắp có</option>
+        <option value="silhouette" disabled>Silhouette – sắp có</option>
+        <option value="summa" disabled>Summa – sắp có</option>
+      </select></div>
+      <div class="hint" id="mimakiHint" hidden>
+        App <b>chừa sẵn <span id="mkRes"></span> mm</b> quanh các ảnh cho dấu định vị. Trong FineCut đặt cỡ dấu khoảng <b><span id="mkSize"></span> mm</b>, nét 0,5–1 mm.<br>
+        <b>Cách làm:</b> ① Bấm <b>✂ Xuất file cho Mimaki</b> → ra 1 file SVG có sẵn hình in (lớp “In”) và đường cắt đỏ (lớp “CutContour”), đúng vị trí. ② Mở file bằng Illustrator hoặc CorelDRAW có cài FineCut. ③ Chọn lớp CutContour, bấm <b>Register Mark Creation</b> (Tạo dấu định vị) với cỡ đề xuất. ④ Ẩn hoặc tắt in lớp CutContour, rồi in 100% (không phóng to, thu nhỏ). ⑤ Đặt giấy vào máy Mimaki, dò dấu 4 điểm, bấm Plot trong FineCut để cắt đường đỏ.
+      </div>
+      <label class="chk"><input type="checkbox" id="bleedOn"><span>Tràn lề cho máy cắt<small>Hình in lấn ra ngoài đường cắt một chút, máy cắt lệch nhẹ cũng không lộ viền trắng.</small></span></label>
+      <div class="row" id="rowBleed" hidden><label>Tràn ra</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="bleed" data-step="0.5" value="1,5"><span class="unit">mm</span>
+        <span class="qk"><button data-bleed="1">1</button><button data-bleed="1.5">1,5</button><button data-bleed="2">2</button></span></div>
+      <div class="hint" id="bleedHint" hidden>Khe hở giữa 2 ảnh tự nới ra ít nhất <b id="bleedGap"></b> mm để phần tràn không đè lên ảnh bên cạnh. Ảnh có bo trắng thì phần tràn là màu trắng.</div>
+      <div class="hint">Bấm <b>✂ Xuất file cắt</b> (cạnh nút Xuất JPG) để lấy file <b>SVG đường cắt</b>: cùng khổ, cùng vị trí với file in, có đủ bo góc. Mở bằng phần mềm của máy cắt (Silhouette Studio, Graphtec, CorelDRAW, Illustrator…) và đặt chồng khít lên file in. Các mép trùng nhau chỉ cắt 1 lần.</div>
     </div>
 
     <div class="sec">
@@ -486,7 +509,8 @@ const S = {
   order: 'save', align: 'right', marks: 'marks', dpi: 'auto', border: 0, sortBy: 'name',
   style: 'plain', caption: '', capFont: 'hand', frameColor: '#ffffff',
   saveTo: 'download', subName: 'Dàn trang',
-  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6
+  rollCut: 'count', segCount: 20, cutMarks: true, cutGuide: true, radius: 0, unit: 'cm', rollTrim: 9.6,
+  bleedOn: false, bleed: 1.5, cutter: 'none'
 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('tg-dantrang') || '{}')); } catch (e) {}
 if (!PAPERS.some(p => p[0] === S.paper)) S.paper = 'a4';
@@ -518,6 +542,10 @@ function syncUI() {
   setNum($('#border'), S.border); $('#sortBy').value = S.sortBy; $('#autoRot').checked = S.autoRot;
   $('#cutMarks').checked = S.cutMarks; $('#cutGuide').checked = S.cutGuide; setNum($('#radius'), S.radius); if (document.activeElement !== $('#segCount')) $('#segCount').value = S.segCount;
   $('#dpi').value = String(S.dpi);
+  $('#bleedOn').checked = S.bleedOn; setNum($('#bleed'), S.bleed); $('#cutter').value = S.cutter;
+  const mk = mimakiMark(); $('#mimakiHint').hidden = !mk; if (mk) { $('#mkRes').textContent = String(mk.res).replace('.', ','); $('#mkSize').textContent = mk.B; }
+  $('#btnCut').textContent = mk ? '✂ Xuất file cho Mimaki' : '✂ Xuất file cắt';
+  $('#rowBleed').hidden = $('#bleedHint').hidden = !S.bleedOn; $('#bleedGap').textContent = String(2 * S.bleed).replace('.', ',');
   $('#style').value = S.style; $('#capFont').value = S.capFont; $('#frameColor').value = S.frameColor;
   if (document.activeElement !== $('#caption')) $('#caption').value = S.caption;
   document.querySelectorAll('#unitSeg button').forEach(b => b.classList.toggle('on', b.dataset.u === S.unit));
@@ -567,9 +595,10 @@ function readUI() {
   S.autoRot = $('#autoRot').checked; S.cutMarks = $('#cutMarks').checked; S.cutGuide = $('#cutGuide').checked;
   S.radius = Math.max(0, num($('#radius').value, 0)); S.rollTrim = Math.min(100, Math.max(0, num($('#rollTrim').value, 9.6))); S.segCount = Math.max(1, Math.round(num($('#segCount').value, 20)));
   S.dpi = $('#dpi').value === 'auto' ? 'auto' : +$('#dpi').value;
+  S.cutter = $('#cutter').value === 'mimaki' ? 'mimaki' : 'none'; S.bleedOn = $('#bleedOn').checked; S.bleed = Math.min(5, Math.max(0, num($('#bleed').value, 1.5)));
   S.style = $('#style').value; S.caption = $('#caption').value; S.capFont = $('#capFont').value; S.frameColor = $('#frameColor').value;
 }
-['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi',
+['#paper', '#roll', '#defSize', '#pW', '#pH', '#segLen', '#margin', '#gap', '#sA', '#sB', '#autoRot', '#cutMarks', '#cutGuide', '#radius', '#segCount', '#dpi', '#bleedOn', '#bleed', '#cutter',
   '#border', '#rollTrim', '#sortBy', '#style', '#caption', '#capFont', '#frameColor']
   .forEach(id => $(id).addEventListener('input', () => { readUI(); syncUI(); save(); relayout(); }));
 const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
@@ -577,7 +606,7 @@ const segBind = (id, key, attr) => $(id).addEventListener('click', e => {
 });
 document.querySelectorAll('.qk button').forEach(b => b.addEventListener('click', () => {
   const d = b.dataset;
-  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad; if (d.trim) $('#rollTrim').value = d.trim;
+  if (d.n) $('#segCount').value = d.n; if (d.gap) $('#gap').value = d.gap; if (d.b) $('#border').value = d.b; if (d.rad) $('#radius').value = d.rad; if (d.trim) $('#rollTrim').value = d.trim; if (d.bleed) $('#bleed').value = d.bleed;
   readUI(); syncUI(); save(); relayout();
 }));
 segBind('#unitSeg', 'unit', 'u'); document.querySelector('#unitSeg').addEventListener('click', () => setTimeout(() => { try { renderItems(); } catch (e) {} }, 0));
@@ -652,15 +681,27 @@ function makePieces() {
   return out;
 }
 // Toạ độ các ô ảnh của 1 miếng đã đặt trên giấy (mm)
-function slotCells(sl) {
+// withBleed: ảnh không bo trắng thì nới ô ảnh ra thêm phần tràn lề (chỉ khi vẽ / xuất file in)
+function slotCells(sl, withBleed) {
   const R = outerR(sl);
-  if (sl.pc.plain) { const b = Math.min(S.border, sl.w / 3, sl.h / 3); return [{ x: sl.x + b, y: sl.y + b, w: sl.w - 2 * b, h: sl.h - 2 * b, it: sl.pc.its[0], r: Math.max(0, R - b) }]; }
+  if (sl.pc.plain) {
+    const b = Math.min(S.border, sl.w / 3, sl.h / 3), e = withBleed && b <= 0 ? bleedMM() : 0;
+    return [{ x: sl.x + b - e, y: sl.y + b - e, w: sl.w - 2 * b + 2 * e, h: sl.h - 2 * b + 2 * e, it: sl.pc.its[0], r: e ? 0 : Math.max(0, R - b) }];
+  }
   return sl.pc.cells.map(c => ({ x: sl.x + c.x, y: sl.y + c.y, w: c.w, h: c.h, it: c.it, r: 0 }));
 }
 const outerR = sl => Math.min(S.radius, sl.w / 2, sl.h / 2);
+const bleedMM = () => S.bleedOn ? Math.max(0, +S.bleed || 0) : 0;
+// Mimaki: cỡ dấu định vị theo khoảng cách giữa các dấu (bảng chuẩn của Mimaki), chừa thêm 5 mm cho FineCut đặt dấu
+function mimakiMark() {
+  if (S.cutter !== 'mimaki') return null;
+  const P = paperMM(), d = P.roll ? Math.max(P.w, S.rollCut === 'len' ? P.h : 0) : Math.max(P.w, P.h);
+  const B = d <= 200 ? 5 : d <= 500 ? 10 : d <= 1000 ? 15 : d <= 2000 ? 25 : 35;
+  return { B, res: B + 5 };
+}
 const isDark = hex => parseInt(hex.slice(1, 3), 16) * .3 + parseInt(hex.slice(3, 5), 16) * .59 + parseInt(hex.slice(5, 7), 16) * .11 < 110;
 // Có vẽ đường canh cắt mờ quanh miếng này không (ảnh có bo trắng / bo góc / khung sáng màu)
-const guideOn = sl => S.cutGuide && (sl.pc.plain ? (S.border > 0 || S.radius > 0) : !isDark(S.frameColor));
+const guideOn = sl => S.cutGuide && !bleedMM() && (sl.pc.plain ? (S.border > 0 || S.radius > 0) : !isDark(S.frameColor));
 function rrect(ctx, x, y, w, h, r) {
   r = Math.max(0, Math.min(r, w / 2, h / 2)); ctx.beginPath();
   if (!r) { ctx.rect(x, y, w, h); return; }
@@ -725,7 +766,7 @@ const box = rs => {
   return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y };
 };
 function computeLayout() {
-  const P = paperMM(), m = S.margin, g = S.gap;
+  const P = paperMM(), BL = bleedMM(), MK = mimakiMark(), m = Math.max(S.margin, BL, MK ? MK.res : 0), g = Math.max(S.gap, 2 * BL);
   const UW = P.w - 2 * m + g, UH = P.h - 2 * m + g;
   const pieces = makePieces();
   const res = { paper: P, sheets: [], over: new Set(), cap: 0, total: pieces.length, uniform: false };
@@ -842,16 +883,16 @@ function drawCaption(ctx, X, Y, W, H) {
   ctx.fillText(t, X + W / 2, Y + H / 2); ctx.restore();
 }
 // Vẽ cả tờ. s = pixel / mm. getSrc(it) trả về ảnh nguồn.
-async function drawSheet(ctx, sh, s, getSrc) {
+async function drawSheet(ctx, sh, s, getSrc, pv) {
   const px = v => Math.round(v * s);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, px(sh.w), px(sh.h));
   for (const sl of sh.slots) {
     const R = outerR(sl);
     if (!sl.pc.plain) {
-      ctx.fillStyle = S.frameColor; rrect(ctx, px(sl.x), px(sl.y), px(sl.x + sl.w) - px(sl.x), px(sl.y + sl.h) - px(sl.y), R * s); ctx.fill();
+      const e = bleedMM(); ctx.fillStyle = S.frameColor; rrect(ctx, px(sl.x - e), px(sl.y - e), px(sl.x + sl.w + e) - px(sl.x - e), px(sl.y + sl.h + e) - px(sl.y - e), e ? 0 : R * s); ctx.fill();
       const c = sl.pc.cap; drawCaption(ctx, px(sl.x + c.x), px(sl.y + c.y), px(c.w), px(c.h));
     }
-    for (const c of slotCells(sl)) {
+    for (const c of slotCells(sl, true)) {
       const x0 = px(c.x), y0 = px(c.y), x1 = px(c.x + c.w), y1 = px(c.y + c.h);
       drawCell(ctx, await getSrc(c.it), c.it, x0, y0, x1 - x0, y1 - y0, c.r * s);
     }
@@ -863,11 +904,27 @@ async function drawSheet(ctx, sh, s, getSrc) {
   }
   const lw = Math.max(1, 0.15 * s);
   for (const L of cutLines(sh)) { ctx.strokeStyle = L.c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(L.x1 * s, L.y1 * s); ctx.lineTo(L.x2 * s, L.y2 * s); ctx.stroke(); }
+  // Chỉ trên màn hình: nét hồng đứt = đường máy cắt bế sẽ cắt (không có trong file in)
+  if (pv && bleedMM()) {
+    ctx.save(); ctx.strokeStyle = '#ff2d95'; ctx.lineWidth = Math.max(1, 0.25 * s); ctx.setLineDash([Math.max(3, 1.5 * s), Math.max(2, s)]);
+    for (const sl of sh.slots) { rrect(ctx, sl.x * s, sl.y * s, sl.w * s, sl.h * s, outerR(sl) * s); ctx.stroke(); }
+    ctx.restore();
+  }
+  // Chỉ trên màn hình: chỗ FineCut sẽ đặt 4 dấu định vị Mimaki (nét xanh đứt)
+  const MK = pv && mimakiMark();
+  if (MK && sh.slots.length) {
+    const bb = box(sh.slots), e = bleedMM() + 2, B = MK.B, x0 = bb.x - e, y0 = bb.y - e, x1 = bb.x + bb.w + e, y1 = bb.y + bb.h + e;
+    ctx.save(); ctx.strokeStyle = '#1e88e5'; ctx.lineWidth = Math.max(1, 0.6 * s); ctx.setLineDash([Math.max(3, 1.2 * s), Math.max(2, 0.8 * s)]);
+    for (const [cx, cy, sx, sy] of [[x0, y0, -1, -1], [x1, y0, 1, -1], [x0, y1, -1, 1], [x1, y1, 1, 1]]) {
+      ctx.beginPath(); ctx.moveTo((cx + sx * B) * s, cy * s); ctx.lineTo(cx * s, cy * s); ctx.lineTo(cx * s, (cy + sy * B) * s); ctx.stroke();
+    }
+    ctx.restore();
+  }
 }
 // Đường cắt (mm) – dùng cho cả ảnh xem trước, JPG và PDF (vẽ dạng nét vector)
 function cutLines(sh) {
   const out = [];
-  if (S.cutMarks && sh.slots.length) {
+  if (S.cutMarks && !mimakiMark() && sh.slots.length) { // Mimaki: bỏ vạch mép giấy để máy không dò nhầm dấu
     const bb = box(sh.slots), off = 1, xs = new Set(), ys = new Set(), c = '#000';
     sh.slots.forEach(sl => { xs.add(+sl.x.toFixed(3)); xs.add(+(sl.x + sl.w).toFixed(3)); ys.add(+sl.y.toFixed(3)); ys.add(+(sl.y + sl.h).toFixed(3)); });
     const top = bb.y - off, bot = bb.y + bb.h + off, lef = bb.x - off, rig = bb.x + bb.w + off;
@@ -937,7 +994,7 @@ function drawPreviews() {
     const d = document.createElement('div'); d.className = 'sheet'; d.id = 'sh' + i;
     const c = document.createElement('canvas'), s = (pw * dpr) / sh.w;
     c.width = Math.round(sh.w * s); c.height = Math.round(sh.h * s);
-    drawSheet(c.getContext('2d'), sh, s, it => it.thumb).then(() => {
+    drawSheet(c.getContext('2d'), sh, s, it => it.thumb, true).then(() => {
       if (tb.hidden) return;
       const t = document.createElement('div'); t.className = 'tb';
       const tc = document.createElement('canvas'), k = 192 / c.height; tc.width = Math.max(1, Math.round(c.width * k)); tc.height = 192;
@@ -968,7 +1025,7 @@ function openZoom(i) {
   const k = Math.min(innerWidth * .92 / sh.w, innerHeight * .82 / sh.h) * dpr;
   c.width = Math.round(sh.w * k); c.height = Math.round(sh.h * k);
   c.style.width = c.width / dpr + 'px';
-  drawSheet(c.getContext('2d'), sh, k, it => it.thumb);
+  drawSheet(c.getContext('2d'), sh, k, it => it.thumb, true);
   $('#zoomTitle').textContent = `${unitName()} ${zoomI + 1}/${layout.sheets.length} · ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()}`;
   $('#zoomModal').classList.add('on');
 }
@@ -1370,7 +1427,7 @@ async function buildPdf(onStep) {
     // sắp theo ảnh để giải mã mỗi ảnh gốc ít lần nhất
     for (const sl of sh.slots) {
       if (!sl.pc.plain) {
-        ops.push(`${rgb(S.frameColor)} rg ${rrPdf(sl.x, sl.y, sl.w, sl.h, outerR(sl))} f`);
+        const e = bleedMM(); ops.push(`${rgb(S.frameColor)} rg ${rrPdf(sl.x - e, sl.y - e, sl.w + 2 * e, sl.h + 2 * e, e ? 0 : outerR(sl))} f`);
         const cp = sl.pc.cap;
         if (S.caption.trim()) {
           const k = `cap|${cp.w}|${cp.h}|${S.caption}|${S.capFont}|${S.frameColor}`;
@@ -1378,7 +1435,7 @@ async function buildPdf(onStep) {
           place(idx, sl.x + cp.x, sl.y + cp.y, cp.w, cp.h);
         }
       }
-      for (const c of slotCells(sl)) {
+      for (const c of slotCells(sl, true)) {
         const it = c.it, k = [it.id, c.w.toFixed(3), c.h.toFixed(3), c.r.toFixed(2), it.rot, it.fit || S.fit, S.autoRot, it.fx.toFixed(4), it.fy.toFixed(4), it.adj.b, it.adj.c, it.adj.s].join('|');
         let idx = imgKey.get(k);
         if (idx === undefined) { const im = await nativeCrop(it, c.w, c.h); idx = addImg(k, im); minDpi = Math.min(minDpi, im.dpi); }
@@ -1425,9 +1482,33 @@ function autoDpi(sh) {
   for (const sl of sh.slots) for (const c of slotCells(sl)) {
     const G = geom(c.it, c.it.iw, c.it.ih, c.w, c.h); need = Math.max(need, (G.side ? G.ch : G.cw) / (G.pw / 25.4));
   }
-  need = Math.min(1200, Math.ceil(need));
+  need = Math.min(1200, Math.ceil(need)); const raw = need;
   const lim = Math.min(16000 / (sh.w / 25.4), 16000 / (sh.h / 25.4), Math.sqrt(180e6 / ((sh.w / 25.4) * (sh.h / 25.4))));
-  return { dpi: Math.floor(Math.min(need, lim)), capped: need > lim };
+  return { dpi: Math.floor(Math.min(need, lim)), capped: need > lim, need: raw };
+}
+// Chia 1 đoạn giấy cuộn thành nhiều đoạn ngắn, mỗi đoạn vừa giới hạn trình duyệt ở dpi mong muốn (tối đa 600)
+function jpgTargetDpi(sh) { return S.dpi === 'auto' ? Math.max(300, Math.min(600, autoDpi(sh).need)) : +S.dpi; }
+function splitForJpg(sh) {
+  const s = jpgTargetDpi(sh) / 25.4, W = Math.round(sh.w * s);
+  const hMax = Math.min(16000, Math.floor(180e6 / W)) / s - 0.5; // chiều dài tối đa (mm) của 1 file
+  if (W > 16000 || sh.h <= hMax || !sh.slots.length) return [sh];
+  const E = 1e-3, cuts = [];
+  for (const sl of sh.slots) {
+    const b = sl.y + sl.h, nx = sh.slots.filter(o => o.y >= b - E).map(o => o.y);
+    if (!nx.length) continue;
+    const c = (b + Math.min(...nx)) / 2;
+    if (!sh.slots.some(o => o.y < c - E && o.y + o.h > c + E)) cuts.push(c);
+  }
+  const cs = [...new Set(cuts.map(c => +c.toFixed(3)))].sort((a, b) => a - b).concat([sh.h]), out = [];
+  let y0 = 0;
+  while (y0 < sh.h - E) {
+    const ok = cs.filter(c => c > y0 + E && c - y0 <= hMax + E);
+    const y1 = ok.length ? ok[ok.length - 1] : cs.find(c => c > y0 + E); // hàng ảnh quá cao thì đành giữ nguyên
+    const slots = sh.slots.filter(o => o.y >= y0 - E && o.y + o.h <= y1 + E).map(o => ({ ...o, y: o.y - y0 }));
+    if (slots.length) out.push({ w: sh.w, h: y1 - y0, slots });
+    y0 = y1;
+  }
+  return out.length ? out : [sh];
 }
 async function renderJpg(sh) {
   const a = S.dpi === 'auto' ? autoDpi(sh) : { dpi: S.dpi, capped: false }, dpi = a.dpi, s = dpi / 25.4;
@@ -1437,7 +1518,7 @@ async function renderJpg(sh) {
   await drawSheet(c.getContext('2d'), sh, s, fullBitmap);
   const u8 = new Uint8Array(await (await toBlob(c, 'image/jpeg', 0.96)).arrayBuffer());
   c.width = c.height = 0;
-  return { jpg: setJpegDpi(u8, dpi), dpi, capped: a.capped };
+  return { jpg: setJpegDpi(u8, dpi), dpi, capped: a.capped && dpi < Math.min(600, a.need || 600) };
 }
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -1493,7 +1574,7 @@ async function exportAll(kind) {
   try { dir = await outDir(); }
   catch (e) { if (e.name !== 'AbortError') $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
   const put = async (blob, name) => { if (dir) await writeTo(dir, blob, name); else download(blob, name); };
-  const btns = ['#btnPdf', '#btnJpg']; btns.forEach(b => $(b).disabled = true);
+  const btns = ['#btnPdf', '#btnJpg', '#btnCut']; btns.forEach(b => $(b).disabled = true);
   const n = layout.sheets.length, un = unitName().toLowerCase();
   const step = i => { $('#expMsg').textContent = `Đang xử lý ${un} ${i + 1}/${n} (${S.dpi === 'auto' ? 'giữ nguyên ảnh gốc' : S.dpi + ' dpi'})…`; $('#prog').style.width = (i / n * 100) + '%'; };
   try {
@@ -1503,13 +1584,17 @@ async function exportAll(kind) {
       if (isFinite(r.minDpi)) note = S.dpi === 'auto' ? ` Ảnh giữ nguyên điểm ảnh gốc (thấp nhất ${Math.round(r.minDpi)} dpi theo cỡ in).` : ` Mỗi ảnh đúng ${S.dpi} dpi, kích thước 100%.`;
     } else {
       const out = []; let capped = false;
-      for (let i = 0; i < n; i++) { step(i); const r = await renderJpg(layout.sheets[i]); out.push(r); capped = capped || r.capped; await new Promise(r => setTimeout(r, 0)); }
+      // Giấy cuộn: đoạn dài quá giới hạn trình duyệt thì tự chia nhỏ (cắt ở khe giữa các hàng ảnh) để JPG vẫn đủ 600 dpi
+      const parts = [];
+      layout.sheets.forEach(sh => parts.push(...(layout.paper.roll ? splitForJpg(sh) : [sh])));
+      for (let i = 0; i < parts.length; i++) { $('#expMsg').textContent = `Đang xử lý file JPG ${i + 1}/${parts.length}…`; $('#prog').style.width = (i / parts.length * 100) + '%'; const r = await renderJpg(parts[i]); out.push(r); capped = capped || r.capped; await new Promise(r => setTimeout(r, 0)); }
       releaseFull();
       const base = baseName();
       if (out.length === 1) await put(new Blob([out[0].jpg], { type: 'image/jpeg' }), base + '.jpg');
       else if (dir) for (let i = 0; i < out.length; i++) await writeTo(dir, new Blob([out[i].jpg], { type: 'image/jpeg' }), `${base}_${String(i + 1).padStart(2, '0')}.jpg`);
       else download(makeZip(out.map((p, i) => ({ name: `${base}_${String(i + 1).padStart(2, '0')}.jpg`, data: p.jpg }))), base + '.zip');
-      note = ` JPG ${[...new Set(out.map(o => o.dpi))].join(' / ')} dpi.` + ' Kích thước vẫn đúng từng mm.' + (capped ? ' (Đoạn giấy lớn nên app tự hạ dpi cho vừa giới hạn trình duyệt, ảnh vẫn rất nét. Muốn giữ đủ 100% điểm ảnh gốc thì xuất PDF.)' : '');
+      note = (parts.length > n ? ` ${n} ${un} dài quá nên app tự chia thành <b>${parts.length} file</b> ngắn hơn (cắt ở khe giữa các hàng ảnh), mỗi file in thành 1 đoạn riêng.` : '') +
+        ` JPG ${[...new Set(out.map(o => o.dpi))].join(' / ')} dpi.` + ' Kích thước vẫn đúng từng mm.' + (capped ? ' (Đoạn giấy lớn nên app tự hạ dpi cho vừa giới hạn trình duyệt, ảnh vẫn rất nét. Muốn giữ đủ 100% điểm ảnh gốc thì xuất PDF.)' : '');
     }
     $('#expMsg').innerHTML = `✓ Xong ${n} ${un}.${note}${dir ? ` Đã lưu vào thư mục <b>${esc(dir.where || dir.name)}</b>.` : ''} Khi in chọn <b>Kích thước thật / 100%</b>, tắt “Vừa trang”.`;
     $('#cta').classList.add('on');
@@ -1517,6 +1602,64 @@ async function exportAll(kind) {
   } catch (e) { releaseFull(); $('#expMsg').textContent = '⚠️ ' + e.message; }
   $('#prog').style.width = '0'; btns.forEach(b => $(b).disabled = false);
 }
+/* ---------- File cắt cho máy cắt bế (SVG, đơn vị mm, cùng khổ với file in) ---------- */
+const svgNum = v => (Math.round(v * 1000) / 1000).toString();
+function cutSvg(sh, img) {
+  const f = v => (Math.round(v * 1000) / 1000).toString(), K = v => Math.round(v * 1000) / 1000, paths = [];
+  const H = new Map(), V = new Map(); // mép thẳng: gộp các đoạn trùng / nối nhau để mỗi mép chỉ cắt 1 lần
+  const addSeg = (map, k, a, b) => { k = K(k); if (!map.has(k)) map.set(k, []); map.get(k).push([Math.min(a, b), Math.max(a, b)]); };
+  for (const sl of sh.slots) {
+    const r = outerR(sl), x = sl.x, y = sl.y, w = sl.w, h = sl.h;
+    if (r > 0.01) {
+      paths.push(`M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}` +
+        `H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`);
+    } else { addSeg(H, y, x, x + w); addSeg(H, y + h, x, x + w); addSeg(V, x, y, y + h); addSeg(V, x + w, y, y + h); }
+  }
+  const merge = (map, horiz) => {
+    for (const [k, segs] of [...map.entries()].sort((a, b) => a[0] - b[0])) {
+      segs.sort((a, b) => a[0] - b[0]); const out = [];
+      for (const s of segs) { const l = out[out.length - 1]; if (l && s[0] <= l[1] + 0.01) l[1] = Math.max(l[1], s[1]); else out.push(s.slice()); }
+      for (const [a, b] of out) paths.push(horiz ? `M${f(a)} ${f(k)}H${f(b)}` : `M${f(k)} ${f(a)}V${f(b)}`);
+    }
+  };
+  merge(H, true); merge(V, false);
+  // img (tuỳ chọn): hình in nhúng sẵn bên dưới → 1 file có cả lớp In và lớp CutContour, đúng vị trí
+  const imgLayer = img ? `<g id="In"><image x="0" y="0" width="${f(sh.w)}" height="${f(sh.h)}" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,${img}" href="data:image/jpeg;base64,${img}"/></g>\n` : '';
+  return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<!-- Trường Giang · Dàn Trang Tự Động: ${img ? 'hình in + ' : ''}đường cắt, khổ ${f(sh.w)} x ${f(sh.h)} mm${img ? '' : ', đặt chồng khít lên file in'} -->\n` +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${f(sh.w)}mm" height="${f(sh.h)}mm" viewBox="0 0 ${f(sh.w)} ${f(sh.h)}">\n` +
+    imgLayer + `<g id="CutContour" fill="none" stroke="#ff0000" stroke-width="0.1">\n${paths.map(d => `<path d="${d}"/>`).join('\n')}\n</g>\n</svg>\n`;
+}
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+async function exportCut() {
+  if (!layout || !layout.sheets.length) return;
+  let dir = null;
+  try { dir = await outDir(); }
+  catch (e) { if (e.name !== 'AbortError') $('#expMsg').textContent = '⚠️ ' + (e.name === 'NotAllowedError' ? 'Bạn chưa cho phép ghi vào thư mục. Bấm xuất lại và chọn “Cho phép / Lưu thay đổi” nhé.' : e.message); return; }
+  const MK = mimakiMark(), btns = ['#btnPdf', '#btnJpg', '#btnCut']; btns.forEach(b => $(b).disabled = true);
+  try {
+    const base = baseName() + (MK ? '_mimaki' : '_duong-cat'), n = layout.sheets.length, un = unitName().toLowerCase(), files = [];
+    for (let i = 0; i < n; i++) {
+      const sh = layout.sheets[i]; let img = null;
+      if (MK) { // Mimaki: nhúng luôn hình in (giữ nét như xuất JPG) để mở 1 file là đủ
+        $('#expMsg').textContent = `Đang làm file Mimaki ${un} ${i + 1}/${n}…`; $('#prog').style.width = (i / n * 100) + '%';
+        img = b64((await renderJpg(sh)).jpg); await new Promise(r => setTimeout(r, 0));
+      }
+      files.push({ name: n === 1 ? base + '.svg' : `${base}_${String(i + 1).padStart(2, '0')}.svg`, data: enc(cutSvg(sh, img)) });
+    }
+    releaseFull();
+    const svgBlob = d => new Blob([d], { type: 'image/svg+xml' });
+    if (dir) for (const fl of files) await writeTo(dir, svgBlob(fl.data), fl.name);
+    else if (n === 1) download(svgBlob(files[0].data), files[0].name);
+    else download(makeZip(files), base + '.zip');
+    if (MK) $('#expMsg').innerHTML = `✓ Xong file Mimaki cho ${n} ${un} (hình in + đường cắt đỏ trong 1 file SVG).${dir ? ` Đã lưu vào <b>${esc(dir.where || dir.name)}</b>.` : ''} Mở bằng Illustrator / CorelDRAW → FineCut tạo dấu định vị cỡ <b>${MK.B} mm</b> → tắt in lớp CutContour → in 100% → cắt.`;
+    else $('#expMsg').innerHTML = `✓ Xong file cắt cho ${n} ${un} (SVG, đơn vị mm${bleedMM() ? `, ảnh tràn lề ${String(bleedMM()).replace('.', ',')} mm` : ''}).${dir ? ` Đã lưu vào <b>${esc(dir.where || dir.name)}</b>.` : ''} Mở bằng phần mềm máy cắt, đặt <b>chồng khít góc trên trái</b> với file in cùng số ${un}.` +
+      (bleedMM() ? '' : ' Mẹo: bật <b>Tràn lề cho máy cắt</b> để mép ảnh không bị lộ viền trắng khi cắt lệch.');
+    try { window.va('event', { name: 'dantrang_export', data: { kind: MK ? 'mimaki' : 'cut', sheets: n, style: S.style } }); } catch (e) {}
+  } catch (e) { releaseFull(); $('#expMsg').textContent = '⚠️ ' + e.message; }
+  $('#prog').style.width = '0'; btns.forEach(b => $(b).disabled = false);
+}
+$('#btnCut').onclick = exportCut;
 $('#btnPdf').onclick = () => exportAll('pdf');
 $('#btnJpg').onclick = () => exportAll('jpg');
 $('#ctaClose').onclick = () => $('#cta').classList.remove('on');
@@ -1537,7 +1680,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('resize', relayout);
 updateSaveBox();
-window.__dt = { S, get items() { return items; }, get layout() { return layout; }, buildPdf, renderJpg };
+window.__dt = { S, get items() { return items; }, get layout() { return layout; }, buildPdf, renderJpg, cutSvg };
 render();
 
 </script>

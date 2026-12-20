@@ -1,0 +1,29 @@
+{
+  "name": "Ảnh Màu Trường Giang — In Ảnh & Chụp Ảnh Thẻ Phước Hải",
+  "short_name": "Trường Giang",
+  "description": "In ảnh sắc nét, trọn bộ Hình + Khung trang trí & khung ảnh thờ, chụp ảnh thẻ 25.000đ/bộ, phục hồi ảnh cũ, in bạt quảng cáo tại xã Phước Hải.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/img/favicon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/logo-mark.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 740" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#d58555" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#ffc67a" stop-opacity=".65"/>
+      <stop offset=".55" stop-color="#ffddad" stop-opacity=".18"/>
+      <stop offset=".84" stop-color="#ffc27b" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ff9054" stop-opacity=".18"/>
+    </linearGradient>
+    <path id="strip" d="M385 865 C815 300 1245 580 1690 -30"/>
+    <radialGradient id="glow">
+      <stop stop-color="#fff2b2"/>
+      <stop offset=".06" stop-color="#ffd39a" stop-opacity=".8"/>
+      <stop offset=".25" stop-color="#ffa046" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#f76824" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#foil)">
+    <use href="#strip" stroke-width="94" opacity=".14"/>
+    <use href="#strip" y="-64" stroke-width="2"/>
+    <use href="#strip" y="64" stroke-width="2"/>
+    <use href="#strip" y="-52" stroke-width="8" stroke-dasharray="11 12" opacity=".88"/>
+    <use href="#strip" y="52" stroke-width="8" stroke-dasharray="11 12" opacity=".88"/>
+    <use href="#strip" stroke-width="65" stroke-dasharray="4 110" opacity=".75"/>
+    <use href="#strip" y="-41"/>
+    <use href="#strip" y="41"/>
+    <path d="M320 805 Q665 482 1100 406 T1650 -12" stroke-width="1.3"/>
+    <path d="M512 760 Q770 570 1150 444 T1685 33"/>
+  </g>
+  <ellipse fill="url(#glow)" cx="1475" cy="133" rx="204" ry="122"/>
+  <ellipse fill="url(#glow)" cx="1475" cy="133" rx="197" ry="3"/>
+  <ellipse fill="url(#glow)" cx="781" cy="570" rx="143" ry="105"/>
+  <ellipse fill="url(#glow)" cx="781" cy="570" rx="131" ry="3"/>
+</svg>

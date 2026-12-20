@@ -1104,12 +1104,48 @@
 
         <div id="price-sheets-gallery" class="hidden mt-8"></div>
 
-        <nav aria-label="Tra giá nhanh" class="mt-5 flex flex-wrap gap-2 text-sm font-bold text-champagne">
-          <a href="#gia-in-anh" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">In ảnh và ép plastic</a>
-          <a href="#gia-ep-go" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">Ép gỗ</a>
-          <a href="#uoc-tinh-gia" class="rounded-xl border border-champagne/30 px-3 py-3 hover:bg-champagne/10">Tính tiền</a>
-        </nav>
-        <div id="retail-price-block" class="mt-6 space-y-6">
+        <div role="tablist" aria-label="Chọn loại bảng giá" class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh – Khung – Ép gỗ</button>
+          <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
+          <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
+          <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In quảng cáo</button>
+        </div>
+        <section data-price-panel="anh-the" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">Chụp ảnh thẻ</h3>
+          <p class="mt-2 text-3xl font-extrabold text-champagne">25.000đ<span class="text-base font-semibold text-silver"> / bộ</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>1 bộ gồm 4 tấm 4×6 cm</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Lấy liền khoảng 10 phút tại tiệm</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Tặng file mềm qua Zalo</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chỉnh da tự nhiên, cân sáng, gọn tóc và áo — đúng chuẩn hồ sơ, bằng lái, hộ chiếu, visa</span></li>
+          </ul>
+          <a href="/chup-anh-the-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem ảnh mẫu ảnh thẻ</a>
+        </section>
+        <section data-price-panel="phuc-hoi" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">Phục hồi ảnh cũ</h3>
+          <p class="mt-2 text-lg font-extrabold text-champagne">Báo giá theo tình trạng ảnh</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chụp rõ tấm ảnh cũ (tránh lóa đèn) rồi gửi Zalo HD để tiệm xem và báo giá</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Gửi bản xem trước, bạn duyệt hài lòng rồi mới in</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận làm trọn bộ Hình + Khung trang trí hoặc Khung ảnh thờ</span></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="#truoc-sau" class="inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Kéo xem Trước – Sau</a>
+            <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Gửi ảnh qua Zalo</a>
+          </div>
+        </section>
+        <section data-price-panel="quang-cao" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">In quảng cáo khổ lớn</h3>
+          <p class="mt-2 text-lg font-extrabold text-champagne">Bạt hiflex 50.000 – 75.000đ/m²</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Khổ càng lớn, giá mỗi m² càng rẻ · diện tích làm tròn lên mỗi 0,5 m²</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Decan, PP: nhắn Zalo để tiệm báo giá</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Miễn phí thiết kế, duyệt mẫu qua Zalo rồi mới in</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
+          </ul>
+          <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
+        </section>
+        <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
           <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
             <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
             <aside id="print-discount" class="mb-5 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
@@ -2623,7 +2659,7 @@
       'in-decan': ['Miễn phí thiết kế', 'Duyệt mẫu qua Zalo rồi mới in'],
       'in-pp': ['Miễn phí thiết kế', 'Duyệt mẫu qua Zalo rồi mới in'],
       'in-bia-album': ['Duyệt mẫu bìa trước khi in'],
-      'chup-anh-the': ['Lấy liền tại tiệm · 1 bộ 4 tấm 4×6', 'Chỉnh da tự nhiên, đúng chuẩn hồ sơ'],
+      'chup-anh-the': ['Lấy liền khoảng 10 phút · 1 bộ 4 tấm 4×6', 'Tặng file mềm qua Zalo', 'Chỉnh da tự nhiên, đúng chuẩn hồ sơ'],
       'phuc-hoi-anh-cu': ['Gửi bản xem trước, duyệt rồi mới in', 'Giữ đúng nét mặt người trong ảnh'],
       'khung-anh-trang-tri': ['Giá trọn bộ Hình + Khung, không phát sinh'],
       'khung-anh-tho': ['Giá trọn bộ Hình + Khung, không phát sinh', 'Hỗ trợ chỉnh sửa, phục hồi ảnh'],
@@ -2654,6 +2690,24 @@
       dot.className = `inline-flex h-2 w-2 shrink-0 rounded-full ${isOpen ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-rose-400'}`;
     }
     renderOpenStatus();
+
+    // Bảng giá dạng tab: khách bấm chọn loại cần xem, khỏi cuộn dài.
+    function showPriceTab(name) {
+      document.querySelectorAll('[data-price-panel]').forEach((el) => { el.hidden = el.dataset.pricePanel !== name; });
+      document.querySelectorAll('[data-price-tab]').forEach((btn) => {
+        const on = btn.dataset.priceTab === name;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.classList.toggle('bg-champagne', on);
+        btn.classList.toggle('text-obsidian', on);
+        btn.classList.toggle('border-champagne', on);
+        btn.classList.toggle('border-champagne/30', !on);
+        btn.classList.toggle('text-champagne', !on);
+      });
+    }
+    document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));
+    showPriceTab('in-anh');
+    // Link tới #gia-in-anh / #gia-ep-go thì mở đúng tab In ảnh.
+    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); });
     setInterval(renderOpenStatus, 60000);
 
     function renderServices() {

@@ -1900,7 +1900,7 @@
 
     // Giá bán lẻ (đồng/tấm). Hai cột đầu là in ảnh và ép plastic, tiếp theo là các loại ép gỗ.
     const DEFAULT_RETAIL_PRICES = {
-      finishes: ["In", "Ép plastic", "Ép gỗ", "Ép gỗ viền", "HD chống trầy", "Ép 5K", "Titan 834", "Titan 007", "Titan 403"],
+      finishes: ["In", "Ép plastic", "Ép gỗ", "Ép gỗ viền", "Tráng gương chống trầy", "Ép 5K", "Titan 834", "Titan 007", "Titan 403"],
       rows: [
         { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
         { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
@@ -1940,6 +1940,8 @@
       return entered === (appData.pin || '1234');
     }
 
+    // Đổi chữ "HD" trong tên loại ép gỗ thành "tráng gương" (theo yêu cầu chủ tiệm 12/2026).
+    const hdToTrangGuong = (n) => String(n || '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương');
     function normalizeAppData(parsed) {
       if (!parsed.retailPrices || !Array.isArray(parsed.retailPrices.rows) || !Array.isArray(parsed.retailPrices.finishes)) {
         parsed.retailPrices = clone(DEFAULT_RETAIL_PRICES);
@@ -1952,8 +1954,8 @@
         if (wood && wood.price === 'Từ 30.000đ/tấm') wood.price = 'Từ 50.000đ/tấm';
       }
       // Đồng bộ tên loại ép gỗ theo bảng giá đại lý.
-      const FINISH_RENAME = { 'Ép HD chống trầy': 'HD chống trầy', 'HD 8K Titan 834': 'Titan 834', 'HD 8K Titan 007': 'Titan 007', 'HD 8K Titan 403': 'Titan 403' };
-      parsed.retailPrices.finishes = parsed.retailPrices.finishes.map((n) => FINISH_RENAME[n] || n);
+      const FINISH_RENAME = { 'Ép HD chống trầy': 'Tráng gương chống trầy', 'HD 8K Titan 834': 'Titan 834', 'HD 8K Titan 007': 'Titan 007', 'HD 8K Titan 403': 'Titan 403' };
+      parsed.retailPrices.finishes = parsed.retailPrices.finishes.map((n) => hdToTrangGuong(FINISH_RENAME[n] || n));
       if (!parsed.priceShowcase || typeof parsed.priceShowcase !== 'object') {
         parsed.priceShowcase = clone(DEFAULT_DATA.priceShowcase);
       }
@@ -2736,7 +2738,7 @@
         const idPhotoPrice = Number(data.idPhotoPrice) > 0 ? Math.round(Number(data.idPhotoPrice)) : null;
         if (!hasRetail && !hasOfferKey && !idPhotoPrice) return;
         livePublicPrices = {
-          retailPrices: hasRetail ? data.retailPrices : null,
+          retailPrices: hasRetail ? { ...data.retailPrices, finishes: data.retailPrices.finishes.map(hdToTrangGuong) } : null,
           printOffer: hasOfferKey ? data.printOffer : DEFAULT_PRINT_OFFER,
           idPhotoPrice,
         };

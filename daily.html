@@ -1043,7 +1043,7 @@
             <span class="pillar-tag">★ 7 dòng ép gỗ</span>
             <strong class="pillar-title">Ép gỗ cao cấp</strong>
             <span class="pillar-price">Từ 20.000đ / tấm</span>
-            <span class="pillar-sub">Ép gỗ, viền, HD chống trầy, 5K &amp; Titan 834 / 007 / 403</span>
+            <span class="pillar-sub">Ép gỗ, viền, tráng gương chống trầy, 5K &amp; Titan 834 / 007 / 403</span>
           </div>
         </a>
       </div>
@@ -1122,7 +1122,7 @@
       <span class="swipe">← Vuốt ngang để xem đủ 7 loại →</span>
       <div class="sheet" role="region" aria-label="Giá ép gỗ theo khổ ảnh" tabindex="0">
         <table aria-label="Ép gỗ">
-          <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">HD chống trầy</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
+          <thead><tr><th scope="col">Khổ (cm)</th><th scope="col">Ép gỗ</th><th scope="col">Ép gỗ viền</th><th scope="col">Tráng gương chống trầy</th><th scope="col">Ép 5K</th><th scope="col">Titan 834</th><th scope="col">Titan 007</th><th scope="col">Titan 403</th></tr></thead>
           <tbody>
             <tr><th scope="row">13×18</th><td>20.000</td><td>25.000</td><td>25.000</td><td>35.000</td><td>30.000</td><td>35.000</td><td>35.000</td></tr>
             <tr><th scope="row">15×21</th><td>25.000</td><td>25.000</td><td>30.000</td><td>40.000</td><td>35.000</td><td>40.000</td><td>40.000</td></tr>
@@ -1447,7 +1447,8 @@
       const shortHeader = (name) => {
         const t = String(name || '').trim();
         if (fold(t) === 'in') return 'In ảnh';
-        return t.replace(/^Ép\s+HD\s+/i, 'HD ').replace(/^HD\s+8K\s+/i, '');
+        // Chữ "HD" đổi thành "tráng gương" (12/2026).
+        return t.replace(/^Ép\s+HD\s+/i, 'HD ').replace(/^HD\s+8K\s+/i, '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương');
       };
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const money = (v) => (Number(v) > 0 ? Math.round(Number(v)).toLocaleString('vi-VN') : '—');

@@ -439,7 +439,7 @@
       const API_BASE = (qs.get('api') || 'https://quanly.anhmautruonggiang.com').replace(/\/+$/, '');
 
       const FALLBACK_RETAIL = {
-        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'HD chống trầy', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
         rows: [
           { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
           { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
@@ -454,7 +454,7 @@
         ],
       };
       const FALLBACK_AGENT = {
-        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'HD chống trầy', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
         rows: [
           { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
           { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
@@ -488,11 +488,14 @@
 
       function currentTable() {
         if (state.customerType === 'daily') {
-          return state.config?.agent?.agentPrices?.rows?.length ? state.config.agent.agentPrices : FALLBACK_AGENT;
+          return relabel(state.config?.agent?.agentPrices?.rows?.length ? state.config.agent.agentPrices : FALLBACK_AGENT);
         }
-        return state.config?.retail?.retailPrices?.rows?.length ? state.config.retail.retailPrices : FALLBACK_RETAIL;
+        return relabel(state.config?.retail?.retailPrices?.rows?.length ? state.config.retail.retailPrices : FALLBACK_RETAIL);
       }
 
+      // Đổi chữ "HD" trong tên loại ép gỗ thành "tráng gương" (theo yêu cầu chủ tiệm 12/2026).
+      const hdToTrangGuong = (n) => String(n || '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương');
+      const relabel = (tbl) => ({ ...tbl, finishes: (tbl.finishes || []).map(hdToTrangGuong) });
       function splitCols(tbl) {
         const finishes = tbl.finishes || [];
         const basic = [];

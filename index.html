@@ -1706,7 +1706,7 @@
 
   <!-- Mobile Sticky Bottom Dock (4 thumb-friendly items) -->
   <nav aria-label="Điều hướng nhanh điện thoại" class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-carbon/95 px-2.5 pt-2 shadow-bottomBar backdrop-blur-xl md:hidden">
-    <div class="mx-auto grid max-w-md grid-cols-5 items-center gap-1">
+    <div class="mx-auto grid max-w-md items-center gap-1" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
       <a href="#bang-gia" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-champagne active:bg-white/10 hover:text-white">
         <i data-lucide="receipt-text" class="h-4 w-4 text-champagne"></i>
         <span>Bảng giá</span>
@@ -2686,8 +2686,9 @@
       else if (day === 6 || day === 0) msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng thứ 2`;
       else msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng mai`;
       text.textContent = msg;
-      text.className = isOpen ? 'text-emerald-300' : 'text-silver';
-      dot.className = `inline-flex h-2 w-2 shrink-0 rounded-full ${isOpen ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-rose-400'}`;
+      text.style.color = isOpen ? '#6ee7b7' : '#fda4af';
+      dot.style.background = isOpen ? '#34d399' : '#fb7185';
+      dot.style.boxShadow = isOpen ? '0 0 8px rgba(52,211,153,0.9)' : 'none';
     }
     renderOpenStatus();
 
@@ -2697,11 +2698,9 @@
       document.querySelectorAll('[data-price-tab]').forEach((btn) => {
         const on = btn.dataset.priceTab === name;
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        btn.classList.toggle('bg-champagne', on);
-        btn.classList.toggle('text-obsidian', on);
-        btn.classList.toggle('border-champagne', on);
-        btn.classList.toggle('border-champagne/30', !on);
-        btn.classList.toggle('text-champagne', !on);
+        btn.style.background = on ? '#E5B97A' : 'transparent';
+        btn.style.color = on ? '#0b0f19' : '#E5B97A';
+        btn.style.borderColor = on ? '#E5B97A' : 'rgba(229,185,122,0.3)';
       });
     }
     document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));

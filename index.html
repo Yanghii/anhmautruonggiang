@@ -334,7 +334,7 @@
     .studio-print[data-place="left"] { transform: translate(-40%, 0) rotate(-18deg) scale(.81); }
     .studio-print[data-place="right"] { transform: translate(42%, -3%) rotate(15deg) scale(.85); }
     .studio-print:not([data-place="front"]) { z-index: 1; filter: brightness(.88); }
-    .studio-print img { width: 100%; height: 86%; object-fit: cover; object-position: center; user-select: none; }
+    .studio-print img, .studio-print video { width: 100%; height: 86%; display: block; pointer-events: none; object-fit: cover; object-position: center; user-select: none; }
     .studio-print figcaption {
       flex: 1; display: flex; align-items: center; justify-content: center; gap: .45em;
       white-space: nowrap; color: #493021; font: italic 600 clamp(15px, 1.5vw, 18px) 'Playfair Display', Georgia, serif;
@@ -2160,16 +2160,19 @@
         box.querySelectorAll('figcaption').forEach(el => { el.textContent = appData.store.name; });
         return;
       }
+      // 3 tấm đầu trang: video máy Canon đang in ảnh và 2 ảnh sản phẩm thật mới nhất của tiệm (12/2026).
       const prints = [
-        ['18', 'Những tấm ảnh in viền trắng trên tay'],
-        ['15', 'Ảnh in hoa màu cam giữa những tấm ảnh kỷ niệm'],
-        ['17', 'Bộ ảnh in nghệ thuật đặt trên nền đá rêu'],
+        ['img/site/svc-in-anh-video-2.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
+        ['img/site/svc-ep-anh-go-17.webp', 'Ảnh cưới ép gỗ trên tay khách'],
+        ['img/site/svc-in-bia-album-06.webp', 'Bìa album cưới in tại tiệm'],
       ];
       box.innerHTML = `
         <div class="print-stack" aria-hidden="true">
-          ${prints.map(([file], i) => `
+          ${prints.map(([src, , poster], i) => `
             <figure class="studio-print">
-              <img src="img/site/svc-in-anh-${file}.webp" fetchpriority="${i ? 'auto' : 'high'}" alt="" draggable="false">
+              ${poster
+                ? `<video src="${src}" poster="${poster}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture draggable="false"></video>`
+                : `<img src="${src}" fetchpriority="${i ? 'auto' : 'high'}" loading="${i ? 'lazy' : 'eager'}" alt="" draggable="false">`}
               <figcaption>${escapeHtml(appData.store.name)}</figcaption>
             </figure>`).join('')}
         </div>

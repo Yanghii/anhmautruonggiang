@@ -629,10 +629,10 @@
 
       <!-- Desktop Nav -->
       <nav class="hidden items-center gap-1 text-[13px] font-medium text-silver lg:flex xl:gap-1.5 xl:text-sm">
+        <a href="#bang-gia" class="nav-pill-link bg-champagne/10 font-bold text-champagne ring-1 ring-champagne/25 hover:bg-champagne/20">Giá in &amp; ép gỗ</a>
         <a href="#combo-cuoi" class="nav-pill-link font-bold text-champagne">Combo cưới</a>
         <a href="#khuyen-mai" class="nav-pill-link">Khuyến mãi</a>
         <a href="#dich-vu" class="nav-pill-link">Dịch vụ</a>
-        <a href="#bang-gia" class="nav-pill-link bg-champagne/10 font-bold text-champagne ring-1 ring-champagne/25 hover:bg-champagne/20">Bảng giá in hình</a>
         <a href="/dat-in" class="nav-pill-link font-bold text-white hover:text-champagne">Gửi ảnh trực tiếp</a>
         <a href="#gui-anh" class="nav-pill-link">Cách gửi ảnh</a>
         <a href="#lien-he" class="nav-pill-link">Bản đồ &amp; Liên hệ</a>
@@ -662,6 +662,10 @@
     <!-- Mobile Nav -->
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-carbon/95 px-4 py-3 backdrop-blur-xl lg:hidden">
       <div class="flex flex-col gap-1 text-sm font-medium text-white/85">
+        <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl bg-champagne/10 px-3.5 py-3 font-bold text-champagne active:bg-champagne/20 hover:bg-champagne/20">
+          <span>Bảng giá in ảnh &amp; ép gỗ</span>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
+        </a>
         <a href="#combo-cuoi" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 font-bold text-champagne active:bg-white/10 hover:bg-white/10">
           <span>Combo cưới: Pre-wedding &amp; Ảnh tiệc</span>
           <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
@@ -672,10 +676,6 @@
         </a>
         <a href="#dich-vu" class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 active:bg-white/10 hover:bg-white/10">
           <span id="mobile-nav-services-count">14 dịch vụ tại tiệm</span>
-          <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
-        </a>
-        <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl bg-champagne/10 px-3.5 py-3 font-bold text-champagne active:bg-champagne/20 hover:bg-champagne/20">
-          <span>Bảng giá in hình (Chủ đạo)</span>
           <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
         </a>
         <a href="/dat-in" class="mobile-nav-link flex items-center justify-between rounded-xl border border-champagne/35 bg-champagne/15 px-3.5 py-3 font-bold text-white active:bg-champagne/25 hover:bg-champagne/25">
@@ -695,6 +695,237 @@
   </header>
 
   <main id="top" class="pt-[72px] sm:pt-[80px]">
+    <!-- CENTERPIECE: Photo Print Price List Showcase -->
+    <section id="bang-gia" class="relative scroll-mt-24 overflow-hidden border-b border-champagne/20 bg-gradient-to-b from-obsidian via-[#13151B] to-obsidian pt-5 pb-12 sm:pt-8 sm:pb-16">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-champagne/[0.08] blur-[110px]"></div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <!-- Centerpiece Header -->
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-champagne/35 bg-champagne/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
+              <i data-lucide="star" class="h-3.5 w-3.5 fill-champagne text-champagne"></i>
+              <span>Dịch vụ chủ đạo tại tiệm</span>
+            </span>
+            <h2 id="price-showcase-heading" class="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-5xl">
+              Bảng giá in ảnh và ép gỗ
+            </h2>
+            <p id="price-showcase-subtitle" class="mt-2.5 text-sm leading-relaxed text-silver sm:text-base">
+              Giá bán lẻ tính theo đồng Việt Nam cho mỗi tấm. Kích thước tính bằng cm.
+            </p>
+            <a id="price-showcase-note" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-champagne/30 bg-champagne/10 px-3.5 py-1.5 text-xs font-semibold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
+              <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0"></i>
+              <span>Đại lý (studio, photo freelance...): bấm nhắn Zalo để nhận giá riêng</span>
+              <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0"></i>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="quick-upload-price-btn" type="button" class="hidden min-h-[44px] items-center gap-2 rounded-xl border border-champagne/50 bg-champagne/15 px-4 py-2 text-xs font-bold text-champagne transition hover:bg-champagne hover:text-obsidian">
+              <i data-lucide="image-plus" class="h-4 w-4"></i>
+              <span>Up / Đổi ảnh bảng giá</span>
+            </button>
+            <button id="centerpiece-order-btn" type="button" class="btn-shine inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-champagne px-5 py-2.5 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:bg-white">
+              <i data-lucide="send" class="h-4 w-4"></i>
+              <span>Đặt in ảnh ngay</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="price-sheets-gallery" class="hidden mt-8"></div>
+
+        <div role="tablist" aria-label="Chọn loại bảng giá" class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh – Khung – Ép gỗ</button>
+          <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
+          <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
+          <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In quảng cáo</button>
+        </div>
+        <section data-price-panel="anh-the" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">Chụp ảnh thẻ lấy liền</h3>
+          <p class="mt-2 text-3xl font-extrabold text-champagne">25.000đ<span class="text-base font-semibold text-silver"> / vỉ</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>1 vỉ</strong> gồm 4 tấm 4×6 hoặc 10 tấm 3×4 — cần ghép nhiều cỡ vẫn xếp gọn trong 1 vỉ</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>In thêm</strong> chỉ 5.000đ mỗi vỉ tiếp theo</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Phông nền</strong> xanh hoặc trắng tuỳ chọn, không tính thêm</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Lấy liền trong 10 phút, tặng file mềm qua Zalo</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chỉnh da tự nhiên, không bị ảo — đúng chuẩn hồ sơ, bằng lái, hộ chiếu, visa</span></li>
+          </ul>
+          <a href="/chup-anh-the-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem ảnh mẫu ảnh thẻ</a>
+        </section>
+        <section data-price-panel="phuc-hoi" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">Phục hồi ảnh cũ & ảnh thờ — giữ trọn nét xưa</h3>
+          <p class="mt-2 text-lg font-extrabold text-champagne">Báo giá theo tình trạng ảnh</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Xử lý:</strong> ảnh mờ, trầy xước, ố vàng, nấm mốc, rách nát; lên màu tự nhiên cho ảnh trắng đen</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Chỉnh sửa:</strong> làm ảnh thờ có khung hoàn chỉnh, thay phông nền, ghép ảnh gia đình, ảnh cưới</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Cam kết:</strong> giữ nguyên đường nét khuôn mặt, không làm mịn quá đà hay giả nét AI</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chụp rõ ảnh cũ gửi Zalo HD — duyệt file qua Zalo ưng ý rồi mới in</span></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="#truoc-sau" class="inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Kéo xem Trước – Sau</a>
+            <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Gửi ảnh qua Zalo</a>
+          </div>
+        </section>
+        <section data-price-panel="quang-cao" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">In ấn quảng cáo — sắc nét, bền màu</h3>
+          <p class="mt-2 text-lg font-extrabold text-champagne">Bạt hiflex 50.000 – 75.000đ/m²</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Các loại bạt:</strong> bạt hiflex thường, bạt 2 da đế xám xuyên đèn chuyên làm hộp đèn</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Decal & trưng bày:</strong> decal trắng bóng, decal dán xe ô tô, in PP, tranh canvas, poster, bảng hashtag cầm tay sự kiện</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Hỗ trợ:</strong> thiết kế file in theo ý tưởng, in nhanh đúng hẹn cho cửa hàng và sự kiện</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Bạt: khổ càng lớn giá mỗi m² càng rẻ, diện tích làm tròn lên mỗi 0,5 m² · decal, PP nhắn Zalo báo giá</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
+          </ul>
+          <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
+        </section>
+        <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
+          <nav aria-label="Xem nhanh bảng giá" class="flex flex-wrap gap-2 text-sm font-bold text-champagne">
+            <a class="rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 hover:bg-champagne/20" href="#gia-in-anh">Giá in ảnh</a>
+            <a class="rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 hover:bg-champagne/20" href="#gia-ep-go">Giá ép gỗ</a>
+          </nav>
+          <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
+            <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
+            <aside id="print-discount" class="mt-5 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-champagne">Ưu đãi in nhiều cùng khổ</h4>
+                <a href="#uoc-tinh-gia" class="text-sm font-semibold text-champagne underline underline-offset-4">Tính tiền in</a>
+              </div>
+              <p class="mt-2 text-sm text-white">Chỉ giảm tiền in ảnh lẻ khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm.</p>
+              <dl class="my-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">50–99 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 10%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">100–199 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 15%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">200–499 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 20%</dd></div>
+                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">Từ 500 tấm</dt><dd class="mt-1 font-bold text-champagne">Liên hệ tiệm</dd></div>
+              </dl>
+              <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên. Áp dụng đến hết Tết Âm lịch.</p>
+            </aside>
+          </section>
+          <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
+            <p class="mt-1 text-sm text-silver">Dấu “—” là khổ chưa có giá niêm yết. <span class="lg:hidden">Vuốt ngang để xem đủ các loại ép gỗ.</span></p>
+            <div id="wood-prices" class="mt-4"></div>
+          </section>
+          <ul class="space-y-2 rounded-3xl border border-champagne/30 bg-surface/85 p-5 text-sm text-white/90 sm:p-6">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>In ảnh lấy liền</strong>, đủ mọi kích thước từ khổ nhỏ đến khổ lớn</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Chất liệu:</strong> ép plastic, ép lụa chống trầy, ảnh gỗ tráng gương bóng đẹp, viền titan sang trọng hoặc đóng khung gỗ/nhựa theo yêu cầu</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Tiện lợi:</strong> gửi ảnh qua Zalo, tiệm cân sáng, chỉnh màu tươi tự nhiên trước khi in</span></li>
+          </ul>
+          <section id="chat-lieu" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-4 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Chọn chất liệu nào?</h3>
+            <p class="mt-1 text-sm text-silver">Giải thích ngắn từng loại trong bảng giá để bạn dễ chọn. Chưa chắc thì gửi ảnh qua Zalo, tiệm tư vấn giúp.</p>
+            <div class="mt-4 grid gap-3 md:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">In ảnh (chưa ép)</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Giấy ảnh in màu tươi, giá rẻ nhất. Nên để trong album hoặc khung có kính vì bề mặt dễ bám vân tay, dễ trầy.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh gia đình, du lịch, ảnh cho vào album</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Ép plastic</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Bọc kín hai mặt bằng nhựa trong. Ảnh cứng hơn, chống nước, lau chùi được.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Giấy tờ, ảnh để ví, ảnh thờ nhỏ</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Ép lụa chống trầy</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Phủ lớp màng vân lụa: không loá dưới đèn, không bám vân tay, nhìn mềm và sang.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh chân dung, ảnh để bàn</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Ép gỗ</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Ảnh ép thẳng lên tấm gỗ cứng, phẳng. Treo tường hoặc để bàn luôn, không cần khung.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh gia đình, ảnh treo phòng khách</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Ép gỗ viền</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Giống ép gỗ nhưng có thêm viền ở cạnh cho gọn và đẹp hơn.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh treo tường, quà tặng</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Tráng gương chống trầy bọc viền</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Bề mặt bóng như mặt gương, màu đậm và sâu, chống trầy, cạnh được bọc viền.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh cổng cưới, ảnh trưng bày</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
+              <h4 class="font-bold text-champagne">Gọng Titan (834 · 007 · 403)</h4>
+              <p class="mt-1 text-sm leading-relaxed text-white/90">Ảnh tráng gương lắp gọng kim loại titan sang trọng. Ba mã là ba kiểu gọng khác nhau — xem mẫu tại tiệm hoặc nhắn Zalo.</p>
+              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh treo tường cao cấp</p>
+            </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quick Price Estimator Calculator -->
+        <div id="uoc-tinh-gia" class="reveal scroll-mt-24 mt-8 rounded-3xl border border-champagne/25 bg-surface/85 p-5 shadow-spatial backdrop-blur-md sm:mt-10 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
+                <i data-lucide="calculator" class="h-3.5 w-3.5"></i>
+                <span>Ước tính nhanh chi phí</span>
+              </span>
+              <h3 class="mt-1 text-lg font-extrabold text-white sm:text-xl">Chọn khổ ảnh &amp; số lượng để tạo đơn ngay</h3>
+            </div>
+            <span class="rounded-full border border-white/10 bg-obsidian/70 px-3 py-1 text-[11px] font-semibold text-silver">Gửi thẳng qua Zalo 1 chạm</span>
+          </div>
+
+          <div class="mt-5 grid gap-5 lg:grid-cols-12">
+            <div class="space-y-4 lg:col-span-7">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-silver">1. Chọn loại dịch vụ</p>
+                <div id="calc-type-pills" class="mt-2 flex flex-wrap gap-2">
+                  <button type="button" data-calc-type="in_le" class="calc-type-btn rounded-xl border border-champagne bg-champagne px-3.5 py-2 text-xs font-bold text-obsidian transition">In ảnh lẻ</button>
+                  <button type="button" data-calc-type="ep_go" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Ép ảnh gỗ</button>
+                  <button type="button" data-calc-type="anh_the" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Chụp ảnh thẻ (25.000đ/bộ)</button>
+                </div>
+                <div id="calc-wood-wrap" class="mt-3 hidden">
+                  <label for="calc-wood-select" class="text-xs font-bold uppercase tracking-wider text-silver">Chọn loại ép gỗ</label>
+                  <select id="calc-wood-select" class="mt-2 w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-base font-semibold text-white sm:text-sm"></select>
+                </div>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="calc-size-select" class="block text-xs font-bold uppercase tracking-wider text-silver">2. Chọn khổ ảnh</label>
+                  <select id="calc-size-select" class="mt-2 w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-base font-semibold text-white outline-none focus:border-champagne sm:text-sm">
+                    <option value="10x15">10 × 15 cm (Phổ biến)</option>
+                    <option value="13x18">13 × 18 cm (Để bàn)</option>
+                    <option value="15x21">15 × 21 cm (Khổ A5)</option>
+                    <option value="20x30">20 × 30 cm (Khổ A4)</option>
+                    <option value="30x45">30 × 45 cm (Treo tường)</option>
+                    <option value="40x60">40 × 60 cm (Khổ lớn)</option>
+                    <option value="60x90">60 × 90 cm (Phóng lớn)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="calc-qty-input" class="block text-xs font-bold uppercase tracking-wider text-silver">3. Số lượng</label>
+                  <div class="mt-2 flex items-center gap-2">
+                    <button id="calc-qty-minus" type="button" aria-label="Giảm số lượng" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-obsidian text-base font-bold text-white transition hover:border-champagne hover:text-champagne">−</button>
+                    <input id="calc-qty-input" type="number" min="1" max="999" value="1" class="h-11 w-full rounded-xl border border-white/15 bg-obsidian px-3 text-center text-base font-bold text-white outline-none focus:border-champagne" />
+                    <button id="calc-qty-plus" type="button" aria-label="Tăng số lượng" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-obsidian text-base font-bold text-white transition hover:border-champagne hover:text-champagne">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between rounded-2xl border border-champagne/40 bg-gradient-to-br from-[#1d1812] via-[#131218] to-obsidian p-4 shadow-goldGlow sm:p-5 lg:col-span-5">
+              <div>
+                <p class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-champagne/90">
+                  <span class="h-1.5 w-1.5 rounded-full bg-champagne"></span>
+                  <span>Tạm tính</span>
+                </p>
+                <p id="calc-summary-label" class="mt-1.5 text-xs font-semibold text-white/90">In ảnh lẻ • Khổ 10×15 cm × 1</p>
+                <p id="calc-total-display" aria-live="polite" class="text-gradient-gold mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Báo giá qua Zalo</p>
+                <p id="calc-savings" class="mt-1 hidden text-sm font-bold text-emerald-300"></p>
+                <p id="calc-unit-hint" class="mt-1 text-xs leading-relaxed text-silver">Nhắn Zalo số lượng để tiệm báo mức giá ưu đãi nhất.</p>
+              </div>
+              <button id="calc-send-order-btn" type="button" class="btn-shine mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-champagne to-champagneDark px-4 py-2.5 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                <span>Gửi đơn này qua Zalo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <section id="hero-section" class="relative overflow-hidden">
       <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
       <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-20 sm:pt-9">
@@ -1066,233 +1297,6 @@
         <div id="services-grid" class="mt-7 grid grid-cols-2 gap-3 sm:mt-11 sm:gap-6 lg:grid-cols-3">
           <!-- Rendered by JS -->
         </div>
-      </div>
-    </section>
-
-    <!-- CENTERPIECE: Photo Print Price List Showcase -->
-    <section id="bang-gia" class="relative scroll-mt-24 overflow-hidden border-b border-champagne/20 bg-gradient-to-b from-obsidian via-[#13151B] to-obsidian py-14 sm:py-22">
-      <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-champagne/[0.08] blur-[110px]"></div>
-      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <!-- Centerpiece Header -->
-        <div class="reveal flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div class="max-w-2xl">
-            <span class="inline-flex items-center gap-2 rounded-full border border-champagne/35 bg-champagne/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
-              <i data-lucide="star" class="h-3.5 w-3.5 fill-champagne text-champagne"></i>
-              <span>Dịch vụ chủ đạo tại tiệm</span>
-            </span>
-            <h2 id="price-showcase-heading" class="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-5xl">
-              Bảng giá in ảnh và ép gỗ
-            </h2>
-            <p id="price-showcase-subtitle" class="mt-2.5 text-sm leading-relaxed text-silver sm:text-base">
-              Giá bán lẻ tính theo đồng Việt Nam cho mỗi tấm. Kích thước tính bằng cm.
-            </p>
-            <a id="price-showcase-note" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-champagne/30 bg-champagne/10 px-3.5 py-1.5 text-xs font-semibold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
-              <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0"></i>
-              <span>Đại lý (studio, photo freelance...): bấm nhắn Zalo để nhận giá riêng</span>
-              <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0"></i>
-            </a>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button id="quick-upload-price-btn" type="button" class="hidden min-h-[44px] items-center gap-2 rounded-xl border border-champagne/50 bg-champagne/15 px-4 py-2 text-xs font-bold text-champagne transition hover:bg-champagne hover:text-obsidian">
-              <i data-lucide="image-plus" class="h-4 w-4"></i>
-              <span>Up / Đổi ảnh bảng giá</span>
-            </button>
-            <button id="centerpiece-order-btn" type="button" class="btn-shine inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-champagne px-5 py-2.5 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:bg-white">
-              <i data-lucide="send" class="h-4 w-4"></i>
-              <span>Đặt in ảnh ngay</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="price-sheets-gallery" class="hidden mt-8"></div>
-
-        <div role="tablist" aria-label="Chọn loại bảng giá" class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh – Khung – Ép gỗ</button>
-          <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
-          <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
-          <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In quảng cáo</button>
-        </div>
-        <section data-price-panel="anh-the" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-white">Chụp ảnh thẻ lấy liền</h3>
-          <p class="mt-2 text-3xl font-extrabold text-champagne">25.000đ<span class="text-base font-semibold text-silver"> / vỉ</span></p>
-          <ul class="mt-4 space-y-2 text-sm text-white/90">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>1 vỉ</strong> gồm 4 tấm 4×6 hoặc 10 tấm 3×4 — cần ghép nhiều cỡ vẫn xếp gọn trong 1 vỉ</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>In thêm</strong> chỉ 5.000đ mỗi vỉ tiếp theo</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Phông nền</strong> xanh hoặc trắng tuỳ chọn, không tính thêm</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Lấy liền trong 10 phút, tặng file mềm qua Zalo</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chỉnh da tự nhiên, không bị ảo — đúng chuẩn hồ sơ, bằng lái, hộ chiếu, visa</span></li>
-          </ul>
-          <a href="/chup-anh-the-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem ảnh mẫu ảnh thẻ</a>
-        </section>
-        <section data-price-panel="phuc-hoi" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-white">Phục hồi ảnh cũ & ảnh thờ — giữ trọn nét xưa</h3>
-          <p class="mt-2 text-lg font-extrabold text-champagne">Báo giá theo tình trạng ảnh</p>
-          <ul class="mt-4 space-y-2 text-sm text-white/90">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Xử lý:</strong> ảnh mờ, trầy xước, ố vàng, nấm mốc, rách nát; lên màu tự nhiên cho ảnh trắng đen</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Chỉnh sửa:</strong> làm ảnh thờ có khung hoàn chỉnh, thay phông nền, ghép ảnh gia đình, ảnh cưới</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Cam kết:</strong> giữ nguyên đường nét khuôn mặt, không làm mịn quá đà hay giả nét AI</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Chụp rõ ảnh cũ gửi Zalo HD — duyệt file qua Zalo ưng ý rồi mới in</span></li>
-          </ul>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <a href="#truoc-sau" class="inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Kéo xem Trước – Sau</a>
-            <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Gửi ảnh qua Zalo</a>
-          </div>
-        </section>
-        <section data-price-panel="quang-cao" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-white">In ấn quảng cáo — sắc nét, bền màu</h3>
-          <p class="mt-2 text-lg font-extrabold text-champagne">Bạt hiflex 50.000 – 75.000đ/m²</p>
-          <ul class="mt-4 space-y-2 text-sm text-white/90">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Các loại bạt:</strong> bạt hiflex thường, bạt 2 da đế xám xuyên đèn chuyên làm hộp đèn</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Decal & trưng bày:</strong> decal trắng bóng, decal dán xe ô tô, in PP, tranh canvas, poster, bảng hashtag cầm tay sự kiện</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Hỗ trợ:</strong> thiết kế file in theo ý tưởng, in nhanh đúng hẹn cho cửa hàng và sự kiện</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Bạt: khổ càng lớn giá mỗi m² càng rẻ, diện tích làm tròn lên mỗi 0,5 m² · decal, PP nhắn Zalo báo giá</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
-          </ul>
-          <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
-        </section>
-        <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
-          <ul class="space-y-2 rounded-3xl border border-champagne/30 bg-surface/85 p-5 text-sm text-white/90 sm:p-6">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>In ảnh lấy liền</strong>, đủ mọi kích thước từ khổ nhỏ đến khổ lớn</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Chất liệu:</strong> ép plastic, ép lụa chống trầy, ảnh gỗ tráng gương bóng đẹp, viền titan sang trọng hoặc đóng khung gỗ/nhựa theo yêu cầu</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Tiện lợi:</strong> gửi ảnh qua Zalo, tiệm cân sáng, chỉnh màu tươi tự nhiên trước khi in</span></li>
-          </ul>
-          <section id="chat-lieu" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-4 sm:p-6">
-            <h3 class="text-xl font-extrabold text-white">Chọn chất liệu nào?</h3>
-            <p class="mt-1 text-sm text-silver">Giải thích ngắn từng loại trong bảng giá để bạn dễ chọn. Chưa chắc thì gửi ảnh qua Zalo, tiệm tư vấn giúp.</p>
-            <div class="mt-4 grid gap-3 md:grid-cols-2">
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">In ảnh (chưa ép)</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Giấy ảnh in màu tươi, giá rẻ nhất. Nên để trong album hoặc khung có kính vì bề mặt dễ bám vân tay, dễ trầy.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh gia đình, du lịch, ảnh cho vào album</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Ép plastic</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Bọc kín hai mặt bằng nhựa trong. Ảnh cứng hơn, chống nước, lau chùi được.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Giấy tờ, ảnh để ví, ảnh thờ nhỏ</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Ép lụa chống trầy</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Phủ lớp màng vân lụa: không loá dưới đèn, không bám vân tay, nhìn mềm và sang.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh chân dung, ảnh để bàn</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Ép gỗ</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Ảnh ép thẳng lên tấm gỗ cứng, phẳng. Treo tường hoặc để bàn luôn, không cần khung.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh gia đình, ảnh treo phòng khách</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Ép gỗ viền</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Giống ép gỗ nhưng có thêm viền ở cạnh cho gọn và đẹp hơn.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh treo tường, quà tặng</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Tráng gương chống trầy bọc viền</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Bề mặt bóng như mặt gương, màu đậm và sâu, chống trầy, cạnh được bọc viền.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh cổng cưới, ảnh trưng bày</p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
-              <h4 class="font-bold text-champagne">Gọng Titan (834 · 007 · 403)</h4>
-              <p class="mt-1 text-sm leading-relaxed text-white/90">Ảnh tráng gương lắp gọng kim loại titan sang trọng. Ba mã là ba kiểu gọng khác nhau — xem mẫu tại tiệm hoặc nhắn Zalo.</p>
-              <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh treo tường cao cấp</p>
-            </div>
-            </div>
-          </section>
-          <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
-            <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
-            <aside id="print-discount" class="mb-5 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold text-champagne">Ưu đãi in nhiều cùng khổ</h4>
-                <a href="#uoc-tinh-gia" class="text-sm font-semibold text-champagne underline underline-offset-4">Tính tiền in</a>
-              </div>
-              <p class="mt-2 text-sm text-white">Chỉ giảm tiền in ảnh lẻ khổ 6×9, 7×10, 9×12, 10×15, 13×18 và 15×21 cm.</p>
-              <dl class="my-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
-                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">50–99 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 10%</dd></div>
-                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">100–199 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 15%</dd></div>
-                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">200–499 tấm</dt><dd class="mt-1 font-bold text-champagne">Giảm 20%</dd></div>
-                <div class="rounded-xl bg-carbon p-3"><dt class="text-xs text-silver">Từ 500 tấm</dt><dd class="mt-1 font-bold text-champagne">Liên hệ tiệm</dd></div>
-              </dl>
-              <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên. Áp dụng đến hết Tết Âm lịch.</p>
-            </aside>
-            <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
-          </section>
-          <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
-            <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
-            <p class="mt-1 text-sm text-silver">Dấu “—” là khổ chưa có giá niêm yết. <span class="lg:hidden">Vuốt ngang để xem đủ các loại ép gỗ.</span></p>
-            <div id="wood-prices" class="mt-4"></div>
-          </section>
-        </div>
-
-        <!-- Quick Price Estimator Calculator -->
-        <div id="uoc-tinh-gia" class="reveal scroll-mt-24 mt-8 rounded-3xl border border-champagne/25 bg-surface/85 p-5 shadow-spatial backdrop-blur-md sm:mt-10 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
-                <i data-lucide="calculator" class="h-3.5 w-3.5"></i>
-                <span>Ước tính nhanh chi phí</span>
-              </span>
-              <h3 class="mt-1 text-lg font-extrabold text-white sm:text-xl">Chọn khổ ảnh &amp; số lượng để tạo đơn ngay</h3>
-            </div>
-            <span class="rounded-full border border-white/10 bg-obsidian/70 px-3 py-1 text-[11px] font-semibold text-silver">Gửi thẳng qua Zalo 1 chạm</span>
-          </div>
-
-          <div class="mt-5 grid gap-5 lg:grid-cols-12">
-            <div class="space-y-4 lg:col-span-7">
-              <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-silver">1. Chọn loại dịch vụ</p>
-                <div id="calc-type-pills" class="mt-2 flex flex-wrap gap-2">
-                  <button type="button" data-calc-type="in_le" class="calc-type-btn rounded-xl border border-champagne bg-champagne px-3.5 py-2 text-xs font-bold text-obsidian transition">In ảnh lẻ</button>
-                  <button type="button" data-calc-type="ep_go" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Ép ảnh gỗ</button>
-                  <button type="button" data-calc-type="anh_the" class="calc-type-btn rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne">Chụp ảnh thẻ (25.000đ/bộ)</button>
-                </div>
-                <div id="calc-wood-wrap" class="mt-3 hidden">
-                  <label for="calc-wood-select" class="text-xs font-bold uppercase tracking-wider text-silver">Chọn loại ép gỗ</label>
-                  <select id="calc-wood-select" class="mt-2 w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-base font-semibold text-white sm:text-sm"></select>
-                </div>
-              </div>
-
-              <div class="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label for="calc-size-select" class="block text-xs font-bold uppercase tracking-wider text-silver">2. Chọn khổ ảnh</label>
-                  <select id="calc-size-select" class="mt-2 w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-base font-semibold text-white outline-none focus:border-champagne sm:text-sm">
-                    <option value="10x15">10 × 15 cm (Phổ biến)</option>
-                    <option value="13x18">13 × 18 cm (Để bàn)</option>
-                    <option value="15x21">15 × 21 cm (Khổ A5)</option>
-                    <option value="20x30">20 × 30 cm (Khổ A4)</option>
-                    <option value="30x45">30 × 45 cm (Treo tường)</option>
-                    <option value="40x60">40 × 60 cm (Khổ lớn)</option>
-                    <option value="60x90">60 × 90 cm (Phóng lớn)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="calc-qty-input" class="block text-xs font-bold uppercase tracking-wider text-silver">3. Số lượng</label>
-                  <div class="mt-2 flex items-center gap-2">
-                    <button id="calc-qty-minus" type="button" aria-label="Giảm số lượng" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-obsidian text-base font-bold text-white transition hover:border-champagne hover:text-champagne">−</button>
-                    <input id="calc-qty-input" type="number" min="1" max="999" value="1" class="h-11 w-full rounded-xl border border-white/15 bg-obsidian px-3 text-center text-base font-bold text-white outline-none focus:border-champagne" />
-                    <button id="calc-qty-plus" type="button" aria-label="Tăng số lượng" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-obsidian text-base font-bold text-white transition hover:border-champagne hover:text-champagne">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-col justify-between rounded-2xl border border-champagne/40 bg-gradient-to-br from-[#1d1812] via-[#131218] to-obsidian p-4 shadow-goldGlow sm:p-5 lg:col-span-5">
-              <div>
-                <p class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-champagne/90">
-                  <span class="h-1.5 w-1.5 rounded-full bg-champagne"></span>
-                  <span>Tạm tính</span>
-                </p>
-                <p id="calc-summary-label" class="mt-1.5 text-xs font-semibold text-white/90">In ảnh lẻ • Khổ 10×15 cm × 1</p>
-                <p id="calc-total-display" aria-live="polite" class="text-gradient-gold mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Báo giá qua Zalo</p>
-                <p id="calc-savings" class="mt-1 hidden text-sm font-bold text-emerald-300"></p>
-                <p id="calc-unit-hint" class="mt-1 text-xs leading-relaxed text-silver">Nhắn Zalo số lượng để tiệm báo mức giá ưu đãi nhất.</p>
-              </div>
-              <button id="calc-send-order-btn" type="button" class="btn-shine mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-champagne to-champagneDark px-4 py-2.5 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
-                <i data-lucide="send" class="h-4 w-4"></i>
-                <span>Gửi đơn này qua Zalo</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 

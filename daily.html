@@ -964,6 +964,12 @@
       .combo-grid { grid-template-columns: repeat(3, 1fr) }
       .combo-price { font-size: 14pt }
     }
+    /* 21/12/2026: bảng Fomex / hashtag tên dài — cho tên xuống dòng để cột giá luôn thấy trên điện thoại. */
+    #fomex-table th[scope="row"] { white-space: normal; text-align: left; min-width: 9em }
+    @media (max-width: 640px) {
+      #fomex-table { font-size: 17px }
+      #fomex-table th, #fomex-table td { padding: 12px 10px }
+    }
   </style>
 </head>
 <body>
@@ -1055,6 +1061,7 @@
       <div class="tabs" role="tablist">
         <a role="tab" id="tab-in" href="#in" data-tab="in" aria-controls="in" aria-selected="true" class="is-active">In &amp; plastic <span class="tab-pill" id="pill-in">20 khổ</span></a>
         <a role="tab" id="tab-go" href="#go" data-tab="go" aria-controls="go" aria-selected="false">Ép gỗ <span class="tab-pill" id="pill-go">7 loại</span></a>
+        <a role="tab" id="tab-fomex" href="#fomex" data-tab="fomex" aria-controls="fomex" aria-selected="false">Fomex &amp; hashtag</a>
         <a role="tab" id="tab-combo" href="#combo" data-tab="combo" aria-controls="combo" aria-selected="false">Combo album</a>
         <a role="tab" id="tab-mau" href="#mau" data-tab="mau" aria-controls="mau" aria-selected="false">Các dịch vụ khác</a>
       </div>
@@ -1141,6 +1148,32 @@
       <div class="table-foot">
         <span>Dấu <strong>“—”</strong> chỉ khổ chưa có giá niêm yết.</span>
         <button type="button" class="sample-quick-btn" data-open-sample="Ép ảnh gỗ">▶ Xem ảnh &amp; video mẫu Ép gỗ</button>
+      </div>
+    </section>
+
+    <!-- 21/12/2026: giá đại lý Fomex 5 mm và hashtag cầm tay, tự lấy từ app quản lý (/api/public-agent-prices → adPrices). -->
+    <section id="fomex" class="tab-panel" role="tabpanel" aria-labelledby="tab-fomex">
+      <div class="sec-head">
+        <div class="sec-title"><h2>In Fomex 5 mm &amp; hashtag cầm tay</h2></div>
+        <span class="badge">Giá đại lý · VNĐ</span>
+      </div>
+      <div class="sheet" role="region" aria-label="Giá đại lý Fomex và hashtag" tabindex="0">
+        <table id="fomex-table" aria-label="Fomex và hashtag">
+          <thead><tr><th scope="col">Sản phẩm</th><th scope="col">Giá đại lý</th><th scope="col">Đơn vị</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">In Fomex 5mm</th><td>250.000</td><td>m²</td></tr>
+            <tr><th scope="row">In Fomex 5mm cắt theo hình</th><td>300.000</td><td>m²</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x30</th><td>22.000</td><td>cái</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x30 – combo 5 cái</th><td>100.000</td><td>combo</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x30 – combo 10 cái</th><td>190.000</td><td>combo</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x40</th><td>30.000</td><td>cái</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x40 – combo 5 cái</th><td>135.000</td><td>combo</td></tr>
+            <tr><th scope="row">Hashtag cầm tay 20x40 – combo 10 cái</th><td>250.000</td><td>combo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span id="fomex-foot">Fomex tối thiểu 20.000đ/tấm. Hashtag in giấy PP, cán màng, dán Fomex 5 mm, cắt theo hình; miễn phí thay tên cô dâu, chú rể theo mẫu.</span>
       </div>
     </section>
 
@@ -1452,6 +1485,27 @@
       };
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const money = (v) => (Number(v) > 0 ? Math.round(Number(v)).toLocaleString('vi-VN') : '—');
+      // Vẽ lại bảng Fomex / hashtag theo giá đại lý trong app; không có dữ liệu thì giữ bảng viết sẵn.
+      function renderAdPrices(list) {
+        const body = document.querySelector('#fomex-table tbody');
+        const items = Array.isArray(list) ? list.filter((x) => x && x.name && Number(x.price) > 0) : [];
+        if (!body || !items.length) return;
+        body.replaceChildren(...items.map((x) => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = x.name;
+          const price = document.createElement('td');
+          price.textContent = money(x.price);
+          const unit = document.createElement('td');
+          unit.textContent = x.unit || '';
+          tr.append(th, price, unit);
+          return tr;
+        }));
+        const min = items.find((x) => Number(x.minPerPiece) > 0);
+        const foot = document.getElementById('fomex-foot');
+        if (foot && min) foot.textContent = foot.textContent.replace(/tối thiểu [\d.]+đ/, 'tối thiểu ' + money(min.minPerPiece) + 'đ');
+      }
       const renderTable = (selector, finishes, rows, colIdx) => {
         const table = document.querySelector(selector);
         if (!table || !colIdx.length) return;
@@ -1476,9 +1530,13 @@
             cell.textContent = (i === 2 ? '+' : '') + money(snapshot.album[i]) + 'đ';
           });
         }
-        const { agentPrices } = snapshot?.agentPrices?.rows?.length ? snapshot :
+        const fromShop = !!snapshot?.agentPrices?.rows?.length;
+        const src = fromShop ? snapshot :
           await fetch('https://quanly.anhmautruonggiang.com/api/public-agent-prices', { credentials: 'omit' })
             .then(r => r.ok ? r.json() : {});
+        const { agentPrices } = src || {};
+        // Giá đại lý Fomex, hashtag: bản máy tiệm đăng nằm ở agentAdPrices (adPrices trong đó là giá lẻ).
+        renderAdPrices(fromShop ? snapshot.agentAdPrices : src?.adPrices);
         if (!agentPrices || !Array.isArray(agentPrices.finishes) || !Array.isArray(agentPrices.rows) || !agentPrices.rows.length) return;
         const { finishes, rows } = agentPrices;
         const basicIdx = [];

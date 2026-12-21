@@ -841,6 +841,7 @@
           <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
           <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
           <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In quảng cáo</button>
+          <button type="button" role="tab" data-price-tab="fomex" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Fomex – Hashtag</button>
         </div>
         <section data-price-panel="anh-the" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
           <h3 class="text-xl font-extrabold text-white">Chụp ảnh thẻ lấy liền</h3>
@@ -879,6 +880,23 @@
             <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
           </ul>
           <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
+        </section>
+        <!-- 21/12/2026: phần riêng in fomex và hashtag cầm tay, giá nhắn Zalo báo. -->
+        <section id="gia-fomex" data-price-panel="fomex" hidden class="mt-6 scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">In fomex và hashtag cầm tay</h3>
+          <p class="mt-2 text-lg font-extrabold text-champagne">Nhắn Zalo báo giá theo kích thước</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/90">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Fomex in decal cán màng:</strong> bảng Welcome tiệc cưới, bảng chỉ dẫn, bảng tên, standee, bảng hiệu nhỏ trong nhà</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Hashtag cầm tay:</strong> cắt theo hình, chụp ảnh cưới, sinh nhật, kỷ niệm, sự kiện, team building</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Độ dày:</strong> fomex 3 mm, 5 mm tuỳ mục đích dùng; khổ từ A4 đến khổ lớn</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Miễn phí thiết kế</strong> theo mẫu, thay tên và ngày theo yêu cầu</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Gửi kích thước, số lượng và nội dung qua Zalo, tiệm báo giá ngay</span></li>
+          </ul>
+          <div class="mt-4 grid max-w-md grid-cols-2 gap-3">
+            <a href="img/site/fomex-mau-03.webp" target="_blank" rel="noopener" class="block"><img src="img/site/fomex-mau-03.webp" alt="Mẫu bảng fomex Welcome tiệc cưới" loading="lazy" decoding="async" class="aspect-square w-full bg-carbon object-contain rounded-lg border border-champagne/30" /></a>
+            <a href="img/site/hashtag-cam-tay.webp" target="_blank" rel="noopener" class="block"><img src="img/site/hashtag-cam-tay.webp" alt="Mẫu hashtag cầm tay chụp ảnh" loading="lazy" decoding="async" class="aspect-square w-full bg-carbon object-contain rounded-lg border border-champagne/30" /></a>
+          </div>
+          <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Nhắn Zalo báo giá fomex</a>
         </section>
         <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
           <nav aria-label="Xem nhanh bảng giá" class="flex flex-wrap gap-2 text-sm font-bold text-champagne">
@@ -2759,9 +2777,9 @@
       });
     }
     document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));
-    showPriceTab('in-anh');
+    showPriceTab(location.hash === '#gia-fomex' ? 'fomex' : 'in-anh');
     // Link tới #gia-in-anh / #gia-ep-go thì mở đúng tab In ảnh.
-    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); });
+    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); if (location.hash === '#gia-fomex') showPriceTab('fomex'); });
     setInterval(renderOpenStatus, 60000);
 
     function renderServices() {

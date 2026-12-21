@@ -881,22 +881,36 @@
           </ul>
           <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
         </section>
-        <!-- 21/12/2026: phần riêng in fomex và hashtag cầm tay, giá nhắn Zalo báo. -->
+        <!-- 21/12/2026: phần riêng in fomex và hashtag cầm tay; bảng giá khách lẻ tự lấy từ app quản lý. -->
         <section id="gia-fomex" data-price-panel="fomex" hidden class="mt-6 scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
           <h3 class="text-xl font-extrabold text-white">In fomex và hashtag cầm tay</h3>
-          <p class="mt-2 text-lg font-extrabold text-champagne">Nhắn Zalo báo giá theo kích thước</p>
+          <!-- 21/12/2026: giá Fomex 5 mm và hashtag cầm tay, tự lấy giá khách lẻ từ app quản lý (/api/public-prices → adPrices). -->
+          <div id="fomex-prices" class="mt-3 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
+            <h4 class="font-bold text-champagne">Bảng giá khách lẻ</h4>
+            <ul id="fomex-price-list" class="mt-2 divide-y divide-white/10 text-sm text-white">
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>In Fomex 5mm</span><strong class="shrink-0 text-champagne">300.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>In Fomex 5mm cắt theo hình</span><strong class="shrink-0 text-champagne">350.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x30</span><strong class="shrink-0 text-champagne">30.000đ/cái</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x30 – combo 5 cái</span><strong class="shrink-0 text-champagne">130.000đ/combo</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x30 – combo 10 cái</span><strong class="shrink-0 text-champagne">250.000đ/combo</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x40</span><strong class="shrink-0 text-champagne">40.000đ/cái</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x40 – combo 5 cái</span><strong class="shrink-0 text-champagne">175.000đ/combo</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Hashtag cầm tay 20x40 – combo 10 cái</span><strong class="shrink-0 text-champagne">330.000đ/combo</strong></li>
+            </ul>
+            <p id="fomex-price-note" class="mt-2 text-xs leading-relaxed text-silver">Fomex tối thiểu 20.000đ/tấm. Hashtag in giấy PP, cán màng, dán Fomex 5 mm, cắt theo hình; miễn phí thay tên cô dâu, chú rể theo mẫu.</p>
+          </div>
           <ul class="mt-4 space-y-2 text-sm text-white/90">
             <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Fomex in decal cán màng:</strong> bảng Welcome tiệc cưới, bảng chỉ dẫn, bảng tên, standee, bảng hiệu nhỏ trong nhà</span></li>
             <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Hashtag cầm tay:</strong> cắt theo hình, chụp ảnh cưới, sinh nhật, kỷ niệm, sự kiện, team building</span></li>
             <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Độ dày:</strong> fomex 3 mm, 5 mm tuỳ mục đích dùng; khổ từ A4 đến khổ lớn</span></li>
             <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Miễn phí thiết kế</strong> theo mẫu, thay tên và ngày theo yêu cầu</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Gửi kích thước, số lượng và nội dung qua Zalo, tiệm báo giá ngay</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Gửi kích thước, số lượng và nội dung qua Zalo, tiệm tính tiền và lên mẫu ngay</span></li>
           </ul>
           <div class="mt-4 grid max-w-md grid-cols-2 gap-3">
             <a href="img/site/fomex-mau-03.webp" target="_blank" rel="noopener" class="block"><img src="img/site/fomex-mau-03.webp" alt="Mẫu bảng fomex Welcome tiệc cưới" loading="lazy" decoding="async" class="aspect-square w-full bg-carbon object-contain rounded-lg border border-champagne/30" /></a>
             <a href="img/site/hashtag-cam-tay.webp" target="_blank" rel="noopener" class="block"><img src="img/site/hashtag-cam-tay.webp" alt="Mẫu hashtag cầm tay chụp ảnh" loading="lazy" decoding="async" class="aspect-square w-full bg-carbon object-contain rounded-lg border border-champagne/30" /></a>
           </div>
-          <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Nhắn Zalo báo giá fomex</a>
+          <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Nhắn Zalo đặt fomex, hashtag</a>
         </section>
         <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
           <nav aria-label="Xem nhanh bảng giá" class="flex flex-wrap gap-2 text-sm font-bold text-champagne">
@@ -3059,6 +3073,7 @@
         const hasRetail = data.retailPrices && Array.isArray(data.retailPrices.finishes) && Array.isArray(data.retailPrices.rows) && data.retailPrices.rows.length > 0;
         const hasOfferKey = Object.prototype.hasOwnProperty.call(data, 'printOffer');
         const idPhotoPrice = Number(data.idPhotoPrice) > 0 ? Math.round(Number(data.idPhotoPrice)) : null;
+        renderAdPrices(data.adPrices);
         if (!hasRetail && !hasOfferKey && !idPhotoPrice) return;
         livePublicPrices = {
           retailPrices: hasRetail ? { ...data.retailPrices, finishes: data.retailPrices.finishes.map(hdToTrangGuong) } : null,
@@ -3075,6 +3090,28 @@
       } catch {
         // Giữ nguyên bảng giá dự phòng trong data.json nếu không gọi được app quản lý.
       }
+    }
+
+    // Giá Fomex, hashtag từ app (giá khách lẻ). Không có dữ liệu thì giữ danh sách viết sẵn trong trang.
+    function renderAdPrices(list) {
+      const box = document.getElementById('fomex-price-list');
+      if (!box || !Array.isArray(list) || !list.length) return;
+      const items = list.filter((x) => x && x.name && Number(x.price) > 0);
+      if (!items.length) return;
+      box.replaceChildren(...items.map((x) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-baseline justify-between gap-3 py-2';
+        const name = document.createElement('span');
+        name.textContent = x.name;
+        const price = document.createElement('strong');
+        price.className = 'shrink-0 text-champagne';
+        price.textContent = formatVnd(x.price) + (x.unit ? '/' + x.unit : '');
+        li.append(name, price);
+        return li;
+      }));
+      const min = items.find((x) => Number(x.minPerPiece) > 0);
+      const note = document.getElementById('fomex-price-note');
+      if (note && min) note.textContent = note.textContent.replace(/tối thiểu [\d.]+đ/, 'tối thiểu ' + formatVnd(min.minPerPiece));
     }
 
     function comboLabel(combo) {

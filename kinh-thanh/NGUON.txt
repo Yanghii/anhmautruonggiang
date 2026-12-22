@@ -6,5 +6,7 @@ Tệp gốc: Zefania XML "Vietnamese Version" (SF_2009-01-20_VIE_VIE), lấy t�
 tải tại sourceforge.net/projects/zefania-sharp.
 
 Mỗi tệp sach-NN.json (NN = 01 đến 66, theo thứ tự Sáng-thế Ký → Khải-huyền) chứa tên sách
-và khoảng 20 câu đầu của sách (giữ nguyên văn, chỉ bỏ khoảng trắng thừa).
+và vài câu nổi tiếng của sách đó (về đức tin, việc làm, sự khôn ngoan, sự cứu rỗi, sự nên thánh).
+Lời giữ nguyên văn, chỉ bỏ khoảng trắng thừa. Vài câu tệp gốc ghi kèm số câu theo cách đánh số
+tiếng Việt, ví dụ "(9 -5)": dùng số đó làm số câu và bỏ phần ghi chú khỏi lời.
 Trang chủ mỗi ngày (theo giờ Việt Nam) chạy một sách, đủ 66 sách thì quay lại từ đầu.

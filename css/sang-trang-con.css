@@ -23,4 +23,5 @@ html.light .combo a:focus-visible { outline-color: #80511A; }
 html.light .dat-in .summary-box { background: #FBF3E6; }
 html.light .dat-in .btn-primary { background: linear-gradient(90deg, #EBC284, #D9A65C); color: #21150A; }
 html.light .dat-in .qr-box { background: #FBF3E6; }
-html.light .combo .price * { color: #65594C; }
+html.light .combo .price * { color: #65594C !important; }
+html.light .dat-in .sum-total span { color: #80511A; }

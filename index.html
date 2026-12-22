@@ -347,7 +347,7 @@
     #promotions-grid article:hover {
       box-shadow: inset 0 1px 0 rgba(229, 185, 122, 0.28), 0 24px 52px -20px rgba(229, 185, 122, 0.22);
     }
-    #gia-in-anh, #gia-ep-go, #uoc-tinh-gia {
+    .price-card, #uoc-tinh-gia {
       background: linear-gradient(180deg, rgba(20, 22, 31, 0.94) 0%, rgba(13, 14, 20, 0.96) 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 58px -26px rgba(0, 0, 0, 0.85);
     }
@@ -657,7 +657,15 @@
     .view-acts .main { background: #E5B97A; color: #0b0f19; }
     body.views main > section.view-on:not(#hero-section):not(#chon-muc) { padding-top: 16px; padding-bottom: 32px; border-top: 0; }
     #bang-gia[data-mode] .full-only { display: none; }
-    #bang-gia[data-mode="print"] #gia-ep-go, #bang-gia[data-mode="print"] #chat-lieu, #bang-gia[data-mode="wood"] #gia-in-anh, #bang-gia[data-mode="single"] #uoc-tinh-gia { display: none; }
+    #bang-gia[data-mode="single"] #uoc-tinh-gia, #bang-gia[data-mode="press"] #uoc-tinh-gia, #bang-gia[data-mode="print"] #chat-lieu { display: none; }
+    #bang-gia[data-mode="print"] .price-card:not([data-card="print"]), #bang-gia[data-mode="press"] .price-card:not([data-card="press"]), #bang-gia[data-mode="wood"] .price-card:not([data-card="wood"]), #bang-gia[data-mode="mirror"] .price-card:not([data-card="mirror"]) { display: none; }
+    #bang-gia { overflow: clip; } /* hidden vẫn bị trình duyệt cuộn lệch ngang */
+    /* 4 bảng giá riêng: in, ép, ép gỗ, tráng gương */
+    .price-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .price-kinds a { display: grid; place-items: center; min-height: 52px; padding: 6px 4px; border-radius: 14px; border: 1px solid rgba(229,185,122,.35); background: #11131c; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; }
+    .price-kinds a[aria-current="page"] { background: #E5B97A; border-color: #E5B97A; color: #0b0f19; }
+    .price-kinds a:focus-visible { outline: 3px solid #FFE3B3; outline-offset: 2px; }
+    @media (max-width: 480px) { .freeze-table :is(th, td) { padding-inline: 5px !important; font-size: 13px; } #mirror-prices :is(th, td) { padding-inline: 3px !important; font-size: 12.5px; } }
     #bang-gia[data-mode="single"] #price-showcase-subtitle, #bang-gia[data-mode="single"] #price-showcase-note { display: none; }
     /* Tên mục đã có ở thanh tiêu đề nên ẩn tiêu đề trùng bên trong */
     body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child h2, body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child h2 ~ .font-serif, body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child span:has(> .h-px), body.views #combo-cuoi-heading { display: none; }
@@ -722,7 +730,7 @@
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
   </style>
-  <link rel="stylesheet" href="/css/sang.css?v=20261222" />
+  <link rel="stylesheet" href="/css/sang.css?v=20261223" />
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -1109,12 +1117,14 @@
           <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Nhắn Zalo đặt fomex, hashtag</a>
         </section>
         <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
-          <nav aria-label="Xem nhanh bảng giá" class="full-only flex flex-wrap gap-2 text-sm font-bold text-champagne">
-            <a class="rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 hover:bg-champagne/20" href="#gia-in-anh">Giá in ảnh</a>
-            <a class="rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 hover:bg-champagne/20" href="#gia-ep-go">Giá ép gỗ</a>
+          <nav aria-label="Chọn bảng giá" class="price-kinds">
+            <a href="#gia-in-anh">In ảnh</a>
+            <a href="#gia-ep-plastic">Ép plastic, 5K</a>
+            <a href="#gia-ep-go">Ép gỗ</a>
+            <a href="#gia-trang-guong">Tráng gương</a>
           </nav>
-          <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
-            <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
+          <section id="gia-in-anh" data-card="print" class="price-card scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="mb-4 text-xl font-extrabold text-white">Giá in ảnh</h3>
             <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
             <button id="print-more-btn" type="button" aria-controls="print-prices" class="more-btn mt-3">Xem đủ các khổ in</button>
             <details id="print-discount-wrap" class="fold mt-3">
@@ -1135,11 +1145,23 @@
             </aside>
             </details>
           </section>
-          <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
-            <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
-            <p class="mt-1 text-sm text-silver"><strong class="text-white">Gương BV</strong>: tráng gương chống trầy, bọc viền. <strong class="text-white">Titan</strong>: tráng gương gọng Titan. Dấu “—”: chưa có giá. <span class="lg:hidden">Vuốt ngang để xem đủ loại.</span></p>
+          <section id="gia-ep-plastic" data-card="press" class="price-card scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Giá ép plastic, ép 5K</h3>
+            <p class="mt-1 text-sm text-silver">Dấu “—”: chưa có giá.</p>
+            <div id="press-prices" class="mt-4"></div>
+            <button id="press-more-btn" type="button" aria-controls="press-prices" class="more-btn mt-3">Xem đủ các khổ</button>
+          </section>
+          <section id="gia-ep-go" data-card="wood" class="price-card scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Giá ép gỗ</h3>
+            <p class="mt-1 text-sm text-silver"><strong class="text-white">Ép gỗ</strong>: loại thường. <strong class="text-white">Gỗ viền</strong>: ép gỗ có bọc viền.</p>
             <div id="wood-prices" class="mt-4"></div>
-            <button id="wood-more-btn" type="button" aria-controls="wood-prices" class="more-btn mt-3">Xem đủ các khổ ép gỗ</button>
+            <button id="wood-more-btn" type="button" aria-controls="wood-prices" class="more-btn mt-3">Xem đủ các khổ</button>
+          </section>
+          <section id="gia-trang-guong" data-card="mirror" class="price-card scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
+            <h3 class="text-xl font-extrabold text-white">Giá tráng gương</h3>
+            <p class="mt-1 text-sm text-silver"><strong class="text-white">Gương BV</strong>: tráng gương chống trầy, bọc viền. <strong class="text-white">Titan</strong>: tráng gương gọng Titan. Dấu “—”: chưa có giá.</p>
+            <div id="mirror-prices" class="mt-4"></div>
+            <button id="mirror-more-btn" type="button" aria-controls="mirror-prices" class="more-btn mt-3">Xem đủ các khổ</button>
           </section>
           <details id="chat-lieu" class="fold scroll-mt-24">
             <summary>Chọn chất liệu nào? Xem giải thích từng loại</summary>
@@ -1843,7 +1865,9 @@
     // Mỗi mục là một "trang" trong trang chủ: sections = các khối được hiện.
     window.TG_VIEWS = {
       'gia-in-anh': { title: 'In ảnh', icon: 'in-anh', sections: ['bang-gia'], tab: 'in-anh', mode: 'print', svc: 'in-anh', calc: 'in_le' },
-      'gia-ep-go': { title: 'Ép gỗ', icon: 'ep-go', sections: ['bang-gia'], tab: 'in-anh', mode: 'wood', svc: 'ep-anh-go', calc: 'ep_go' },
+      'gia-ep-plastic': { title: 'Ép plastic, 5K', icon: 'in-anh', sections: ['bang-gia'], tab: 'in-anh', mode: 'press', svc: 'ep-plastic' },
+      'gia-ep-go': { title: 'Ép gỗ', icon: 'ep-go', sections: ['bang-gia'], tab: 'in-anh', mode: 'wood', svc: 'ep-anh-go', calc: 'ep_go', finish: /go/ },
+      'gia-trang-guong': { title: 'Tráng gương', icon: 'ep-go', sections: ['bang-gia'], tab: 'in-anh', mode: 'mirror', svc: 'ep-anh-go', calc: 'ep_go', finish: /guong/ },
       'gia-anh-the': { title: 'Ảnh thẻ', icon: 'anh-the', sections: ['bang-gia', 'truoc-sau'], tab: 'anh-the', mode: 'single', svc: 'chup-anh-the', ba: 'idphoto' },
       'gia-phuc-hoi': { title: 'Phục hồi ảnh cũ', icon: 'phuc-hoi', sections: ['bang-gia', 'truoc-sau'], tab: 'phuc-hoi', mode: 'single', svc: 'phuc-hoi-anh-cu', ba: 'restore' },
       'gia-in-bat': { title: 'In bạt quảng cáo', icon: 'in-bat', sections: ['bang-gia', 'video-tiem'], tab: 'quang-cao', mode: 'single', svc: 'in-bat-hiflex' },
@@ -1869,6 +1893,9 @@
       const bar = document.getElementById('view-bar');
       bar.hidden = !view;
       const price = document.getElementById('bang-gia');
+      document.querySelectorAll('.price-kinds a').forEach((a) => {
+        if (view && window.TG_VIEWS[a.hash.slice(1)] === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
       if (view && view.mode) price.dataset.mode = view.mode; else delete price.dataset.mode;
       if (!view) return;
       document.getElementById('view-title').textContent = view.title;
@@ -2417,7 +2444,7 @@
     let serviceFocus = null; // mục Khung ảnh chỉ hiện các dịch vụ khung
     // Khổ phổ biến hiện sẵn trong bảng giá, các khổ khác bấm mới mở.
     const POPULAR_SIZES = ['6x9', '10x15', '13x18', '15x21', '20x30', '30x45', '40x60', '60x90'];
-    const priceExpanded = { print: false, wood: false };
+    const priceExpanded = { print: false, press: false, wood: false, mirror: false };
     let priceSearchTerm = '';
     let adminUnlocked = false;
     let selectedServiceId = appData.services[0] ? appData.services[0].id : null;
@@ -2957,7 +2984,7 @@
     document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));
     showPriceTab(location.hash === '#gia-fomex' ? 'fomex' : location.hash === '#gia-in-bat' ? 'quang-cao' : 'in-anh');
     // Link tới #gia-in-anh / #gia-ep-go thì mở đúng tab In ảnh.
-    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); if (location.hash === '#gia-fomex') showPriceTab('fomex'); if (location.hash === '#gia-in-bat') showPriceTab('quang-cao'); });
+    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-plastic|ep-go|trang-guong)$/.test(location.hash)) showPriceTab('in-anh'); if (location.hash === '#gia-fomex') showPriceTab('fomex'); if (location.hash === '#gia-in-bat') showPriceTab('quang-cao'); });
     setInterval(renderOpenStatus, 60000);
 
     function renderServices() {
@@ -3477,13 +3504,13 @@
     function renderRetailPriceTable() {
       const rp = effectiveRetailPrices();
       const { finishes, rows } = rp;
-      const { basicIdx, woodIdx } = splitPriceColumns(rp);
+      const { basicIdx } = splitPriceColumns(rp);
       const table = (label, sizes, colIndices, frozen = false) => {
         const headers = colIndices.map((i) => finishes[i]);
         return `<div class="${frozen ? 'freeze-table ' : ''}overflow-x-auto rounded-2xl border border-white/10 bg-obsidian/40" role="region" aria-label="${label}" tabindex="0">
           <table class="w-full text-right text-sm tabular-nums" aria-label="${label}">
             <thead class="bg-gradient-to-r from-champagne/15 via-champagne/10 to-champagne/15 text-champagne">
-              <tr><th scope="col" class="sticky left-0 z-10 bg-[#141722] px-2.5 py-3 text-left whitespace-nowrap shadow-[4px_0_12px_rgba(0,0,0,0.4)] sm:px-4">Khổ (cm)</th>
+              <tr><th scope="col" class="sticky left-0 z-10 bg-[#141722] px-2.5 py-3 text-left whitespace-nowrap shadow-[4px_0_12px_rgba(0,0,0,0.4)] sm:px-4">${frozen ? 'Khổ' : 'Khổ (cm)'}</th>
                 ${headers.map((f) => `<th scope="col" class="px-2.5 py-3 font-bold sm:px-4" title="${escapeHtml(f)}">${escapeHtml(frozen ? shortFinish(f) : f)}</th>`).join('')}
               </tr>
             </thead>
@@ -3499,27 +3526,35 @@
           </table>
         </div>`;
       };
-      const print = rows.filter((r) => basicIdx.some((i) => Boolean(r.prices[i])));
-      const wood = rows.filter((r) => woodIdx.some((i) => Boolean(r.prices[i])));
-      const pick = (list, key, noun) => {
+      // Chia cột vào 4 bảng: in, ép (plastic, 5K), ép gỗ (thường, bọc viền), tráng gương (bọc viền, Titan).
+      const kinds = { print: [], press: [], wood: [], mirror: [] };
+      finishes.forEach((name, i) => {
+        const f = foldPriceLabel(name);
+        const kind = basicIdx.includes(i) && !/plastic/.test(f) ? 'print'
+          : /guong|titan/.test(f) ? 'mirror'
+            : /\bgo\b/.test(f) ? 'wood' : 'press';
+        kinds[kind].push(i);
+      });
+      const pick = (list, key) => {
         const popular = list.filter((r) => POPULAR_SIZES.includes(normalizeSizeKey(r.size)));
         const btn = document.getElementById(`${key}-more-btn`);
         const canFold = popular.length > 0 && popular.length < list.length;
         btn.classList.toggle('hidden', !canFold);
-        btn.textContent = priceExpanded[key] ? 'Chỉ xem khổ phổ biến' : `Xem đủ ${list.length} khổ ${noun}`;
+        btn.textContent = priceExpanded[key] ? 'Chỉ xem khổ phổ biến' : `Xem đủ ${list.length} khổ`;
         btn.setAttribute('aria-expanded', String(priceExpanded[key]));
         return canFold && !priceExpanded[key] ? popular : list;
       };
-      const printShown = pick(print, 'print', 'in');
-      const woodShown = pick(wood, 'wood', 'ép gỗ');
-      const half = Math.ceil(printShown.length / 2);
-      const groups = priceExpanded.print || window.matchMedia('(min-width: 768px)').matches
-        ? [printShown.slice(0, half), printShown.slice(half)] : [printShown];
-      document.getElementById('print-prices').innerHTML = groups
-        .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, basicIdx)).join('');
-      document.getElementById('wood-prices').innerHTML = woodIdx.length && wood.length
-        ? table('Ép gỗ', woodShown, woodIdx, true)
-        : '<p class="text-sm text-silver">Đang cập nhật bảng giá ép gỗ.</p>';
+      const labels = { print: 'Giá in ảnh', press: 'Giá ép plastic, ép 5K', wood: 'Giá ép gỗ', mirror: 'Giá tráng gương' };
+      Object.entries(kinds).forEach(([key, cols]) => {
+        const box = document.getElementById(`${key}-prices`);
+        const list = pick(rows.filter((r) => cols.some((i) => Boolean(r.prices[i]))), key);
+        if (!list.length) { box.innerHTML = '<p class="text-sm text-silver">Đang cập nhật giá.</p>'; return; }
+        if (key !== 'print') { box.innerHTML = table(labels[key], list, cols, true); return; }
+        // Bảng in chỉ có 1 cột giá: máy tính xếp thành 2 bảng cạnh nhau cho đỡ dài.
+        const half = Math.ceil(list.length / 2);
+        const groups = window.matchMedia('(min-width: 768px)').matches ? [list.slice(0, half), list.slice(half)] : [list];
+        box.innerHTML = groups.filter((g) => g.length).map((g) => table(labels[key], g, cols)).join('');
+      });
     }
 
     function retailPriceFor(type, size) {
@@ -4325,6 +4360,12 @@
 
       // ---- Chọn mục: đổi nội dung theo phần sau dấu # của địa chỉ, nút Quay lại của máy vẫn dùng được ----
       let currentView = null;
+      // Đổi qua lại 4 bảng giá thì giữ nguyên chỗ đang xem, không nhảy lên đầu trang.
+      let keepY = null;
+      document.querySelectorAll('.price-kinds a').forEach((a) => a.addEventListener('click', (e) => {
+        if (a.getAttribute('aria-current')) { e.preventDefault(); return; }
+        keepY = currentView?.mode ? window.scrollY : null;
+      }));
       const jumpTop = (el) => {
         const go = () => el ? el.scrollIntoView({ behavior: 'instant', block: 'start' }) : window.scrollTo({ top: 0, behavior: 'instant' });
         go(); requestAnimationFrame(go);
@@ -4340,7 +4381,7 @@
         const view = window.TG_VIEWS[id] || null;
         // Link tới một phần nằm ngay trong mục đang mở thì chỉ cuộn tới, không đổi mục.
         const target = id && document.getElementById(id);
-        if (!first && currentView && target && target.offsetParent !== null && (!view || !view.sections.includes(id) || view.sections.length < currentView.sections.length) && currentView.sections.some((sid) => document.getElementById(sid).contains(target)) && !['gia-in-anh', 'gia-ep-go'].includes(id)) { jumpTop(target); return; }
+        if (!first && currentView && target && target.offsetParent !== null && (!view || !view.sections.includes(id) || view.sections.length < currentView.sections.length) && currentView.sections.some((sid) => document.getElementById(sid).contains(target)) && !window.TG_VIEWS[id]?.mode) { jumpTop(target); return; }
         const fromView = currentView;
         currentView = view;
         window.tgShowSections(view);
@@ -4350,6 +4391,12 @@
         }
         if (view.tab) showPriceTab(view.tab);
         if (view.calc) document.querySelector(`[data-calc-type="${view.calc}"]`)?.click();
+        if (view.finish) {
+          // Mục Tráng gương thì máy tính tiền chọn sẵn loại tráng gương, mục Ép gỗ chọn sẵn ép gỗ.
+          const sel = document.getElementById('calc-wood-select');
+          const opt = [...sel.options].find((o) => view.finish.test(foldPriceLabel(o.value)));
+          if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+        }
         if (view.ba) document.querySelector(`[data-ba-tab="${view.ba}"]`)?.click();
         if (view.sections[0] === 'combo-cuoi') setPane('combo', view.combo || 'prewedding');
         if (view.sections[0] === 'dich-vu') {
@@ -4360,6 +4407,13 @@
           renderServices();
         }
         if (window.lucide) lucide.createIcons();
+        if (keepY !== null) {
+          const y = keepY;
+          keepY = null;
+          const stay = () => window.scrollTo({ top: y, behavior: 'instant' });
+          stay(); requestAnimationFrame(stay);
+          return;
+        }
         jumpTop(id === 'uoc-tinh-gia' || id === 'chat-lieu' ? target : null);
         if (!first) document.getElementById('view-title').focus({ preventScroll: true });
       }
@@ -4526,7 +4580,7 @@
         if (window.lucide) lucide.createIcons();
         if (!servicesExpanded) document.getElementById('dich-vu').scrollIntoView();
       });
-      [['print', 'gia-in-anh'], ['wood', 'gia-ep-go']].forEach(([key, sectionId]) => {
+      [['print', 'gia-in-anh'], ['press', 'gia-ep-plastic'], ['wood', 'gia-ep-go'], ['mirror', 'gia-trang-guong']].forEach(([key, sectionId]) => {
         document.getElementById(`${key}-more-btn`).addEventListener('click', () => {
           priceExpanded[key] = !priceExpanded[key];
           renderRetailPriceTable();

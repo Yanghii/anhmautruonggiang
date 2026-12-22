@@ -599,37 +599,51 @@
   
 
     /* THÁNH GIÁ & LỜI KINH THÁNH (22/12/2026): thánh giá Tin Lành (thập tự trơn) và dải câu Kinh Thánh chạy ngang chậm, mỗi ngày một sách */
-    .kt-band { position: relative; overflow: hidden; border-bottom: 1px solid rgba(229,185,122,.22); background: linear-gradient(90deg, #0b0d14 0%, #14111a 50%, #0b0d14 100%); }
-    .kt-band-inner { display: flex; align-items: center; gap: .9rem; max-width: 72rem; margin: 0 auto; padding: .7rem 1rem; }
-    .kt-cross { flex: none; width: 22px; height: 36px; filter: drop-shadow(0 0 10px rgba(229,185,122,.55)); animation: ktGlow 4.5s ease-in-out infinite; }
+    .kt-band { position: relative; overflow: hidden; height: 40px; border-top: 1px solid rgba(229,185,122,.18); background: linear-gradient(90deg, rgba(11,13,20,.6) 0%, rgba(28,22,30,.55) 50%, rgba(11,13,20,.6) 100%); }
+    .kt-band-inner { display: flex; align-items: center; gap: .75rem; height: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+    .kt-cross { flex: none; width: 14px; height: 23px; filter: drop-shadow(0 0 8px rgba(229,185,122,.6)); animation: ktGlow 4.5s ease-in-out infinite; }
     .kt-cross svg { width: 100%; height: 100%; display: block; }
-    @keyframes ktGlow { 50% { filter: drop-shadow(0 0 18px rgba(255,214,150,.85)); } }
-    .kt-label { flex: none; display: flex; flex-direction: column; line-height: 1.15; padding-right: .9rem; border-right: 1px solid rgba(229,185,122,.25); }
-    .kt-label span { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(229,185,122,.8); }
-    .kt-label strong { margin-top: 2px; font-size: 14px; font-weight: 800; color: #F5E6CC; white-space: nowrap; }
-    .kt-viewport { position: relative; flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    @keyframes ktGlow { 50% { filter: drop-shadow(0 0 14px rgba(255,214,150,.9)); } }
+    .kt-label { flex: none; display: flex; align-items: baseline; gap: .4rem; padding-right: .75rem; border-right: 1px solid rgba(229,185,122,.25); white-space: nowrap; }
+    .kt-label span { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(229,185,122,.8); }
+    .kt-label strong { font-size: 13px; font-weight: 800; color: #F5E6CC; }
+    .kt-viewport { position: relative; flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
     .kt-track { display: flex; width: max-content; white-space: nowrap; will-change: transform; animation: ktScroll var(--kt-time, 400s) linear infinite; }
     .kt-viewport:hover .kt-track, .kt-viewport:focus-within .kt-track, .kt-band.kt-hold .kt-track { animation-play-state: paused; }
     @keyframes ktScroll { to { transform: translateX(-50%); } }
-    .kt-verse { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; color: #E8DCC8; padding-right: 2.2rem; }
-    .kt-verse b { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; font-size: 11px; font-weight: 800; color: #E5B97A; margin-right: .45rem; }
-    .kt-verse i { font-style: normal; color: rgba(229,185,122,.65); margin-left: 2.2rem; }
+    .kt-verse { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 14px; color: #E8DCC8; padding-right: 2rem; }
+    .kt-verse b { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; font-size: 11px; font-weight: 800; color: #E5B97A; margin-right: .4rem; }
+    .kt-verse i { font-style: normal; color: rgba(229,185,122,.65); margin-left: 2rem; }
     .kt-credit { flex: none; font-size: 10px; color: rgba(166,166,178,.75); }
-    .kt-hero-cross { display: none; position: absolute; z-index: 2; pointer-events: none; top: 21rem; left: calc((100% - 72rem) / 4 - 28px); width: 56px; height: 90px; opacity: .7; filter: drop-shadow(0 0 22px rgba(229,185,122,.7)); animation: ktGlow 4.5s ease-in-out infinite; }
-    @media (min-width: 1400px) { .kt-hero-cross { display: block; } }
-    .kt-hero-cross svg { width: 100%; height: 100%; }
-    @media (max-width: 640px) {
-      .kt-band-inner { gap: .65rem; padding: .6rem .75rem; }
-      .kt-cross { width: 18px; height: 30px; }
-      .kt-label { padding-right: .65rem; }
-      .kt-label strong { font-size: 13px; }
-      .kt-verse { font-size: 14px; }
+    /* Header cao thêm dải Kinh Thánh: chừa chỗ cho nội dung và cho các mục khi bấm menu */
+    main#top { padding-top: 112px; }
+    .scroll-mt-24 { scroll-margin-top: 124px; }
+    @media (min-width: 640px) { main#top { padding-top: 124px; } .scroll-mt-24 { scroll-margin-top: 136px; } }
+    @media (min-width: 640px) { .kt-band { height: 44px; } .kt-band-inner { padding: 0 1.5rem; } .kt-verse { font-size: 15px; } }
+    /* Thánh giá kể chuyện bằng nét vẽ một nét: Giáng Sinh → thập tự → Phục Sinh → về trời → thánh giá vàng, lặp lại mỗi 20 giây */
+    .kt-hero-cross { display: none; position: absolute; z-index: 2; pointer-events: none; top: 18.5rem; left: calc((100% - 72rem) / 4); width: clamp(110px, calc((100% - 72rem) / 2 - 16px), 160px); transform: translateX(-50%); filter: drop-shadow(0 0 14px rgba(229,185,122,.45)); }
+    @media (min-width: 1380px) { .kt-hero-cross { display: block; } }
+    .kt-hero-cross svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .kt-scene { opacity: 0; animation: ktScene 20s linear infinite; animation-delay: var(--d); }
+    .kt-scene path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ktDraw 20s ease-in-out infinite; animation-delay: var(--d); }
+    .kt-scene text { fill: #E5B97A; stroke: none; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 10px; text-anchor: middle; letter-spacing: .02em; }
+    .kt-cross-fill { fill: url(#ktGoldHero); fill-opacity: 0; stroke-width: 1.2; animation-name: ktDrawFill !important; }
+    @keyframes ktScene { 0% { opacity: 0; } 1% { opacity: 1; } 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+    @keyframes ktDraw { 0% { stroke-dashoffset: 1; } 12%, 100% { stroke-dashoffset: 0; } }
+    @keyframes ktDrawFill { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 9% { stroke-dashoffset: 0; fill-opacity: 0; } 13%, 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    @media (max-width: 639px) {
+      .kt-band-inner { gap: .55rem; padding: 0 .75rem; }
+      .kt-label { padding-right: .55rem; }
+      .kt-label span { display: none; }
       .kt-credit { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .kt-track { animation: none; }
       .kt-viewport { overflow-x: auto; }
-      .kt-cross, .kt-hero-cross { animation: none; }
+      .kt-cross { animation: none; }
+      .kt-scene, .kt-scene path { animation: none; }
+      .kt-scene-cross { opacity: 1; }
+      .kt-scene-cross path { stroke-dashoffset: 0; fill-opacity: 1; }
     }
     /* Combo Trọn Gói Cưới */
     .wedding-combo{background:linear-gradient(180deg,#1d1622 0%,#0B0C10 70%)}
@@ -714,6 +728,15 @@
     </div>
 
     <!-- Mobile Nav -->
+      <!-- Lời Kinh Thánh mỗi ngày (Kinh Thánh Tin Lành Truyền Thống 1925): mỗi ngày một sách, xem kinh-thanh/NGUON.txt -->
+      <div id="kinh-thanh-band" class="kt-band" role="region" aria-label="Lời Kinh Thánh mỗi ngày">
+        <div class="kt-band-inner">
+          <div class="kt-cross" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ktGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs><path d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z" fill="url(#ktGold)"/></svg></div>
+          <div class="kt-label"><span>Lời Chúa hôm nay</span><strong id="kt-book">Kinh Thánh</strong></div>
+          <div class="kt-viewport" tabindex="0" aria-label="Các câu Kinh Thánh, rê chuột hoặc chạm để dừng"><div id="kt-track" class="kt-track"><span class="kt-verse">Ban đầu Đức Chúa Trời dựng nên trời đất.</span></div></div>
+          <span class="kt-credit">Kinh Thánh 1925</span>
+        </div>
+      </div>
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-carbon/95 px-4 py-3 backdrop-blur-xl lg:hidden">
       <div class="flex flex-col gap-1 text-sm font-medium text-white/85">
         <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl bg-champagne/10 px-3.5 py-3 font-bold text-champagne active:bg-champagne/20 hover:bg-champagne/20">
@@ -751,7 +774,40 @@
   <main id="top" class="pt-[72px] sm:pt-[80px]">
     <section id="hero-section" class="relative overflow-hidden">
       <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
-      <div class="kt-hero-cross" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ktGoldHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs><path d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z" fill="url(#ktGoldHero)"/></svg></div>
+      <div class="kt-hero-cross" role="img" aria-label="Câu chuyện Chúa Jêsus bằng nét vẽ: Giáng Sinh, chịu chết trên thập tự, Phục Sinh và về trời">
+        <svg viewBox="0 0 120 170" fill="none" stroke="#E5B97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="ktGoldHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs>
+          <g class="kt-scene" style="--d:0s">
+            <path pathLength="1" d="M60 12l3 8h8.5l-6.8 5 2.6 8.2L60 28.4l-7.3 4.8 2.6-8.2-6.8-5H57z"/>
+            <path pathLength="1" d="M60 40v14M50 46l-4-4M70 46l4-4"/>
+            <path pathLength="1" d="M28 98l12 30h40l12-30zM36 128l-6 14M84 128l6 14"/>
+            <path pathLength="1" d="M42 97c6-10 30-12 40-2c-10 6-30 7-40 2zM40 92a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/>
+            <text x="60" y="162">Giáng Sinh</text>
+          </g>
+          <g class="kt-scene" style="--d:4s">
+            <path pathLength="1" d="M12 142q48-40 96 0"/>
+            <path pathLength="1" d="M60 120V34M42 56h36"/>
+            <path pathLength="1" d="M60 26v-8M48 30l-5-5M72 30l5-5"/>
+            <text x="60" y="162">Chịu chết trên thập tự</text>
+          </g>
+          <g class="kt-scene" style="--d:8s">
+            <path pathLength="1" d="M14 140h92M22 140V98q0-32 38-32t38 32v42"/>
+            <path pathLength="1" d="M46 140v-30q0-14 14-14t14 14v30"/>
+            <path pathLength="1" d="M60 88v-10M47 92l-6-7M73 92l6-7"/>
+            <text x="60" y="162">Phục Sinh</text>
+          </g>
+          <g class="kt-scene" style="--d:12s">
+            <path pathLength="1" d="M60 14v14M38 22l7 9M82 22l-7 9"/>
+            <path pathLength="1" d="M54 52a6 6 0 1 0 12 0a6 6 0 1 0-12 0M60 58l-12 46h24zM56 70L42 56M64 70l14-14"/>
+            <path pathLength="1" d="M18 132q6-12 18-6q8-12 22-4q10-10 24-1q12-4 18 8q8 2 4 8H20q-8-1-2-5z"/>
+            <text x="60" y="162">Về trời</text>
+          </g>
+          <g class="kt-scene kt-scene-cross" style="--d:16s">
+            <path class="kt-cross-fill" pathLength="1" transform="translate(34 30) scale(1.3)" d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z"/>
+            <text x="60" y="162">Ngài hằng sống</text>
+          </g>
+        </svg>
+      </div>
       <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-20 sm:pt-9">
         <!-- Prominent Top Store Identity Bar: Name + Address + Phone -->
         <div id="hero-identity-bar" class="anim-hero mb-6 flex flex-col gap-3 rounded-2xl border border-champagne/40 bg-[#0d1220]/90 px-4 py-3.5 shadow-goldGlow backdrop-blur-md sm:mb-8 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
@@ -851,16 +907,6 @@
           <li><a href="#gui-anh" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">2</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Gửi ảnh Zalo HD</strong><span class="hidden text-xs text-silver sm:block">Tiệm kiểm tra nét &amp; báo giá</span></span></a></li>
           <li><a href="#lien-he" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">3</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Nhận ảnh tại tiệm</strong><span id="hero-step-hours" class="hidden text-xs text-silver sm:block">Thứ 2 – Thứ 7, 7:00 – 19:00</span></span></a></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- Lời Kinh Thánh mỗi ngày (Kinh Thánh Tin Lành Truyền Thống 1925): mỗi ngày một sách, xem kinh-thanh/NGUON.txt -->
-    <section id="kinh-thanh-band" class="kt-band" aria-label="Lời Kinh Thánh mỗi ngày">
-      <div class="kt-band-inner">
-        <div class="kt-cross" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ktGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs><path d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z" fill="url(#ktGold)"/></svg></div>
-        <div class="kt-label"><span>Lời Chúa hôm nay</span><strong id="kt-book">Kinh Thánh</strong></div>
-        <div class="kt-viewport" tabindex="0" aria-label="Các câu Kinh Thánh, rê chuột hoặc chạm để dừng"><div id="kt-track" class="kt-track"><span class="kt-verse">Ban đầu Đức Chúa Trời dựng nên trời đất.</span></div></div>
-        <span class="kt-credit">Kinh Thánh 1925</span>
       </div>
     </section>
 
@@ -2617,7 +2663,7 @@
     }
 
 
-    // Lời Kinh Thánh mỗi ngày: theo ngày giờ Việt Nam, lần lượt 66 sách (Sáng-thế Ký → Khải-huyền), hết thì quay lại.
+    // Lời Kinh Thánh mỗi ngày: theo ngày giờ Việt Nam, lần lượt 66 sách (Sáng-thế Ký → Khải-huyền), hết thì quay lại; mỗi sách là vài câu nổi tiếng.
     function initDailyScripture() {
       const band = document.getElementById('kinh-thanh-band');
       const track = document.getElementById('kt-track');
@@ -2629,12 +2675,10 @@
         .then((data) => {
           const verses = data.cau || [];
           if (!verses.length) return;
-          const first = verses[0], last = verses[verses.length - 1];
-          const range = first[0] === last[0] ? `${first[0]}:${first[1]}–${last[1]}` : `${first[0]}:${first[1]}–${last[0]}:${last[1]}`;
           document.getElementById('kt-book').textContent = data.ten;
-          band.querySelector('.kt-viewport').setAttribute('aria-label', `${data.ten} ${range}, Kinh Thánh Tin Lành 1925`);
+          band.querySelector('.kt-viewport').setAttribute('aria-label', `Các câu Kinh Thánh nổi tiếng sách ${data.ten}, Kinh Thánh Tin Lành 1925`);
           const html = verses.map(([c, v, t]) => `<span class="kt-verse"><b>${c}:${v}</b>${escapeHtml(t)}</span>`).join('')
-            + `<span class="kt-verse"><b>✝</b>${escapeHtml(data.ten)} ${range}<i>✝</i></span>`;
+            + `<span class="kt-verse"><b>✝</b>${escapeHtml(data.ten)} · Kinh Thánh Tin Lành 1925<i>✝</i></span>`;
           track.innerHTML = html + html;
           // Chạy chậm rãi khoảng 38 điểm ảnh mỗi giây, dài ngắn tùy số chữ.
           requestAnimationFrame(() => {

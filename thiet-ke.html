@@ -33,6 +33,17 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px
 <meta name="theme-color" content="#07080c">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <style>
+    /* HIỆU ỨNG CHUYỂN TRANG (22/12/2026): chuyển giữa các trang của tiệm mờ dần mượt mà (Chrome, Edge, Safari mới) */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: tg-trang-ra 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+    ::view-transition-new(root) { animation: tg-trang-vao 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); filter: blur(4px); } }
+    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+  </style>
 </head>
 <body>
 

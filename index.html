@@ -554,12 +554,21 @@
     }
     .btn-shine:hover::after { animation: shimmerSweep 0.75s ease forwards; }
 
+    /* HIỆU ỨNG CHUYỂN CẢNH (22/12/2026): khối hiện dần từ mờ sang nét, các thẻ cạnh nhau hiện lần lượt */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px) scale(0.985);
+      filter: blur(6px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .reveal.reveal-done { filter: none; }
+    .reveal-kids > * {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-kids.is-visible > * { opacity: 1; transform: translateY(0); }
 
     .card-enter { animation: fadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .modal-panel-anim { animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -585,7 +594,7 @@
       .anim-hero, .marquee-track, .card-enter, .modal-panel-anim {
         animation: none !important; opacity: 1 !important; transform: none !important;
       }
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .reveal, .reveal-kids > * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
     }
   
     /* Combo Trọn Gói Cưới */
@@ -599,6 +608,17 @@
     .wedding-price{font-size:2.5rem;line-height:1}
     @media (min-width:640px){.wedding-price{font-size:3.75rem}}
 </style>
+  <style>
+    /* HIỆU ỨNG CHUYỂN TRANG (22/12/2026): chuyển giữa các trang của tiệm mờ dần mượt mà (Chrome, Edge, Safari mới) */
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: tg-trang-ra 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+    ::view-transition-new(root) { animation: tg-trang-vao 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); filter: blur(4px); } }
+    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+  </style>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -2556,10 +2576,38 @@
         els.forEach((el) => el.classList.add('is-visible'));
         return;
       }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Lưới thẻ (vd. khuyến mãi): từng thẻ con hiện lần lượt.
+      if (!reduceMotion) {
+        els.forEach((el) => {
+          if (!el.classList.contains('is-visible') && el.classList.contains('grid') && el.children.length > 1) {
+            el.classList.add('reveal-kids');
+          }
+        });
+      }
+      const show = (el, delay) => {
+        el.style.transitionDelay = delay ? `${delay}ms` : '';
+        if (el.classList.contains('reveal-kids')) {
+          Array.from(el.children).forEach((kid, i) => { kid.style.transitionDelay = `${delay + 120 + Math.min(i, 6) * 90}ms`; });
+        }
+        el.classList.add('is-visible');
+        // Dọn dẹp sau khi hiện xong để không ảnh hưởng hiệu ứng rê chuột của nút/thẻ.
+        setTimeout(() => {
+          el.style.transitionDelay = '';
+          el.classList.add('reveal-done');
+          if (el.classList.contains('reveal-kids')) {
+            Array.from(el.children).forEach((kid) => { kid.style.transitionDelay = ''; });
+            el.classList.remove('reveal-kids');
+          }
+        }, delay + 1500);
+      };
       const obs = new IntersectionObserver((entries) => {
+        // Các khối cùng lọt vào màn hình một lúc (vd. 2 thẻ combo) hiện nối tiếp nhau.
+        let n = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            show(entry.target, reduceMotion ? 0 : Math.min(n, 4) * 110);
+            n += 1;
             obs.unobserve(entry.target);
           }
         });

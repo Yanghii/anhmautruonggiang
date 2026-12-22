@@ -1,0 +1,10 @@
+Nguồn lời Kinh Thánh trên web tiệm
+
+Bản dịch: Kinh Thánh Tin Lành bản Truyền Thống (bản dịch Cadman, Tân Ước 1925, trọn bộ 1926,
+bản in chỉnh chính tả năm 1934). Văn bản đã thuộc phạm vi công cộng.
+Tệp gốc: Zefania XML "Vietnamese Version" (SF_2009-01-20_VIE_VIE), lấy từ The Unbound Bible (Biola University),
+tải tại sourceforge.net/projects/zefania-sharp.
+
+Mỗi tệp sach-NN.json (NN = 01 đến 66, theo thứ tự Sáng-thế Ký → Khải-huyền) chứa tên sách
+và khoảng 20 câu đầu của sách (giữ nguyên văn, chỉ bỏ khoảng trắng thừa).
+Trang chủ mỗi ngày (theo giờ Việt Nam) chạy một sách, đủ 66 sách thì quay lại từ đầu.

@@ -597,6 +597,40 @@
       .reveal, .reveal-kids > * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
     }
   
+
+    /* THÁNH GIÁ & LỜI KINH THÁNH (22/12/2026): thánh giá Tin Lành (thập tự trơn) và dải câu Kinh Thánh chạy ngang chậm, mỗi ngày một sách */
+    .kt-band { position: relative; overflow: hidden; border-bottom: 1px solid rgba(229,185,122,.22); background: linear-gradient(90deg, #0b0d14 0%, #14111a 50%, #0b0d14 100%); }
+    .kt-band-inner { display: flex; align-items: center; gap: .9rem; max-width: 72rem; margin: 0 auto; padding: .7rem 1rem; }
+    .kt-cross { flex: none; width: 22px; height: 36px; filter: drop-shadow(0 0 10px rgba(229,185,122,.55)); animation: ktGlow 4.5s ease-in-out infinite; }
+    .kt-cross svg { width: 100%; height: 100%; display: block; }
+    @keyframes ktGlow { 50% { filter: drop-shadow(0 0 18px rgba(255,214,150,.85)); } }
+    .kt-label { flex: none; display: flex; flex-direction: column; line-height: 1.15; padding-right: .9rem; border-right: 1px solid rgba(229,185,122,.25); }
+    .kt-label span { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(229,185,122,.8); }
+    .kt-label strong { margin-top: 2px; font-size: 14px; font-weight: 800; color: #F5E6CC; white-space: nowrap; }
+    .kt-viewport { position: relative; flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .kt-track { display: flex; width: max-content; white-space: nowrap; will-change: transform; animation: ktScroll var(--kt-time, 400s) linear infinite; }
+    .kt-viewport:hover .kt-track, .kt-viewport:focus-within .kt-track, .kt-band.kt-hold .kt-track { animation-play-state: paused; }
+    @keyframes ktScroll { to { transform: translateX(-50%); } }
+    .kt-verse { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; color: #E8DCC8; padding-right: 2.2rem; }
+    .kt-verse b { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; font-size: 11px; font-weight: 800; color: #E5B97A; margin-right: .45rem; }
+    .kt-verse i { font-style: normal; color: rgba(229,185,122,.65); margin-left: 2.2rem; }
+    .kt-credit { flex: none; font-size: 10px; color: rgba(166,166,178,.75); }
+    .kt-hero-cross { display: none; position: absolute; z-index: 2; pointer-events: none; top: 21rem; left: calc((100% - 72rem) / 4 - 28px); width: 56px; height: 90px; opacity: .7; filter: drop-shadow(0 0 22px rgba(229,185,122,.7)); animation: ktGlow 4.5s ease-in-out infinite; }
+    @media (min-width: 1400px) { .kt-hero-cross { display: block; } }
+    .kt-hero-cross svg { width: 100%; height: 100%; }
+    @media (max-width: 640px) {
+      .kt-band-inner { gap: .65rem; padding: .6rem .75rem; }
+      .kt-cross { width: 18px; height: 30px; }
+      .kt-label { padding-right: .65rem; }
+      .kt-label strong { font-size: 13px; }
+      .kt-verse { font-size: 14px; }
+      .kt-credit { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kt-track { animation: none; }
+      .kt-viewport { overflow-x: auto; }
+      .kt-cross, .kt-hero-cross { animation: none; }
+    }
     /* Combo Trọn Gói Cưới */
     .wedding-combo{background:linear-gradient(180deg,#1d1622 0%,#0B0C10 70%)}
     .wedding-glow{top:-6rem;left:50%;width:42rem;max-width:100%;height:18rem;transform:translateX(-50%);border-radius:9999px;background:rgba(212,175,55,.15);filter:blur(64px)}
@@ -717,6 +751,7 @@
   <main id="top" class="pt-[72px] sm:pt-[80px]">
     <section id="hero-section" class="relative overflow-hidden">
       <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
+      <div class="kt-hero-cross" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ktGoldHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs><path d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z" fill="url(#ktGoldHero)"/></svg></div>
       <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-20 sm:pt-9">
         <!-- Prominent Top Store Identity Bar: Name + Address + Phone -->
         <div id="hero-identity-bar" class="anim-hero mb-6 flex flex-col gap-3 rounded-2xl border border-champagne/40 bg-[#0d1220]/90 px-4 py-3.5 shadow-goldGlow backdrop-blur-md sm:mb-8 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
@@ -816,6 +851,16 @@
           <li><a href="#gui-anh" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">2</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Gửi ảnh Zalo HD</strong><span class="hidden text-xs text-silver sm:block">Tiệm kiểm tra nét &amp; báo giá</span></span></a></li>
           <li><a href="#lien-he" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">3</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Nhận ảnh tại tiệm</strong><span id="hero-step-hours" class="hidden text-xs text-silver sm:block">Thứ 2 – Thứ 7, 7:00 – 19:00</span></span></a></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Lời Kinh Thánh mỗi ngày (Kinh Thánh Tin Lành Truyền Thống 1925): mỗi ngày một sách, xem kinh-thanh/NGUON.txt -->
+    <section id="kinh-thanh-band" class="kt-band" aria-label="Lời Kinh Thánh mỗi ngày">
+      <div class="kt-band-inner">
+        <div class="kt-cross" aria-hidden="true"><svg viewBox="0 0 40 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ktGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs><path d="M17 2h6v17h15v6H23v37h-6V25H2v-6h15z" fill="url(#ktGold)"/></svg></div>
+        <div class="kt-label"><span>Lời Chúa hôm nay</span><strong id="kt-book">Kinh Thánh</strong></div>
+        <div class="kt-viewport" tabindex="0" aria-label="Các câu Kinh Thánh, rê chuột hoặc chạm để dừng"><div id="kt-track" class="kt-track"><span class="kt-verse">Ban đầu Đức Chúa Trời dựng nên trời đất.</span></div></div>
+        <span class="kt-credit">Kinh Thánh 1925</span>
       </div>
     </section>
 
@@ -2571,6 +2616,38 @@
       });
     }
 
+
+    // Lời Kinh Thánh mỗi ngày: theo ngày giờ Việt Nam, lần lượt 66 sách (Sáng-thế Ký → Khải-huyền), hết thì quay lại.
+    function initDailyScripture() {
+      const band = document.getElementById('kinh-thanh-band');
+      const track = document.getElementById('kt-track');
+      if (!band || !track) return;
+      const vnDay = Math.floor((Date.now() + 7 * 3600 * 1000) / 86400000);
+      const bookNo = (vnDay % 66) + 1;
+      const load = () => fetch(`kinh-thanh/sach-${String(bookNo).padStart(2, '0')}.json`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => {
+          const verses = data.cau || [];
+          if (!verses.length) return;
+          const first = verses[0], last = verses[verses.length - 1];
+          const range = first[0] === last[0] ? `${first[0]}:${first[1]}–${last[1]}` : `${first[0]}:${first[1]}–${last[0]}:${last[1]}`;
+          document.getElementById('kt-book').textContent = data.ten;
+          band.querySelector('.kt-viewport').setAttribute('aria-label', `${data.ten} ${range}, Kinh Thánh Tin Lành 1925`);
+          const html = verses.map(([c, v, t]) => `<span class="kt-verse"><b>${c}:${v}</b>${escapeHtml(t)}</span>`).join('')
+            + `<span class="kt-verse"><b>✝</b>${escapeHtml(data.ten)} ${range}<i>✝</i></span>`;
+          track.innerHTML = html + html;
+          // Chạy chậm rãi khoảng 38 điểm ảnh mỗi giây, dài ngắn tùy số chữ.
+          requestAnimationFrame(() => {
+            const seconds = Math.max(60, Math.round(track.scrollWidth / 2 / 38));
+            track.style.setProperty('--kt-time', `${seconds}s`);
+          });
+        })
+        .catch(() => {});
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 }); else setTimeout(load, 1200);
+      // Trên điện thoại: chạm vào dải chữ để dừng, chạm lần nữa để chạy tiếp.
+      band.querySelector('.kt-viewport').addEventListener('click', () => band.classList.toggle('kt-hold'));
+    }
+
     function initScrollReveal() {
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
@@ -4159,6 +4236,7 @@
         document.head.appendChild(vaScript);
       }
       initScrollReveal();
+      initDailyScripture();
       initStudioLight();
 
       const progressEl = document.getElementById('scroll-progress');

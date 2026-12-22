@@ -414,6 +414,8 @@
       .hero-grid .studio-actions { width: 100%; max-width: 530px; justify-content: center; }
       .hero-grid .studio-trust { order: 2; width: 100%; max-width: 540px; margin-top: 22px; }
       .hero-grid .studio-gallery { margin-top: 30px; width: 100%; }
+      .hero-info > p { justify-content: center; }
+      .hero-info #hero-id-address { max-width: 21rem; }
       #hero-section .studio-steps li + li { padding-left: 2%; }
       #hero-section .studio-intro { padding-top: 32px; padding-bottom: 32px; }
     }
@@ -422,14 +424,11 @@
       #hero-title { font-size: clamp(32px, 8.8vw, 44px); }
       #hero-desc { margin-top: 12px; font-size: 14px; }
       .hero-grid .studio-actions { grid-template-columns: 1fr 1fr; margin-top: 20px; gap: 8px; }
-      .studio-actions > :not(#hero-zalo-btn) { padding-inline: 6px; font-size: 13px; }
-      #hero-zalo-btn { grid-column: 1 / -1; min-height: 40px; padding: 6px; }
+      .studio-actions > * { padding-inline: 6px; font-size: 15px; }
       #hero-section .studio-intro { padding-block: 22px; }
       .hero-grid .studio-gallery { margin-top: 18px; }
-      .hero-grid #open-booking-hero { background: #1b1119ad; color: #ffe6bd; }
       .hero-grid #hero-zalo-btn { background: #082b50c9; }
       .studio-light { background: linear-gradient(#0c172480, #0c17244a 39%, transparent 65%); }
-      .hero-grid .studio-label { margin-bottom: 15px; font-size: 13px; }
       .hero-grid .studio-trust { font-size: 12px; }
       #hero-visual-container { max-width: 405px; }
       .studio-light::before { inset: 35% -15% 11% -76%; }
@@ -645,6 +644,26 @@
       .kt-scene-cross { opacity: 1; }
       .kt-scene-cross path { stroke-dashoffset: 0; fill-opacity: 1; }
     }
+    /* Trang chủ gọn (22/12/2026): nút xem thêm, khối gập, thông tin tiệm ở đầu trang */
+    .more-btn { width: 100%; min-height: 46px; padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(229,185,122,.45); background: rgba(229,185,122,.1); color: #E5B97A; font-size: 14px; font-weight: 700; }
+    .more-btn.hidden { display: none; }
+    .more-btn:hover { background: rgba(229,185,122,.2); }
+    .fold { border: 1px solid rgba(229,185,122,.3); border-radius: 16px; padding: 0 16px; background: rgba(229,185,122,.05); }
+    .fold[open] { padding-bottom: 16px; }
+    .fold > summary { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 700; color: #E5B97A; }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::after { content: '+'; font-size: 22px; line-height: 1; }
+    .fold[open] > summary::after { content: '−'; }
+    .hero-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
+    .hero-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+    .hero-links a:hover { color: #fff; }
+    .promo-row-sub { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); }
+    .promo-thumb { width: 88px; height: 88px; flex: none; }
+    .map-box { height: 260px; }
+    #mobile-dock { transition: transform .25s ease, visibility .25s; }
+    #mobile-dock.dock-away { transform: translateY(110%); visibility: hidden; }
+    @media (min-width: 1024px) { .map-box { height: 420px; } }
+    @media (prefers-reduced-motion: reduce) { #mobile-dock { transition: none; } }
     /* Combo Trọn Gói Cưới */
     .wedding-combo{background:linear-gradient(180deg,#1d1622 0%,#0B0C10 70%)}
     .wedding-glow{top:-6rem;left:50%;width:42rem;max-width:100%;height:18rem;transform:translateX(-50%);border-radius:9999px;background:rgba(212,175,55,.15);filter:blur(64px)}
@@ -809,70 +828,45 @@
         </svg>
       </div>
       <div class="studio-intro relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-20 sm:pt-9">
-        <!-- Prominent Top Store Identity Bar: Name + Address + Phone -->
-        <div id="hero-identity-bar" class="anim-hero mb-6 flex flex-col gap-3 rounded-2xl border border-champagne/40 bg-[#0d1220]/90 px-4 py-3.5 shadow-goldGlow backdrop-blur-md sm:mb-8 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
-          <div class="min-w-0 space-y-1">
-            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span class="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-champagne shadow-[0_0_10px_rgba(229,185,122,0.9)]"></span>
-              <strong id="hero-id-name" class="text-gradient-gold text-lg font-extrabold tracking-tight sm:text-xl">Ảnh Màu Trường Giang</strong>
-              <span class="rounded-full border border-champagne/35 bg-champagne/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne">Zion Print</span>
-            </div>
-            <a id="hero-id-maps" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="group inline-flex items-start gap-2 text-xs leading-snug text-white/90 transition hover:text-champagne sm:text-sm">
-              <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i>
-              <span><strong class="text-champagne">Địa chỉ:</strong> <span id="hero-id-address">Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span></span>
-            </a>
-            <p id="open-status" class="flex items-center gap-2 text-xs font-semibold text-silver sm:text-sm">
-              <span id="open-status-dot" class="inline-flex h-2 w-2 shrink-0 rounded-full bg-silver"></span>
-              <span id="open-status-text">Thứ 2 – Thứ 7, 7:00 – 19:00</span>
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
-            <a id="hero-id-phone" href="tel:0888191504" class="btn-shine inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:brightness-105 sm:flex-initial">
-              <i data-lucide="phone-call" class="h-4 w-4 shrink-0"></i>
-              <span>0888 191 504</span>
-            </a>
-            <a id="hero-id-maps-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-champagne/40 bg-champagne/10 px-3.5 py-2 text-xs font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian sm:text-sm">
-              <i data-lucide="navigation" class="h-3.5 w-3.5"></i>
-              <span>Chỉ đường</span>
-            </a>
-          </div>
-        </div>
-
         <div class="hero-grid grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           <!-- Left Display Typography -->
           <div class="lg:col-span-6">
-            <div class="studio-label anim-hero anim-delay-1 mb-5 inline-flex items-center gap-2.5 rounded-full border border-champagne/40 bg-champagne/10 px-4 py-2 text-sm font-extrabold tracking-tight text-champagne backdrop-blur-md sm:px-5 sm:text-base">
-              <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-champagne opacity-75"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-champagne"></span>
-              </span>
-              <span id="hero-badge">Ảnh Màu Trường Giang • Phước Hải</span>
-            </div>
-
             <h1 id="hero-title" class="anim-hero anim-delay-2 text-[34px] font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]">
               In một tấm hình,<br />
               <span class="text-gradient-gold font-serif italic font-semibold">lưu nghìn kỷ niệm</span>
             </h1>
 
             <p id="hero-desc" class="anim-hero anim-delay-3 mt-4 max-w-xl text-[15px] leading-relaxed text-silver sm:mt-5 sm:text-lg">
-              Chỉ cần chọn dịch vụ và gửi ảnh qua <strong class="text-white">Zalo HD</strong> hoặc <strong class="text-white">Google Drive</strong> — tiệm kiểm tra độ nét, chỉnh màu tự nhiên và báo giá rõ ràng trước khi in.
+              Gửi ảnh cho tiệm, tiệm kiểm tra độ nét, chỉnh màu tự nhiên và báo giá rõ ràng trước khi in.
             </p>
 
             <!-- Customer-first Action Buttons -->
             <div class="studio-actions anim-hero anim-delay-4 mt-7 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               <a href="/dat-in" class="btn-shine inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-champagne to-champagneDark px-5 py-3 text-sm font-bold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
                 <i data-lucide="upload-cloud" class="h-4 w-4"></i>
-                <span>Gửi ảnh &amp; đặt in ngay</span>
+                <span>Đặt in ngay</span>
               </a>
-              <a href="#bang-gia" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-champagne/45 bg-champagne/10 px-4 py-3 text-sm font-bold text-champagne backdrop-blur-md transition active:scale-95 hover:-translate-y-0.5 hover:bg-champagne hover:text-obsidian">
-                <i data-lucide="receipt-text" class="h-4 w-4"></i>
-                <span>Xem bảng giá</span>
-              </a>
-              <button id="open-booking-hero" type="button" class="hidden" aria-hidden="true"></button>
               <a id="hero-zalo-btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-blue-400/40 bg-zalo/20 px-4 py-3 text-sm font-bold text-white backdrop-blur-md transition active:scale-95 hover:-translate-y-0.5 hover:bg-zalo">
                 <i data-lucide="message-circle" class="h-4 w-4"></i>
-                <span>Zalo 0888 191 504</span>
+                <span>Nhắn Zalo</span>
               </a>
+            </div>
+
+            <!-- Địa chỉ, giờ mở cửa và các lối tắt nhỏ -->
+            <div id="hero-info" class="anim-hero anim-delay-4 hero-info mt-5 text-sm">
+              <p id="open-status" class="flex items-center gap-2 font-semibold text-silver">
+                <span id="open-status-dot" class="inline-flex h-2 w-2 shrink-0 rounded-full bg-silver"></span>
+                <span id="open-status-text">Thứ 2 – Thứ 7, 7:00 – 19:00</span>
+              </p>
+              <p class="mt-1.5 flex items-start gap-2 leading-snug text-white/90">
+                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i>
+                <span id="hero-id-address">Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span>
+              </p>
+              <p class="hero-links mt-1 font-bold text-champagne">
+                <a id="hero-id-phone" href="tel:0888191504">Gọi <span>0888 191 504</span></a>
+                <a id="hero-id-maps-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer">Chỉ đường</a>
+                <a href="#bang-gia">Bảng giá</a>
+              </p>
             </div>
 
             <!-- Quick Trust Strip -->
@@ -907,6 +901,37 @@
           <li><a href="#gui-anh" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">2</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Gửi ảnh Zalo HD</strong><span class="hidden text-xs text-silver sm:block">Tiệm kiểm tra nét &amp; báo giá</span></span></a></li>
           <li><a href="#lien-he" class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian sm:h-9 sm:w-9">3</span><span class="min-w-0"><strong class="block text-[12px] leading-tight text-white sm:text-sm">Nhận ảnh tại tiệm</strong><span id="hero-step-hours" class="hidden text-xs text-silver sm:block">Thứ 2 – Thứ 7, 7:00 – 19:00</span></span></a></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="dich-vu" class="scroll-mt-24 bg-obsidian py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div class="max-w-xl">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-champagne">
+              <span class="h-px w-7 bg-champagne"></span>
+              Chọn dịch vụ bạn cần
+            </span>
+            <h2 id="services-section-heading" class="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
+              14 dịch vụ tại Ảnh Màu Trường Giang
+            </h2>
+            <p class="mt-2 text-xs font-medium text-champagne/90 sm:text-sm">
+              Lưu ý: Các hình mẫu và báo giá dòng khung đều tính trọn bộ <strong>Hình + Khung</strong> hoàn thiện.
+            </p>
+          </div>
+
+          <div id="service-tabs-wrap" class="service-tabs-wrap hidden">
+            <div id="service-tabs" class="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pr-10 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div id="services-grid" class="mt-7 grid grid-cols-2 gap-3 sm:mt-11 sm:gap-6 lg:grid-cols-3">
+          <!-- Rendered by JS -->
+        </div>
+        <button id="services-more-btn" type="button" aria-expanded="false" aria-controls="services-grid" class="more-btn mt-5">Xem thêm dịch vụ</button>
       </div>
     </section>
 
@@ -1045,7 +1070,10 @@
           <section id="gia-in-anh" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
             <h3 class="mb-4 text-xl font-extrabold text-white">In ảnh và ép plastic</h3>
             <div id="print-prices" class="grid gap-4 md:grid-cols-2"></div>
-            <aside id="print-discount" class="mt-5 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
+            <button id="print-more-btn" type="button" aria-controls="print-prices" class="more-btn mt-3">Xem đủ các khổ in</button>
+            <details id="print-discount-wrap" class="fold mt-3">
+            <summary>In từ 50 tấm giảm bao nhiêu?</summary>
+            <aside id="print-discount" class="mt-3 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="font-bold text-champagne">Ưu đãi in nhiều cùng khổ</h4>
                 <a href="#uoc-tinh-gia" class="text-sm font-semibold text-champagne underline underline-offset-4">Tính tiền in</a>
@@ -1059,20 +1087,17 @@
               </dl>
               <p class="text-xs leading-relaxed text-silver">Riêng 100–199 tấm, khổ 10×15 chỉ 2.000đ/tấm và 13×18 chỉ 2.500đ/tấm. Tiệm áp dụng giá tốt nhất, không cộng dồn. Giá ép plastic, ép gỗ và khung giữ nguyên. Áp dụng đến hết Tết Âm lịch.</p>
             </aside>
+            </details>
           </section>
           <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
             <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
             <p class="mt-1 text-sm text-silver">Dấu “—” là khổ chưa có giá niêm yết. <span class="lg:hidden">Vuốt ngang để xem đủ các loại ép gỗ.</span></p>
             <div id="wood-prices" class="mt-4"></div>
+            <button id="wood-more-btn" type="button" aria-controls="wood-prices" class="more-btn mt-3">Xem đủ các khổ ép gỗ</button>
           </section>
-          <ul class="space-y-2 rounded-3xl border border-champagne/30 bg-surface/85 p-5 text-sm text-white/90 sm:p-6">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>In ảnh lấy liền</strong>, đủ mọi kích thước từ khổ nhỏ đến khổ lớn</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Chất liệu:</strong> ép plastic, ép lụa chống trầy, ảnh gỗ tráng gương bóng đẹp, viền titan sang trọng hoặc đóng khung gỗ/nhựa theo yêu cầu</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Tiện lợi:</strong> gửi ảnh qua Zalo, tiệm cân sáng, chỉnh màu tươi tự nhiên trước khi in</span></li>
-          </ul>
-          <section id="chat-lieu" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-4 sm:p-6">
-            <h3 class="text-xl font-extrabold text-white">Chọn chất liệu nào?</h3>
-            <p class="mt-1 text-sm text-silver">Giải thích ngắn từng loại trong bảng giá để bạn dễ chọn. Chưa chắc thì gửi ảnh qua Zalo, tiệm tư vấn giúp.</p>
+          <details id="chat-lieu" class="fold scroll-mt-24">
+            <summary>Chọn chất liệu nào? Xem giải thích từng loại</summary>
+            <p class="mt-3 text-sm text-silver">Giải thích ngắn từng loại trong bảng giá để bạn dễ chọn. Chưa chắc thì gửi ảnh qua Zalo, tiệm tư vấn giúp.</p>
             <div class="mt-4 grid gap-3 md:grid-cols-2">
             <div class="rounded-2xl border border-white/10 bg-carbon/80 p-4">
               <h4 class="font-bold text-champagne">In ảnh (chưa ép)</h4>
@@ -1110,7 +1135,7 @@
               <p class="mt-2 text-xs text-silver"><strong class="text-white/80">Hợp với:</strong> Ảnh cưới, ảnh treo tường cao cấp</p>
             </div>
             </div>
-          </section>
+          </details>
         </div>
 
         <!-- Quick Price Estimator Calculator -->
@@ -1188,7 +1213,7 @@
     </section>
 
     <!-- Promotions & Special Offers Section -->
-    <section id="khuyen-mai" class="scroll-mt-24 border-b border-white/10 bg-carbon py-14 sm:py-20">
+    <section id="khuyen-mai" class="scroll-mt-24 border-b border-white/10 bg-carbon py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -1197,7 +1222,7 @@
               Ưu đãi dành cho khách hàng
             </span>
             <h2 class="mt-2 text-2xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
-              Chương Trình Khuyến Mãi Đang Áp Dụng
+              Khuyến mãi đang áp dụng
             </h2>
             <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-champagne/90 sm:text-sm">
               <i data-lucide="clock" class="h-4 w-4 shrink-0"></i>
@@ -1376,117 +1401,33 @@
           </article>
         </div>
 
+        <!-- Album cho dịp khác (gộp từ khu "Combo In Hình + Album" cũ) -->
+        <div id="combo" class="reveal scroll-mt-24 mt-5 grid items-center gap-5 rounded-3xl border border-champagne/45 bg-obsidian/70 p-5 sm:p-7 lg:grid-cols-12">
+          <figure data-combo-preview="true" class="cursor-pointer overflow-hidden rounded-2xl border border-champagne/35 lg:col-span-5">
+            <img src="img/site/combo-album-02.webp" alt="Bìa album cưới và thôi nôi in thiết kế riêng theo ảnh khách hàng" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover" />
+          </figure>
+          <div class="lg:col-span-7">
+            <h3 class="text-xl font-extrabold leading-tight text-white sm:text-2xl">Album cho thôi nôi, sinh nhật, gia đình</h3>
+            <p class="mt-2 text-sm leading-relaxed text-silver">In trọn bộ ảnh kèm album <strong class="text-white">in bìa thiết kế riêng theo ảnh &amp; tên của bạn</strong>. Miễn phí lọc ảnh từ mã số và xếp ảnh vào album.</p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <button id="combo-album-order-btn" type="button" class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-champagne px-5 py-2.5 text-sm font-extrabold text-obsidian transition active:scale-95 hover:bg-white">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                <span>Đặt in hình + album</span>
+              </button>
+              <button id="combo-album-preview-btn" type="button" class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-champagne/40 bg-champagne/10 px-4 py-2.5 text-sm font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
+                <i data-lucide="play" class="h-4 w-4"></i>
+                <span>Xem video &amp; ảnh mẫu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="reveal mt-5 flex flex-col items-center gap-3 rounded-2xl border border-champagne/30 bg-champagne/10 p-4 text-center sm:flex-row sm:justify-between sm:text-left">
           <p class="text-sm font-bold text-champagne">Miễn phí ship khu vực Bà Rịa – Vũng Tàu cũ · Tư vấn chọn ảnh tận tình</p>
           <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:border-champagne/40 hover:text-champagne">
             <i data-lucide="message-circle" class="h-4 w-4"></i>
             <span>Tư vấn qua Zalo</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="combo" aria-labelledby="combo-heading" class="scroll-mt-24 border-b border-white/10 bg-obsidian py-14 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="overflow-hidden rounded-3xl border border-champagne/45 bg-gradient-to-br from-[#241c31] via-[#121a2d] to-[#1f192b] p-5 shadow-goldGlow sm:p-7">
-          <div class="grid items-center gap-6 lg:grid-cols-12">
-            <div class="lg:col-span-6">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FFE3B3] to-champagne px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-obsidian shadow">
-                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-                <span>Combo nổi bật tại tiệm</span>
-              </span>
-              <h2 id="combo-heading" class="text-gradient-gold mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-                Combo In Hình + Album In Bìa Cá Nhân Hóa
-              </h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-silver">
-                In trọn bộ ảnh sắc nét kèm cuốn album <strong class="text-white">in bìa thiết kế riêng theo ảnh &amp; tên của bạn</strong> — bền đẹp, trang trọng cho ảnh cưới, thôi nôi, sinh nhật và kỷ niệm gia đình.
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2.5">
-                <button id="combo-album-order-btn" type="button" class="btn-shine inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-5 py-2.5 text-sm font-extrabold text-obsidian shadow-goldGlow transition active:scale-95 hover:-translate-y-0.5">
-                  <i data-lucide="send" class="h-4 w-4"></i>
-                  <span>Đặt Combo in hình + album</span>
-                </button>
-                <button id="combo-album-preview-btn" type="button" class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-champagne/40 bg-champagne/10 px-4 py-2.5 text-sm font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
-                  <i data-lucide="play" class="h-4 w-4"></i>
-                  <span>Xem video &amp; ảnh mẫu</span>
-                </button>
-                <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition active:scale-95 hover:border-champagne/40 hover:text-champagne">
-                  <i data-lucide="message-circle" class="h-4 w-4"></i>
-                  <span>Hỏi giá qua Zalo</span>
-                </a>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 lg:col-span-6">
-              <figure data-combo-preview="true" class="cursor-pointer overflow-hidden rounded-2xl border border-champagne/35 bg-obsidian shadow-spatial">
-                <img src="img/site/combo-album-01.webp" alt="Mẫu album in bìa cá nhân hóa thực tế tại Ảnh Màu Trường Giang" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105" />
-              </figure>
-              <figure data-combo-preview="true" class="cursor-pointer overflow-hidden rounded-2xl border border-champagne/35 bg-obsidian shadow-spatial">
-                <img src="img/site/combo-album-02.webp" alt="Bìa album cưới và thôi nôi in thiết kế riêng theo ảnh khách hàng" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105" />
-              </figure>
-            </div>
-          </div>
-          <div class="mt-6 grid gap-3.5 sm:grid-cols-3">
-            <div class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne/60 bg-champagne/15 text-champagne">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <p class="text-sm font-bold text-white">Miễn phí lọc ảnh từ mã số</p>
-                <p class="mt-1 text-xs leading-relaxed text-silver">Chỉ cần gửi danh sách mã số, tiệm tự lọc chuẩn xác từng tấm không sót ảnh.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne/60 bg-champagne/15 text-champagne">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <p class="text-sm font-bold text-white">Miễn phí xếp ảnh vào album</p>
-                <p class="mt-1 text-xs leading-relaxed text-silver">Lồng sẵn ngay ngắn, đúng thứ tự từng khoảnh khắc kỷ niệm.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-4">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-champagne/60 bg-champagne/15 text-champagne">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <p class="text-sm font-bold text-white">Miễn phí giao hàng tận nơi</p>
-                <p class="mt-1 text-xs leading-relaxed text-silver">Đóng gói cẩn thận, miễn phí ship tận tay bạn trong khu vực Bà Rịa – Vũng Tàu cũ.</p>
-              </div>
-            </div>
-          </div>
-          <p class="mt-4 rounded-xl border border-champagne/30 bg-champagne/10 px-4 py-3 text-center text-sm font-bold text-champagne sm:text-base">
-            Tiệm lo trọn từ A đến Z — Bạn chỉ cần nhận hàng, kiểm tra và lưu giữ kỷ niệm!
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="dich-vu" class="scroll-mt-24 bg-obsidian py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="reveal flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div class="max-w-xl">
-            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-champagne">
-              <span class="h-px w-7 bg-champagne"></span>
-              Chọn dịch vụ bạn cần
-            </span>
-            <h2 id="services-section-heading" class="mt-2 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl">
-              14 dịch vụ tại Ảnh Màu Trường Giang
-            </h2>
-            <p class="mt-2 text-xs font-medium text-champagne/90 sm:text-sm">
-              Lưu ý: Các hình mẫu và báo giá dòng khung đều tính trọn bộ <strong>Hình + Khung</strong> hoàn thiện.
-            </p>
-          </div>
-
-          <div class="service-tabs-wrap">
-            <div id="service-tabs" class="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pr-10 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-        </div>
-
-        <div id="services-grid" class="mt-7 grid grid-cols-2 gap-3 sm:mt-11 sm:gap-6 lg:grid-cols-3">
-          <!-- Rendered by JS -->
         </div>
       </div>
     </section>
@@ -1756,12 +1697,12 @@
       </div>
     </section>
 
-<!-- Contact, Google Maps & Easy Order Form -->
+<!-- Contact & Google Maps -->
     <section id="lien-he" class="scroll-mt-24 border-t border-white/10 bg-carbon py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <!-- Left: Contact Info + Google Maps Embed -->
-          <div class="reveal space-y-5 lg:col-span-5">
+          <div class="reveal space-y-5 lg:col-span-6">
             <div>
               <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-champagne">
                 <span class="h-px w-7 bg-champagne"></span>
@@ -1802,6 +1743,9 @@
               </div>
             </div>
 
+          </div>
+
+          <div class="reveal lg:col-span-6 lg:self-start">
             <!-- Google Maps Card -->
             <div class="overflow-hidden rounded-3xl border border-white/10 bg-surface/90 shadow-spatial">
               <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
@@ -1814,7 +1758,7 @@
                   <i data-lucide="navigation" class="h-3 w-3"></i>
                 </a>
               </div>
-              <div class="relative h-56 w-full bg-obsidian">
+              <div class="map-box relative w-full bg-obsidian">
                 <iframe
                   id="gmaps-iframe"
                   title="Bản đồ Ảnh Màu Trường Giang Phước Hải"
@@ -1833,77 +1777,6 @@
             </div>
           </div>
 
-          <!-- Right: Super-Easy Order Form -->
-          <div class="reveal lg:col-span-7 lg:sticky lg:top-24 lg:self-start" style="transition-delay: 80ms;">
-            <div class="rounded-3xl border border-white/10 bg-surface/90 p-5 shadow-spatial sm:p-8">
-              <h3 class="text-xl font-bold text-white">Đặt hình &amp; Hỏi giá cực nhanh</h3>
-              <p class="mt-1 text-xs text-silver sm:text-sm">Điền vài dòng đơn giản, bấm nút để tự copy đơn và mở thẳng Zalo hoặc Gmail của tiệm.</p>
-
-              <form id="inline-booking-form" class="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2">
-                <div>
-                  <label for="inline-name" class="block text-xs font-semibold text-white/90">Tên của bạn</label>
-                  <input id="inline-name" type="text" placeholder="Ví dụ: Anh Nam / Chị Thảo" class="mt-1.5 w-full rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-3 text-base text-white placeholder-silver/60 outline-none transition focus:border-champagne focus:ring-2 focus:ring-champagne/20 sm:py-2.5 sm:text-sm" />
-                </div>
-                <div>
-                  <label for="inline-service" class="block text-xs font-semibold text-white/90">Bạn muốn làm dịch vụ gì?</label>
-                  <select id="inline-service" class="mt-1.5 w-full rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-3 text-base text-white outline-none transition focus:border-champagne focus:ring-2 focus:ring-champagne/20 sm:py-2.5 sm:text-sm">
-                    <!-- Populated by JS -->
-                  </select>
-                </div>
-
-                <!-- Quick Size Picker Chips -->
-                <div class="sm:col-span-2">
-                  <p class="text-xs font-semibold text-white/90">Chọn nhanh khổ ảnh phổ biến (tùy chọn):</p>
-                  <div id="inline-size-chips" class="mt-2 flex flex-wrap gap-2">
-                    <button type="button" data-size="10x15" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">10x15</button>
-                    <button type="button" data-size="13x18" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">13x18</button>
-                    <button type="button" data-size="20x30" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">20x30</button>
-                    <button type="button" data-size="30x45" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">30x45</button>
-                    <button type="button" data-size="40x60" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">40x60</button>
-                    <button type="button" data-size="Ảnh thẻ 3x4 / 4x6" class="inline-size-chip rounded-lg border border-white/15 bg-obsidian px-2.5 py-1.5 text-xs font-semibold text-silver transition hover:border-champagne hover:text-white">Ảnh thẻ 3x4 / 4x6</button>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="inline-qty" class="block text-xs font-semibold text-white/90">Kích thước &amp; Số lượng</label>
-                  <input id="inline-qty" type="text" placeholder="Ví dụ: 10 tấm 13x18" class="mt-1.5 w-full rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-3 text-base text-white placeholder-silver/60 outline-none transition focus:border-champagne focus:ring-2 focus:ring-champagne/20 sm:py-2.5 sm:text-sm" />
-                </div>
-                <div>
-                  <label for="inline-drive" class="block text-xs font-semibold text-white/90">Link Google Drive (nếu có)</label>
-                  <input id="inline-drive" type="url" placeholder="Dán link Drive thư mục ảnh..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-3 text-base text-white placeholder-silver/60 outline-none transition focus:border-champagne focus:ring-2 focus:ring-champagne/20 sm:py-2.5 sm:text-sm" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label for="inline-note" class="block text-xs font-semibold text-white/90">Ghi chú thêm</label>
-                  <textarea id="inline-note" rows="2" placeholder="Ví dụ: Cần lấy trong ngày, muốn đóng khung gỗ..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-obsidian/80 px-3.5 py-2.5 text-base text-white placeholder-silver/60 outline-none transition focus:border-champagne focus:ring-2 focus:ring-champagne/20 sm:text-sm"></textarea>
-                </div>
-
-                <div class="grid gap-3 sm:col-span-2 sm:grid-cols-2">
-                  <a id="inline-zalo-open-btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="btn-shine inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-zalo px-5 py-3 text-sm font-bold text-white shadow-lg transition active:scale-[0.99] hover:bg-blue-500">
-                    <i data-lucide="message-circle" class="h-4 w-4"></i>
-                    <span>Copy đơn &amp; Mở Zalo</span>
-                  </a>
-                  <a id="inline-gmail-btn" href="mailto:gtran1206@gmail.com" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-champagne/40 bg-champagne/10 px-5 py-3 text-sm font-bold text-champagne transition active:scale-[0.99] hover:bg-champagne hover:text-obsidian">
-                    <i data-lucide="mail" class="h-4 w-4"></i>
-                    <span>Gửi qua Gmail tiệm</span>
-                  </a>
-                </div>
-              </form>
-
-              <p class="mt-3.5 flex items-center gap-2 rounded-xl border border-white/10 bg-obsidian/60 px-3.5 py-2.5 text-xs text-silver">
-                <i data-lucide="sparkles" class="h-4 w-4 shrink-0 text-champagne"></i>
-                <span>Mẹo: Khi mở Zalo gửi hình, nhớ bật nút <strong class="text-white">HD</strong> ở góc dưới để ảnh in ra sắc nét nhất nhé!</span>
-              </p>
-
-              <div id="generated-message-box" class="mt-4 hidden rounded-2xl border border-champagne/35 bg-obsidian/90 p-4">
-                <p class="text-xs font-semibold text-champagne">Nội dung đã sao chép sẵn (chỉ cần Dán vào Zalo):</p>
-                <p id="generated-message-text" class="mt-1.5 whitespace-pre-line text-sm text-white/90"></p>
-                <a id="inline-zalo-backup-link" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-zalo px-4 py-2 text-xs font-bold text-white hover:bg-blue-500">
-                  <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
-                  <span>Mở Zalo 0888 191 504 ngay</span>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1950,9 +1823,9 @@
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bottom Dock (4 thumb-friendly items) -->
-  <nav aria-label="Điều hướng nhanh điện thoại" class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-carbon/95 px-2.5 pt-2 shadow-bottomBar backdrop-blur-xl md:hidden">
-    <div class="mx-auto grid max-w-md items-center gap-1" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
+  <!-- Thanh nhanh dưới điện thoại: hiện khi khách đã cuộn qua 2 nút chính ở đầu trang -->
+  <nav id="mobile-dock" aria-label="Điều hướng nhanh điện thoại" class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-carbon/95 px-2.5 pt-2 shadow-bottomBar backdrop-blur-xl md:hidden">
+    <div class="mx-auto grid max-w-md items-center gap-1" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
       <a href="#bang-gia" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-champagne active:bg-white/10 hover:text-white">
         <i data-lucide="receipt-text" class="h-4 w-4 text-champagne"></i>
         <span>Bảng giá</span>
@@ -1963,16 +1836,12 @@
       </a>
       <a id="bottom-zalo-link" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-blue-300 active:bg-white/10 hover:text-white">
         <i data-lucide="message-circle" class="h-4 w-4 text-blue-400"></i>
-        <span>Gửi ảnh Zalo</span>
+        <span>Zalo</span>
       </a>
-      <a id="bottom-maps-link" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-silver active:bg-white/10 hover:text-white">
-        <i data-lucide="navigation" class="h-4 w-4 text-champagne"></i>
-        <span>Chỉ đường</span>
+      <a href="/dat-in" class="btn-shine inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-champagne px-2.5 py-2 text-xs font-bold text-obsidian shadow-goldGlow active:scale-95">
+        <i data-lucide="upload-cloud" class="h-3.5 w-3.5"></i>
+        <span>Đặt in</span>
       </a>
-      <button id="open-booking-bottom" type="button" class="btn-shine inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-champagne px-2.5 py-2 text-xs font-bold text-obsidian shadow-goldGlow active:scale-95">
-        <i data-lucide="send" class="h-3.5 w-3.5"></i>
-        <span>Đặt hình</span>
-      </button>
     </div>
   </nav>
 
@@ -2446,6 +2315,12 @@
 
     let appData = loadData();
     let activeFilter = 'all';
+    // 6 dịch vụ chính hiện sẵn ở trang chủ (theo thứ tự này).
+    const MAIN_SERVICE_IDS = ['in-anh', 'ep-anh-go', 'chup-anh-the', 'phuc-hoi-anh-cu', 'khung-anh-tho', 'in-bat-hiflex'];
+    let servicesExpanded = false;
+    // Khổ phổ biến hiện sẵn trong bảng giá, các khổ khác bấm mới mở.
+    const POPULAR_SIZES = ['6x9', '10x15', '13x18', '15x21', '20x30', '30x45', '40x60', '60x90'];
+    const priceExpanded = { print: false, wood: false };
     let priceSearchTerm = '';
     let adminUnlocked = false;
     let selectedServiceId = appData.services[0] ? appData.services[0].id : null;
@@ -2824,22 +2699,16 @@
       document.title = `${s.name} — ${s.slogan}`;
       document.getElementById('header-store-name').textContent = s.name;
       document.getElementById('header-store-location').textContent = s.location || 'Phước Hải';
-      const heroIdName = document.getElementById('hero-id-name');
-      if (heroIdName) heroIdName.textContent = s.name;
       const heroIdAddr = document.getElementById('hero-id-address');
       if (heroIdAddr && s.address) heroIdAddr.textContent = s.address;
-      const heroIdMaps = document.getElementById('hero-id-maps');
-      if (heroIdMaps) heroIdMaps.href = mapsUrl;
       const heroIdMapsBtn = document.getElementById('hero-id-maps-btn');
       if (heroIdMapsBtn) heroIdMapsBtn.href = mapsUrl;
-      const bottomMaps = document.getElementById('bottom-maps-link'); if (bottomMaps) bottomMaps.href = mapsUrl;
       const heroIdPhone = document.getElementById('hero-id-phone');
       if (heroIdPhone) {
         heroIdPhone.href = `tel:${getPhoneDigits()}`;
         const sp = heroIdPhone.querySelector('span');
         if (sp) sp.textContent = zaloDisplay;
       }
-      document.getElementById('hero-badge').textContent = s.location ? `${s.name} • ${s.location}` : s.name;
       document.getElementById('hero-title').innerHTML = formatHeroSlogan(s.slogan);
       document.getElementById('contact-heading').textContent = s.name;
       document.getElementById('contact-slogan').textContent = `"${s.slogan}"`;
@@ -2860,11 +2729,8 @@
       heroZalo.href = zaloUrl;
       const spotIdZalo = document.getElementById('spotlight-idphoto-zalo');
       if (spotIdZalo) spotIdZalo.href = zaloUrl;
-      heroZalo.querySelector('span').textContent = `Zalo ${zaloDisplay}`;
       document.getElementById('guide-zalo-btn').href = zaloUrl;
       document.getElementById('bottom-zalo-link').href = zaloUrl;
-      document.getElementById('inline-zalo-open-btn').href = zaloUrl;
-      document.getElementById('inline-zalo-backup-link').href = zaloUrl;
       document.getElementById('modal-zalo-open-btn').href = zaloUrl;
       document.getElementById('modal-zalo-backup-link').href = zaloUrl;
       document.getElementById('guide-zalo-label').textContent = zaloDisplay;
@@ -3028,9 +2894,20 @@
 
     function renderServices() {
       const grid = document.getElementById('services-grid');
-      const items = activeFilter === 'all'
-        ? appData.services
-        : appData.services.filter((item) => item.category === activeFilter);
+      // Mặc định chỉ hiện 6 dịch vụ chính, bấm "Xem thêm" mới hiện đủ và có nút lọc.
+      const ordered = [
+        ...MAIN_SERVICE_IDS.map((id) => appData.services.find((s) => s.id === id)).filter(Boolean),
+        ...appData.services.filter((s) => !MAIN_SERVICE_IDS.includes(s.id)),
+      ];
+      const items = !servicesExpanded
+        ? ordered.slice(0, MAIN_SERVICE_IDS.length)
+        : activeFilter === 'all' ? ordered : ordered.filter((item) => item.category === activeFilter);
+      const moreBtn = document.getElementById('services-more-btn');
+      const hiddenCount = appData.services.length - MAIN_SERVICE_IDS.length;
+      moreBtn.classList.toggle('hidden', hiddenCount <= 0);
+      moreBtn.textContent = servicesExpanded ? 'Thu gọn dịch vụ' : `Xem thêm ${hiddenCount} dịch vụ`;
+      moreBtn.setAttribute('aria-expanded', String(servicesExpanded));
+      document.getElementById('service-tabs-wrap').classList.toggle('hidden', !servicesExpanded);
 
       if (!items.length) {
         grid.innerHTML = `<div class="col-span-full rounded-3xl border border-white/10 bg-carbon p-8 text-center text-sm text-silver">Chưa có dịch vụ nào trong nhóm này.</div>`;
@@ -3370,7 +3247,7 @@
       const optionsHtml = appData.services
         .map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`)
         .join('');
-      for (const id of ['inline-service', 'modal-service']) {
+      for (const id of ['modal-service']) {
         const select = document.getElementById(id);
         const previous = select.value;
         select.innerHTML = optionsHtml;
@@ -3467,10 +3344,11 @@
       const offer = effectivePrintOffer();
       const tiers = Array.isArray(offer?.tiers) ? [...offer.tiers].filter((t) => Number(t.minQty) > 0).sort((a, b) => a.minQty - b.minQty) : [];
       if (!offer || !tiers.length) {
-        box.classList.add('hidden');
+        document.getElementById('print-discount-wrap').classList.add('hidden');
         return;
       }
-      box.classList.remove('hidden');
+      document.getElementById('print-discount-wrap').classList.remove('hidden');
+      document.querySelector('#print-discount-wrap > summary').textContent = `In từ ${tiers[0].minQty} tấm giảm bao nhiêu?`;
       const sizes = Array.isArray(offer.sizes) ? offer.sizes.map((s) => String(s).replace(/x/gi, '×')) : [];
       const sizeText = sizes.length > 1
         ? `Chỉ giảm tiền in ảnh lẻ khổ ${sizes.slice(0, -1).join(', ')} và ${sizes[sizes.length - 1]} cm.`
@@ -3539,11 +3417,24 @@
       };
       const print = rows.filter((r) => basicIdx.some((i) => Boolean(r.prices[i])));
       const wood = rows.filter((r) => woodIdx.some((i) => Boolean(r.prices[i])));
-      const half = Math.ceil(print.length / 2);
-      document.getElementById('print-prices').innerHTML = [print.slice(0, half), print.slice(half)]
+      const pick = (list, key, noun) => {
+        const popular = list.filter((r) => POPULAR_SIZES.includes(normalizeSizeKey(r.size)));
+        const btn = document.getElementById(`${key}-more-btn`);
+        const canFold = popular.length > 0 && popular.length < list.length;
+        btn.classList.toggle('hidden', !canFold);
+        btn.textContent = priceExpanded[key] ? 'Chỉ xem khổ phổ biến' : `Xem đủ ${list.length} khổ ${noun}`;
+        btn.setAttribute('aria-expanded', String(priceExpanded[key]));
+        return canFold && !priceExpanded[key] ? popular : list;
+      };
+      const printShown = pick(print, 'print', 'in');
+      const woodShown = pick(wood, 'wood', 'ép gỗ');
+      const half = Math.ceil(printShown.length / 2);
+      const groups = priceExpanded.print || window.matchMedia('(min-width: 768px)').matches
+        ? [printShown.slice(0, half), printShown.slice(half)] : [printShown];
+      document.getElementById('print-prices').innerHTML = groups
         .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, basicIdx)).join('');
       document.getElementById('wood-prices').innerHTML = woodIdx.length && wood.length
-        ? table('Ép gỗ', wood, woodIdx)
+        ? table('Ép gỗ', woodShown, woodIdx)
         : '<p class="text-sm text-silver">Đang cập nhật bảng giá ép gỗ.</p>';
     }
 
@@ -3598,49 +3489,32 @@
         grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-white/15 bg-surface/50 p-6 text-center text-sm text-silver">Chưa có chương trình khuyến mãi nào đang bật. Vào <strong class="text-champagne">Quản lý → Ảnh Bảng Giá &amp; Khuyến Mãi</strong> để thêm ưu đãi.</div>`;
         return;
       }
-      grid.className = promos.length === 2 || promos.length === 4
-        ? 'reveal is-visible mt-7 grid gap-4 sm:grid-cols-2 lg:gap-5'
-        : 'reveal is-visible mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5';
-      grid.innerHTML = promos.map((p) => `
-        <article class="relative flex flex-col overflow-hidden rounded-3xl border border-champagne/30 bg-gradient-to-b from-surface to-obsidian/90 shadow-spatial transition duration-300 hover:-translate-y-1.5 hover:border-champagne/60">
-          <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-champagne/80 to-transparent"></div>
-          <div class="flex items-center justify-between border-b border-white/10 bg-champagne/[0.07] px-5 py-3.5">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F5DEC0] to-champagne px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-obsidian shadow">
-              <i data-lucide="gift" class="h-3 w-3"></i>
-              <span>${escapeHtml(p.badge || 'KHUYẾN MÃI')}</span>
-            </span>
-            <i data-lucide="sparkles" class="h-4 w-4 text-champagne/85"></i>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex flex-1 items-start gap-4">
+      // Gộp mọi ưu đãi đang bật vào 1 thẻ: ưu đãi đầu tiên to nhất, các ưu đãi còn lại xếp thành dòng.
+      grid.className = 'reveal is-visible mt-6';
+      const thumb = (p) => p.image ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="promo-thumb rounded-xl border border-champagne/25 object-cover" />` : '';
+      grid.innerHTML = `
+        <article class="overflow-hidden rounded-3xl border border-champagne/35 bg-gradient-to-b from-surface to-obsidian/90 p-5 shadow-spatial sm:p-7">
+          ${promos.map((p, i) => `
+            <div class="promo-row flex items-start gap-4 ${i ? 'promo-row-sub' : ''}">
               <div class="min-w-0 flex-1">
-                <h3 class="text-base font-extrabold leading-snug text-white sm:text-lg">${escapeHtml(p.title)}</h3>
-                <p class="mt-2 text-xs leading-relaxed text-silver sm:text-sm">${escapeHtml(p.description)}</p>
+                ${i ? '' : `<span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F5DEC0] to-champagne px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-obsidian"><i data-lucide="gift" class="h-3 w-3"></i><span>${escapeHtml(p.badge || 'Khuyến mãi')}</span></span>`}
+                <h3 class="${i ? 'text-base' : 'mt-3 text-xl sm:text-2xl'} font-extrabold leading-snug text-white">${escapeHtml(p.title)}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-silver">${escapeHtml(p.description)}</p>
+                ${p.condition ? `<p class="mt-1 text-xs leading-relaxed text-champagne/90">${escapeHtml(p.condition)}</p>` : ''}
               </div>
-              ${p.image ? `
-                <div class="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-champagne/25 bg-obsidian sm:h-28 sm:w-28">
-                  <img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-                </div>
-              ` : ''}
-            </div>
-            ${p.condition ? `
-              <p class="mt-4 flex items-center gap-1.5 rounded-xl border border-white/10 bg-obsidian/60 px-3 py-2 text-[11px] font-medium text-champagne/90">
-                <i data-lucide="clock" class="h-3.5 w-3.5 shrink-0"></i>
-                <span>${escapeHtml(p.condition)}</span>
-              </p>
-            ` : ''}
-            <button type="button" data-claim-promo="${escapeHtml(p.title)}" class="mt-3.5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-champagne/40 bg-champagne/15 px-4 py-2 text-xs font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
-              <i data-lucide="send" class="h-3.5 w-3.5"></i>
-              <span>Nhận ưu đãi qua Zalo</span>
-            </button>
-          </div>
+              ${thumb(p)}
+            </div>`).join('')}
+          <button type="button" data-claim-promo="${escapeHtml(promos.map((p) => p.title).join('; '))}" class="btn-shine mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-champagne px-5 py-3 text-sm font-bold text-obsidian transition active:scale-95 hover:bg-white">
+            <i data-lucide="send" class="h-4 w-4"></i>
+            <span>Nhận ưu đãi qua Zalo</span>
+          </button>
         </article>
-      `).join('');
+      `;
 
       grid.querySelectorAll('[data-claim-promo]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const promoTitle = btn.getAttribute('data-claim-promo');
-          openBookingModalWithDetails('In ảnh', '', `Áp dụng ưu đãi: ${promoTitle}`);
+          openBookingModalWithDetails('In ảnh', '', promos.length === 1 ? `Áp dụng ưu đãi: ${promoTitle}` : 'Nhờ tiệm áp dụng khuyến mãi đang có trên web');
         });
       });
     }
@@ -4345,15 +4219,7 @@
         showToast(`Đã sao chép Gmail: ${gmail}`);
       });
 
-      // Quick Size Chips (Inline & Modal)
-      document.querySelectorAll('.inline-size-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('.inline-size-chip').forEach((c) => c.classList.remove('size-chip-active'));
-          chip.classList.add('size-chip-active');
-          document.getElementById('inline-qty').value = `Khổ ${chip.getAttribute('data-size')} - Số lượng: `;
-          document.getElementById('inline-qty').focus();
-        });
-      });
+      // Quick Size Chips
       document.querySelectorAll('.modal-size-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('.modal-size-chip').forEach((c) => c.classList.remove('size-chip-active'));
@@ -4372,8 +4238,15 @@
       });
 
       document.getElementById('open-booking-header').addEventListener('click', () => openBookingModal());
-      document.getElementById('open-booking-hero').addEventListener('click', () => openBookingModal());
-      document.getElementById('open-booking-bottom').addEventListener('click', () => openBookingModal());
+
+      // Thanh dưới điện thoại ẩn khi 2 nút chính còn trên màn hình, khỏi hiện nút trùng nhau.
+      const dock = document.getElementById('mobile-dock');
+      const heroActions = document.querySelector('.studio-actions');
+      if (dock && heroActions && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          dock.classList.toggle('dock-away', entry.isIntersecting || entry.boundingClientRect.top > 0);
+        }).observe(heroActions);
+      }
       document.getElementById('close-booking-btn').addEventListener('click', closeBookingModal);
       document.getElementById('booking-modal').addEventListener('click', (e) => {
         if (e.target.id === 'booking-modal') closeBookingModal();
@@ -4386,16 +4259,6 @@
           qty: document.getElementById('modal-qty').value.trim(),
           drive: document.getElementById('modal-drive').value.trim(),
           note: document.getElementById('modal-note').value.trim(),
-        };
-      }
-
-      function getInlineOrderData() {
-        return {
-          name: document.getElementById('inline-name').value.trim(),
-          service: document.getElementById('inline-service').value,
-          qty: document.getElementById('inline-qty').value.trim(),
-          drive: document.getElementById('inline-drive').value.trim(),
-          note: document.getElementById('inline-note').value.trim(),
         };
       }
 
@@ -4427,33 +4290,6 @@
 
       document.getElementById('modal-gmail-btn').addEventListener('click', (e) => {
         const data = getModalOrderData();
-        const msg = buildBookingText(data);
-        copyText(msg);
-        e.currentTarget.href = buildMailtoHref(data.service, msg);
-        showToast('Đã tạo đơn và mở Gmail tiệm!');
-      });
-
-      // Inline direct Zalo link click
-      document.getElementById('inline-zalo-open-btn').addEventListener('click', (e) => {
-        const msg = buildBookingText(getInlineOrderData());
-        copyText(msg);
-        e.currentTarget.href = getZaloUrl();
-        document.getElementById('generated-message-text').textContent = msg;
-        document.getElementById('generated-message-box').classList.remove('hidden');
-        showToast('Đã copy đơn! Đang mở Zalo 0888 191 504...');
-      });
-
-      document.getElementById('inline-booking-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const msg = buildBookingText(getInlineOrderData());
-        copyText(msg);
-        document.getElementById('generated-message-text').textContent = msg;
-        document.getElementById('generated-message-box').classList.remove('hidden');
-        showToast('Đã copy đơn! Bấm nút Mở Zalo bên dưới để gửi.');
-      });
-
-      document.getElementById('inline-gmail-btn').addEventListener('click', (e) => {
-        const data = getInlineOrderData();
         const msg = buildBookingText(data);
         copyText(msg);
         e.currentTarget.href = buildMailtoHref(data.service, msg);
@@ -4547,6 +4383,22 @@
         if (window.location.hash === '#admin') openAdminModal('services');
       });
 
+
+      document.getElementById('services-more-btn').addEventListener('click', () => {
+        servicesExpanded = !servicesExpanded;
+        activeFilter = 'all';
+        renderServiceTabs();
+        renderServices();
+        if (window.lucide) lucide.createIcons();
+        if (!servicesExpanded) document.getElementById('dich-vu').scrollIntoView();
+      });
+      [['print', 'gia-in-anh'], ['wood', 'gia-ep-go']].forEach(([key, sectionId]) => {
+        document.getElementById(`${key}-more-btn`).addEventListener('click', () => {
+          priceExpanded[key] = !priceExpanded[key];
+          renderRetailPriceTable();
+          if (!priceExpanded[key]) document.getElementById(sectionId).scrollIntoView();
+        });
+      });
 
       const centerpieceOrderBtn = document.getElementById('centerpiece-order-btn');
       if (centerpieceOrderBtn) {

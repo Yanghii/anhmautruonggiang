@@ -647,10 +647,7 @@
 
     function exportVercelIndexHtml() {
       const docClone = document.documentElement.cloneNode(true);
-      // Bản xuất cũng tra giá trực tiếp, không giữ các combo cũ trong HTML.
-      docClone.querySelector('#combo').classList.add('hidden');
-      docClone.querySelector('#combo-grid').replaceChildren();
-      docClone.querySelectorAll('#modal-service optgroup, #inline-service optgroup').forEach(group => group.remove());
+      docClone.querySelectorAll('#modal-service optgroup').forEach(group => group.remove());
       const toast = docClone.querySelector('#toast');
       if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
       const adminModal = docClone.querySelector('#admin-modal');

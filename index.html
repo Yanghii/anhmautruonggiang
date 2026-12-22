@@ -654,6 +654,12 @@
     .fold > summary::-webkit-details-marker { display: none; }
     .fold > summary::after { content: '+'; font-size: 22px; line-height: 1; }
     .fold[open] > summary::after { content: '−'; }
+    /* Bảng ép gỗ: đóng băng hàng tên loại (trên) và cột khổ ảnh (trái) khi kéo */
+    .freeze-table { overflow: auto; max-height: 62vh; max-height: 62dvh; }
+    .freeze-table table { border-collapse: separate; border-spacing: 0; }
+    .freeze-table thead th { position: sticky; top: 0; z-index: 20; background: #2a2523; white-space: nowrap; border-bottom: 1px solid rgba(229,185,122,.45); }
+    .freeze-table thead th:first-child { left: 0; z-index: 30; background: #2a2523; }
+    .freeze-table tbody td, .freeze-table tbody th { white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.07); }
     .hero-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
     .hero-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
     .hero-links a:hover { color: #fff; }
@@ -973,7 +979,7 @@
         <div id="price-sheets-gallery" class="hidden mt-8"></div>
 
         <div role="tablist" aria-label="Chọn loại bảng giá" class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh – Khung – Ép gỗ</button>
+          <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh &amp; Ép gỗ</button>
           <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
           <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
           <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In bạt quảng cáo</button>
@@ -1091,7 +1097,7 @@
           </section>
           <section id="gia-ep-go" class="scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
             <h3 class="text-xl font-extrabold text-white">Bảng giá ép gỗ bán lẻ</h3>
-            <p class="mt-1 text-sm text-silver">Dấu “—” là khổ chưa có giá niêm yết. <span class="lg:hidden">Vuốt ngang để xem đủ các loại ép gỗ.</span></p>
+            <p class="mt-1 text-sm text-silver"><strong class="text-white">Gương BV</strong>: tráng gương chống trầy, bọc viền. <strong class="text-white">Titan</strong>: tráng gương gọng Titan. Dấu “—”: chưa có giá. <span class="lg:hidden">Vuốt ngang để xem đủ loại.</span></p>
             <div id="wood-prices" class="mt-4"></div>
             <button id="wood-more-btn" type="button" aria-controls="wood-prices" class="more-btn mt-3">Xem đủ các khổ ép gỗ</button>
           </section>
@@ -1298,8 +1304,9 @@
               <li class="flex items-start gap-3 rounded-2xl border-2 border-champagne/60 bg-champagne/10 p-3.5">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-obsidian"><i data-lucide="gift" class="h-4 w-4"></i></span>
                 <div class="min-w-0 flex-1"><p class="font-bold text-champagne">Cả 2 loại: tặng 01 bảng Welcome đám cưới 50×75 cm</p><p class="mt-0.5 text-xs text-silver">In decal dán fomex: ảnh cưới, tên cô dâu chú rể và ngày cưới, đặt ở lối vào tiệc. <strong class="text-white">Miễn phí thay tên cô dâu, chú rể theo mẫu.</strong></p>
-                  <p class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-champagne/80">Mẫu tham khảo (chạm để xem lớn)</p>
-                  <div class="mt-2 grid grid-cols-3 gap-2">
+                  <details id="fomex-samples" class="fold mt-3">
+                  <summary>Xem 6 mẫu bảng Welcome</summary>
+                  <div class="grid grid-cols-3 gap-2">
                     <a href="img/site/fomex-mau-01.webp" target="_blank" rel="noopener" class="group block">
                       <img src="img/site/fomex-mau-01.webp" alt="Mẫu fomex chào mừng tiệc cưới: Đôi mèo chibi" loading="lazy" decoding="async" class="aspect-[2/3] w-full rounded-lg border border-champagne/30 object-cover transition duration-300 group-hover:scale-105" />
                       <span class="mt-1 block text-center text-[10px] text-silver">01 · Đôi mèo chibi</span>
@@ -1325,6 +1332,7 @@
                       <span class="mt-1 block text-center text-[10px] text-silver">06 · Nâng ly</span>
                     </a>
                   </div>
+                  </details>
                 </div>
               </li>
               <!-- 21/12/2026: combo 859K (gọng Titan) tặng thêm 4 hashtag cầm tay; quà cả gói đến 240.000đ (bảng Welcome 120.000đ + 4 hashtag 120.000đ). -->
@@ -3390,17 +3398,27 @@
       `;
     }
 
+    // Tên ngắn cho đầu cột bảng ép gỗ (chỉ để hiển thị; máy tính tiền vẫn dùng tên đầy đủ).
+    function shortFinish(name) {
+      const f = foldPriceLabel(name);
+      const titan = f.match(/titan\s*(\d+)/);
+      if (titan) return `Titan ${titan[1]}`;
+      if (/guong/.test(f) && /boc vien/.test(f)) return 'Gương BV';
+      if (/^ep go (boc )?vien$/.test(f)) return 'Gỗ viền';
+      return name;
+    }
+
     function renderRetailPriceTable() {
       const rp = effectiveRetailPrices();
       const { finishes, rows } = rp;
       const { basicIdx, woodIdx } = splitPriceColumns(rp);
-      const table = (label, sizes, colIndices) => {
+      const table = (label, sizes, colIndices, frozen = false) => {
         const headers = colIndices.map((i) => finishes[i]);
-        return `<div class="overflow-x-auto rounded-2xl border border-white/10 bg-obsidian/40" role="region" aria-label="${label}" tabindex="0">
+        return `<div class="${frozen ? 'freeze-table ' : ''}overflow-x-auto rounded-2xl border border-white/10 bg-obsidian/40" role="region" aria-label="${label}" tabindex="0">
           <table class="w-full text-right text-sm tabular-nums" aria-label="${label}">
             <thead class="bg-gradient-to-r from-champagne/15 via-champagne/10 to-champagne/15 text-champagne">
               <tr><th scope="col" class="sticky left-0 z-10 bg-[#141722] px-2.5 py-3 text-left whitespace-nowrap shadow-[4px_0_12px_rgba(0,0,0,0.4)] sm:px-4">Khổ (cm)</th>
-                ${headers.map((f) => `<th scope="col" class="px-2.5 py-3 font-bold sm:px-4">${escapeHtml(f)}</th>`).join('')}
+                ${headers.map((f) => `<th scope="col" class="px-2.5 py-3 font-bold sm:px-4" title="${escapeHtml(f)}">${escapeHtml(frozen ? shortFinish(f) : f)}</th>`).join('')}
               </tr>
             </thead>
             <tbody class="divide-y divide-white/[0.07]">
@@ -3434,7 +3452,7 @@
       document.getElementById('print-prices').innerHTML = groups
         .filter((group) => group.length).map((group) => table('In ảnh và ép plastic', group, basicIdx)).join('');
       document.getElementById('wood-prices').innerHTML = woodIdx.length && wood.length
-        ? table('Ép gỗ', woodShown, woodIdx)
+        ? table('Ép gỗ', woodShown, woodIdx, true)
         : '<p class="text-sm text-silver">Đang cập nhật bảng giá ép gỗ.</p>';
     }
 

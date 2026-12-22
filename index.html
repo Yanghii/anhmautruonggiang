@@ -4422,7 +4422,8 @@
       document.getElementById('view-samples').addEventListener('click', () => { const v = viewService(); if (v) openLightbox(v.id); });
       document.getElementById('view-order').addEventListener('click', () => { const v = viewService(); if (v) openBookingModal(v.title); });
       if (window.TG_VIEWS[location.hash.slice(1)]) {
-        openView(true);
+        // Chờ các nút bên dưới gắn xong rồi mới mở, để máy tính tiền chọn sẵn đúng loại.
+        setTimeout(() => openView(true), 0);
         // Mở thẳng bằng link: trình duyệt tự cuộn tới khối bên dưới, kéo lại lên đầu mục.
         window.addEventListener('load', () => setTimeout(() => { if (!/^#(uoc-tinh-gia|chat-lieu)$/.test(location.hash)) jumpTop(null); }, 0));
       }

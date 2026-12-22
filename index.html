@@ -951,7 +951,7 @@
           <button type="button" role="tab" data-price-tab="in-anh" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In ảnh – Khung – Ép gỗ</button>
           <button type="button" role="tab" data-price-tab="anh-the" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Ảnh thẻ</button>
           <button type="button" role="tab" data-price-tab="phuc-hoi" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Phục hồi ảnh cũ</button>
-          <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In quảng cáo</button>
+          <button type="button" role="tab" data-price-tab="quang-cao" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">In bạt quảng cáo</button>
           <button type="button" role="tab" data-price-tab="fomex" class="price-tab rounded-xl border px-3 py-2.5 text-sm font-bold transition">Fomex – Hashtag</button>
         </div>
         <section data-price-panel="anh-the" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
@@ -980,17 +980,31 @@
             <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Gửi ảnh qua Zalo</a>
           </div>
         </section>
-        <section data-price-panel="quang-cao" hidden class="mt-6 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
-          <h3 class="text-xl font-extrabold text-white">In ấn quảng cáo — sắc nét, bền màu</h3>
-          <p class="mt-2 text-lg font-extrabold text-champagne">Bạt hiflex 50.000 – 75.000đ/m²</p>
+        <!-- 22/12/2026: phần riêng in bạt quảng cáo. Giá khách lẻ theo mức m² lấy từ app quản lý (dịch vụ in bạt: areaTiers, giá dưới mức nhỏ nhất = priceRetail). Giá đại lý ở trang /daily. -->
+        <section id="gia-in-bat" data-price-panel="quang-cao" hidden class="mt-6 scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
+          <h3 class="text-xl font-extrabold text-white">In bạt quảng cáo — sắc nét, bền màu ngoài trời</h3>
+          <div id="bat-prices" class="mt-3 rounded-2xl border border-champagne/25 bg-champagne/5 p-3 sm:p-4">
+            <h4 class="font-bold text-champagne">Bảng giá khách lẻ bạt hiflex — in càng lớn càng rẻ</h4>
+            <ul class="mt-2 divide-y divide-white/10 text-sm text-white">
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Dưới 1 m²</span><strong class="shrink-0 text-champagne">75.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Từ 1 m²</span><strong class="shrink-0 text-champagne">70.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Từ 2 m²</span><strong class="shrink-0 text-champagne">65.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Từ 3 m²</span><strong class="shrink-0 text-champagne">60.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Từ 5 m²</span><strong class="shrink-0 text-champagne">55.000đ/m²</strong></li>
+              <li class="flex items-baseline justify-between gap-3 py-2"><span>Từ 10 m² trở lên</span><strong class="shrink-0 text-champagne">50.000đ/m²</strong></li>
+            </ul>
+            <p class="mt-2 text-xs leading-relaxed text-silver">Giá tính theo tổng diện tích tấm in. Ví dụ tấm 1,2 × 2,5 m = 3 m² → 60.000đ/m² = 180.000đ. Cần chừa biên gấp mép, đóng khoen thì phần biên được cộng vào diện tích in.</p>
+          </div>
           <ul class="mt-4 space-y-2 text-sm text-white/90">
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Các loại bạt:</strong> bạt hiflex thường, bạt 2 da đế xám xuyên đèn chuyên làm hộp đèn</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Decal & trưng bày:</strong> decal trắng bóng, decal dán xe ô tô, in PP, tranh canvas, poster, bảng hashtag cầm tay sự kiện</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Hỗ trợ:</strong> thiết kế file in theo ý tưởng, in nhanh đúng hẹn cho cửa hàng và sự kiện</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Bạt: khổ càng lớn giá mỗi m² càng rẻ, diện tích làm tròn lên mỗi 0,5 m² · decal, PP nhắn Zalo báo giá</span></li>
-            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>Nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Dùng làm:</strong> băng rôn khai trương, bảng hiệu cửa hàng, phông nền đám cưới, thôi nôi, sinh nhật, tất niên, backdrop sự kiện</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Miễn phí thiết kế</strong> theo ý tưởng, duyệt mẫu qua Zalo rồi mới in</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span><strong>Bạt 2 da xuyên đèn, decal, PP, canvas, poster:</strong> nhắn Zalo kích thước và số lượng, tiệm báo giá ngay</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i><span>In nhanh đúng hẹn, nhận in và hỗ trợ thi công bảng hiệu trọn gói</span></li>
           </ul>
-          <a href="/in-bat-quang-cao-phuoc-hai" class="mt-5 inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-champagne px-4 py-2.5 text-sm font-bold text-obsidian">Nhắn Zalo đặt in bạt</a>
+            <a href="/in-bat-quang-cao-phuoc-hai" class="inline-flex rounded-xl border border-champagne/40 px-4 py-2.5 text-sm font-bold text-champagne hover:bg-champagne/10">Xem chi tiết in quảng cáo</a>
+          </div>
         </section>
         <!-- 21/12/2026: phần riêng in fomex và hashtag cầm tay; bảng giá khách lẻ tự lấy từ app quản lý. -->
         <section id="gia-fomex" data-price-panel="fomex" hidden class="mt-6 scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-5 sm:p-6">
@@ -3007,9 +3021,9 @@
       });
     }
     document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));
-    showPriceTab(location.hash === '#gia-fomex' ? 'fomex' : 'in-anh');
+    showPriceTab(location.hash === '#gia-fomex' ? 'fomex' : location.hash === '#gia-in-bat' ? 'quang-cao' : 'in-anh');
     // Link tới #gia-in-anh / #gia-ep-go thì mở đúng tab In ảnh.
-    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); if (location.hash === '#gia-fomex') showPriceTab('fomex'); });
+    window.addEventListener('hashchange', () => { if (/^#gia-(in-anh|ep-go)$/.test(location.hash)) showPriceTab('in-anh'); if (location.hash === '#gia-fomex') showPriceTab('fomex'); if (location.hash === '#gia-in-bat') showPriceTab('quang-cao'); });
     setInterval(renderOpenStatus, 60000);
 
     function renderServices() {

@@ -2488,11 +2488,12 @@
         box.querySelectorAll('figcaption').forEach(el => { el.textContent = appData.store.name; });
         return;
       }
-      // 3 tấm đầu trang: video máy Canon đang in ảnh và 2 ảnh sản phẩm thật mới nhất của tiệm (12/2026).
+      // 3 tấm đầu trang đều là video tự phát (22/12/2026): máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
+      // Video ép gỗ và album là bản cắt 8 giây, bỏ tiếng, nén nhẹ từ video dịch vụ để đầu trang tải nhanh.
       const prints = [
         ['img/site/svc-in-anh-video-2.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
-        ['img/site/svc-ep-anh-go-17.webp', 'Ảnh cưới ép gỗ trên tay khách'],
-        ['img/site/svc-in-bia-album-06.webp', 'Bìa album cưới in tại tiệm'],
+        ['img/site/hero-video-ep-go.mp4', 'Video ảnh cưới ép gỗ thành phẩm tại tiệm', 'img/site/hero-video-ep-go-poster.webp'],
+        ['img/site/hero-video-album.mp4', 'Video album cưới in bìa tại tiệm', 'img/site/hero-video-album-poster.webp'],
       ];
       box.innerHTML = `
         <div class="print-stack" aria-hidden="true">

@@ -173,6 +173,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/tailwind.min.css?v=20261219b" />
+  <script src="/theme.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
@@ -311,56 +312,6 @@
       border-color: rgba(229, 185, 122, 0.42);
       box-shadow: inset 0 1px 0 rgba(229, 185, 122, 0.25), 0 16px 32px -16px rgba(229, 185, 122, 0.25);
     }
-    #hero-visual-container { position: relative; margin: auto; max-width: 540px; }
-    .print-stack {
-      width: 100%; aspect-ratio: 1.23;
-      position: relative; isolation: isolate; touch-action: pan-y pinch-zoom;
-      animation: print-float 7s ease-in-out infinite;
-    }
-    @keyframes print-float {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-    .studio-print {
-      cursor: pointer;
-      display: flex; flex-direction: column;
-      width: 56%; height: 88%; position: absolute; left: 22%; top: 5%;
-      border-radius: 4px; overflow: hidden; padding: 2.1% 2.1% 0;
-      box-shadow: 0 20px 38px #08020c66, 0 2px 5px #08020c45;
-      background: linear-gradient(125deg, #fffdf6, #f7eddb);
-      transform: rotate(-5deg); z-index: 2;
-      transition: transform .65s cubic-bezier(.22,1,.36,1), filter .45s;
-    }
-    .studio-print[data-place="left"] { transform: translate(-40%, 0) rotate(-18deg) scale(.81); }
-    .studio-print[data-place="right"] { transform: translate(42%, -3%) rotate(15deg) scale(.85); }
-    .studio-print:not([data-place="front"]) { z-index: 1; filter: brightness(.88); }
-    .studio-print img, .studio-print video { width: 100%; height: 86%; display: block; pointer-events: none; object-fit: cover; object-position: center; user-select: none; }
-    .studio-print figcaption {
-      flex: 1; display: flex; align-items: center; justify-content: center; gap: .45em;
-      white-space: nowrap; color: #493021; font: italic 600 clamp(15px, 1.5vw, 18px) 'Playfair Display', Georgia, serif;
-    }
-    .studio-print:not([data-place="front"]) figcaption { opacity: 0; }
-    .studio-print figcaption::before, .studio-print figcaption::after {
-      content: ''; width: 7%; height: 1px; background: #ad7c47a1;
-    }
-    .studio-print[data-place="front"]::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(114deg, transparent 35%, #fffcdf55 48%, transparent 61%);
-      animation: print-gloss 8s ease-in-out infinite;
-    }
-    @keyframes print-gloss {
-      0%, 14% { transform: translateX(-105%); }
-      42%, 100% { transform: translateX(105%); }
-    }
-    .print-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
-    .print-controls button {
-      display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffdeaf66;
-      border-radius: 50%; color: #ffe5b6; background: #110f1b77; transition: background .2s;
-    }
-    .print-controls button:hover { background: #794736; }
-    .print-dots { display: flex; align-items: center; gap: 7px; }
-    .print-dots i { width: 6px; height: 6px; border-radius: 8px; background: #ffffff65; transition: width .4s; }
-    .print-dots i.current { width: 23px; background: #ffcf89; }
     #top > section:not(#hero-section) {
       position: relative;
       background-color: #07090f;
@@ -409,15 +360,7 @@
     }
     @media (max-width: 1023px) {
       .studio-light::before { inset: 19% -12% 0 -51%; }
-      #hero-section .hero-grid { text-align: center; gap: 0; justify-items: center; grid-template-columns: minmax(0, 1fr); }
-      .hero-grid > :first-child { display: contents; }
       .hero-grid .studio-actions { width: 100%; max-width: 530px; justify-content: center; }
-      .hero-grid .studio-trust { order: 2; width: 100%; max-width: 540px; margin-top: 22px; }
-      .hero-grid .studio-gallery { margin-top: 30px; width: 100%; }
-      .hero-info > p { justify-content: center; }
-      .hero-info #hero-id-address { max-width: 21rem; }
-      #hero-section .studio-steps li + li { padding-left: 2%; }
-      #hero-section .studio-intro { padding-top: 32px; padding-bottom: 32px; }
     }
     @media (max-width: 639px) {
       #header-store-name { font-size: clamp(16px, 5vw, 20px); }
@@ -425,23 +368,15 @@
       #hero-desc { margin-top: 12px; font-size: 14px; }
       .hero-grid .studio-actions { grid-template-columns: 1fr 1fr; margin-top: 20px; gap: 8px; }
       .studio-actions > * { padding-inline: 6px; font-size: 15px; }
-      #hero-section .studio-intro { padding-block: 22px; }
-      .hero-grid .studio-gallery { margin-top: 18px; }
       .hero-grid #hero-zalo-btn { background: #082b50c9; }
       .studio-light { background: linear-gradient(#0c172480, #0c17244a 39%, transparent 65%); }
-      .hero-grid .studio-trust { font-size: 12px; }
-      #hero-visual-container { max-width: 405px; }
       .studio-light::before { inset: 35% -15% 11% -76%; }
-      .studio-print figcaption { font-size: clamp(12px, 3.45vw, 14px); }
-      .print-controls { margin-top: 2px; }
-      .print-controls button { width: 40px; height: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
       #hero-section *, #hero-section *::before, #hero-section *::after {
         animation: none !important; transition: none !important;
       }
       .studio-dust i { opacity: .4; }
-      .studio-print[data-place="front"]::after { display: none; }
     }
 
     .service-tabs-wrap {
@@ -654,11 +589,52 @@
     .fold > summary::-webkit-details-marker { display: none; }
     .fold > summary::after { content: '+'; font-size: 22px; line-height: 1; }
     .fold[open] > summary::after { content: '−'; }
+    .price-tab { background: transparent; color: #E5B97A; border-color: rgba(229,185,122,.3); }
+    .price-tab[aria-selected="true"] { background: #E5B97A; color: #0b0f19; border-color: #E5B97A; }
+    /* Phần đầu: video phủ kín màn hình */
+    body.views main > #hero-section:not(.view-on) { display: none; }
+    #hero-section { display: flex; min-height: max(560px, calc(100vh - 110px)); min-height: max(560px, calc(100svh - 110px)); }
+    #hero-section .studio-intro { width: 100%; display: flex; align-items: flex-end; padding: 24px 20px 20px; pointer-events: none; }
+    #hero-section .studio-intro :is(a, button) { pointer-events: auto; }
+    #hero-section .hero-grid { display: block; width: 100%; }
+    #hero-visual-container, .hv { position: absolute; inset: 0; }
+    .hv { overflow: hidden; background: #0b0d17; }
+    .hv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+    .hv video.on { opacity: 1; }
+    .hv::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,12,.1) 0%, rgba(8,8,12,0) 25%, rgba(8,8,12,.62) 55%, rgba(8,8,12,.94) 100%); }
+    .hv-dots { position: absolute; z-index: 12; top: 12px; right: 12px; display: flex; }
+    .hv-dots button { width: 34px; height: 44px; display: grid; place-items: center; }
+    .hv-dots button::before { content: ''; width: 22px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); box-shadow: 0 0 4px rgba(0,0,0,.5); }
+    .hv-dots button.on::before { background: #F3CF98; }
+    .hero-info { text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+    .hero-next { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 10px; border-radius: 16px; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); backdrop-filter: blur(10px); color: #fff; font-size: 16px; font-weight: 700; }
+    .hero-next span { animation: next-nudge 1.8s ease-in-out infinite; }
+    @keyframes next-nudge { 50% { transform: translateY(4px); } }
+    .studio-actions > a { font-size: 16px !important; min-height: 52px; }
+    @media (min-width: 1024px) {
+      .hv { left: 44%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .hv video { position: static; opacity: 1; }
+      .hv::after { background: linear-gradient(90deg, #0b0d17 0%, rgba(11,13,23,0) 16%); }
+      .hv-dots { display: none; }
+      #hero-section { min-height: max(600px, calc(100vh - 122px)); }
+      #hero-section .studio-intro { align-items: center; padding: 32px 24px; }
+      #hero-section .hero-grid { max-width: 39%; }
+      .hero-info { text-shadow: none; }
+      .hero-next { max-width: 260px; }
+    }
+    @media (min-width: 1400px) { #hero-section .hero-grid { max-width: 36%; } }
+    @media (prefers-reduced-motion: reduce) { .hero-next span { animation: none; } }
+    .ic-moon, html.light .ic-sun { display: none; }
+    html.light .ic-moon { display: block; }
     /* Bảng chọn mục và mục đang mở */
     body.views main > section:not(.view-on) { display: none; }
     body.views main > section.view-on { animation: view-in .3s ease-out; }
     @keyframes view-in { from { opacity: 0; } }
     #chon-muc { padding: 24px max(16px, calc((100% - 69rem) / 2)) 40px; }
+    body.views main > #chon-muc.view-on { min-height: calc(100vh - 124px); min-height: calc(100svh - 124px); display: flex; flex-direction: column; justify-content: center; }
+    #chon-muc { scroll-margin-top: 109px; }
+    body.at-home #scroll-top-btn { display: none; } /* trang chủ ngắn, nút này che ô Đường đi */
+    @media (min-width: 640px) { #chon-muc { scroll-margin-top: 121px; } }
     #chon-muc-heading { font-size: 24px; font-weight: 800; color: #fff; text-align: center; margin-bottom: 16px; }
     .pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .pick { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 14px 6px 12px; border-radius: 18px; border: 1px solid rgba(229,185,122,.32); background: linear-gradient(180deg, #1b1d2a, #11131c); transition: border-color .2s, transform .2s, background .2s; }
@@ -666,8 +642,8 @@
     .pick:active { transform: scale(.97); }
     .pick:focus-visible, .view-back:focus-visible, .view-acts button:focus-visible, .sub-tabs button:focus-visible { outline: 3px solid #FFE3B3; outline-offset: 2px; }
     .pick-ic { width: 46px; height: 46px; flex: none; fill: none; stroke: #F3CF98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
-    .f { fill: rgba(229,185,122,.28); }
-    .b { fill: #1b1d2a; }
+    .f { fill: var(--ic-f, rgba(229,185,122,.28)); }
+    .b { fill: var(--ic-b, #1b1d2a); }
     .pick strong { font-size: 15px; line-height: 1.25; font-weight: 800; color: #fff; }
     .pick span { font-size: 12px; line-height: 1.35; font-weight: 600; color: #E5B97A; }
     #view-bar { max-width: 72rem; margin: 0 auto; padding: 16px 16px 4px; }
@@ -693,8 +669,6 @@
     .combo-panes { max-width: 760px; margin-inline: auto; }
     @media (max-width: 639px) {
       .qr-card { display: none; }
-      #hero-visual-container { max-width: 250px !important; }
-      .print-controls { display: none !important; }
     }
     @media (min-width: 768px) {
       .pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -714,6 +688,8 @@
     .freeze-table thead th { position: sticky; top: 0; z-index: 20; background: #2a2523; white-space: nowrap; border-bottom: 1px solid rgba(229,185,122,.45); }
     .freeze-table thead th:first-child { left: 0; z-index: 30; background: #2a2523; }
     .freeze-table tbody td, .freeze-table tbody th { white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.07); }
+    #open-status-text.is-open { color: #6ee7b7; }
+    #open-status-text.is-closed { color: #fda4af; }
     .hero-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
     .hero-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
     .hero-links a:hover { color: #fff; }
@@ -746,6 +722,7 @@
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
   </style>
+  <link rel="stylesheet" href="/css/sang.css?v=20261222" />
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -797,6 +774,10 @@
         <button id="open-booking-header" type="button" class="btn-shine hidden h-10 items-center gap-1.5 rounded-xl bg-champagne px-4 text-sm font-bold text-obsidian shadow-goldGlow transition hover:-translate-y-0.5 hover:bg-white sm:inline-flex">
           <i data-lucide="send" class="h-4 w-4"></i>
           <span>Đặt hình ngay</span>
+        </button>
+        <button type="button" data-theme-toggle aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-champagne active:scale-95">
+          <svg class="ic-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+          <svg class="ic-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg>
         </button>
         <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white active:scale-95 lg:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
@@ -851,6 +832,7 @@
   <main id="top" class="pt-[72px] sm:pt-[80px]">
     <section id="hero-section" class="relative overflow-hidden">
       <div class="studio-light" aria-hidden="true"><div class="studio-dust"></div></div>
+      <div id="hero-visual-container" role="region" aria-label="Video tại tiệm"><!-- Rendered by JS --></div>
       <div class="kt-hero-cross" role="img" aria-label="Câu chuyện Chúa Jêsus bằng nét vẽ: Giáng Sinh, chịu chết trên thập tự, Phục Sinh và về trời">
         <svg viewBox="0 0 120 170" fill="none" stroke="#E5B97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
           <defs><linearGradient id="ktGoldHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9C2"/><stop offset=".5" stop-color="#E5B97A"/><stop offset="1" stop-color="#B9823F"/></linearGradient></defs>
@@ -889,7 +871,7 @@
         <div class="hero-grid grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           <!-- Left Display Typography -->
           <div class="lg:col-span-6">
-            <h1 id="hero-title" class="anim-hero anim-delay-2 text-[34px] font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]">
+            <h1 id="hero-title" class="anim-hero anim-delay-2 text-[40px] font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]">
               In một tấm hình,<br />
               <span class="text-gradient-gold font-serif italic font-semibold">lưu nghìn kỷ niệm</span>
             </h1>
@@ -926,14 +908,10 @@
                 <a href="#bang-gia">Bảng giá đầy đủ</a>
               </p>
             </div>
+            <a href="#chon-muc" class="hero-next">Bạn cần gì? <span aria-hidden="true">↓</span></a>
 
           </div>
 
-          <div class="studio-gallery anim-hero anim-delay-3 lg:col-span-6">
-            <div id="hero-visual-container" role="region" aria-label="Ảnh mẫu của tiệm">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1886,6 +1864,7 @@
     window.tgShowSections = function (view) {
       const on = view ? view.sections : ['hero-section', 'chon-muc'];
       document.body.classList.add('views');
+      document.body.classList.toggle('at-home', !view);
       document.querySelectorAll('main > section').forEach((el) => el.classList.toggle('view-on', on.includes(el.id)));
       const bar = document.getElementById('view-bar');
       bar.hidden = !view;
@@ -2044,7 +2023,7 @@
   </div>
 
   <!-- Image Lightbox Modal (Full-Screen Zoomable Viewer) -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/95 p-1.5 backdrop-blur-xl sm:p-4">
+  <div id="lightbox-modal" class="keep-dark fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/95 p-1.5 backdrop-blur-xl sm:p-4">
     <div class="modal-panel-anim relative flex h-[95dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-carbon shadow-2xl sm:h-[92vh] sm:rounded-3xl">
       <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-surface px-3 py-2.5 sm:px-5 sm:py-3">
         <div class="min-w-0 flex-1">
@@ -2582,11 +2561,8 @@
     }
 
     function renderStudioPrints(box) {
-      if (box.querySelector('.print-stack')) {
-        box.querySelectorAll('figcaption').forEach(el => { el.textContent = appData.store.name; });
-        return;
-      }
-      // 3 tấm đầu trang đều là video (22/12/2026), chỉ tấm phía trước tự phát: máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
+      if (box.querySelector('.hv')) return;
+      // 3 video đầu trang (22/12/2026): máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
       // Video ép gỗ và album là bản cắt 8 giây, bỏ tiếng, nén nhẹ từ video dịch vụ để đầu trang tải nhanh.
       const prints = [
         ['img/site/svc-in-anh-video-2.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
@@ -2594,67 +2570,44 @@
         ['img/site/hero-video-album.mp4', 'Video album cưới in bìa tại tiệm', 'img/site/hero-video-album-poster.webp'],
       ];
       box.innerHTML = `
-        <div class="print-stack" aria-hidden="true">
-          ${prints.map(([src, , poster], i) => `
-            <figure class="studio-print">
-              ${poster
-                ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="${i ? 'none' : 'auto'}" disablepictureinpicture draggable="false"></video>`
-                : `<img src="${src}" fetchpriority="${i ? 'auto' : 'high'}" loading="${i ? 'lazy' : 'eager'}" alt="" draggable="false">`}
-              <figcaption>${escapeHtml(appData.store.name)}</figcaption>
-            </figure>`).join('')}
+        <div class="hv" aria-hidden="true">
+          ${prints.map(([src, , poster], i) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="${i ? 'none' : 'auto'}" disablepictureinpicture draggable="false"></video>`).join('')}
         </div>
-        <div class="print-controls">
-          <button type="button" aria-label="Ảnh trước"><i data-lucide="chevron-left"></i></button>
-          <span class="print-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="sr-only" aria-live="polite"></span>
-          <button type="button" aria-label="Ảnh tiếp theo"><i data-lucide="chevron-right"></i></button>
+        <div class="hv-dots" role="group" aria-label="Chọn video">
+          ${prints.map(([, label]) => `<button type="button" aria-label="${escapeHtml(label)}"></button>`).join('')}
         </div>`;
-      const stack = box.querySelector('.print-stack');
-      const cards = stack.querySelectorAll('figure');
-      const dots = box.querySelectorAll('.print-dots i');
-      const [prev, next] = box.querySelectorAll('button');
+      // Điện thoại: 1 video phủ kín, tự đổi mỗi 7 giây, vuốt hoặc bấm chấm để đổi. Máy tính: cả 3 video chạy cạnh nhau.
+      const stage = box.querySelector('.hv');
+      const vids = [...stage.querySelectorAll('video')];
+      const dots = [...box.querySelectorAll('.hv-dots button')];
+      const wide = window.matchMedia('(min-width: 1024px)');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
       let current = 0;
-      function turn(step) {
-        current = (current + step + prints.length) % prints.length;
-        cards.forEach((card, i) => {
-          card.dataset.place = ['front', 'right', 'left'][(i - current + prints.length) % prints.length];
-          dots[i].classList.toggle('current', current === i);
+      let seen = true;
+      function show(i) {
+        current = (i + vids.length) % vids.length;
+        vids.forEach((v, k) => {
+          v.classList.toggle('on', k === current);
+          if (seen && !calm.matches && (wide.matches || k === current)) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
         });
-        box.querySelector('[aria-live]').textContent = `Ảnh ${current + 1} trong ${prints.length}. ${prints[current][1]}`;
-        // Chỉ video tấm phía trước được phát; hai tấm sau dừng và quay về đầu, bấm qua tấm nào thì tấm đó mới chạy.
-        cards.forEach((card, i) => {
-          const vid = card.querySelector('video');
-          if (!vid) return;
-          if (i === current) {
-            vid.preload = 'auto';
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-            if (vid.currentTime) vid.currentTime = 0;
-          }
-        });
+        dots.forEach((d, k) => { d.classList.toggle('on', k === current); d.setAttribute('aria-pressed', String(k === current)); });
       }
-      prev.addEventListener('click', () => turn(-1));
-      next.addEventListener('click', () => turn(1));
-      let start;
-      stack.addEventListener('pointerdown', e => {
-        if (!e.isPrimary || e.button !== 0) return;
-        start = e.clientX;
-        stack.setPointerCapture(e.pointerId);
-      });
-      stack.addEventListener('pointercancel', () => { start = null; });
-      stack.addEventListener('pointerup', e => {
-        if (!e.isPrimary || start == null) return;
-        const dx = e.clientX - start;
-        start = null;
-        if (Math.abs(dx) > 32) {
-          turn(dx < 0 ? 1 : -1);
-        } else if (Math.abs(dx) < 8) {
-          const card = document.elementFromPoint(e.clientX, e.clientY)?.closest('.studio-print');
-          if (card && stack.contains(card)) turn(card.dataset.place === 'left' ? -1 : 1);
-        }
-      });
-      turn(0);
+      let timer;
+      const restart = () => { clearInterval(timer); timer = setInterval(() => { if (seen && !wide.matches && !calm.matches && !document.hidden) show(current + 1); }, 7000); };
+      dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
+      wide.addEventListener('change', () => show(current));
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; show(current); }).observe(stage);
+      const hero = document.getElementById('hero-section');
+      let startX = null; let startY = 0;
+      hero.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+      hero.addEventListener('touchend', (e) => {
+        if (startX === null || wide.matches) return;
+        const dx = e.changedTouches[0].clientX - startX; const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { show(current + (dx < 0 ? 1 : -1)); restart(); }
+      }, { passive: true });
+      show(0);
+      restart();
     }
 
     function bindTiltCards() {
@@ -2987,7 +2940,7 @@
       else if (day === 6 || day === 0) msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng thứ 2`;
       else msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng mai`;
       text.textContent = msg;
-      text.style.color = isOpen ? '#6ee7b7' : '#fda4af';
+      text.className = isOpen ? 'is-open' : 'is-closed';
       dot.style.background = isOpen ? '#34d399' : '#fb7185';
       dot.style.boxShadow = isOpen ? '0 0 8px rgba(52,211,153,0.9)' : 'none';
     }
@@ -2999,9 +2952,6 @@
       document.querySelectorAll('[data-price-tab]').forEach((btn) => {
         const on = btn.dataset.priceTab === name;
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        btn.style.background = on ? '#E5B97A' : 'transparent';
-        btn.style.color = on ? '#0b0f19' : '#E5B97A';
-        btn.style.borderColor = on ? '#E5B97A' : 'rgba(229,185,122,0.3)';
       });
     }
     document.querySelectorAll('[data-price-tab]').forEach((btn) => btn.addEventListener('click', () => showPriceTab(btn.dataset.priceTab)));

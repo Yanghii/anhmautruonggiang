@@ -1,0 +1,26 @@
+/* GIAO DIỆN SÁNG cho trang Đặt in và trang Combo cưới (22/12/2026), theo lựa chọn sáng / tối ở trang chủ */
+html.light { color-scheme: light; }
+/* Trang Đặt in */
+html.light body.dat-in { --bg: #FAF6EF; --surface: #fff; --surface-2: #fff; --gold: #B07F3C; --gold-bright: #80511A; --gold-dark: #80511A; --text: #211A14; --muted: #65594C; --line: rgba(84,58,24,.18); --gold-line: rgba(150,102,42,.42); --ok: #0B6B49; --err: #A8243C;
+  color: #211A14; background: radial-gradient(ellipse 60% 45% at 85% 0%, rgba(214,170,104,.2), transparent 65%), #FAF6EF; }
+html.light .dat-in header { background: rgba(253,250,245,.94); }
+html.light .dat-in .card { background: #fff; box-shadow: 0 1px 2px rgba(84,58,24,.05), 0 22px 46px -28px rgba(84,58,24,.4); }
+html.light .dat-in :is(input, select, textarea, .seg button) { background-color: #fff; color: #211A14; border-color: rgba(84,58,24,.3); }
+html.light .dat-in ::placeholder { color: #7C6F61; }
+html.light .dat-in :is(.step-no, .seg button.active) { background: #E0B06A; color: #21150A; border-color: #C9954B; }
+html.light .dat-in .alert.err { color: #8E1C32; }
+html.light .dat-in .alert.ok { color: #0B5B3F; }
+html.light .dat-in .bar-bg { background: rgba(84,58,24,.12); }
+/* Trang Combo cưới */
+html.light body.combo { --gold: #80511A; --cream: #211A14; --line: rgba(150,102,42,.35); --paper: #FAF6EF; color: #4A3F35; }
+html.light .combo .hero { background: radial-gradient(ellipse at 76% 46%, #F6E3C9, #F8EFE1 55%, #FAF6EF 92%); }
+html.light .combo .btn { background: #E0B06A; color: #21150A; }
+html.light .combo .btn:hover { background: #EBC284; }
+html.light .combo .head .btn { background: #fff; color: #80511A; }
+html.light .combo :is(.logo small, .note) { color: #65594C; }
+html.light .combo .end { background: #F4E8D8; }
+html.light .combo a:focus-visible { outline-color: #80511A; }
+html.light .dat-in .summary-box { background: #FBF3E6; }
+html.light .dat-in .btn-primary { background: linear-gradient(90deg, #EBC284, #D9A65C); color: #21150A; }
+html.light .dat-in .qr-box { background: #FBF3E6; }
+html.light .combo .price * { color: #65594C; }

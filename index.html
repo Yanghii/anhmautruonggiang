@@ -2579,7 +2579,7 @@
         box.querySelectorAll('figcaption').forEach(el => { el.textContent = appData.store.name; });
         return;
       }
-      // 3 tấm đầu trang đều là video tự phát (22/12/2026): máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
+      // 3 tấm đầu trang đều là video (22/12/2026), chỉ tấm phía trước tự phát: máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
       // Video ép gỗ và album là bản cắt 8 giây, bỏ tiếng, nén nhẹ từ video dịch vụ để đầu trang tải nhanh.
       const prints = [
         ['img/site/svc-in-anh-video-2.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
@@ -2591,7 +2591,7 @@
           ${prints.map(([src, , poster], i) => `
             <figure class="studio-print">
               ${poster
-                ? `<video src="${src}" poster="${poster}" muted autoplay loop playsinline preload="metadata" disablepictureinpicture draggable="false"></video>`
+                ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="${i ? 'none' : 'auto'}" disablepictureinpicture draggable="false"></video>`
                 : `<img src="${src}" fetchpriority="${i ? 'auto' : 'high'}" loading="${i ? 'lazy' : 'eager'}" alt="" draggable="false">`}
               <figcaption>${escapeHtml(appData.store.name)}</figcaption>
             </figure>`).join('')}
@@ -2614,6 +2614,18 @@
           dots[i].classList.toggle('current', current === i);
         });
         box.querySelector('[aria-live]').textContent = `Ảnh ${current + 1} trong ${prints.length}. ${prints[current][1]}`;
+        // Chỉ video tấm phía trước được phát; hai tấm sau dừng và quay về đầu, bấm qua tấm nào thì tấm đó mới chạy.
+        cards.forEach((card, i) => {
+          const vid = card.querySelector('video');
+          if (!vid) return;
+          if (i === current) {
+            vid.preload = 'auto';
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+            if (vid.currentTime) vid.currentTime = 0;
+          }
+        });
       }
       prev.addEventListener('click', () => turn(-1));
       next.addEventListener('click', () => turn(1));

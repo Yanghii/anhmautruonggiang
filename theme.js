@@ -23,3 +23,18 @@
     try { localStorage.setItem(KEY, light ? 'light' : 'dark'); } catch (err) { /* bỏ qua */ }
   });
 })();
+
+// Trang trí Giáng Sinh: tự bật 1/12 – 31/12 mỗi năm theo giờ Việt Nam. Ngoài mùa thì không tải gì thêm.
+// Muốn đổi ngày: sửa số trong dòng inSeason (dạng tháng*100 + ngày). Xem thử ngoài mùa: thêm ?noel=1 vào địa chỉ; ?noel=0 để tắt.
+(function () {
+  var vn = new Date(Date.now() + 7 * 3600 * 1000);
+  var day = (vn.getUTCMonth() + 1) * 100 + vn.getUTCDate();
+  var inSeason = day >= 1201 && day <= 1231;
+  var force = /[?&]noel=([01])/.exec(location.search);
+  if (force ? force[1] === '0' : !inSeason) return;
+  var s = document.createElement('script');
+  s.src = '/giang-sinh.js';
+  s.async = true;
+  s.setAttribute('data-noel', '');
+  document.head.appendChild(s);
+})();

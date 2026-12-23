@@ -24,17 +24,26 @@
   });
 })();
 
-// Trang trí Giáng Sinh: tự bật 1/12 – 31/12 mỗi năm theo giờ Việt Nam. Ngoài mùa thì không tải gì thêm.
-// Muốn đổi ngày: sửa số trong dòng inSeason (dạng tháng*100 + ngày). Xem thử ngoài mùa: thêm ?noel=1 vào địa chỉ; ?noel=0 để tắt.
+// Trang trí theo mùa, tự bật tắt mỗi năm theo giờ Việt Nam. Ngoài mùa thì không tải gì thêm.
+// Đổi ngày: sửa from / to (dạng tháng*100 + ngày). Xem thử: thêm ?noel=1 hoặc ?nammoi=1 vào địa chỉ; số 0 để tắt.
 (function () {
+  var SEASONS = [
+    { key: 'noel', from: 1201, to: 1231, src: '/giang-sinh.js', mark: 'data-noel' },
+    { key: 'nammoi', from: 101, to: 115, src: '/nam-moi.js', mark: 'data-nam-moi' }
+  ];
   var vn = new Date(Date.now() + 7 * 3600 * 1000);
   var day = (vn.getUTCMonth() + 1) * 100 + vn.getUTCDate();
-  var inSeason = day >= 1201 && day <= 1231;
-  var force = /[?&]noel=([01])/.exec(location.search);
-  if (force ? force[1] === '0' : !inSeason) return;
+  var ask = /[?&](noel|nammoi)=([01])/.exec(location.search);
+  var pick = SEASONS.filter(function (m) {
+    if (ask && ask[2] === '1') return m.key === ask[1];
+    if (ask && m.key === ask[1]) return false;
+    return day >= m.from && day <= m.to;
+  })[0];
+  if (!pick) return;
+  window.TG_MUA = pick.key; // dải Kinh Thánh ở trang chủ dựa vào đây để chọn câu theo mùa
   var s = document.createElement('script');
-  s.src = '/giang-sinh.js';
+  s.src = pick.src;
   s.async = true;
-  s.setAttribute('data-noel', '');
+  s.setAttribute(pick.mark, '');
   document.head.appendChild(s);
 })();

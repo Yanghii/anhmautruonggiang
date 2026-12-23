@@ -10,3 +10,6 @@ và vài câu nổi tiếng của sách đó (về đức tin, việc làm, sự
 Lời giữ nguyên văn, chỉ bỏ khoảng trắng thừa. Vài câu tệp gốc ghi kèm số câu theo cách đánh số
 tiếng Việt, ví dụ "(9 -5)": dùng số đó làm số câu và bỏ phần ghi chú khỏi lời.
 Trang chủ mỗi ngày (theo giờ Việt Nam) chạy một sách, đủ 66 sách thì quay lại từ đầu.
+
+Theo mùa (23/12/2026): mua-giang-sinh.json và mua-nam-moi.json là các câu theo chủ đề, cùng bản dịch trên,
+lấy từ github.com/thiagobodruk/bible (vi_vie.json), đã sửa vài chữ lỗi phông. theme.js quyết định đang là mùa nào.

@@ -2688,14 +2688,17 @@
       if (!band || !track) return;
       const vnDay = Math.floor((Date.now() + 7 * 3600 * 1000) / 86400000);
       const bookNo = (vnDay % 66) + 1;
-      const load = () => fetch(`kinh-thanh/sach-${String(bookNo).padStart(2, '0')}.json`)
+      // Mùa Giáng Sinh và năm mới: chạy các câu theo chủ đề (theme.js đặt window.TG_MUA)
+      const seasonFile = { noel: 'mua-giang-sinh', nammoi: 'mua-nam-moi' }[window.TG_MUA];
+      const load = () => fetch(`kinh-thanh/${seasonFile || `sach-${String(bookNo).padStart(2, '0')}`}.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((data) => {
           const verses = data.cau || [];
           if (!verses.length) return;
           document.getElementById('kt-book').textContent = data.ten;
-          band.querySelector('.kt-viewport').setAttribute('aria-label', `Các câu Kinh Thánh nổi tiếng sách ${data.ten}, Kinh Thánh Tin Lành 1925`);
-          const html = verses.map(([c, v, t]) => `<span class="kt-verse"><b>${c}:${v}</b>${escapeHtml(t)}</span>`).join('')
+          band.querySelector('.kt-label span').textContent = data.nhan || 'Lời Chúa hôm nay';
+          band.querySelector('.kt-viewport').setAttribute('aria-label', `Các câu Kinh Thánh ${seasonFile ? 'chủ đề' : 'nổi tiếng sách'} ${data.ten}, Kinh Thánh Tin Lành 1925`);
+          const html = verses.map(([c, v, t, book]) => `<span class="kt-verse"><b>${book ? `${escapeHtml(book)} ` : ''}${c}:${v}</b>${escapeHtml(t)}</span>`).join('')
             + `<span class="kt-verse"><b>✝</b>${escapeHtml(data.ten)} · Kinh Thánh Tin Lành 1925<i>✝</i></span>`;
           track.innerHTML = html + html;
           // Chạy chậm rãi khoảng 38 điểm ảnh mỗi giây, dài ngắn tùy số chữ.

@@ -138,6 +138,12 @@
     document.addEventListener('visibilitychange', wake);
   }
 
+  // Chủ đề và câu gốc lễ Giáng Sinh của Hội Thánh Tin Lành Việt Nam (Miền Nam), mỗi năm thêm một dòng.
+  // Nguồn 2026: httlvn.org/chu-de-cac-ngay-le-trong-nam-2026.html. Năm chưa có thì dùng câu chung.
+  var theme = {
+    2026: ['Ngôi Lời Trở Nên Xác Thịt', 'Ngôi Lời đã trở nên xác thịt, ở giữa chúng ta, đầy ơn và lẽ thật; chúng ta đã ngắm xem sự vinh hiển của Ngài, thật như vinh hiển của Con một đến từ nơi Cha.', 'Giăng 1:14']
+  }[year] || ['Giáng Sinh an lành', '…hôm nay tại thành Đa-vít đã sanh cho các ngươi một Đấng Cứu thế, là Christ, là Chúa.', 'Lu-ca 2:11'];
+
   function start() {
     var st = el('style', ''); st.textContent = css; document.head.appendChild(st);
 
@@ -165,7 +171,7 @@
 
     var footer = document.querySelector('body > footer') || document.querySelector('footer');
     if (footer) {
-      var box = el('section', 'noel-canh', '<h2>Giáng Sinh an lành</h2><p>“…hôm nay tại thành Đa-vít đã sanh cho các ngươi một Đấng Cứu thế, là Christ, là Chúa.”<small>Lu-ca 2:11</small></p>' + scene);
+      var box = el('section', 'noel-canh', '<h2>' + theme[0] + '</h2><p>“' + theme[1] + '”<small>' + theme[2] + '</small></p>' + scene);
       box.setAttribute('aria-label', 'Lời chúc Giáng Sinh');
       footer.before(box);
     }

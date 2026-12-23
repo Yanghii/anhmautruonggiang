@@ -31,7 +31,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <meta name="theme-color" content="#07080c">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Anton&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Paytone+One&family=Montserrat:wght@600;800;900&family=Dancing+Script:wght@700&family=Lobster&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     /* HIỆU ỨNG CHUYỂN TRANG (22/12/2026): chuyển giữa các trang của tiệm mờ dần mượt mà (Chrome, Edge, Safari mới) */
@@ -67,10 +67,10 @@ nav button.on{background:var(--bg);color:var(--ink)}
   <div id="work"><canvas id="thumb"></canvas><span id="workTxt">Chưa có ảnh</span></div>
   <div class="sub">In một tấm hình – lưu nghìn kỉ niệm · Zalo 0888191504</div>
   <nav>
-   <button data-tab="tu-dong" class="on">1 · Prompt tự động</button>
-   <button data-tab="prompt">2 · Prompt tuỳ chỉnh</button>
+   <button data-tab="tu-dong" class="on">1 · Ý tưởng tự động</button>
+   <button data-tab="prompt">2 · Tự soạn prompt</button>
    <button data-tab="tao-anh">3 · Nhận ảnh AI</button>
-   <button data-tab="tach-lop">4 · Tách lớp & đường cắt</button>
+   <button data-tab="tach-lop">4 · Tách lớp, cắt</button>
    <button data-tab="lam-net">5 · Làm nét</button>
    <button data-tab="anh-the">6 · Ảnh thẻ</button>
   </nav>
@@ -108,8 +108,8 @@ nav button.on{background:var(--bg);color:var(--ink)}
 .chips i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
 </style>
 <section class="pane on" id="p-tu-dong">
- <div class="hero"><h2>Gõ nội dung tiệm —<br><em>nhận 4 prompt thiết kế</em></h2><p>Bộ não soạn sẵn bố cục, màu, kiểu chữ, chữ tiếng Việt chuẩn dấu và cách chống lộ AI. ChatGPT hoặc Gemini chỉ việc vẽ.</p>
- <div class="flow"><span><b>01</b>Chọn khổ in</span><span><b>02</b>Gõ nội dung</span><span><b>03</b>Copy sang ChatGPT / Gemini</span><span><b>04</b>Tách lớp, làm nét, in</span></div></div>
+ <div class="hero"><h2>Gõ nội dung tiệm —<br><em>nhận 4 ý tưởng thiết kế</em></h2><p>Xem hình phác, chọn ý ưng nhất, rồi gửi sang ChatGPT hoặc Gemini vẽ thành ảnh thật.</p>
+ <div class="flow"><span><b>01</b>Chọn khổ in</span><span><b>02</b>Gõ nội dung</span><span><b>03</b>Chọn ý, gửi ChatGPT / Gemini</span><span><b>04</b>Tách lớp, làm nét, in</span></div></div>
  <div class="auto" style="margin-top:22px">
   <div class="card form1">
    <div class="grp"><h3><span>1</span>Làm gì, cỡ bao nhiêu</h3>
@@ -117,12 +117,12 @@ nav button.on{background:var(--bg);color:var(--ink)}
     <div class="g3" id="aCustom"><div><label for="aw">Rộng</label><input id="aw" type="number" step="any"></div><div><label for="ah">Cao</label><input id="ah" type="number" step="any"></div><div><label for="au">Đơn vị</label><select id="au"><option>cm</option><option>m</option><option>px</option></select></div></div>
    </div>
    <div class="grp"><h3><span>2</span>Nội dung của tiệm</h3>
-    <textarea id="aText" aria-label="Nội dung của tiệm" placeholder="Tên tiệm&#10;Chuyên làm gì / slogan&#10;Dịch vụ 1 • Dịch vụ 2 • Dịch vụ 3&#10;Khuyến mãi (nếu có)&#10;Số điện thoại&#10;Địa chỉ: …"></textarea>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="note">Mỗi ý một dòng · đang là nội dung mẫu</span><button type="button" id="aClear" class="mini">Xoá để gõ mới</button></div>
+    <textarea id="aText" aria-label="Nội dung của tiệm" placeholder="Ví dụ:&#10;Tên tiệm&#10;Chuyên làm gì / slogan&#10;Dịch vụ 1 • Dịch vụ 2 • Dịch vụ 3&#10;Khuyến mãi (nếu có)&#10;Số điện thoại&#10;Địa chỉ: …"></textarea>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="note" id="aNote">Mỗi ý một dòng</span><button type="button" id="aClear" class="mini">Xoá để gõ mới</button></div>
     <div id="aRead" class="read"></div>
    </div>
-   <div class="grp"><h3><span>3</span>Tuỳ chọn <small>(để nguyên cũng được)</small></h3>
-    <div class="g2"><div><label for="aStyle">Phong cách</label><select id="aStyle"><option value="auto">Tự động – 4 kiểu khác nhau</option></select></div>
+   <details class="grp" id="aOpt"><summary><h3><span>3</span>Tuỳ chọn <small>(để nguyên cũng được)</small></h3></summary>
+    <div class="g2"><div><label for="aStyle">Phong cách</label><select id="aStyle"><option value="auto">Tự động, 4 kiểu khác nhau</option></select></div>
     <div><label for="aSubj">Hình ảnh chính</label><select id="aSubj"><option value="auto">Tự động theo ngành</option><option value="person">Có nhân vật người</option><option value="product">Sản phẩm / cửa tiệm, không người</option><option value="text">Chỉ chữ, không hình</option></select></div></div>
     <div class="g2" id="aPersonBox" hidden><div><label for="aWho">Nhân vật</label><select id="aWho"><option value="w">Nữ trẻ</option><option value="m">Nam trẻ</option><option value="mid">Người trung niên</option><option value="old">Ông bà, người lớn tuổi</option><option value="fam">Gia đình</option><option value="kid">Trẻ em</option><option value="cpl">Cặp đôi</option><option value="staff">Nhân viên đang làm việc</option></select></div>
     <div><label for="aLook">Kiểu nhân vật</label><select id="aLook"><option value="real">Ảnh người thật</option><option value="illu">Hoạ hình vẽ tay</option></select></div></div>
@@ -134,13 +134,14 @@ nav button.on{background:var(--bg);color:var(--ink)}
      <label class="chk"><input type="checkbox" id="aPhoto"> Tôi gửi kèm ảnh thật của tiệm</label>
      <label class="chk"><input type="checkbox" id="aLogo"> Tôi gửi kèm logo</label>
     </div>
-   </div>
+   </details>
   </div>
   <div>
-   <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h2 style="font-size:24px">4 ý tưởng thiết kế</h2><p class="note" id="aInfo" style="margin:2px 0 0"></p></div><button type="button" id="aMore">↻ Đổi 4 ý tưởng khác</button></div>
+   <div class="row" id="aHead" style="justify-content:space-between;margin-bottom:12px"><div style="flex:1 1 260px"><h2 style="font-size:24px">4 ý tưởng thiết kế</h2><p class="note" id="aInfo" style="margin:2px 0 0"></p></div><button type="button" id="aMore">↻ Đổi 4 ý tưởng khác</button></div>
    <div class="ideas" id="aIdeas"></div>
   </div>
  </div>
+ <button type="button" class="pri" id="aJump">Xem 4 ý tưởng ↓</button>
 </section>
 
 <section class="pane" id="p-prompt">
@@ -404,7 +405,7 @@ nav button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 nav button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;box-shadow:0 4px 20px rgba(232,181,77,.35)}
 #work{color:var(--mute)}
 .card,.idea,.big,.tools .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.8)}
-.idea{position:relative;overflow:hidden;animation:rise .45s both}
+.idea{position:relative;overflow:hidden}
 .idea:nth-child(2){animation-delay:.06s}.idea:nth-child(3){animation-delay:.12s}.idea:nth-child(4){animation-delay:.18s}
 .idea::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.7}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -480,6 +481,36 @@ button.mini{min-height:36px;padding:4px 12px;font-size:14px}
 .idea .row{margin-top:14px}
 :root,:root[data-theme=light],:root[data-theme=dark]{--mute:#aab0be}
 .note{font-size:14px}
+[hidden]{display:none!important}
+/* thẻ ý tưởng có hình phác (23/12/2026) */
+.ideas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.idea{padding:14px}
+.sk{border-radius:10px;overflow:hidden;margin-bottom:12px;display:grid;place-items:center}
+.sk svg{display:block;width:100%;height:auto;max-height:420px}
+.idea .meta{margin:10px 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}
+.meta .dots{display:inline-flex;gap:4px;vertical-align:-4px;margin-right:8px}
+.meta i{width:18px;height:18px;border-radius:99px;border:1px solid rgba(255,255,255,.35)}
+.idea>.btn{width:100%}
+.idea details{margin-top:6px}.idea summary{min-height:44px}
+.nil{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center}
+.nil b{font-size:18px}.nil p{color:var(--mute);margin:6px auto 16px;max-width:420px}
+#aOpt>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+#aOpt>summary::-webkit-details-marker{display:none}
+#aOpt>summary::after{content:"＋";color:var(--gold);font-size:18px}#aOpt[open]>summary::after{content:"－"}
+#aJump{display:none}
+.read{display:block;margin-top:8px;line-height:1.5}.read span{display:block;padding:0;border:0;background:none;border-radius:0}.read span.sg{background:none;color:var(--cyan)}
+@media(max-width:1100px) and (min-width:901px){.ideas.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .ideas{grid-template-columns:minmax(0,1fr)}
+ header{position:static}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;overflow:visible}
+ nav button{white-space:normal;font-size:13px;line-height:1.25;padding:6px 4px;min-height:46px}
+ .hero p{display:none}
+ #aText{min-height:170px}
+ #aHead{scroll-margin-top:12px}
+ #aJump{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;transition:opacity .2s,transform .2s}
+ #aJump.off{opacity:0;transform:translateY(20px);pointer-events:none;visibility:hidden}
+}
 ::selection{background:rgba(232,181,77,.35)}
 </style>
 <script>
@@ -945,7 +976,7 @@ const IND=[
  {re:/sửa xe|xe máy|honda|yamaha|garage|vá xe|rửa xe|phụ tùng|ô tô|nhớt/,n:'Sửa xe, rửa xe',ic:['motorbike','tool','car'],pal:[['#111827','#fbbf24','#f9fafb'],['#0b2545','#f4f4f9','#ef8354'],['#1a1a1a','#e9ecef','#e63946']],f:[0,1,5],tag:'Nhanh – Uy tín – Giá tốt',sv:'Sửa chữa • Bảo dưỡng • Thay nhớt • Vá vỏ',ai:'a mechanic servicing a scooter in a clean Vietnamese repair shop'},
  {re:/xây dựng|sắt|nhôm|kính|nội thất|gỗ|sơn |điện nước|cơ khí|hàn |vật liệu/,n:'Xây dựng, nội thất',ic:['hammer','building','tool'],pal:[['#262626','#fafafa','#f59e0b'],['#f5f0e6','#2b2b2b','#b45309'],['#1f3b4d','#f4f4f4','#f2a541']],f:[0,1,5],tag:'Bền chắc – Đúng hẹn',sv:'Thi công • Gia công • Báo giá tận nơi',ai:'a modern finished living room interior with wood and glass details'},
  {re:/quần áo|thời trang|giày|túi xách|mỹ phẩm|boutique|shop/,n:'Thời trang, mỹ phẩm',ic:['shirt','shopping-bag','diamond'],pal:[['#111111','#f5f5f0','#d4a373'],['#fdf2f8','#3b0d2a','#db2777'],['#0f172a','#f1f5f9','#f43f5e']],f:[2,5,6],tag:'Mặc đẹp mỗi ngày',sv:'Hàng mới mỗi tuần • Giá tốt • Đổi trả dễ',ai:'neatly folded clothes and a few accessories on a light table, editorial style'},
- {re:/gym|yoga|thể hình|fitness|võ |aerobic/,n:'Thể thao, gym',ic:['barbell','massage','bolt'],pal:[['#0a0a0a','#f5f5f5','#ef4444'],['#111827','#f9fafb','#22c55e']],f:[0,5,1],tag:'Khoẻ mạnh mỗi ngày',sv:'Gym • Yoga • Huấn luyện viên riêng',ai:'a person training with dumbbells in a bright gym, dynamic but natural'},
+ {re:/gym|yoga|thể hình|fitness|võ thuật|võ đường|lớp võ|dạy võ|aerobic/,n:'Thể thao, gym',ic:['barbell','massage','bolt'],pal:[['#0a0a0a','#f5f5f5','#ef4444'],['#111827','#f9fafb','#22c55e']],f:[0,5,1],tag:'Khoẻ mạnh mỗi ngày',sv:'Gym • Yoga • Huấn luyện viên riêng',ai:'a person training with dumbbells in a bright gym, dynamic but natural'},
  {re:/tạp hoá|tạp hóa|siêu thị|mini mart|gạo|nước đá|bình gas|bia|nước suối/,n:'Tạp hoá, đại lý',ic:['shopping-bag','bottle','gift'],pal:[['#14532d','#f0fdf4','#f97316'],['#1e40af','#eff6ff','#fbbf24']],f:[5,0,3],tag:'Đủ hàng – Giá tốt – Giao tận nơi',sv:'Giao tận nhà • Bán sỉ & lẻ',ai:'a neat local grocery shelf with everyday goods, warm light'},
  {re:/phân bón|cây giống|cây cảnh|hoa tươi|nông|vườn|cá cảnh|thú cưng|pet/,n:'Cây, hoa, vật nuôi',ic:['plant','flower','paw'],pal:[['#1b4332','#fefae0','#95d5b2'],['#fefae0','#283618','#bc6c25'],['#2d6a4f','#f1faee','#ffb703']],f:[2,3,7],tag:'Xanh tươi mỗi ngày',sv:'Cây giống • Phân bón • Tư vấn chăm sóc',ai:'lush green potted plants and fresh flowers in a garden shop'},
  {re:/quán|cơm|phở|bún|hủ tiếu|lẩu|nướng|bánh mì|ăn vặt|ốc|gà|vịt|chè|bánh|nhà hàng|bò/,n:'Ăn uống',ic:['soup','tools-kitchen-2','bread'],pal:[['#a4161a','#fff3e2','#ffb703'],['#fff8ec','#7a1d12','#e85d04'],['#1d3557','#fdf0d5','#e63946']],f:[0,4,3],tag:'Ngon – Sạch – Giá bình dân',sv:'Ăn tại chỗ • Mang đi • Đặt món qua Zalo',ai:'a steaming bowl of Vietnamese noodle soup with fresh herbs, top-down, natural light'}];
@@ -959,7 +990,7 @@ const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y
 const rgba=(h,a)=>`rgba(${hexRgb(h).join(',')},${a})`;
 function parseShop(txt,sug){
  const d={kicker:'',title:'',slogan:'',sv:[],offer:'',phone:'',addr:'',time:'',sug:[]};
- const low=txt.toLowerCase();const ind=IND.find(i=>i.re.test(low))||IND0;
+ let ind=IND0;
  for(let L of txt.split('\n')){L=L.trim().replace(/^[-•*+]\s*/,'');if(!L)continue;
   const ph=L.match(/(?:\+84|0)\d[\d .]{7,12}\d/);if(ph){if(!d.phone){const dg=ph[0].replace(/\D/g,'');d.phone=/^0\d{9}$/.test(dg)?dg.slice(0,4)+' '+dg.slice(4,7)+' '+dg.slice(7):ph[0].replace(/\s+/g,' ').trim()}L=L.replace(ph[0],'').replace(/(sđt|sdt|zalo|hotline|điện thoại|đt|liên hệ|lh)\s*[:.]?/gi,'').replace(/^[\s\-–:,/|]+|[\s\-–:,/|]+$/g,'');if(!L)continue}
   if(/^(địa chỉ|đc|đ\/c)\b/i.test(L)||(/(ấp |xã |phường|quận|huyện|thị trấn|tp\.|thành phố|tổ \d|số \d+|\d+\s*(đường|đ\.))/i.test(L)&&!d.addr&&L.length>8)){d.addr=L.replace(/^(địa chỉ|đc|đ\/c)\s*[:.]?\s*/i,'');continue}
@@ -972,97 +1003,237 @@ function parseShop(txt,sug){
   if(!d.title){if(L.length>36&&/ [-–] /.test(L)){const[a,...b]=L.split(/ [-–] /);d.title=a;d.slogan=b.join(' – ')}else d.title=L;continue}
   if(!d.slogan&&L.length<70){d.slogan=L;continue}
   d.sv.push(L)}
+ {const low=[d.title,d.slogan,...d.sv,d.offer,d.kicker].join('\n').toLowerCase()+' ';ind=IND.find(i=>i.re.test(low))||IND0}
  if(sug){if(!d.slogan&&ind.tag){d.slogan=ind.tag;d.sug.push('slogan')}if(!d.sv.length&&ind.sv){d.sv=ind.sv.split('•').map(s=>s.trim());d.sug.push('dịch vụ')}}
  if(!d.title)d.title='Tên cửa hàng';d.title=d.title.charAt(0).toLocaleUpperCase('vi')+d.title.slice(1);return{d,ind}}
-function theme(ind,r){const p=ind.pal[Math.floor(r()*ind.pal.length)],[a,b]=lum(p[0])<lum(p[1])?[p[0],p[1]]:[p[1],p[0]],darkBg=r()<.55,bg=darkBg?a:b,fg=darkBg?b:a,acc=p[2];
- const fi=ind.f[Math.floor(r()*ind.f.length)];return{bg,fg,dark:a,light:b,acc,accT:cr(acc,bg)>=2.2?acc:fg,F:FP[fi]}}
-const FD=['a tall, heavy condensed sans-serif (in the spirit of Anton), all caps','a bold condensed sans-serif (in the spirit of Oswald), all caps','an elegant high-contrast serif (in the spirit of Playfair Display)','a friendly rounded bold sans-serif (in the spirit of Baloo)','a chunky rounded display sans-serif (in the spirit of Paytone One)','a geometric extra-bold sans-serif (in the spirit of Montserrat Black), all caps','a graceful brush script (in the spirit of Dancing Script)','a retro bold script (in the spirit of Lobster)'];
 const EN={'Hội thánh / Giáng Sinh':'church / Christmas event','Tết':'Lunar New Year greeting','Tiệc, sự kiện':'event and party','In ảnh, chụp ảnh':'photo printing and photo studio','Làm tóc, làm đẹp':'hair salon and beauty','Cà phê, đồ uống':'coffee and drinks','Y tế, nhà thuốc':'pharmacy and clinic','Giáo dục':'education and tutoring','Điện thoại, điện máy':'phone and electronics repair','Sửa xe, rửa xe':'motorbike repair and car wash','Xây dựng, nội thất':'construction and interior','Thời trang, mỹ phẩm':'fashion and cosmetics','Thể thao, gym':'gym and fitness','Tạp hoá, đại lý':'grocery and wholesale','Cây, hoa, vật nuôi':'plants, flowers and pets','Ăn uống':'restaurant and street food','Cửa hàng, dịch vụ':'local shop and services'};
 const WHO={w:'a friendly young Vietnamese woman',m:'a friendly young Vietnamese man',mid:'a warm middle-aged Vietnamese person',old:'a kind elderly Vietnamese couple',fam:'a happy Vietnamese family with parents and a child',kid:'a cheerful Vietnamese child',cpl:'a young Vietnamese couple',staff:'a Vietnamese staff member at work, focused and friendly'};
 const KINDS={
  bat:{n:'Bạt hiflex',noun:'banner',en:'large-format outdoor vinyl banner (Vietnamese "bạt hiflex")',size:'bat3x1',sv:4,rules:'Read from 5–15 m away: a very large shop name, high contrast, few words, no small details. Keep about 5 cm clear at every edge for eyelets.',scene:'stretched on a metal frame above a small Vietnamese street-front shop, daytime'},
- bien:{n:'Biển quảng cáo (alu, chữ nổi)',noun:'signboard',en:'storefront signboard (aluminium composite panel with raised acrylic letters)',size:'bien4x1',sv:3,drop:['time','offer'],rules:'Design it as flat, front-view production artwork: a solid or two-tone background panel, the shop name as clean raised-letter shapes that could be CNC-cut from acrylic, a simple logo mark, at most one short line of services plus the phone. No gradients or busy photos behind the letters, no tiny text; any image stays one small, cleanly cut-out element.',scene:'mounted across the top of a Vietnamese street-front shop, daytime, slight perspective from the sidewalk'},
+ bien:{n:'Biển quảng cáo (alu, chữ nổi)',noun:'signboard',en:'storefront signboard (aluminium composite panel with raised acrylic letters)',size:'bien4x1',sv:3,drop:['time','offer'],rules:'Design it as flat, front-view production artwork: a solid or two-tone background panel, the shop name as clean raised-letter shapes that could be CNC-cut from acrylic, at most one short line of services plus the phone. No gradients or busy photos behind the letters, no tiny text; any image stays one small, cleanly cut-out element.',scene:'mounted across the top of a Vietnamese street-front shop, daytime, slight perspective from the sidewalk'},
  hopden:{n:'Hộp đèn',noun:'light box',en:'backlit light box (hộp đèn) printed on translucent film and lit from inside',size:'hd6060',sv:2,drop:['addr','time'],rules:'It glows at night: use a light or vivid background that looks good backlit, avoid large solid black areas, very bold short text readable from 10 m, at most 1–2 short lines besides the shop name and phone. Simple, centered composition.',scene:'standing on the sidewalk in front of a Vietnamese shop at dusk with its light switched on'},
  standee:{n:'Standee',noun:'standee',en:'roll-up standee',size:'standee',sv:5,rules:'Viewed at eye level from 1–3 m: key message in the top two-thirds, nothing important in the bottom 15 cm, which the stand hides.',scene:'standing at the entrance of a Vietnamese shop'},
  poster:{n:'Poster / tờ rơi',noun:'poster',en:'printed poster / flyer',size:'a3',sv:6,rules:'Read up close: clear hierarchy, can hold more detail; keep 3 mm bleed at the edges.',scene:'printed and lying on a wooden table, soft daylight'},
- bangron:{n:'Băng rôn',noun:'street banner',en:'long horizontal street banner (băng rôn)',size:'bat4x08',sv:2,drop:['addr','time','slogan'],rules:'Extremely wide and short: one line of very large text across, nothing small.',scene:'hung between two poles over a Vietnamese street'},
+ bangron:{n:'Băng rôn',noun:'street banner',en:'long horizontal street banner (băng rôn)',size:'bat4x08',sv:2,drop:['addr','time','slogan'],rules:'Extremely wide and short: the shop name runs as one very large line, with at most two shorter lines besides it, nothing small.',scene:'hung between two poles over a Vietnamese street'},
  decal:{n:'Decal dán kính',noun:'window decal',en:'glass-door window decal',size:'decalkinh',sv:4,rules:'Applied on a glass door: keep the middle area clear or see-through so people can look inside; put the text in solid colors that read against both bright outdoor light and the shop interior.',scene:'applied on the glass door of a Vietnamese shop, seen from the sidewalk'},
  mxh:{n:'Bài đăng mạng xã hội',noun:'post',en:'social media post image',size:'fb',sv:4,rules:'Seen on a phone: big headline that still reads as a small thumbnail, no tiny text.',scene:''}};
+/* Bộ máy 4 ý tưởng (23/12/2026): chọn phong cách trước, rồi bố cục / kiểu chữ / màu / hình HỢP với phong cách đó.
+   Prompt và hình phác cùng đọc từ một "kế hoạch" nên luôn khớp nhau. */
+const best=(bg,...c)=>c.reduce((x,y)=>cr(y,bg)>cr(x,bg)?y:x);
+const CAPS=f=>f[3]===1;
+const FD=['a tall, heavy condensed sans-serif (in the spirit of Anton), all caps','a bold condensed sans-serif (in the spirit of Oswald), all caps','an elegant high-contrast serif (in the spirit of Playfair Display)','a friendly rounded bold sans-serif (in the spirit of Baloo)','a chunky rounded display sans-serif (in the spirit of Paytone One)','a geometric extra-bold sans-serif (in the spirit of Montserrat Black), all caps','a graceful brush script (in the spirit of Dancing Script)','a retro bold script (in the spirit of Lobster)'];
+const FVN=['Đậm, cao, in hoa','Gọn, cao, in hoa','Có chân, thanh lịch','Tròn, thân thiện','Mập, vui mắt','Đậm, vuông vức, in hoa','Viết tay mềm','Viết tay hoài cổ'];
+/* Mỗi ngành 3 hình khác hẳn nhau: cảnh chính, cận cảnh, đồ vật / không gian (không người) */
+const IM={
+'Hội thánh / Giáng Sinh':[['Nhà thờ đêm Giáng Sinh','a quiet, warm Christmas night with a small church and glowing windows'],['Cận cảnh nến và lá thông','a close-up of lit candles and pine branches on a wooden table'],['Ngôi sao trên trời đêm','one bright star over a calm, dark blue night landscape']],
+'Tết':[['Hoa mai và đèn lồng đỏ','yellow apricot blossoms and red lanterns in front of a Vietnamese house'],['Cận cảnh cành mai vàng','a close-up of one branch of yellow apricot blossoms'],['Mâm bánh mứt ngày Tết','a Tết tray with bánh chưng, candied fruit and red envelopes, seen from above']],
+'Tiệc, sự kiện':[['Bàn tiệc trang trí hoa','an elegant decorated banquet table with flowers and warm fairy lights'],['Cận cảnh hoa bàn tiệc','a close-up of a fresh flower centerpiece and folded napkins'],['Cổng hoa, sân khấu','an empty, beautifully decorated flower arch and stage before the guests arrive']],
+'In ảnh, chụp ảnh':[['Ảnh gia đình đóng khung và máy ảnh','framed family photo prints and a camera on a wooden counter, soft window light'],['Cận cảnh tay cầm ảnh vừa in','a close-up of hands holding a freshly printed family photo'],['Tường treo khung ảnh','a wall of neatly hung wooden photo frames of different sizes']],
+'Làm tóc, làm đẹp':[['Cô gái tóc bóng khoẻ trong tiệm','a Vietnamese woman with glossy healthy hair in a bright, cozy salon'],['Cận cảnh làn tóc uốn','a close-up of soft, shiny wavy hair seen from behind'],['Kéo, lược, chai dưỡng','scissors, a comb and hair-care bottles neatly arranged on a light surface, seen from above']],
+'Cà phê, đồ uống':[['Ly cà phê sữa đá và phin','a glass of Vietnamese iced milk coffee with a phin filter on a wooden table'],['Cận cảnh cà phê nhỏ giọt','an extreme close-up of coffee dripping from a phin filter'],['Dãy ly nước nhiều màu','three different iced drinks lined up side by side on a counter']],
+'Y tế, nhà thuốc':[['Quầy thuốc sạch sáng','a clean, bright pharmacy counter with neatly arranged shelves'],['Cận cảnh tay dược sĩ','a close-up of a pharmacist\'s hands passing a paper bag over the counter'],['Ống nghe, lá xanh','a stethoscope and a green leaf on a clean white surface']],
+'Giáo dục':[['Học sinh học nhóm','happy Vietnamese students studying together in a bright classroom'],['Cận cảnh tay viết bài','a close-up of a student\'s hand writing in a notebook'],['Sách vở, bút màu','a stack of books and colored pencils on a tidy desk']],
+'Điện thoại, điện máy':[['Thợ sửa điện thoại','a technician repairing a smartphone on a tidy workbench'],['Cận cảnh máy đang mở','an extreme close-up of an opened smartphone and a precision screwdriver'],['Điện thoại, phụ kiện','a smartphone, charger and earphones neatly arranged, seen from above']],
+'Sửa xe, rửa xe':[['Thợ sửa xe tay ga','a mechanic servicing a scooter in a clean Vietnamese repair shop'],['Cận cảnh bánh xe, tay thợ','a close-up of a mechanic\'s hands working on a motorbike wheel'],['Xe máy sạch bóng','one shiny clean motorbike, side view, on a plain floor']],
+'Xây dựng, nội thất':[['Phòng khách hoàn thiện','a modern finished living room with wood and glass details'],['Cận cảnh vân gỗ, mối ghép','a close-up of a precise wood joint and its natural grain'],['Mặt tiền nhà mới','the front of a newly finished modern Vietnamese townhouse']],
+'Thời trang, mỹ phẩm':[['Quần áo xếp gọn, phụ kiện','neatly folded clothes and a few accessories on a light table, editorial style'],['Cận cảnh chất vải','a close-up of soft fabric folds and a stitched seam'],['Giá treo đồ trong tiệm','a clothes rack with a few well-chosen outfits against a plain wall']],
+'Thể thao, gym':[['Người tập tạ','a person training with dumbbells in a bright gym'],['Cận cảnh tay nắm tạ','a close-up of a hand gripping a barbell'],['Dàn tạ gọn gàng','a neat row of dumbbells on a rack']],
+'Tạp hoá, đại lý':[['Kệ hàng gọn gàng','a neat local grocery shelf with everyday goods, warm light'],['Giỏ hàng đầy','a close-up of a shopping basket filled with everyday groceries'],['Mặt tiền tiệm','the welcoming front of a small Vietnamese grocery shop']],
+'Cây, hoa, vật nuôi':[['Vườn cây xanh','lush green potted plants and fresh flowers in a garden shop'],['Cận cảnh lá đọng sương','a close-up of a fresh green leaf with dew drops'],['Một chậu cây đẹp','one beautiful potted plant against a plain wall']],
+'Ăn uống':[['Tô bún nóng hổi','a steaming bowl of Vietnamese noodle soup with fresh herbs, natural light'],['Cận cảnh gắp món ăn','a close-up of chopsticks lifting noodles from a hot bowl'],['Mâm món nhìn từ trên','several Vietnamese dishes and fresh herbs on a table, seen from above']],
+'Cửa hàng, dịch vụ':[['Mặt tiền tiệm','the welcoming storefront of a small Vietnamese shop, daytime'],['Cận cảnh tay phục vụ khách','a close-up of hands passing a wrapped order over a counter'],['Quầy hàng gọn gàng','a tidy shop counter with products neatly displayed']]};
+const POSE=[['bán thân','waist-up, looking slightly off-camera'],['cận mặt','close-up portrait with a genuine smile'],['đang làm việc','in action, seen from the side'],['toàn thân','full figure with some of the place visible around them']];
+/* energy: 0 trầm, 1 vừa, 2 mạnh · lay: bố cục hợp · f: kiểu chữ hợp */
 const STY2=[
- {k:'bold',n:'Chữ lớn táo bạo',en:'Big bold modern type: an oversized, tightly kerned headline dominates the layout and may be slightly cropped by an edge or overlap the image; flat solid color fields; very high contrast.'},
- {k:'swiss',n:'Lưới Thuỵ Sĩ hiện đại',en:'Modern Swiss grid: a strict asymmetric grid, flush-left text, bold color blocks, thin rules, small labels and numbers as graphic accents, lots of clean space.'},
- {k:'brutal',n:'Neo-brutalism',en:'Neo-brutalist: bright flat colors from the palette, thick dark outlines around boxes and the image, hard offset shadows with no blur, chunky sticker-like labels — playful and loud but tidy.'},
- {k:'collage',n:'Cắt dán (collage)',en:'Paper-cut collage: the main image cut out with a clean white sticker border, a few torn-paper strips and tape pieces, hand-drawn marker circles or arrows, slight rotations — handmade and trendy.',photo:1},
- {k:'editorial',n:'Bìa tạp chí',en:'Editorial magazine-cover look: the main image fills most of the space, the headline layered partly behind or over the subject, a refined serif + sans pairing, minimal elements.',photo:1},
- {k:'duotone',n:'Ảnh hai tông màu',en:'Duotone: the image rendered in two of the palette colors, combined with bold flat type and one bright accent shape — graphic and modern.',photo:1},
- {k:'luxe',n:'Tối giản sang trọng',en:'Quiet-luxury minimal: lots of empty space, refined typography with wide letter-spacing on small labels, one elegant image or object, thin accent lines.'},
- {k:'local',n:'Việt Nam đương đại',en:'Contemporary Vietnamese: subtle motifs inspired by Vietnamese tiles, lotus, lanterns or bamboo, simplified into flat geometric graphics, warm palette, modern type.'}];
-const WOW='Make it striking and on-trend: one dominant focal point, an oversized headline, bold color contrast (about 60% main color, 30% secondary, 10% accent), a confident dynamic composition where image and type interact, and generous breathing room — fresh and modern like current award-winning local brand work, clearly crafted by a skilled human designer, never generic stock or clip-art.';
+ {k:'bold',n:'Chữ lớn táo bạo',e:2,lay:['type','diag','band','split'],f:[0,5,1,4],en:'Big bold modern type: the shop name is oversized and tightly spaced and is the main visual; flat solid color fields; very high contrast; everything else stays small and quiet.'},
+ {k:'swiss',n:'Chia ô gọn gàng',e:1,lay:['blocks','split','type'],f:[5,1,0],en:'Modern Swiss grid: a strict asymmetric grid, flush-left text, bold color blocks, thin rules and simple geometric marks, clean space.'},
+ {k:'brutal',n:'Viền dày, màu nổi',e:2,lay:['blocks','type','split','band'],f:[4,3,5,0],en:'Neo-brutalist: bright flat colors from the palette, thick dark outlines around boxes and the image, hard offset shadows with no blur, chunky sticker-like labels — playful and loud but tidy.'},
+ {k:'collage',n:'Cắt dán thủ công',e:2,lay:['scatter'],f:[7,3,4,6],en:'Paper-cut collage: the main image cut out with a clean white sticker border, a few torn-paper strips and tape pieces, hand-drawn marker circles or arrows, slight rotations — handmade and trendy.',photo:1},
+ {k:'editorial',n:'Bìa tạp chí',e:1,lay:['hero'],f:[2,1],en:'Editorial magazine-cover look: the main image is the hero, the headline sits on it like a cover title, minimal elements, refined spacing.',photo:1},
+ {k:'duotone',n:'Ảnh hai tông màu',e:2,lay:['diag','hero','split','band'],f:[1,0,5],en:'Duotone: the image rendered in exactly two of the palette colors, combined with bold flat type and one bright accent shape — graphic and modern.',photo:1},
+ {k:'luxe',n:'Tối giản sang trọng',e:0,lay:['center','frame','split'],f:[2,6],en:'Quiet-luxury minimal: lots of empty space, refined typography at a moderate size, one elegant image or object, thin accent lines.'},
+ {k:'local',n:'Việt Nam đương đại',e:1,lay:['frame','center','band','split'],f:[3,2,4,7],en:'Contemporary Vietnamese: subtle motifs inspired by Vietnamese tiles, lotus, lanterns or bamboo, simplified into flat geometric graphics, modern type.'}];
+const WOWS=[
+ 'Keep it calm and confident: one clear focal point, precise alignment, moderate contrast, generous empty space. It should look expensive because of restraint, clearly crafted by a skilled human designer, never generic stock or clip-art.',
+ 'Make it fresh and confident: one dominant focal point, a clear headline, a tidy hierarchy (about 60% main color, 30% secondary, 10% accent) and generous breathing room — like current award-winning local brand work, clearly crafted by a skilled human designer, never generic stock or clip-art.',
+ 'Make it striking and on-trend: one dominant focal point, strong color contrast (about 60% main color, 30% secondary, 10% accent), image and type that interact, and enough breathing room — like current award-winning local brand work, clearly crafted by a skilled human designer, never generic stock or clip-art.'];
 const WHOVN={w:'Nữ trẻ',m:'Nam trẻ',mid:'Trung niên',old:'Ông bà',fam:'Gia đình',kid:'Trẻ em',cpl:'Cặp đôi',staff:'Nhân viên'};
 const TAGS={'Làm tóc, làm đẹp':['Đẹp hơn mỗi ngày','Tự tin với mái tóc của bạn','Chạm là mê, ngắm là thích'],'Cà phê, đồ uống':['Thơm ngon từng ly','Ghé là mê, uống là ghiền','Một ly cà phê – một ngày vui'],'Ăn uống':['Ngon – Sạch – Giá bình dân','Ăn một lần, nhớ cả tuần','Đậm vị nhà làm'],'Sửa xe, rửa xe':['Nhanh – Uy tín – Giá tốt','Xe êm, chạy bền','Sửa đúng bệnh, giá đúng giá'],'Điện thoại, điện máy':['Sửa nhanh – Lấy liền','Bảo hành rõ ràng, giá minh bạch','Máy khoẻ, chủ vui'],'In ảnh, chụp ảnh':['Lưu giữ khoảnh khắc đẹp','Ảnh đẹp, in liền tay','Giữ trọn kỷ niệm gia đình'],'Y tế, nhà thuốc':['Tận tâm vì sức khoẻ','Khoẻ mỗi ngày, an tâm mỗi nhà','Uy tín – Chính hãng – Tận tình'],'Giáo dục':['Học vui – Tiến bộ nhanh','Vững nền tảng, tự tin tương lai','Học thật – Giỏi thật'],'Xây dựng, nội thất':['Bền chắc – Đúng hẹn','Thi công chuẩn, giá cạnh tranh','Đẹp từ từng chi tiết'],'Thời trang, mỹ phẩm':['Mặc đẹp mỗi ngày','Chất riêng – Giá yêu','Đẹp đúng gu bạn'],'Thể thao, gym':['Khoẻ mạnh mỗi ngày','Vượt giới hạn bản thân','Dáng đẹp – Sống khoẻ'],'Tạp hoá, đại lý':['Đủ hàng – Giá tốt – Giao tận nơi','Gần nhà, đủ món, giá mềm','Tiện mua – Vui về'],'Cây, hoa, vật nuôi':['Xanh tươi mỗi ngày','Mang thiên nhiên về nhà','Cây khoẻ – Nhà xinh'],'Tiệc, sự kiện':['Trọn vẹn ngày vui','Khoảnh khắc đáng nhớ','Tiệc đẹp – Khách vui'],'Hội thánh / Giáng Sinh':['Bình an dưới thế','Chúa đã giáng sinh','Ơn phước tràn đầy'],'Tết':['An khang thịnh vượng','Vạn sự như ý','Xuân sang phú quý'],'Cửa hàng, dịch vụ':['Uy tín – Chất lượng','Tận tâm phục vụ','Hài lòng mới thôi']};
-const LAYN=['Chia đôi hình – chữ','Căn giữa nổi bật','Khối màu xiên','Khung viền'];
-function idea(d,ind,seed,li,o){
- const r=rngOf(seed),th=theme(ind,r),fi=FP.indexOf(th.F),z=o.z,R=z.r,wide=R>=1.9,land=R>=1.15,side=r()<.5?'left':'right',pat=['tiny dots','fine diagonal lines','very faint paper texture'][Math.floor(r()*3)],lay=li%4;
- const K=KINDS[o.kind]||KINDS.bat;d={...d};(K.drop||[]).forEach(k=>d[k]='');if(d.sug.includes('slogan')){const tg=TAGS[ind.n]||TAGS['Cửa hàng, dịch vụ'];d.slogan=K.drop&&K.drop.includes('slogan')?'':tg[li%tg.length]}
- const rnd=o.round?' It is a ROUND light box: compose everything inside a circle, with the background filling the circle.':'',mock=o.mock&&K.scene,md=o.photo?'own':o.subj,img=md==='text'?'large simple flat shapes and one big minimal line icon':'the main image';
- const PN=md==='text'?'graphic panel':'image panel',W0=WHO[o.who]||WHO.w;
- const dark=th.dark,light=th.light,acc=th.acc,ie=EN[ind.n]||'local',BG=lay===3?light:th.bg,FG=lay===3?dark:th.fg;
- const L=[
-  land?`Split layout: ${md==='text'?'a':'an'} ${PN} on the ${side} (about ${wide?35:42}% of the width) showing ${img}; the rest is a solid ${th.bg} panel holding the text, left-aligned with generous margins; a thin ${acc} vertical stripe separates photo and text.`
-      :`Split layout: the top ~45% is ${md==='text'?'a':'an'} ${PN} showing ${img}; below it a solid ${th.bg} panel with the text centered; a thin ${acc} horizontal stripe separates them.`,
-  `Centered layout on a solid ${th.bg} background with a subtle pattern of ${pat}. ${wide?`Two round medallions on the far left and far right showing ${img}; all text centered between them.`:`One round medallion near the top showing ${img}; all text centered below it.`}`,
-  land?`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the left ~60% with a slanted right edge and holds the shop name and slogan; the right side on ${light} shows the services as a short bulleted list with ${acc} dots${md!=='text'?' next to the main image':''}.`
-      :`Bold diagonal layout: a ${th.bg===dark?acc:dark} color block covers the top ~55% with a slanted bottom edge and holds the shop name and slogan; the lower part on ${light} lists the services next to ${img}.`,
-  `Elegant framed layout on ${light}: a double thin ${acc} border inset from the edges, everything centered and symmetrical, a small simple line icon related to ${ie} above the name, a short ${acc} divider line above the contact line${md==='text'?'':', and the main image in a softly rounded frame on one side'}.`][lay];
- const T=[];if(d.kicker)T.push(['Small ribbon label above the name',d.kicker]);T.push(['Shop name (largest)',d.title]);if(d.slogan)T.push(['Slogan',d.slogan]);if(d.sv.length)T.push(['Services (one line, separated by •)',d.sv.slice(0,K.sv).join(' • ')]);if(d.offer)T.push([`Promotion in a ${acc} starburst badge`,d.offer]);if(d.time)T.push(['Opening hours / date',d.time]);if(d.phone)T.push(['Phone (large, with a phone icon)',d.phone]);if(d.addr)T.push(['Address (smaller, with a map-pin icon)',d.addr]);
- const contact=(d.phone||d.addr)&&lay!==3?` A solid ${th.bg===dark?acc:dark} contact strip runs along the bottom edge with the phone and address.`:'';
- const font=`${FD[FP.indexOf(th.F)]} for the shop name; ${th.F[2]==='Montserrat'?'a clean geometric sans-serif (like Montserrat)':'a clean modern sans-serif (like Be Vietnam Pro)'} for everything else`;
+/* Bố cục: n = tên, t = câu tả cho AI, d = vẽ hình phác. fl = đảo bên / đảo trên dưới */
+const LAY={
+ split:{n:'Nửa hình, nửa chữ',t:c=>c.land?`Split layout: ${c.IM} fills a panel on the ${c.sd} (about 40% of the width); the rest is a solid ${c.bg} panel holding all the text, left-aligned; a thin ${c.acc} vertical stripe separates the two.`:`Split layout: ${c.IM} fills the ${c.fl?'bottom':'top'} ~42%; the rest is a solid ${c.bg} panel with all the text centered; a thin ${c.acc} horizontal stripe separates the two.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.land){const w=W*.4,x=c.fl?W-w:0;g.img(x,0,w,H);g.rect(c.fl?x-m*.3:w,0,m*.3,H,c.acc);g.stack(c.fl?m*1.4:w+m*1.8,m,W-w-m*3.2,H-2*m,'start',c.fg,ALL)}else{const h=H*.42,y=c.fl?H-h:0;g.img(0,y,W,h);g.rect(0,c.fl?y-m*.3:h,W,m*.3,c.acc);g.stack(m,c.fl?m:h+m*1.2,W-2*m,H-h-m*2.4,'middle',c.fg,ALL)}}},
+ hero:{n:'Hình phủ kín, chữ nằm trên',t:c=>c.land?`Full-bleed layout: ${c.IM} fills the whole surface with its subject on the ${c.sd}; the other side is calm and darkened or lightened towards ${c.bg}, and holds the text, left-aligned, directly on the image. No boxes.`:`Full-bleed layout: ${c.IM} fills the whole surface with its subject in the ${c.fl?'lower':'upper'} half; the ${c.fl?'top':'bottom'} part is calm and fades into ${c.bg}, and holds the text, centered, directly on the image. No boxes.`,
+  d:(c,g)=>{const{W,H,m}=c;g.img(0,0,W,H,{at:c.land?[c.fl?.78:.22,.55]:[.5,c.fl?.74:.27]});g.fade(c.land?(c.fl?'r':'l'):(c.fl?'b':'t'));if(c.land)g.stack(c.fl?m*1.4:W*.44,m,W*.56-m*1.4,H-2*m,'start',c.fg,ALL);else g.stack(m,c.fl?m:H*.5,W-2*m,H*.5-m*1.4,'middle',c.fg,ALL)}},
+ type:{n:'Tên tiệm khổng lồ',t:c=>`Type-led layout on a solid ${c.bg} background: the shop name fills about ${c.land?'three quarters of the width':'half of the height'} as the main visual, staying inside the margin; ${c.IMs} sits small ${c.land?'on':'in'} the ${c.land?'':'lower '}${c.sd2} ${c.land?'side':'corner'}; the remaining text runs in one tidy group below the name.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.land){const s=Math.min(H*.78,W*.22),x=c.fl?m:W-m-s;g.img(x,(H-s)/2,s,s,{cut:1});const tx=c.fl?m*1.6+s:m,tw=W-s-m*2.8;g.stack(tx,m*.8,tw,H*.6,'start',c.fg,['kicker','title']);g.stack(tx,H*.64,tw,H*.36-m,'start',c.fg,REST)}else{g.stack(m,m,W-2*m,H*.5,'start',c.fg,['kicker','title']);const s=Math.min(W*.36,H*.3);g.img(c.fl?m:W-m-s,H-m-s,s,s,{cut:1});g.stack(c.fl?m*1.8+s:m,H*.56,W-s-m*2.8,H*.44-m,'start',c.fg,REST)}}},
+ diag:{n:'Mảng màu cắt xéo',t:c=>c.land?`Bold diagonal layout: a solid ${c.blk} block with a slanted edge covers the ${c.fl?'right':'left'} ~60% and holds all the text in ${c.onb}; ${c.IM} fills the other side up to the slanted edge.`:`Bold diagonal layout: a solid ${c.blk} block with a slanted edge covers the ${c.fl?'top':'bottom'} ~58% and holds all the text in ${c.onb}; ${c.IM} fills the rest up to the slanted edge.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.land){const s=H*.22;if(c.fl){g.img(0,0,W*.46,H);g.poly([[W*.36+s,0],[W,0],[W,H],[W*.36,H]],c.blk);g.stack(W*.38+s+m*.6,m,W*.62-s-m*1.8,H-2*m,'start',c.onb,ALL)}else{g.img(W*.54,0,W*.46,H);g.poly([[0,0],[W*.64,0],[W*.64-s,H],[0,H]],c.blk);g.stack(m*1.2,m,W*.62-s-m*1.8,H-2*m,'start',c.onb,ALL)}}else{const s=H*.07;if(c.fl){g.img(0,H*.48,W,H*.52);g.poly([[0,0],[W,0],[W,H*.62-s],[0,H*.62]],c.blk);g.stack(m,m,W-2*m,H*.6-s-m*1.5,'start',c.onb,ALL)}else{g.img(0,0,W,H*.5);g.poly([[0,H*.38+s],[W,H*.38],[W,H],[0,H]],c.blk);g.stack(m,H*.4+s+m*.4,W-2*m,H*.6-s-m*1.6,'start',c.onb,ALL)}}}},
+ blocks:{n:'Chia ô như lưới',t:c=>`Block grid layout: the surface is divided into clean rectangles with thin even gaps — one large ${c.bg} block with the shop name and slogan, one block on the ${c.sd} filled by ${c.IM}, and one solid ${c.blk} block along the bottom with the other lines in ${c.onb}.`,
+  d:(c,g)=>{const{W,H,m}=c,q=m*.35,rest=['sv','offer','time','phone','addr'];g.rect(0,0,W,H,c.onb===c.light?c.light:c.dark);if(c.land){const w=Math.min(W*.3,H*1.1),x=c.fl?W-w:0,tx=c.fl?0:w+q,tw=W-w-q,h=H*.62;g.img(x,0,w,H);g.rect(tx,0,tw,h,c.bg);g.rect(tx,h+q,tw,H-h-q,c.blk);g.stack(tx+m,m*.7,tw-2*m,h-m*1.4,'start',c.fg,['kicker','title','slogan']);g.stack(tx+m,h+q+m*.5,tw-2*m,H-h-q-m,'start',c.onb,rest)}else{const h1=H*.36,h2=H*.34;g.rect(0,c.fl?h2+q:0,W,h1,c.bg);g.img(0,c.fl?0:h1+q,W,h2);g.stack(m,(c.fl?h2+q:0)+m*.7,W-2*m,h1-m*1.4,'start',c.fg,['kicker','title','slogan']);const y=h1+h2+2*q;g.rect(0,y,W,H-y,c.blk);g.stack(m,y+m*.6,W-2*m,H-y-m*1.4,'start',c.onb,rest)}}},
+ scatter:{n:'Hình cắt dán, xếp lệch nhẹ',t:c=>c.land?`Collage layout on a ${c.bg} paper background: ${c.IMs}, large, with a white sticker border, tilted slightly on the ${c.sd}; the shop name on a torn ${c.blk} paper strip beside it, tilted 2–3 degrees; the other lines straight and easy to read below the strip.`:`Collage layout on a ${c.bg} paper background: ${c.IMs}, large, with a white sticker border, tilted slightly in the ${c.fl?'lower':'upper'} half; the shop name on a torn ${c.blk} paper strip, tilted 2–3 degrees; the other lines straight and easy to read below the strip.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.land){const s=Math.min(H*.84,W*.36),x=c.fl?W-m*1.4-s:m*1.4,tx=c.fl?m*1.4:m*3+s,tw=W-s-m*4.4;g.img(x,(H-s)/2,s,s,{cut:1,rot:c.fl?4:-4});g.torn(tx,H*.08,tw,H*.42,-1.6);g.stack(tx+m,H*.11,tw-2*m,H*.36,'middle',c.onb,['kicker','title'],-1.6);g.stack(tx,H*.56,tw,H*.44-m,'start',c.fg,REST)}else{const s=Math.min(W*.66,H*.36),y=c.fl?H-m*1.6-s:m*1.4,t0=c.fl?m*1.4:y+s+m*.4;g.img((W-s)/2,y,s,s,{cut:1,rot:-4});g.torn(m*.8,t0,W-m*1.6,H*.17,-2);g.stack(m*1.8,t0+H*.015,W-m*3.6,H*.14,'middle',c.onb,['kicker','title'],-2);g.stack(m,t0+H*.2,W-2*m,(c.fl?y-m:H-m)-t0-H*.2,'middle',c.fg,REST)}}},
+ center:{n:'Căn giữa, hình tròn',t:c=>c.R>=1.9?(c.fl?`Centered layout on a solid ${c.bg} background: one round medallion on the left showing ${c.IM}; all text centered in the space to its right.`:`Centered layout on a solid ${c.bg} background: two round medallions, far left and far right, showing two views of ${c.IM}; all text centered between them.`):`Centered layout on a solid ${c.bg} background: one round medallion near the ${c.fl?'bottom':'top'} showing ${c.IM}; all text centered ${c.fl?'above':'below'} it.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.R>=1.9){const s=Math.min(H*.72,W*.24);g.img(m*1.4,(H-s)/2,s,s,{round:1});if(!c.fl)g.img(W-m*1.4-s,(H-s)/2,s,s,{round:1});g.stack(s+m*2.6,m,W-(c.fl?1:2)*s-m*(c.fl?4:5.2),H-2*m,'middle',c.fg,ALL)}else{const s=Math.min(W*.5,H*.34),y=c.fl?H-m*1.3-s:m*1.3;g.img((W-s)/2,y,s,s,{round:1});g.stack(m*1.4,c.fl?m*1.2:y+s+m*.6,W-m*2.8,H-s-m*3.2,'middle',c.fg,ALL)}}},
+ frame:{n:'Khung viền mảnh',t:c=>`Framed layout on a solid ${c.bg} background: a double thin ${c.acc} border inset from the ${c.round?'edge, following the circle':'edges'}; ${c.land&&!c.round?`${c.IM} in a softly rounded frame on the ${c.sd}, the text centered in the remaining space`:`${c.IM} in a softly rounded frame at the ${c.fl?'bottom':'top'}, the text centered ${c.fl?'above':'below'} it`}; a short ${c.acc} divider line above the contact lines.`,
+  d:(c,g)=>{const{W,H,m}=c;g.border();if(c.land&&!c.round){const h=H*.66,w=Math.min(h*1.15,W*.34),x=c.fl?W-m*2-w:m*2;g.img(x,(H-h)/2,w,h,{rx:m*.6});g.stack(c.fl?m*2:m*3+w,m*1.7,W-w-m*5,H-m*3.4,'middle',c.fg,ALL)}else{const h=H*.32,w=Math.min(W*.6,h*1.4),y=c.fl?H-m*1.9-h:m*1.9;g.img((W-w)/2,y,w,h,{rx:m*.6});g.stack(m*2,c.fl?m*1.8:y+h+m*.6,W-m*4,H-h-m*4.3,'middle',c.fg,ALL)}}},
+ band:{n:'Dải màu ngang giữa',t:c=>c.land?`Band layout on ${c.bg}: one thick solid ${c.blk} band runs across the middle, full width, carrying the shop name in ${c.onb}; ${c.IMs} stands on the ${c.sd} and overlaps the band; the slogan sits above the band, the other lines below it.`:`Band layout on ${c.bg}: ${c.IM} fills the top ~40%; one thick solid ${c.blk} band runs across below it, full width, carrying the shop name in ${c.onb}; the other lines are centered under the band.`,
+  d:(c,g)=>{const{W,H,m}=c;if(c.land&&!c.round){const s=Math.min(H*.86,W*.27),x=c.fl?W-m-s:m,tx=c.fl?m:m*2+s,tw=W-s-m*3;g.rect(0,H*.27,W,H*.38,c.blk);g.img(x,(H-s)/2,s,s,{cut:1});g.stack(tx,m*.6,tw,H*.27-m,'start',c.fg,['kicker','slogan']);g.stack(tx,H*.29,tw,H*.34,'start',c.onb,['title']);g.stack(tx,H*.68,tw,H*.32-m*.9,'start',c.fg,['sv','offer','time','phone','addr'])}else{c.round?g.img(-13,-13,100,H*.4+13,{at:[.5,.62]}):g.img(0,0,W,H*.4);g.rect(c.round?-13:0,H*.38,c.round?100:W,H*.22,c.blk);g.stack(m,H*.39,W-2*m,H*.2,'middle',c.onb,['title']);g.stack(m,H*.62,W-2*m,H*.38-m*1.4,'middle',c.fg,['kicker',...REST])}}},
+ dBands:{n:'Dải trên và dưới, giữa trong',t:c=>`Glass-door layout: a solid ${c.blk} band across the top with the shop name in ${c.onb}, and a solid ${c.blk} band across the bottom with the other lines; the whole middle stays clear glass except for ${c.IMs}, small, just above the bottom band.`,
+  d:(c,g)=>{const{W,H,m}=c;g.rect(0,0,W,H*.24,c.blk);g.rect(0,H*.7,W,H*.3,c.blk);g.stack(m,m*.8,W-2*m,H*.24-m*1.6,'middle',c.onb,['kicker','title']);const s=Math.min(W*.4,H*.24);g.img(c.fl?m:W-m-s,H*.7-s*.9,s,s,{cut:1});g.stack(m,H*.72,W-2*m,H*.28-m,'middle',c.onb,REST)}},
+ dSide:{n:'Dải dọc một bên',t:c=>`Glass-door layout: one solid ${c.blk} vertical strip on the ${c.sd}, about 45% of the width and full height, holds all the text in ${c.onb} with ${c.IMs} at its top; the rest stays clear glass.`,
+  d:(c,g)=>{const{W,H,m}=c,w=W*.48,x=c.fl?W-w:0;g.rect(x,0,w,H,c.blk);const s=w*.62;g.img(x+(w-s)/2,m,s,s,{cut:1});g.stack(x+m*.7,m*1.6+s,w-m*1.4,H-s-m*2.8,'middle',c.onb,ALL)}},
+ dBlock:{n:'Khối chữ phía dưới',t:c=>`Glass-door layout: one solid ${c.blk} block covers the bottom ~42% and holds all the text in ${c.onb}; ${c.IMs} stands on its top edge at the ${c.sd}; everything above stays clear glass.`,
+  d:(c,g)=>{const{W,H,m}=c,s=Math.min(W*.42,H*.26);g.rect(0,H*.56,W,H*.44,c.blk);g.img(c.fl?W-m-s:m,H*.56-s*.92,s,s,{cut:1});g.stack(m,H*.56+m*.8,W-2*m,H*.44-m*1.8,'start',c.onb,ALL)}},
+ dFrame:{n:'Viền mảnh, chữ rời trên kính',t:c=>`Glass-door layout: a thin ${c.blk} border line follows the door edge; the text is cut as separate solid ${c.blk} letters straight on the clear glass, grouped in the ${c.fl?'lower':'upper'} part; ${c.IMs} sits small in the opposite part; no background panel at all.`,
+  d:(c,g)=>{const{W,H,m}=c;g.border(c.blk);const s=Math.min(W*.4,H*.26);g.img((W-s)/2,c.fl?m*2.2:H-m*2.2-s,s,s,{cut:1});g.stack(m*2,c.fl?m*3+s:m*2,W-m*4,H-s-m*5.4,'middle',c.blk,ALL)}}};
+const ALL=['kicker','title','slogan','sv','offer','time','phone','addr'],REST=['slogan','sv','offer','time','phone','addr'];
+const KLAY={bien:['type','blocks','center','band','frame'],hopden:['type','center','frame','band','blocks'],bangron:['type','split','blocks','band','frame'],decal:['dBands','dSide','dBlock','dFrame']};
+const mix=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* chọn cho mỗi ý một món, cố cho khác nhau hết */
+const pick4=lists=>{let bestS=null,bn=-1;const go=(i,cur)=>{if(bn===lists.length)return;if(i===lists.length){const n=new Set(cur).size;if(n>bn){bn=n;bestS=cur.slice()}return}for(const x of lists[i]){cur.push(x);go(i+1,cur);cur.pop()}};go(0,[]);return bestS};
+function themes(ind,sts,kind,r){
+ const all=[];ind.pal.forEach(p=>{const[a,b]=lum(p[0])<lum(p[1])?[p[0],p[1]]:[p[1],p[0]],c=p[2];
+  all.push({m:'D',bg:a,fg:b,acc:c,blk:c,dark:a,light:b},{m:'L',bg:b,fg:a,acc:c,blk:a,dark:a,light:b});
+  const f=best(c,a,b);if(cr(f,c)>=4.5&&lum(c)<.8)all.push({m:'C',bg:c,fg:f,acc:f===a?b:a,blk:a,dark:a,light:b})});
+ all.forEach(t=>t.onb=best(t.blk,t.dark,t.light));
+ const v=t=>[...hexRgb(t.bg),...hexRgb(t.acc).map(x=>x*.45)],dist=(x,y)=>Math.hypot(...v(x).map((q,i)=>q-v(y)[i])),out=[],pool=mix(all,r);
+ sts.forEach(s=>{const ok=pool.filter(t=>!out.includes(t)&&!(s.e===0&&t.m==='C')&&!(kind==='hopden'&&t.m==='D')),c=ok.length?ok:pool.filter(t=>!(kind==='hopden'&&t.m==='D'));
+  out.push(c.reduce((b,t)=>{const q=out.length?Math.min(...out.map(o=>dist(o,t))):0;return q>b[1]?[t,q]:b},[c[0],-1])[0])});return out}
+function planIdeas(d,ind,seed,base,o){
+ const r=rngOf(seed+base*7919),decal=o.kind==='decal',allow=k=>o.round?['type','center','frame','band'].includes(k):KLAY[o.kind]?KLAY[o.kind].includes(k):k[0]!=='d'||k==='diag';
+ const layOf=s=>{const l=s.lay.filter(allow);return l.length?l:Object.keys(LAY).filter(allow)};
+ const noPhoto=o.subj==='text'&&!o.photo;
+ let sts;
+ if(o.style&&o.style!=='auto'){const s=STY2.find(x=>x.k===o.style);sts=[s,s,s,s]}
+ else{const pool=mix(STY2.filter(s=>!(noPhoto&&s.photo)&&(decal?!s.photo:s.lay.some(allow))),rngOf(seed));sts=[0,1,2,3].map(i=>pool[(i+base*4)%pool.length])}
+ const lays=pick4(sts.map(s=>mix(layOf(s),r))),seen={};
+ const far=['bat','bien','bangron','hopden'].includes(o.kind);
+ const fonts=pick4(sts.map(s=>{const f=s.f.filter(x=>!(far&&x===6));return[...f.filter(x=>ind.f.includes(x)),...f.filter(x=>!ind.f.includes(x))]}));
+ const ths=themes(ind,sts,o.kind,r),scenes=IM[ind.n]||IM['Cửa hàng, dịch vụ'];
+ /* hình: tự động thì mỗi ý một hình khác, một ý không dùng ảnh */
+ const auto=!o.photo&&o.subj==='auto',gi=auto?sts.findIndex((s,i)=>!s.photo&&s.e>0&&lays[i]!=='hero'):-1;
+ const order=[0,1,2,3].filter(i=>i!==gi).sort((a,b)=>(lays[b]==='hero')-(lays[a]==='hero'));
+ const tg=TAGS[ind.n]||TAGS['Cửa hàng, dịch vụ'];
+ return sts.map((st,i)=>{
+  const k=lays[i];seen[k]=(seen[k]||0)+1;const fl=seen[k]>1?!seen[k+'f']:r()<.5;if(seen[k]===1)seen[k+'f']=fl;
+  const K=KINDS[o.kind]||KINDS.bat,dd={...d,sv:d.sv.slice(0,K.sv)};(K.drop||[]).forEach(x=>dd[x]='');
+  if(d.sug.includes('slogan')&&!(K.drop||[]).includes('slogan'))dd.slogan=tg[(i+base)%tg.length];
+  const F=FP[fonts[i]];if(CAPS(F))dd.title=dd.title.toLocaleUpperCase('vi');
+  const md=o.photo?'own':auto?(i===gi?'text':'scene'):o.subj;
+  let vn,en;const ie=EN[ind.n]||'local',W0=WHO[o.who]||WHO.w;
+  if(md==='own'){vn='Ảnh thật của tiệm';en='the attached real photo'}
+  else if(md==='text'){vn='Không ảnh, chỉ chữ và hình khối';en='large simple flat shapes with one big minimal line icon'}
+  else if(md==='person'){const p=POSE[i];vn=`${o.look==='illu'?'Hoạ hình':'Người thật'}: ${WHOVN[o.who]}, ${p[0]}`;en=`${W0}, ${p[1]}`}
+  else if(md==='product'){const p=[scenes[1],scenes[2],[scenes[1][0]+', chụp từ trên',scenes[1][1]+', seen from directly above'],[scenes[2][0]+', góc rộng',scenes[2][1]+', wide view with empty space around it']][i];vn=p[0];en=p[1]}
+  else{const p=scenes[order.indexOf(i)%3];vn=p[0];en=p[1]}
+  /* bố cục không có nền riêng (cắt xéo, decal kính): mảng màu chính là nền chữ */
+  let th=ths[i];if(k==='diag'||decal){const b=th.blk,f=th.onb;th={...th,bg:b,fg:f,acc:th.acc===b?(f===th.dark?th.light:th.dark):th.acc}}
+  return{st,k,fl,F,fi:fonts[i],th,d:dd,md,vn,en,ie}})}
+function promptOf(x,o){
+ const{st,th,d,md,ie}=x,K=KINDS[o.kind]||KINDS.bat,z=o.z,R=z.r,{bg,fg,acc,blk,onb,dark,light}=th,decal=o.kind==='decal',flat=md==='text'||(md==='person'&&o.look==='illu'),duo=st.k==='duotone'&&!flat;
+ const c={...th,land:R>=1.15,R,fl:x.fl,round:o.round,IM:md==='text'?'an area of large simple flat shapes':'the main image',IMs:md==='text'?'one big minimal line icon':'the main image, cleanly cut out,',sd:'',sd2:''};
+ /* bên đặt hình, khớp với hình phác */
+ c.sd=x.k==='diag'?'':(x.fl?'right':'left');if(x.k==='type'){c.sd2=x.fl?'left':'right'}
+ const layT=LAY[x.k].t(c).replace(/, cleanly cut out, (sits|stands)/,', cleanly cut out, $1');
+ const T=[];if(d.kicker)T.push(['Small label above the name',d.kicker]);T.push(['Shop name (largest)',d.title]);if(d.slogan)T.push(['Slogan',d.slogan]);if(d.sv.length)T.push(['Services (separated by •)',d.sv.join(' • ')]);if(d.offer)T.push([`Promotion (${st.e===0?`a thin ${acc} outlined label`:`a solid ${acc} label`})`,d.offer]);if(d.time)T.push(['Opening hours / date',d.time]);if(d.phone)T.push(['Phone (large, with a phone icon)',d.phone]);if(d.addr)T.push(['Address (smaller, with a map-pin icon)',d.addr]);
+ const font=`${FD[x.fi]} for the shop name; ${x.F[2]==='Montserrat'?'a clean geometric sans-serif (like Montserrat)':'a clean modern sans-serif (like Be Vietnam Pro)'} for everything else`;
  const sizeLine=z.u==='px'?`${z.w}×${z.h} px`:`${z.w}×${z.h} ${z.u}`;
- const ratioLine=wide&&R>1.8?` If you cannot output this exact ratio, use the widest format available and keep all text inside a centered ${R.toFixed(1)}:1 band, letting the background extend to the edges.`:'';
- const IMG=md==='own'?'Use the attached real photo(s) of the shop as the main image — keep them real, only crop and lightly retouch; do not invent other people.':md==='text'?`No photos and no people at all. The visual interest comes from bold typography, a few large simple flat shapes in the palette and one big minimal line icon related to ${ie}.`:md==='product'?`A real photograph of the products, tools and space of a ${ie} business — tidy, inviting, natural light — with no people in it.`:md==='person'?(o.look==='illu'?`${W0[0].toUpperCase()+W0.slice(1)}, drawn in a flat hand-drawn illustration style — simple shapes, colors only from the palette above, subtle brush texture, friendly expression, correct hands — in a scene related to ${ie}.`:`A real photograph of ${W0} in a scene related to ${ie} (for example: ${ind.ai}). Natural relaxed pose, genuine smile, real skin texture with pores, natural hands with five fingers, looking slightly off-camera, natural light — like a real customer photo, not a model shoot.`):`A real photograph of ${ind.ai}.`;
- const flat=md==='text'||(md==='person'&&o.look==='illu');
- const pool=STY2.filter(x=>!(md==='text'&&x.photo)&&!(o.kind==='bien'&&x.k==='collage')),ST=o.style&&o.style!=='auto'?(STY2.find(x=>x.k===o.style)):pool[(li*3+hash(ind.n))%pool.length];
- {const SF={bold:[0,5],swiss:[5,1],brutal:[4,3],collage:[7,3],editorial:[2],duotone:[1,0],luxe:[2,6],local:[3,2]}[ST.k],ok=SF.filter(f=>ind.f.includes(f));th.F=FP[(ok.length?ok:SF)[0]]}
- const anti='Make it look like real work by an experienced Vietnamese print-shop designer, not an AI render: flat clean shapes, '+(flat?'clean flat graphics':'a believable real photo with natural light and true-to-life colors')+', a little natural texture, a restrained palette, everything on a clear grid. No glossy 3D, no glow, no lens flare, no sparkles, no random extra text, no fake logos, no watermark, no distorted hands or faces, no over-smooth airbrushed look, no generic AI aesthetic.';
- let p;
- if(o.for==='gpt'){p=`Design a print-ready ${ind.n==='Tết'?'Lunar New Year ':''}${K.en} for a Vietnamese ${ie} business. Final size ${sizeLine} — aspect ratio ${R.toFixed(2)}:1.${ratioLine}
+ const ratioLine=R>1.8?` If you cannot output this exact ratio, use the widest format available and keep all text inside a centered ${R.toFixed(1)}:1 band, letting the background extend to the edges.`:'';
+ const cutK=o.kind==='bien'?' Keep it one small, cleanly cut-out element.':'';
+ const IMG=md==='own'?'Use the attached real photo(s) of the shop as the main image — keep them real, only crop and lightly retouch; do not invent other people.'
+  :md==='text'?`No photos and no people at all. The visual interest comes from the lettering, a few large simple flat shapes in the palette and one big minimal line icon related to ${ie}.`
+  :md==='person'&&o.look==='illu'?`${x.en[0].toUpperCase()+x.en.slice(1)}, drawn in a flat hand-drawn illustration style — simple shapes, colors only from the palette below, subtle brush texture, correct hands — in a setting related to ${ie}.`
+  :md==='person'?`A real photograph of ${x.en}, in a setting related to ${ie}. Natural relaxed pose, real skin texture, natural hands with five fingers, natural light — like a real customer photo, not a model shoot.`
+  :`A real photograph of ${x.en}. Natural light${md==='product'?', no people':''}.`;
+ const color=(decal?`The decal uses ${blk} for the solid areas, ${blk===acc?onb:acc} as the accent${x.k==='dFrame'?'':` and ${onb} for text on the solid areas`}. Everything else is transparent glass.`:`background ${bg}, main text ${fg}, accent ${acc}${blk!==acc&&['diag','blocks','scatter','band'].includes(x.k)?`, solid block ${blk} with ${onb} text`:''}.`)+` All flat areas, shapes and text use only these colors plus black and white${flat?'':duo?'; the photo itself becomes a duotone of two of them':'; the photo keeps its natural colors'}.`;
+ const anti=`Make it look like real work by an experienced Vietnamese print-shop designer, not an AI render: ${flat?'clean flat graphics':duo?'a believable real photo under the duotone':'a believable real photo with natural light and true-to-life colors'}, a restrained palette, ${st.k==='collage'?'every piece deliberately placed':'everything aligned to a clear grid'}. No glossy 3D, no glow, no lens flare, no sparkles, no extra text, no invented logos, no watermark${flat&&md!=='person'?'':', no distorted hands or faces, no over-smooth airbrushed look'}.`;
+ const mock=o.mock&&K.scene,rnd=o.round?' It is a ROUND light box: compose everything inside a circle, with the background filling the circle.':'',WOW=WOWS[st.e],logo=o.logo;
+ if(o.for==='gpt')return`Design a print-ready ${K.en} for a Vietnamese ${ie} business. Final size ${sizeLine} — aspect ratio ${R.toFixed(2)}:1.${ratioLine}
 
-LAYOUT: ${L}${contact} Keep a 5% safe margin on every edge.
+LAYOUT: ${layT} Keep a 5% safe margin on every edge; no text crosses it.
 
 PRODUCT: ${K.rules}${rnd}
 
-IMAGE: ${IMG}
+IMAGE: ${IMG}${cutK}
 
-COLORS: background ${BG}, main text ${FG}, accent ${acc}${BG===dark?`, light tone ${light}`:`, dark tone ${dark}`}. Nothing outside this palette except white/black.
+COLORS: ${color}
 
-TYPOGRAPHY: ${font}. Max 2 typefaces, strong size hierarchy, good kerning, text never touches the edges.
+TYPOGRAPHY: ${font}. Max 2 typefaces, strong size hierarchy, good kerning.
 
 TEXT — render EXACTLY as written, Vietnamese with every accent mark correct, letter by letter, no other words:
 ${T.map(([k,v])=>`- ${k}: "${v}"`).join('\n')}
-${o.logo?'\nLOGO: place the attached logo near the shop name, unchanged.\n':''}
-STYLE DIRECTION: ${ST.en}\n${WOW}\n\nHUMAN TOUCH: ${anti}
+${logo?'\nLOGO: place the attached logo near the shop name, unchanged.\n':''}
+STYLE DIRECTION: ${st.en}
+${WOW}
 
-OUTPUT: ${mock?`present it as a realistic photo mockup of the finished ${K.noun} ${K.scene}, so the customer can approve it — the artwork on it must follow every spec above exactly. Highest resolution available.`:'flat front-view artwork only (no mockup, no perspective), the largest size and highest resolution available, sharp enough for print.'}`}
- else{p=`Create a print-ready ${K.en} with a ${R.toFixed(2)}:1 aspect ratio (${sizeLine}) for a Vietnamese ${ie} business.${ratioLine} ${L}${contact} Everything sits inside a 5% margin. For the main image: ${IMG} The palette stays with ${BG} as the background, ${FG} for the main text and ${acc} as the accent. The shop name is set in ${FD[FP.indexOf(th.F)]}, and the rest in a clean modern sans-serif. The Vietnamese text must be spelled exactly, with every accent mark correct, and nothing else written: ${T.map(([k,v])=>`${k.toLowerCase()} "${v}"`).join('; ')}.${o.logo?' The attached logo sits near the shop name, unchanged.':''} Style direction: ${ST.en} ${WOW} ${anti} ${K.rules}${rnd} ${mock?`Show it as a realistic photo mockup of the finished ${K.noun} ${K.scene}, so the customer can approve it, with the artwork exactly as described.`:'Deliver it as flat, front-view artwork with no mockup or perspective.'} Render it at the highest resolution you can.`}
- return{p,th,bg:BG,fg:FG,style:ST.n,layout:LAYN[lay],slog:d.slogan,img:md==='own'?'Ảnh tiệm gửi kèm':md==='text'?'Chỉ chữ + mảng màu':md==='product'?'Sản phẩm / cửa tiệm, không người':md==='person'?(o.look==='illu'?'Hoạ hình: ':'Người thật: ')+WHOVN[o.who]:'Ảnh thật hợp ngành'}}
+HUMAN TOUCH: ${anti}
+
+OUTPUT: ${mock?`present it as a realistic photo mockup of the finished ${K.noun} ${K.scene}, so the customer can approve it — the artwork on it must follow every spec above exactly. Highest resolution available.`:'flat front-view artwork only (no mockup, no perspective), the largest size and highest resolution available, sharp enough for print.'}`;
+ return`Create a print-ready ${K.en} with a ${R.toFixed(2)}:1 aspect ratio (${sizeLine}) for a Vietnamese ${ie} business.${ratioLine} ${layT} Everything sits inside a 5% margin. For the main image: ${IMG}${cutK} Colors: ${color} Typography: ${font}. The Vietnamese text must be spelled exactly, with every accent mark correct, and nothing else written: ${T.map(([k,v])=>`${k.toLowerCase()} "${v}"`).join('; ')}.${logo?' The attached logo sits near the shop name, unchanged.':''} Style direction: ${st.en} ${WOW} ${anti} ${K.rules}${rnd} ${mock?`Show it as a realistic photo mockup of the finished ${K.noun} ${K.scene}, so the customer can approve it, with the artwork exactly as described.`:'Deliver it as flat, front-view artwork with no mockup or perspective.'} Render it at the highest resolution you can.`}
+/* ---------- hình phác ---------- */
+const mctx=document.createElement('canvas').getContext('2d');
+function fitTxt(txt,w,h,font,maxL,cap){mctx.font=font.replace('$','100px');const ws=txt.split(/\s+/),wd=s=>mctx.measureText(s).width||1;let b={s:0,L:[txt]};
+ for(let n=1;n<=Math.min(maxL,ws.length);n++){let lo=Math.max(...ws.map(wd)),hi=wd(txt),wrap=lim=>{const L=[];let q='';for(const x of ws){const t=q?q+' '+x:x;if(q&&wd(t)>lim+.01){L.push(q);q=x}else q=t}L.push(q);return L};
+  for(let i=0;i<14;i++){const mid=(lo+hi)/2;wrap(mid).length<=n?hi=mid:lo=mid}const L=wrap(hi),s=Math.min(w/Math.max(...L.map(wd))*100,h/(L.length*1.2),cap||1e9);if(s>b.s*1.04)b={s,L}}return b}
+let skN=0;
+function sketch(x,o){
+ const R=o.z.r,W=R>=1?100*Math.min(R,8):100,H=R>=1?100:100/Math.max(R,.2),id='sk'+(skN++),{th,d,F,st}=x,decal=o.kind==='decal',out=[],n1=v=>+v.toFixed(2);
+ const c={...th,W,H,R,m:Math.min(W,H)*.075,land:R>=1.15,fl:x.fl,round:o.round};let ox=0,oy=0;
+ if(o.round){c.W=c.H=74;ox=oy=13;c.m=3}
+ const B=x.F[2],TF=`${F[1]} $ "${F[0]}"`,BF=`600 $ "${B}"`,duo=st.k==='duotone';
+ const tone=x.md==='text'?th.acc:duo?th.blk:'#8d9096';let ni=0;
+ const icon=(cx,cy,s)=>{const col=x.md==='text'?best(tone,th.dark,th.light):'#fff',a=x.md==='text'?1:.8;
+  if(x.md==='text')return`<g fill="none" stroke="${col}" stroke-width="${n1(s*.05)}"><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(s*.3)}"/><path d="M${n1(cx-s*.3)} ${n1(cy+s*.3)}h${n1(s*.6)}M${n1(cx)} ${n1(cy-s*.14)}v${n1(s*.28)}M${n1(cx-s*.14)} ${n1(cy)}h${n1(s*.28)}"/></g>`;
+  if(x.md==='person')return`<g fill="${col}" opacity="${a}"><circle cx="${n1(cx)}" cy="${n1(cy-s*.14)}" r="${n1(s*.16)}"/><path d="M${n1(cx-s*.3)} ${n1(cy+s*.36)}a${n1(s*.3)} ${n1(s*.3)} 0 0 1 ${n1(s*.6)} 0z"/></g>`;
+  return`<g fill="${col}" opacity="${a}"><circle cx="${n1(cx+s*.16)}" cy="${n1(cy-s*.17)}" r="${n1(s*.08)}"/><path d="M${n1(cx-s*.36)} ${n1(cy+s*.26)}l${n1(s*.24)} ${n1(-s*.38)} ${n1(s*.17)} ${n1(s*.22)} ${n1(s*.1)} ${n1(-s*.12)} ${n1(s*.21)} ${n1(s*.28)}z"/></g>`};
+ const brut=st.k==='brutal',sw=brut?` stroke="${th.dark}" stroke-width="${n1(c.m*.22)}"`:'';
+ const g={
+  rect:(a,b,w,h,f)=>out.push(`<rect x="${n1(a)}" y="${n1(b)}" width="${n1(w)}" height="${n1(h)}" fill="${f}"${sw}/>`),
+  poly:(P,f)=>out.push(`<polygon points="${P.map(p=>p.map(n1).join(',')).join(' ')}" fill="${f}"/>`),
+  img:(a,b,w,h,q={})=>{const s=Math.min(w,h),cx=a+w*(q.at?q.at[0]:.5),cy=b+h*(q.at?q.at[1]:.5),k=id+'c'+ni++,rx=q.round?s/2:q.cut?s*.16:q.rx||0;
+   const deco=x.md==='text'?`<circle cx="${n1(a+w*.12)}" cy="${n1(b+h*.95)}" r="${n1(s*.42)}" fill="${th.blk===tone?th.light:th.blk}" opacity=".35"/>`:`<path d="M${n1(a)} ${n1(b+h)}V${n1(b+h*.7)}Q${n1(a+w*.3)} ${n1(b+h*.55)} ${n1(a+w*.6)} ${n1(b+h*.72)}T${n1(a+w)} ${n1(b+h*.62)}V${n1(b+h)}z" fill="#000" opacity=".16"/>`;
+   out.push(`<g${q.rot?` transform="rotate(${q.rot} ${n1(cx)} ${n1(cy)})"`:''}>${q.cut&&st.k==='collage'?`<rect x="${n1(a-s*.04)}" y="${n1(b-s*.04)}" width="${n1(w+s*.08)}" height="${n1(h+s*.08)}" rx="${n1(rx*1.2)}" fill="#fff"/>`:''}<clipPath id="${k}"><rect x="${n1(a)}" y="${n1(b)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(rx)}"/></clipPath><g clip-path="url(#${k})"><rect x="${n1(a)}" y="${n1(b)}" width="${n1(w)}" height="${n1(h)}" fill="${tone}"/>${deco}${icon(cx,cy,s*(q.at?.6:.7))}</g>${brut||q.round?`<rect x="${n1(a)}" y="${n1(b)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(rx)}" fill="none" stroke="${brut?th.dark:th.acc}" stroke-width="${n1(c.m*.2)}"/>`:''}</g>`)},
+  fade:d0=>{const v={l:[0,0,1,0],r:[1,0,0,0],t:[0,0,0,1],b:[0,1,0,0]}[d0];out.push(`<linearGradient id="${id}f" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"><stop offset=".25" stop-color="${th.bg}" stop-opacity="0"/><stop offset=".55" stop-color="${th.bg}" stop-opacity=".94"/></linearGradient><rect width="${n1(W)}" height="${n1(H)}" fill="url(#${id}f)"/>`)},
+  torn:(a,b,w,h,rot)=>{const P=[];for(let i=0;i<=14;i++)P.push([a+w*i/14,b+(i%2?h*.05:0)]);for(let i=14;i>=0;i--)P.push([a+w*i/14,b+h-(i%2?0:h*.05)]);out.push(`<polygon transform="rotate(${rot} ${n1(a+w/2)} ${n1(b+h/2)})" points="${P.map(p=>p.map(n1).join(',')).join(' ')}" fill="${th.blk}"/>`)},
+  border:f=>{const m=c.m,q=f||th.acc;if(o.round){out.push(`<g fill="none" stroke="${q}"><circle cx="50" cy="50" r="46.5" stroke-width=".9"/><circle cx="50" cy="50" r="44.5" stroke-width=".4"/></g>`);return}out.push(`<g fill="none" stroke="${q}"><rect x="${n1(m*.7)}" y="${n1(m*.7)}" width="${n1(W-m*1.4)}" height="${n1(H-m*1.4)}" stroke-width="${n1(m*.14)}"/><rect x="${n1(m)}" y="${n1(m)}" width="${n1(W-m*2)}" height="${n1(H-m*2)}" stroke-width="${n1(m*.06)}"/></g>`)},
+  stack:(a,b,w,h,al,col,roles,rot)=>{const WT={kicker:.7,title:3.4,slogan:.95,sv:.95,offer:1.05,time:.6,phone:1.15,addr:.7},CP={kicker:.45,slogan:.5,sv:.42,offer:.45,time:.34,phone:.62,addr:.34};
+   const V=k=>k==='sv'?d.sv.join(' • '):d[k],rs=roles.filter(k=>V(k));if(!rs.length)return;if(rs.includes('title')&&rs.length===1)WT.title=1;
+   const tot=rs.reduce((s,k)=>s+WT[k],0),gap=h*.035,ah=h-gap*(rs.length-1);const tw=w*(st.e===0?.86:1);
+   const ts=fitTxt(d.title,tw,rs.includes('title')?ah*WT.title/tot:h,TF,3).s*(st.e===0&&rs.length>2?.86:1);
+   const fs=rs.map(k=>{const bd=k==='offer',f=k==='title'?fitTxt(V(k),tw,ah*WT[k]/tot,TF,R>4?1:3,ts):fitTxt(V(k),bd?w*.88:w,ah*WT[k]/tot*(bd?.8:1),BF,k==='addr'||k==='sv'||k==='slogan'?2:1,Math.min(rs.includes('title')?ts*CP[k]:h*.3,h*.42));return{k,...f,h:f.L.length*f.s*1.2+(bd?f.s*.5:0)}});
+   let y=b+(h-fs.reduce((s,f)=>s+f.h,0)-gap*(fs.length-1))/2;const X=al==='middle'?a+w/2:a,O=[];
+   fs.forEach(f=>{const T=f.k==='title',bd=f.k==='offer';let yy=y,fill=col,xx=X;
+    if(bd){mctx.font=BF.replace('$','100px');const bw=mctx.measureText(f.L[0]).width*f.s/100+f.s*1.1,bg0=col===th.acc||th.acc===(col===th.onb?th.blk:'')?col:th.acc,bx=al==='middle'?X-bw/2:a,ln=st.e===0;O.push(`<rect x="${n1(bx)}" y="${n1(y)}" width="${n1(bw)}" height="${n1(f.h)}" rx="${n1(brut?0:f.s*.35)}" ${ln?`fill="none" stroke="${bg0}" stroke-width="${n1(f.s*.07)}"`:`fill="${bg0}"`}/>`);fill=ln?col:best(bg0,th.dark,th.light);if(al!=='middle')xx=a+f.s*.55;yy=y+f.s*.25}
+    f.L.forEach((l,i)=>O.push(`<text x="${n1(xx)}" y="${n1(yy+f.s*(.95+i*1.2))}" font-size="${n1(f.s)}" font-family="'${T?F[0]:B}'" font-weight="${T?F[1]:f.k==='phone'?800:600}" fill="${fill}" text-anchor="${al}">${esc(l)}</text>`));y+=f.h+gap});
+   out.push(rot?`<g transform="rotate(${rot} ${n1(a+w/2)} ${n1(b+h/2)})">${O.join('')}</g>`:O.join(''))}};
+ const back=o.round?`<circle cx="50" cy="50" r="50" fill="${th.bg}"/>`:decal?`<rect width="${n1(W)}" height="${n1(H)}" fill="#dfe9ec"/><path d="M0 ${n1(H*.62)}L${n1(W)} ${n1(H*.2)}V${n1(H*.36)}L0 ${n1(H*.8)}z" fill="#fff" opacity=".55"/>`:`<rect width="${n1(W)}" height="${n1(H)}" fill="${th.bg}"/>`;
+ 
+ LAY[x.k].d(c,g);
+ const body=o.round?(()=>{const cut=x.k==='frame'?out.splice(0,1)[0]:'';return cut+`<g transform="translate(${ox} ${oy})">${out.join('')}</g>`})():out.join('');
+ return`<svg viewBox="0 0 ${n1(W)} ${n1(H)}" role="img" aria-label="Hình phác ${esc(st.n)}, ${esc(LAY[x.k].n)}"><clipPath id="${id}"><${o.round?'circle cx="50" cy="50" r="50"':`rect width="${n1(W)}" height="${n1(H)}"`}/></clipPath><g clip-path="url(#${id})">${back}${body}</g></svg>`}
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A={base:0};
 $('#aSize').innerHTML=SIZES.filter(s=>!['tho','p1015'].includes(s[0])).map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
 function aDims(){const s=SIZES.find(x=>x[0]===$('#aSize').value);$('#aCustom').style.display=s[0]==='custom'?'':'none';if(s[0]!=='custom'){$('#aw').value=s[2];$('#ah').value=s[3];$('#au').value=s[4]}}
-const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAU='Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail • Nối mi\nGiảm 20% dịp cuối năm\n0909 123 456\nĐịa chỉ: 25 Nguyễn Trãi, phường 3';
 let aT,IDEAS=[];
 function aRender(){clearTimeout(aT);aT=setTimeout(()=>{const{d,ind}=parseShop($('#aText').value,$('#aSuggest').checked),w=+$('#aw').value||1,h=+$('#ah').value||1,u=$('#au').value,fr=segVal('aFor');
- $('#aPersonBox').hidden=$('#aSubj').value!=='person';const o={style:$('#aStyle').value,kind:$('#aKind').value,mock:$('#aMock').checked,round:$('#aSize').value==='hdtron',z:{w,h,u,r:w/h},photo:$('#aPhoto').checked,logo:$('#aLogo').checked,for:fr,subj:$('#aSubj').value,who:$('#aWho').value,look:$('#aLook').value},sd=hash(d.title+ind.n)+A.base*7919,l0=hash(d.title)%4;
- IDEAS=[0,1,2,3].map(i=>idea(d,ind,sd+i,l0+i+A.base,o));
- $('#aInfo').textContent=`Bấm nút vàng để copy và mở ${NAME[fr]} · nên chọn khung ${fr==='gpt'?gptAR(w/h):gemAR(w/h)}`;
- $('#aIdeas').innerHTML=IDEAS.map((x,i)=>`<div class="idea"><div class="ih"><span class="num">${i+1}</span><div><h3>${x.style}</h3><p>Bố cục: ${x.layout}</p></div></div>
-<ul class="spec"><li><b>Màu</b><i style="background:${x.bg}"></i><i style="background:${x.fg}"></i><i style="background:${x.th.acc}"></i></li><li><b>Kiểu chữ tên tiệm</b>${esc(x.th.F[0])}</li><li><b>Hình ảnh</b>${esc(x.img)}</li>${x.slog?`<li><b>Slogan</b>${esc(x.slog)}</li>`:''}</ul>
-<div class="row"><a class="btn pri" data-go="${i}" href="${URL_[fr]}" target="_blank" rel="noopener">Copy + mở ${NAME[fr]}</a><button type="button" data-cp="${i}">Copy prompt</button><button type="button" data-cl="${i}">Copy lệnh cho Claude</button></div>
-<details><summary>Xem / sửa prompt</summary><textarea data-i="${i}" aria-label="Prompt ý tưởng ${i+1}">${esc(x.p)}</textarea></details></div>`).join('');
+ $('#aPersonBox').hidden=$('#aSubj').value!=='person'; const o={style:$('#aStyle').value,kind:$('#aKind').value,mock:$('#aMock').checked,round:$('#aSize').value==='hdtron',z:{w,h,u,r:w/h},photo:$('#aPhoto').checked,logo:$('#aLogo').checked,for:fr,subj:$('#aSubj').value,who:$('#aWho').value,look:$('#aLook').value},raw=$('#aText').value.trim(),nil=!raw;
+ $('#aNote').textContent=raw===MAU?'Đang là nội dung mẫu':'Mỗi ý một dòng';$('#aClear').hidden=nil;$('#aMore').hidden=nil;$('#aRead').hidden=nil;$('#aJump').hidden=nil;
+ if(nil){IDEAS=[];$('#aInfo').textContent='';$('#aIdeas').innerHTML='<div class="nil"><b>Chưa có nội dung</b><p>Gõ tên tiệm, dịch vụ, số điện thoại ở mục 2. Hình phác của 4 ý tưởng hiện ra ngay tại đây.</p><button type="button" id="aTry">Xem thử bằng nội dung mẫu</button></div>'}
+ else{IDEAS=planIdeas(d,ind,hash(d.title+ind.n),A.base,o);
+ $('#aInfo').textContent=`Hình phác để chọn bố cục, màu, chữ. Ảnh thật do ${NAME[fr]} vẽ, nên chọn khung ${fr==='gpt'?gptAR(w/h):gemAR(w/h)}.`;
+ $('#aIdeas').className='ideas '+(w/h<.9?'tall':w/h<1.9?'mid':'wide');
+ $('#aIdeas').innerHTML=IDEAS.map((x,i)=>`<div class="idea"><div class="sk">${sketch(x,o)}</div><div class="ih"><span class="num">${i+1}</span><div><h3>${x.st.n}</h3><p>${LAY[x.k].n}</p></div></div>
+<p class="meta"><span class="dots">${[...new Set([x.th.bg,x.th.fg,x.th.acc])].map(q=>`<i style="background:${q}"></i>`).join('')}</span>${FVN[x.fi]}<br>${esc(x.vn)}</p>
+<a class="btn pri" data-go="${i}" href="${URL_[fr]}" target="_blank" rel="noopener">Copy + mở ${NAME[fr]}</a>
+<details><summary>Thêm: xem, sửa prompt</summary><textarea data-i="${i}" aria-label="Prompt ý tưởng ${i+1}">${esc(promptOf(x,o))}</textarea><div class="row"><button type="button" data-cp="${i}">Chỉ copy prompt</button><button type="button" data-cl="${i}">Copy lệnh cho Claude</button></div></details></div>`).join('')}
  const rd=[['Ngành',ind.n],['Tên',d.title],['Slogan',d.sug.includes('slogan')?'tự gợi ý, mỗi ý tưởng 1 câu':d.slogan,d.sug.includes('slogan')],['Dịch vụ',d.sv.join(', '),d.sug.includes('dịch vụ')],['Khuyến mãi',d.offer],['Giờ / ngày',d.time],['SĐT',d.phone],['Địa chỉ',d.addr],['Nhãn',d.kicker]].filter(r=>r[1]);
  $('#aRead').innerHTML=rd.map(r=>`<span class="${r[2]?'sg':''}"><b>${r[0]}:</b>${esc(r[1])}</span>`).join('');
  store.set('tgds_auto',{t:$('#aText').value,s:$('#aSize').value,w:$('#aw').value,h:$('#ah').value,u:$('#au').value,sg:$('#aSuggest').checked,kd:$('#aKind').value,st:$('#aStyle').value,mk:$('#aMock').checked,fr,sj:$('#aSubj').value,wh:$('#aWho').value,lk:$('#aLook').value})},150)}
 const curP=i=>$(`#aIdeas textarea[data-i="${i}"]`).value;
-$('#aIdeas').addEventListener('click',e=>{const t=e.target,fr=segVal('aFor');
+$('#aIdeas').addEventListener('click',e=>{const t=e.target,fr=segVal('aFor');if(t.id==='aTry'){$('#aText').value=MAU;aRender();return}
  if(t.dataset.go!=null)copy(curP(t.dataset.go),`Đã copy — dán vào ${NAME[fr]}`);
  if(t.dataset.cp!=null)copy(curP(t.dataset.cp),'Đã copy prompt');
  if(t.dataset.cl!=null){const att=[$('#aPhoto').checked&&'ảnh của tiệm',$('#aLogo').checked&&'logo'].filter(Boolean).join(' và ');copy(`Claude ơi, dùng Chrome của tôi (đã đăng nhập sẵn ${NAME[fr]}): mở ${URL_[fr]}, mở cuộc trò chuyện mới${att?`, đính kèm ${att} tôi gửi kèm tin nhắn này`:''}, dán nguyên prompt bên dưới để tạo ảnh. Tạo 2 phương án, tải về thư mục Downloads ở kích thước lớn nhất, rồi báo tôi bản nào đúng chữ tiếng Việt nhất.\n\nPROMPT:\n${curP(t.dataset.cl)}`,'Đã copy lệnh — dán vào khung chat Claude')}});
@@ -1074,11 +1245,15 @@ $('#aSize').addEventListener('change',()=>{aDims();aRender()});
 $('#aStyle').innerHTML+=STY2.map(x=>`<option value="${x.k}">${x.n}</option>`).join('');
 $('#aKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 $('#aKind').addEventListener('change',()=>{$('#aSize').value=KINDS[$('#aKind').value].size;aDims();aRender()});
-{const sv=store.get('tgds_auto',null);if(sv&&sv.t!=null){$('#aText').value=sv.t;$('#aSize').value=sv.s;$('#aSuggest').checked=sv.sg!==false;if(sv.kd){$('#aKind').value=sv.kd;if(sv.st)$('#aStyle').value=sv.st;$('#aMock').checked=!!sv.mk}if(sv.sj){$('#aSubj').value=sv.sj;$('#aWho').value=sv.wh;$('#aLook').value=sv.lk}if(sv.fr)$$('#aFor button').forEach(b=>b.classList.toggle('on',b.dataset.v===sv.fr))}else{$('#aText').value='Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail • Nối mi\nGiảm 20% dịp cuối năm\n0909 123 456\nĐịa chỉ: 25 Nguyễn Trãi, phường 3';$('#aSize').value='bat3x1'}aDims();if(sv&&sv.s==='custom'){$('#aw').value=sv.w;$('#ah').value=sv.h;$('#au').value=sv.u}}
+{const sv=store.get('tgds_auto',null);if(sv&&sv.t!=null){$('#aText').value=sv.t;$('#aSize').value=sv.s;$('#aSuggest').checked=sv.sg!==false;if(sv.kd){$('#aKind').value=sv.kd;if(sv.st)$('#aStyle').value=sv.st;$('#aMock').checked=!!sv.mk}if(sv.sj){$('#aSubj').value=sv.sj;$('#aWho').value=sv.wh;$('#aLook').value=sv.lk}if(sv.fr)$$('#aFor button').forEach(b=>b.classList.toggle('on',b.dataset.v===sv.fr))}else $('#aSize').value='bat3x1';if($('#aText').value.trim()===MAU)$('#aText').value='';aDims();if(sv&&sv.s==='custom'){$('#aw').value=sv.w;$('#ah').value=sv.h;$('#au').value=sv.u}}
+
+if(document.fonts){let ft;FP.forEach(f=>[`${f[1]} 40px "${f[0]}"`,`600 40px "${f[2]}"`].forEach(q=>document.fonts.load(q,'Tiệm ẢNH ửỗ').then(()=>{clearTimeout(ft);ft=setTimeout(()=>{if(!$('#aIdeas details[open]'))aRender()},120)}).catch(()=>{})))}
+$('#aJump').addEventListener('click',()=>$('#aHead').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+if(window.IntersectionObserver)new IntersectionObserver(([e])=>$('#aJump').classList.toggle('off',e.isIntersecting||e.boundingClientRect.top<0)).observe($('#aHead'));
 
 /* ---------- khởi động ---------- */
+{const f=store.get('tgds_form',null);if(f&&/^Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail\n0909 123 456/.test(f.topic||''))store.set('tgds_form',null)}
 load();sizeUI();
-if(!store.get('tgds_form',null)){applyTpl(TPL[0]);$('#topic').value='Tiệm tóc Lan\nChuyên tóc nữ - uốn, nhuộm, phục hồi\nGội đầu dưỡng sinh • Làm nail\n0909 123 456\nĐịa chỉ: 25 Nguyễn Trãi, phường 3';auto()}
 gen();show(location.hash.slice(1)||'tu-dong');
 }
 </script>

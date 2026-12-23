@@ -510,11 +510,16 @@
       const vnd = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
       const sizeMb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
 
+      // Bảng giá khách lẻ còn 6 loại (chủ tiệm yêu cầu 23/12/2026): bỏ Ép 5K, Titan 834, Titan 403. Bảng đại lý không đổi.
+      const onlyMainFinishes = (rp) => {
+        const keep = rp.finishes.map((n) => !/(\b5k\b|titan\s*(834|403))/i.test(n));
+        return { ...rp, finishes: rp.finishes.filter((_, i) => keep[i]), rows: rp.rows.map((r) => ({ ...r, prices: r.prices.filter((_, i) => keep[i]) })) };
+      };
       function currentTable() {
         if (state.customerType === 'daily') {
           return relabel(state.config?.agent?.agentPrices?.rows?.length ? state.config.agent.agentPrices : FALLBACK_AGENT);
         }
-        return relabel(state.config?.retail?.retailPrices?.rows?.length ? state.config.retail.retailPrices : FALLBACK_RETAIL);
+        return onlyMainFinishes(relabel(state.config?.retail?.retailPrices?.rows?.length ? state.config.retail.retailPrices : FALLBACK_RETAIL));
       }
 
       // Đổi chữ "HD" trong tên loại ép gỗ thành "tráng gương" (theo yêu cầu chủ tiệm 12/2026).
@@ -611,6 +616,16 @@
             if (sub - special > discount) {
               discount = sub - special;
               hint = `Áp dụng giá tốt nhất 2.500đ/tấm (tiết kiệm ${vnd(discount)})`;
+            }
+          }
+          // Sát mốc (giống app quản lý, 23/12/2026): 99 tấm không đắt hơn 100 tấm → tính bằng tiền của mốc trên.
+          const best = { '10x15': { 100: 2000, 200: 2000 }, '13x18': { 100: 2500, 200: 2400 } }[state.size] || {};
+          for (const [min, off] of [[50, 10], [100, 15], [200, 20]]) {
+            if (qty >= min) continue;
+            const pay = min * Math.min(best[min] || Infinity, (unit * (100 - off)) / 100);
+            if (sub - pay > discount) {
+              discount = Math.round(sub - pay);
+              hint = `Tính bằng giá in ${min} tấm cho rẻ hơn (tiết kiệm ${vnd(discount)})`;
             }
           }
         }

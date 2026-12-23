@@ -660,12 +660,12 @@
     #bang-gia[data-mode="single"] #uoc-tinh-gia, #bang-gia[data-mode="press"] #uoc-tinh-gia, #bang-gia[data-mode="print"] #chat-lieu { display: none; }
     #bang-gia[data-mode="print"] .price-card:not([data-card="print"]), #bang-gia[data-mode="press"] .price-card:not([data-card="press"]), #bang-gia[data-mode="wood"] .price-card:not([data-card="wood"]), #bang-gia[data-mode="mirror"] .price-card:not([data-card="mirror"]) { display: none; }
     #bang-gia { overflow: clip; } /* hidden vẫn bị trình duyệt cuộn lệch ngang */
-    /* 4 bảng giá riêng: in, ép, ép gỗ, tráng gương */
+    /* 4 bảng giá riêng: in, ép plastic, ép gỗ, tráng gương */
     .price-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .price-kinds a { display: grid; place-items: center; min-height: 52px; padding: 6px 4px; border-radius: 14px; border: 1px solid rgba(229,185,122,.35); background: #11131c; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; }
     .price-kinds a[aria-current="page"] { background: #E5B97A; border-color: #E5B97A; color: #0b0f19; }
     .price-kinds a:focus-visible { outline: 3px solid #FFE3B3; outline-offset: 2px; }
-    @media (max-width: 480px) { .freeze-table :is(th, td) { padding-inline: 5px !important; font-size: 13px; } #mirror-prices :is(th, td) { padding-inline: 3px !important; font-size: 12.5px; } }
+    @media (max-width: 480px) { .freeze-table :is(th, td) { padding-inline: 5px !important; font-size: 13px; } #mirror-prices :is(th, td) { padding-inline: 3px !important; font-size: 12px; } #mirror-prices thead th { white-space: normal; line-height: 1.25; } }
     #bang-gia[data-mode="single"] #price-showcase-subtitle, #bang-gia[data-mode="single"] #price-showcase-note { display: none; }
     /* Tên mục đã có ở thanh tiêu đề nên ẩn tiêu đề trùng bên trong */
     body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child h2, body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child h2 ~ .font-serif, body.views :is(#dich-vu, #khuyen-mai, #gui-anh, #lien-he) .reveal:first-child span:has(> .h-px), body.views #combo-cuoi-heading { display: none; }
@@ -1119,7 +1119,7 @@
         <div id="retail-price-block" data-price-panel="in-anh" class="mt-6 space-y-6">
           <nav aria-label="Chọn bảng giá" class="price-kinds">
             <a href="#gia-in-anh">In ảnh</a>
-            <a href="#gia-ep-plastic">Ép plastic, 5K</a>
+            <a href="#gia-ep-plastic">Ép plastic</a>
             <a href="#gia-ep-go">Ép gỗ</a>
             <a href="#gia-trang-guong">Tráng gương</a>
           </nav>
@@ -1146,8 +1146,8 @@
             </details>
           </section>
           <section id="gia-ep-plastic" data-card="press" class="price-card scroll-mt-24 rounded-3xl border border-champagne/30 bg-surface/85 p-3 sm:p-6">
-            <h3 class="text-xl font-extrabold text-white">Giá ép plastic, ép 5K</h3>
-            <p class="mt-1 text-sm text-silver">Dấu “—”: chưa có giá.</p>
+            <h3 class="text-xl font-extrabold text-white">Giá ép plastic</h3>
+            <p class="mt-1 text-sm text-silver">Bọc kín hai mặt bằng nhựa trong.</p>
             <div id="press-prices" class="mt-4"></div>
             <button id="press-more-btn" type="button" aria-controls="press-prices" class="more-btn mt-3">Xem đủ các khổ</button>
           </section>
@@ -1865,7 +1865,7 @@
     // Mỗi mục là một "trang" trong trang chủ: sections = các khối được hiện.
     window.TG_VIEWS = {
       'gia-in-anh': { title: 'In ảnh', icon: 'in-anh', sections: ['bang-gia'], tab: 'in-anh', mode: 'print', svc: 'in-anh', calc: 'in_le' },
-      'gia-ep-plastic': { title: 'Ép plastic, 5K', icon: 'in-anh', sections: ['bang-gia'], tab: 'in-anh', mode: 'press', svc: 'ep-plastic' },
+      'gia-ep-plastic': { title: 'Ép plastic', icon: 'in-anh', sections: ['bang-gia'], tab: 'in-anh', mode: 'press', svc: 'ep-plastic' },
       'gia-ep-go': { title: 'Ép gỗ', icon: 'ep-go', sections: ['bang-gia'], tab: 'in-anh', mode: 'wood', svc: 'ep-anh-go', calc: 'ep_go', finish: /go/ },
       'gia-trang-guong': { title: 'Tráng gương', icon: 'ep-go', sections: ['bang-gia'], tab: 'in-anh', mode: 'mirror', svc: 'ep-anh-go', calc: 'ep_go', finish: /guong/ },
       'gia-anh-the': { title: 'Ảnh thẻ', icon: 'anh-the', sections: ['bang-gia', 'truoc-sau'], tab: 'anh-the', mode: 'single', svc: 'chup-anh-the', ba: 'idphoto' },
@@ -3501,6 +3501,21 @@
       return name;
     }
 
+    function finishKind(name) {
+      const f = foldPriceLabel(name);
+      return /guong|titan|\b5k\b/.test(f) ? 'mirror' : /\bgo\b/.test(f) ? 'wood' : 'press';
+    }
+
+    // Xếp loại rẻ trước, mắc sau. So từng cặp loại trên các khổ cả hai đều có giá: loại nào rẻ hơn ở nhiều khổ hơn thì đứng trước (khổ phổ biến tính gấp đôi).
+    function cheapFirst(cols, rows) {
+      const score = (a) => cols.reduce((sum, b) => {
+        const diff = rows.reduce((n, r) => (r.prices[a] && r.prices[b] ? n + Math.sign(r.prices[b] - r.prices[a]) * (POPULAR_SIZES.includes(normalizeSizeKey(r.size)) ? 2 : 1) : n), 0);
+        return sum + Math.sign(diff);
+      }, 0);
+      const scores = new Map(cols.map((c) => [c, score(c)]));
+      return [...cols].sort((a, b) => scores.get(b) - scores.get(a) || a - b);
+    }
+
     function renderRetailPriceTable() {
       const rp = effectiveRetailPrices();
       const { finishes, rows } = rp;
@@ -3526,15 +3541,12 @@
           </table>
         </div>`;
       };
-      // Chia cột vào 4 bảng: in, ép (plastic, 5K), ép gỗ (thường, bọc viền), tráng gương (bọc viền, Titan).
+      // Chia cột vào 4 bảng: in, ép plastic, ép gỗ (thường, bọc viền), tráng gương (bọc viền, 5K, Titan). Trong mỗi bảng, loại rẻ xếp trước.
       const kinds = { print: [], press: [], wood: [], mirror: [] };
       finishes.forEach((name, i) => {
-        const f = foldPriceLabel(name);
-        const kind = basicIdx.includes(i) && !/plastic/.test(f) ? 'print'
-          : /guong|titan/.test(f) ? 'mirror'
-            : /\bgo\b/.test(f) ? 'wood' : 'press';
-        kinds[kind].push(i);
+        kinds[basicIdx.includes(i) && !/plastic/.test(foldPriceLabel(name)) ? 'print' : finishKind(name)].push(i);
       });
+      Object.keys(kinds).forEach((key) => { kinds[key] = cheapFirst(kinds[key], rows); });
       const pick = (list, key) => {
         const popular = list.filter((r) => POPULAR_SIZES.includes(normalizeSizeKey(r.size)));
         const btn = document.getElementById(`${key}-more-btn`);
@@ -3544,7 +3556,7 @@
         btn.setAttribute('aria-expanded', String(priceExpanded[key]));
         return canFold && !priceExpanded[key] ? popular : list;
       };
-      const labels = { print: 'Giá in ảnh', press: 'Giá ép plastic, ép 5K', wood: 'Giá ép gỗ', mirror: 'Giá tráng gương' };
+      const labels = { print: 'Giá in ảnh', press: 'Giá ép plastic', wood: 'Giá ép gỗ', mirror: 'Giá tráng gương' };
       Object.entries(kinds).forEach(([key, cols]) => {
         const box = document.getElementById(`${key}-prices`);
         const list = pick(rows.filter((r) => cols.some((i) => Boolean(r.prices[i]))), key);
@@ -3578,7 +3590,7 @@
       const { basicIdx, woodIdx } = splitPriceColumns(rp);
       const wood = calcState.type === 'ep_go';
       const woodSelect = document.getElementById('calc-wood-select');
-      const woodNames = woodIdx.map((i) => rp.finishes[i]);
+      const woodNames = ['wood', 'mirror', 'press'].flatMap((k) => cheapFirst(woodIdx.filter((i) => finishKind(rp.finishes[i]) === k), rp.rows)).map((i) => rp.finishes[i]);
       document.getElementById('calc-wood-wrap').classList.toggle('hidden', !wood || !woodNames.length);
       woodSelect.replaceChildren(...woodNames.map((name) => new Option(name, name)));
       // Giá từ app tải về có thể ghi tên dài hơn (VD "Tráng gương 8K Titan 007"): giữ đúng loại khách đang chọn.

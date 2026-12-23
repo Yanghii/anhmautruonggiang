@@ -3581,7 +3581,8 @@
       const woodNames = woodIdx.map((i) => rp.finishes[i]);
       document.getElementById('calc-wood-wrap').classList.toggle('hidden', !wood || !woodNames.length);
       woodSelect.replaceChildren(...woodNames.map((name) => new Option(name, name)));
-      if (woodNames.length && !woodNames.includes(calcState.wood)) calcState.wood = woodNames[0];
+      // Giá từ app tải về có thể ghi tên dài hơn (VD "Tráng gương 8K Titan 007"): giữ đúng loại khách đang chọn.
+      if (woodNames.length && !woodNames.includes(calcState.wood)) calcState.wood = woodNames.find((n) => shortFinish(n) === shortFinish(calcState.wood || '')) || woodNames[0];
       woodSelect.value = calcState.wood;
       const printCol = basicIdx.find((i) => !/plastic/.test(foldPriceLabel(rp.finishes[i]))) ?? basicIdx[0] ?? 0;
       const sizes = rp.rows.filter((r) => wood ? woodIdx.some((i) => Boolean(r.prices[i])) : Boolean(r.prices[printCol]));

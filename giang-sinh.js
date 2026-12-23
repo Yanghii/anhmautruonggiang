@@ -48,6 +48,12 @@
   var STAR = 'M12 0l1.700 9.100L20 12l-6.300 2.900L12 24l-1.700-9.100L4 12l6.300-2.900z';
   var snowCap = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="16" viewBox="0 0 120 16" preserveAspectRatio="none"><path fill="#fff" stroke="#B9CBDD" stroke-width=".8" d="M4 5Q4 1 12 1H108Q116 1 116 5Q115 9 109 8Q104 7 101 10Q97 14 92 9Q87 6 80 8Q74 9 70 12Q65 15 61 9Q56 6 48 8Q42 9 38 13Q33 15 30 9Q26 6 18 9Q6 12 4 5Z"/></svg>';
 
+  function sky() {
+    var o = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" fill="#FFF3D6">';
+    for (var i = 0; i < 46; i++) { var y = rnd() * 410; o += '<circle cx="' + (rnd() * 480).toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (0.5 + rnd() * 1.1).toFixed(1) + '" opacity="' + (0.25 + rnd() * 0.6 * (1 - y / 520)).toFixed(2) + '"/>'; }
+    return o + '</svg>';
+  }
+
   var css = [
     '.noel-day{position:absolute;left:0;right:0;top:100%;height:' + H + 'px;margin-top:-4px;pointer-events:none;z-index:1;transition:opacity .35s ease;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}',
     '.noel-day,.noel-day i{background-repeat:repeat-x;background-position:50% 0;background-size:' + W + 'px ' + H + 'px}',
@@ -65,27 +71,34 @@
     '#brand-logo-link{position:relative}',
     '.pick{position:relative}',
     '.pick::before{content:"";position:absolute;left:-3px;right:-3px;top:-5px;height:16px;pointer-events:none;background:' + uri(snowCap) + ' 50% 0/100% 100% no-repeat}',
-    '.noel-canh{position:relative;overflow:hidden;background:linear-gradient(180deg,#07101f,#10233d 62%,#24405a);color:#F8EFDC;text-align:center;padding:34px 20px 0}',
-    '.noel-canh h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,7vw,42px);line-height:1.2;color:#FFDF9E}',
-    '.noel-canh p{margin:10px auto 0;max-width:36rem;font-size:16px;line-height:1.6;color:#F8EFDC;text-wrap:balance}',
-    '.noel-canh small{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:#FFCF6B}',
-    '.noel-canh>svg{display:block;overflow:visible;width:max(100%,720px);margin:6px 0 -1px 50%;transform:translateX(-50%);max-height:none}',
-    '@media(min-width:1000px){.noel-canh>svg{width:1000px}}',
-    '@keyframes noel-nhay{50%{opacity:.25}}@keyframes noel-sao{50%{opacity:.65}}',
-    '@media(prefers-reduced-motion:no-preference){.noel-day i{animation:noel-nhay 3.200s ease-in-out infinite}.noel-day i:nth-child(2){animation-delay:-1.600s}.noel-tia{animation:noel-sao 4s ease-in-out infinite}}',
+    '.noel-canh{position:relative;isolation:isolate;overflow:hidden;color:#FBF1DC;text-align:center;padding:40px 22px 0;background:radial-gradient(120% 60% at 50% 100%,#2b4a66 0,rgba(43,74,102,0) 70%),linear-gradient(180deg,#050b18 0,#0a1830 45%,#17324d 100%)}',
+    '.noel-canh::before{content:"";position:absolute;inset:0;z-index:-2;background:' + uri(sky()) + ' 50% 0/480px 420px repeat-x}',
+    '.noel-roi{position:absolute;z-index:-1;left:50%;top:88px;bottom:40px;width:1000px;transform:translateX(-50%);transform-origin:50% 0;background:conic-gradient(from 180deg at 50% 0,rgba(255,222,150,.42) 0deg,rgba(255,220,146,.26) 5deg,rgba(255,218,140,.09) 12deg,transparent 21deg,transparent 339deg,rgba(255,218,140,.09) 348deg,rgba(255,220,146,.26) 355deg,rgba(255,222,150,.42) 360deg);-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.62) 45%,rgba(0,0,0,.5) 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.62) 45%,rgba(0,0,0,.5) 80%,transparent 100%)}',
+    '.noel-ngoi{display:block;width:92px;height:112px;margin:0 auto 14px;filter:drop-shadow(0 0 16px rgba(255,214,130,.85))}',
+    '.noel-nho{margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#FFD98F}',
+    '.noel-canh h2{margin:8px 0 0;font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;color:#FFE2A0;background:linear-gradient(175deg,#FFF6DD 8%,#FFDD94 48%,#DFA24C 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em}',
+    '.noel-canh h2 span{display:block;font-size:clamp(54px,15.5vw,92px);letter-spacing:-.015em}',
+    '.noel-canh h2 em{display:block;font-size:clamp(31px,8.9vw,54px);font-style:italic}',
+    '.noel-vach{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 18px;max-width:260px}',
+    '.noel-vach::before,.noel-vach::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#E5B97A)}.noel-vach::after{transform:scaleX(-1)}',
+    '.noel-vach svg{width:16px;height:16px;fill:#FFD98F}',
+    '.noel-cau{margin:0 auto;max-width:34rem;font-family:"Playfair Display",Georgia,serif;font-size:clamp(17px,4.600vw,21px);line-height:1.6;font-style:italic;font-weight:500;color:#F6E9CF;text-wrap:balance}',
+    '.noel-cau strong{display:block;margin-bottom:6px;font-size:1.22em;line-height:1.42;font-weight:600;color:#fff;text-wrap:balance}',
+    '.noel-dc{display:inline-block;margin:16px 0 0;padding:6px 18px;border:1px solid rgba(255,217,143,.55);border-radius:999px;font-size:15px;font-weight:800;color:#FFD98F;background:rgba(8,18,36,.55)}',
+    '.noel-canh>.noel-dem{display:block;overflow:visible;width:max(100%,720px);margin:22px 0 -1px 50%;transform:translateX(-50%);max-height:none}',
+    '@media(min-width:1000px){.noel-canh{padding-top:56px}.noel-canh>.noel-dem{width:1000px}.noel-roi{top:104px}}',
+    '@keyframes noel-nhay{50%{opacity:.25}}@keyframes noel-sao{50%{opacity:.8;transform:scale(1.06)}}',
+    '@media(prefers-reduced-motion:no-preference){.noel-day i{animation:noel-nhay 3.200s ease-in-out infinite}.noel-day i:nth-child(2){animation-delay:-1.600s}.noel-ngoi{animation:noel-sao 4s ease-in-out infinite}.noel-roi{transition:transform 1.600s cubic-bezier(.2,.7,.2,1),opacity 1.200s ease}.noel-cho .noel-roi{transform:translateX(-50%) scaleY(0);opacity:0}}',
     '@media print{[data-noel]{display:none!important}.pick::before{display:none}}'
   ].join('\n');
 
   // Bết-lê-hem trong đêm: ngôi sao, chuồng chiên, Ma-ri, Giô-sép và máng cỏ
-  var scene = '<svg viewBox="0 0 1000 250" aria-hidden="true">' +
+  var scene = '<svg class="noel-dem" viewBox="0 84 1000 166" aria-hidden="true">' +
     '<defs><radialGradient id="noelAm"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".5" stop-color="#F0A848" stop-opacity=".4"/><stop offset="1" stop-color="#F0A848" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="noelTia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B5" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9B5" stop-opacity="0"/></linearGradient></defs>' +
-    '<g fill="#FFF3D6"><circle cx="205" cy="40" r="1.500"/><circle cx="270" cy="82" r="1.200"/><circle cx="330" cy="22" r="1.700"/><circle cx="395" cy="66" r="1.200"/><circle cx="610" cy="30" r="1.500"/><circle cx="668" cy="74" r="1.200"/><circle cx="742" cy="38" r="1.700"/><circle cx="120" cy="70" r="1.300"/><circle cx="860" cy="66" r="1.400"/></g>' +
+    '</defs>' +
     '<path fill="#16304a" d="M-1500 176Q-1150 150 -800 182T-300 172Q-120 196 0 188Q130 140 270 178T520 172T780 168T1000 182Q1200 200 1400 170T2500 180V250H-1500Z"/>' +
     '<g fill="#0d2035"><path d="M172 196v-30h26v-14h30v20h22v-10q12-14 24 0v34zM724 196v-24h24v-18h30v12h20v-8q13-15 26 0v38z"/></g>' +
     '<g fill="#FFCF6B"><path d="M206 162h6v8h-6zM182 176h5v7h-5zM756 164h6v8h-6zM806 172h5v8h-5z"/></g>' +
-    '<g class="noel-tia"><path fill="url(#noelTia)" d="M497 46h6l34 150h-74z"/></g>' +
-    '<path fill="#FFE7AE" d="M500 4l4.500 30L528 40l-23.500 6L500 92l-4.500-46L472 40l23.500-6z"/>' +
     '<ellipse cx="500" cy="196" rx="118" ry="66" fill="url(#noelAm)"/>' +
     '<g fill="#050b14"><path d="M500 112l98 46-5 9-93-43-93 43-5-9z"/><path d="M418 158h9v70h-9zM573 158h9v70h-9z"/>' +
     '<path d="M-1500 230Q-700 222 0 226Q250 206 500 217T1000 224Q1700 232 2500 224V252H-1500Z"/>' +
@@ -141,8 +154,8 @@
   // Chủ đề và câu gốc lễ Giáng Sinh của Hội Thánh Tin Lành Việt Nam (Miền Nam), mỗi năm thêm một dòng.
   // Nguồn 2026: httlvn.org/chu-de-cac-ngay-le-trong-nam-2026.html. Năm chưa có thì dùng câu chung.
   var theme = {
-    2026: ['Ngôi Lời Trở Nên Xác Thịt', 'Ngôi Lời đã trở nên xác thịt, ở giữa chúng ta, đầy ơn và lẽ thật; chúng ta đã ngắm xem sự vinh hiển của Ngài, thật như vinh hiển của Con một đến từ nơi Cha.', 'Giăng 1:14']
-  }[year] || ['Giáng Sinh an lành', '…hôm nay tại thành Đa-vít đã sanh cho các ngươi một Đấng Cứu thế, là Christ, là Chúa.', 'Lu-ca 2:11'];
+    2026: { chu: 'Ngôi Lời', de: 'Trở Nên Xác Thịt', dam: 'Ngôi Lời đã trở nên xác thịt, ở giữa chúng ta,', cau: 'đầy ơn và lẽ thật; chúng ta đã ngắm xem sự vinh hiển của Ngài, thật như vinh hiển của Con một đến từ nơi Cha.', dc: 'Giăng 1:14' }
+  }[year] || { chu: 'Giáng Sinh', de: 'an lành', dam: '…hôm nay tại thành Đa-vít đã sanh cho các ngươi', cau: 'một Đấng Cứu thế, là Christ, là Chúa.', dc: 'Lu-ca 2:11' };
 
   function start() {
     var st = el('style', ''); st.textContent = css; document.head.appendChild(st);
@@ -171,9 +184,26 @@
 
     var footer = document.querySelector('body > footer') || document.querySelector('footer');
     if (footer) {
-      var box = el('section', 'noel-canh', '<h2>' + theme[0] + '</h2><p>“' + theme[1] + '”<small>' + theme[2] + '</small></p>' + scene);
+      var box = el('section', 'noel-canh', '<div class="noel-roi" aria-hidden="true"></div>' +
+        '<svg class="noel-ngoi" viewBox="0 0 92 112" aria-hidden="true"><path fill="#FFF2CC" d="M46 0l5 43L84 50 51 57l-5 55-5-55L8 50l33-7z"/><path fill="#FFE09A" d="M46 30l4.500 15.500L66 50l-15.500 4.500L46 70l-4.500-15.500L26 50l15.500-4.500z" transform="rotate(45 46 50)"/><circle cx="46" cy="50" r="6" fill="#fff"/></svg>' +
+        '<p class="noel-nho">Chủ đề Giáng Sinh ' + year + '</p>' +
+        '<h2><span>' + theme.chu + '</span> <em>' + theme.de + '</em></h2>' +
+        '<div class="noel-vach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + STAR + '"/></svg></div>' +
+        '<p class="noel-cau"><strong>“' + theme.dam + '</strong> ' + theme.cau + '”</p><p class="noel-dc">' + theme.dc + '</p>' + scene);
       box.setAttribute('aria-label', 'Lời chúc Giáng Sinh');
       footer.before(box);
+      // Trang con chưa có phông chữ kiểu của chủ đề thì tải thêm
+      if (!document.querySelector('link[href*="Playfair"]')) {
+        var font = el('link', ''); font.rel = 'stylesheet';
+        font.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap';
+        document.head.appendChild(font);
+      }
+      // Ánh sao rọi xuống khi khách lướt tới
+      if (!calm && 'IntersectionObserver' in window) {
+        box.classList.add('noel-cho');
+        var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { box.classList.remove('noel-cho'); io.disconnect(); } }, { threshold: 0.25 });
+        io.observe(box);
+      }
     }
 
     var hero = document.getElementById('hero-section');

@@ -1585,4 +1585,8 @@ window.addEventListener('resize', draw);
 })();
 </script>
 
+<style>/* Hiệu ứng 24/12/2026: nút nhún, mẫu nhấc lên khi chạm */
+button{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .32s cubic-bezier(.2,1.5,.4,1),background-color .2s,box-shadow .2s}button:active:not(:disabled){scale:.95}}</style>
+<script src="/lib/cham.js?v=20261224e" data-mau="255,79,160" defer></script>
 </body></html>

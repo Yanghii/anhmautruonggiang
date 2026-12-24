@@ -105,49 +105,42 @@
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261222" />
   <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224c" />
-  <script src="/lib/hieu-ung.js?v=20261224c" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224e" />
+  <script src="/lib/hieu-ung.js?v=20261224e" defer></script>
+  <link rel="stylesheet" href="/css/trang-con.css?v=20261224e" />
+  <script src="/lib/trang-con.js?v=20261224e" defer></script>
 </head>
 <body class="bg-obsidian text-[#F5F5F7] font-sans antialiased">
-  <header class="sticky top-0 z-40 border-b border-champagne/25 bg-[#0c0d16]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="/" class="flex items-center gap-2.5">
-        <img src="/img/favicon-96.png" alt="Logo Ảnh Màu Trường Giang" width="40" height="40" class="h-10 w-10 rounded-xl border border-champagne/35 bg-surface p-1" />
-        <div>
-          <span class="block text-base font-extrabold text-champagne sm:text-lg">Ảnh Màu Trường Giang</span>
-          <span class="block text-[11px] text-silver">Xã Phước Hải • Zalo 0888 191 504</span>
-        </div>
-      </a>
-      <div class="flex items-center gap-2">
-        <a href="/#bang-gia" class="hidden rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne hover:text-champagne sm:inline-flex">Bảng giá in ảnh</a>
-        <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[40px] items-center rounded-xl bg-zalo px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-500">Nhắn Zalo</a>
-      </div>
+  <header class="tc-dau">
+    <div>
+      <a href="/" class="tc-hieu"><img src="/img/favicon-96.png" alt="" width="42" height="42" /><span><b>Ảnh Màu Trường Giang</b><small>Xã Phước Hải • 0888 191 504</small></span></a>
+      <div class="tc-nut"><a href="/#bang-gia">Bảng giá</a><a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a><button type="button" class="tc-sang" data-theme-toggle aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button></div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
+  <main class="tc mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
     <nav aria-label="Breadcrumb" class="text-xs text-silver">
       <a href="/" class="hover:text-champagne">Trang chủ</a>
       <span class="mx-2">/</span>
       <span class="text-white">Chụp ảnh thẻ Phước Hải</span>
     </nav>
 
-    <section class="mt-6 grid items-center gap-8 lg:grid-cols-12">
+    <section class="tc-mo mt-6 grid items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <span class="inline-flex items-center gap-2 rounded-full border border-champagne/35 bg-champagne/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-champagne">
           Lấy liền 5–10 phút • Chỉ 25.000đ/bộ
         </span>
         <h1 class="mt-4 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-          Chụp Ảnh Thẻ Lấy Liền tại <span class="text-champagne">Phước Hải</span>
+          Chụp Ảnh Thẻ Lấy Liền tại <em>Phước Hải</em>
         </h1>
-        <p class="mt-4 text-sm leading-relaxed text-silver sm:text-base">
+        <p class="mt-4 text-base leading-relaxed text-silver">
           Tại <strong class="text-white">Ảnh Màu Trường Giang</strong> (ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh — khu vực Phước Hải, Đất Đỏ, Bà Rịa - Vũng Tàu cũ), bạn được chụp dưới ánh sáng studio đều đẹp, chỉnh sửa tỉ mỉ giữ nét mặt tự nhiên và lấy ảnh in sắc nét ngay trong vài phút.
         </p>
-        <ul class="mt-5 grid gap-2.5 text-sm text-white/90 sm:grid-cols-2">
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Đủ cỡ 2×3, 3×4, 4×6, visa, hộ chiếu</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Nền xanh hoặc nền trắng chuẩn hồ sơ</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Chỉnh da mịn tự nhiên, tóc &amp; áo gọn gàng</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Nhận chỉnh &amp; in lại ảnh thẻ gửi qua Zalo</li>
+        <ul class="tc-y">
+          <li>Đủ cỡ 2×3, 3×4, 4×6, visa, hộ chiếu</li>
+          <li>Nền xanh hoặc nền trắng chuẩn hồ sơ</li>
+          <li>Chỉnh da mịn tự nhiên, tóc &amp; áo gọn gàng</li>
+          <li>Nhận chỉnh &amp; in lại ảnh thẻ gửi qua Zalo</li>
         </ul>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-champagne px-6 py-3 text-sm font-extrabold text-obsidian shadow-goldGlow transition hover:bg-white">
@@ -159,77 +152,54 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 lg:col-span-5">
-        <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surface">
-          <img src="/img/site/ba-idphoto-before.webp" alt="Ảnh thẻ chụp gốc trước khi chỉnh sửa tại Ảnh Màu Trường Giang" loading="eager" decoding="async" class="aspect-[3/4] w-full object-cover object-top" />
-          <figcaption class="px-3 py-2 text-center text-xs text-silver">Ảnh chụp gốc</figcaption>
-        </figure>
-        <figure class="overflow-hidden rounded-2xl border border-champagne/40 bg-surface shadow-goldGlow">
-          <img src="/img/site/ba-idphoto-after-blue.webp" alt="Ảnh thẻ sau khi chỉnh sửa nền xanh chuẩn hồ sơ tại Phước Hải" loading="eager" decoding="async" class="aspect-[3/4] w-full object-cover object-top" />
-          <figcaption class="px-3 py-2 text-center text-xs font-bold text-champagne">Sau chỉnh sửa (nền xanh)</figcaption>
-        </figure>
-        <figure class="col-span-2 overflow-hidden rounded-2xl border border-white/10 bg-surface">
-          <img src="/img/site/ba-idphoto-after-white.webp" alt="Ảnh thẻ nền trắng chuẩn hộ chiếu visa bằng lái tại Ảnh Màu Trường Giang" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover object-top" />
-          <figcaption class="px-3 py-2 text-center text-xs text-silver">Phiên bản nền trắng chuẩn hộ chiếu, visa, hồ sơ điện tử</figcaption>
-        </figure>
+      <div class="lg:col-span-5">
+        <div class="tc-ss" id="the-ss" style="aspect-ratio:4 / 5"><img src="/img/site/ba-idphoto-before.webp" alt="Ảnh thẻ chụp tại Ảnh Màu Trường Giang, Phước Hải, trước khi làm" loading="eager" decoding="async" /><div class="sau"><img src="/img/site/ba-idphoto-after-blue.webp" alt="Ảnh thẻ chụp tại Ảnh Màu Trường Giang, Phước Hải, sau khi làm" loading="eager" decoding="async" data-nen="xanh" /><img src="/img/site/ba-idphoto-after-white.webp" alt="Ảnh thẻ nền trắng sau khi chỉnh sửa" data-nen="trang" data-an loading="lazy" decoding="async" /></div><span>Trước</span><span>Sau</span><input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh ảnh trước và sau" /></div>
+        <div class="tc-chon" data-cho="the-ss"><button type="button" data-nen="xanh" aria-pressed="true" style="--m:#1f9bef">Nền xanh</button><button type="button" data-nen="trang" aria-pressed="false" style="--m:#fff">Nền trắng</button></div>
       </div>
     </section>
 
-    <section class="mt-14 rounded-3xl border border-champagne/25 bg-surface p-6 sm:p-8">
+    <section class="mt-14">
       <h2 class="text-2xl font-extrabold text-white">Bảng giá &amp; quy trình chụp ảnh thẻ</h2>
-      <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">1. Chụp trực tiếp tại tiệm</p>
-          <p class="mt-2 text-2xl font-extrabold text-white">25.000đ / bộ</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Bao gồm chụp đèn studio, chỉnh sửa da/tóc/áo tự nhiên, cắt sẵn vuông vắn lấy liền sau 5–10 phút.</p>
-        </div>
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">2. Gửi ảnh điện thoại in gấp</p>
-          <p class="mt-2 text-2xl font-extrabold text-white">Gửi qua Zalo HD</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Bạn chụp chân dung rõ mặt rồi gửi Zalo 0888 191 504, tiệm tách nền xanh/trắng, chỉnh đẹp và in sẵn để bạn ghé lấy.</p>
-        </div>
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">3. Chuẩn mọi loại hồ sơ</p>
-          <p class="mt-2 text-2xl font-extrabold text-white">2×3 • 3×4 • 4×6</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Hồ sơ xin việc, học sinh – sinh viên, thi bằng lái xe, hộ chiếu, visa nước ngoài, thẻ công nhân.</p>
-        </div>
+      <div class="tc-ba">
+        <div><h3>1. Chụp trực tiếp tại tiệm</h3><p class="to">25.000đ / bộ</p><p>Bao gồm chụp đèn studio, chỉnh sửa da/tóc/áo tự nhiên, cắt sẵn vuông vắn lấy liền sau 5–10 phút.</p></div>
+        <div><h3>2. Gửi ảnh điện thoại in gấp</h3><p class="to">Gửi qua Zalo HD</p><p>Bạn chụp chân dung rõ mặt rồi gửi Zalo 0888 191 504, tiệm tách nền xanh/trắng, chỉnh đẹp và in sẵn để bạn ghé lấy.</p></div>
+        <div><h3>3. Chuẩn mọi loại hồ sơ</h3><p class="to">2×3 • 3×4 • 4×6</p><p>Hồ sơ xin việc, học sinh – sinh viên, thi bằng lái xe, hộ chiếu, visa nước ngoài, thẻ công nhân.</p></div>
       </div>
     </section>
 
     <section class="mt-12">
       <h2 class="text-2xl font-extrabold text-white">Câu hỏi thường gặp khi chụp ảnh thẻ</h2>
-      <div class="mt-5 space-y-3">
-        <details class="rounded-2xl border border-white/10 bg-surface p-4" open>
-          <summary class="cursor-pointer text-sm font-bold text-white">Chụp ảnh thẻ 25.000đ/bộ gồm những gì, có chỉnh sửa không?</summary>
-          <p class="mt-2 text-sm leading-relaxed text-silver">Có bạn nhé! Trọn gói 25.000đ đã bao gồm chụp ánh sáng studio, chỉnh sáng đều, làm mịn da tự nhiên, gọn tóc và ghép nền xanh/trắng chuẩn hồ sơ.</p>
+      <div class="tc-hoi">
+        <details open>
+          <summary>Chụp ảnh thẻ 25.000đ/bộ gồm những gì, có chỉnh sửa không?</summary>
+          <p>Có bạn nhé! Trọn gói 25.000đ đã bao gồm chụp ánh sáng studio, chỉnh sáng đều, làm mịn da tự nhiên, gọn tóc và ghép nền xanh/trắng chuẩn hồ sơ.</p>
         </details>
-        <details class="rounded-2xl border border-white/10 bg-surface p-4">
-          <summary class="cursor-pointer text-sm font-bold text-white">Mặc áo thường tới chụp có ghép áo sơ mi hoặc vest được không?</summary>
-          <p class="mt-2 text-sm leading-relaxed text-silver">Được nhé! Nếu bạn cần gấp mà chưa kịp mặc áo cổ bẻ, tiệm hỗ trợ ghép áo sơ mi hoặc vest lịch sự, cân màu khớp cổ tự nhiên.</p>
+        <details>
+          <summary>Mặc áo thường tới chụp có ghép áo sơ mi hoặc vest được không?</summary>
+          <p>Được nhé! Nếu bạn cần gấp mà chưa kịp mặc áo cổ bẻ, tiệm hỗ trợ ghép áo sơ mi hoặc vest lịch sự, cân màu khớp cổ tự nhiên.</p>
         </details>
-        <details class="rounded-2xl border border-white/10 bg-surface p-4">
-          <summary class="cursor-pointer text-sm font-bold text-white">Tiệm mở cửa mấy giờ và địa chỉ ở đâu?</summary>
-          <p class="mt-2 text-sm leading-relaxed text-silver">Tiệm mở cửa Thứ 2 – Thứ 7, từ 7:00 – 19:00 (Chủ nhật nghỉ) tại Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út, khu vực Phước Hải – Bà Rịa - Vũng Tàu cũ).</p>
+        <details>
+          <summary>Tiệm mở cửa mấy giờ và địa chỉ ở đâu?</summary>
+          <p>Tiệm mở cửa Thứ 2 – Thứ 7, từ 7:00 – 19:00 (Chủ nhật nghỉ) tại Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út, khu vực Phước Hải – Bà Rịa - Vũng Tàu cũ).</p>
         </details>
       </div>
     </section>
 
-    <section class="mt-12 rounded-3xl border border-white/10 bg-carbon p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
-      <div>
-        <h2 class="text-xl font-extrabold text-white">Xem thêm dịch vụ khác tại Ảnh Màu Trường Giang</h2>
-        <p class="mt-1 text-sm text-silver">In ảnh lẻ chỉ từ 1.000đ/tấm, phục hồi ảnh cũ, khung ảnh thờ, in bạt quảng cáo khổ lớn.</p>
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2.5 sm:mt-0">
-        <a href="/" class="rounded-xl bg-champagne px-4 py-2.5 text-xs font-bold text-obsidian hover:bg-white">Trang chủ &amp; Bảng giá</a>
-        <a href="/phuc-hoi-anh-cu-phuoc-hai" class="rounded-xl border border-white/15 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-champagne">Phục hồi ảnh cũ</a>
-        <a href="/in-bat-quang-cao-phuoc-hai" class="rounded-xl border border-white/15 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-champagne">In bạt quảng cáo</a>
+    <section class="mt-14">
+      <h2 class="text-2xl font-extrabold text-white">Dịch vụ khác của tiệm</h2>
+      <div class="tc-khac">
+        <a href="/#bang-gia"><img src="/img/vua/svc-in-anh-01.webp" alt="" loading="lazy" decoding="async" /><span>In ảnh và ép gỗ<small>Xem bảng giá</small></span></a>
+        <a href="/phuc-hoi-anh-cu-phuoc-hai"><img src="/img/vua/ba-restore-after.webp" alt="" loading="lazy" decoding="async" /><span>Phục hồi ảnh cũ<small>Ảnh thờ trọn bộ khung</small></span></a>
+        <a href="/in-bat-quang-cao-phuoc-hai"><img src="/img/vua/svc-in-bat-hiflex-01.webp" alt="" loading="lazy" decoding="async" /><span>In bạt quảng cáo<small>Từ 50.000đ/m²</small></span></a>
+        <a href="/combo-cuoi"><img src="/img/vua/svc-ep-anh-go-16.webp" alt="" loading="lazy" decoding="async" /><span>Combo ảnh cưới<small>Từ 699.000đ</small></span></a>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 bg-obsidian py-8 text-center text-xs text-silver">
-    <p class="font-semibold text-white">Ảnh Màu Trường Giang — Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</p>
-    <p class="mt-1">Zalo / Điện thoại: <a href="tel:0888191504" class="text-champagne hover:underline">0888 191 504</a> · Thứ 2 – Thứ 7: 7:00 – 19:00</p>
+  <footer class="tc-chan">
+    <p><b>Ảnh Màu Trường Giang</b><br>Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</p>
+    <p>Zalo / Điện thoại: <a href="tel:0888191504">0888 191 504</a> · Thứ 2 – Thứ 7: 7:00 – 19:00</p>
   </footer>
+  <nav class="tc-goi" aria-label="Liên hệ nhanh"><a href="tel:0888191504">Gọi tiệm</a><a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a></nav>
 </body>
 </html>

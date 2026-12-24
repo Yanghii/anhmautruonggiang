@@ -982,6 +982,32 @@
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
   </style>
+  <style>
+    /* HIỆU ỨNG (24/12/2026): đổi mục thì nội dung trượt lên lần lượt, dòng giá sáng khi rê hoặc chạm, xem mẫu mở ra êm */
+    :root { --em: cubic-bezier(.2,.9,.25,1); }
+    .tab-panel.is-active { animation: none; }
+    .tab-panel.is-active > * { animation: dl-len .55s var(--em) backwards; }
+    .tab-panel.is-active > :nth-child(2) { animation-delay: .07s; } .tab-panel.is-active > :nth-child(n+3) { animation-delay: .14s; }
+    @keyframes dl-len { from { opacity: 0; transform: translateY(20px); } }
+    .pillar, .tabs a, .brand-actions a, .map-btn, main button, main a { transition: transform .35s var(--em), border-color .25s, background-color .25s, color .25s; -webkit-tap-highlight-color: transparent; }
+    .pillar:active, .tabs a:active, .brand-actions a:active, .map-btn:active, main button:active { transform: scale(.965); }
+    .pillar-thumb { transition: transform .7s var(--em); }
+    .sheet tbody tr { transition: background-color .2s; }
+    .sheet tbody tr:active { background-color: rgba(243,201,139,.16); }
+    @media (hover: hover) { .pillar:hover { transform: translateY(-4px); } .pillar:hover .pillar-thumb { transform: scale(1.06) rotate(-1.5deg); } .sheet tbody tr:hover { background-color: rgba(243,201,139,.11); } }
+    #viewer[open] { animation: dl-mo .42s var(--em) both; }
+    @keyframes dl-mo { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+    #media > * { animation: dl-anh .5s var(--em) both; }
+    @keyframes dl-anh { from { opacity: 0; transform: scale(.94); } }
+    @media (max-width: 639px) {
+      /* Hàng mục cuộn ngang một dòng, đầu trang gọn hơn để thấy bảng giá sớm */
+      .tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-inline: -4vw; padding-inline: 4vw; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tabs a { flex: none !important; min-height: 46px; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tab-panel.is-active > *, #viewer[open], #media > * { animation: none; } }
+  </style>
+  <script src="/lib/cham.js?v=20261224e" defer></script>
 </head>
 <body>
   <header>

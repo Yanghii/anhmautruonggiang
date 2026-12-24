@@ -1,0 +1,63 @@
+/* GIAO DIỆN CHUNG CHO CÔNG CỤ (24/12/2026): Lọc ảnh, Dàn trang, Design Studio. Chỉ đổi phần nhìn, không đụng cách chạy. */
+:root { --cc-em: cubic-bezier(.2,.9,.25,1); }
+body.cc-loc, body.cc-dan { --gold: #E5B97A; --gold2: #F6D9A8; --bg: #0b0c11; --panel: #15161d; --card: #1c1e27; --line: #2d2f3b; --text: #F5F1EA; --muted: #B4B0AA; background: radial-gradient(1100px 460px at 50% -160px, rgba(229,185,122,.15), transparent 70%), var(--bg); }
+body.cc-dan { --bg2: #101117; --card2: #262834; --acc: #F6D9A8; }
+body.cc-loc, body.cc-dan { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:is(.cc-loc, .cc-dan) .brand b { font-weight: 800; letter-spacing: -.01em; }
+:is(.cc-loc, .cc-dan) .brand small { letter-spacing: .02em; }
+:is(.cc-loc, .cc-dan) button.primary { background: linear-gradient(135deg, #F6D9A8, #E5B97A); color: #21150A; font-weight: 800; box-shadow: 0 8px 20px -10px rgba(229,185,122,.7); }
+:is(.cc-loc, .cc-dan) :focus-visible { outline: 2px solid #FFE3B3; outline-offset: 2px; }
+
+/* Nút nhún khi bấm, nút vàng có vệt sáng khi rê chuột */
+:is(.cc-loc, .cc-dan, .cc-tk) :is(button, a.btn, .btn) { transition: transform .32s var(--cc-em), border-color .2s, background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+:is(.cc-loc, .cc-dan, .cc-tk) :is(button, a.btn, .btn):active:not(:disabled) { transform: scale(.955); }
+:is(.cc-loc, .cc-dan) button.primary { background-size: 100% 100%, 100% 100%; background-image: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%), linear-gradient(135deg, #F6D9A8, #E5B97A); background-size: 260% 100%, 100% 100%; background-position: 160% 0, 0 0; transition: transform .32s var(--cc-em), background-position .01s; }
+@media (hover: hover) { :is(.cc-loc, .cc-dan) button.primary:hover:not(:disabled) { background-position: -60% 0, 0 0; transition: transform .32s var(--cc-em), background-position .9s var(--cc-em); } }
+
+/* Hộp thoại nổi lên êm */
+:is(.cc-loc, .cc-dan) .modal.on { animation: cc-mo .25s ease-out both; }
+:is(.cc-loc, .cc-dan) .modal.on .box { border-radius: 22px; animation: cc-len .45s var(--cc-em) both; }
+@keyframes cc-mo { from { opacity: 0; } }
+@keyframes cc-len { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+
+/* Lọc ảnh: màn hình mở đầu */
+.cc-loc #empty > * { animation: cc-len .7s var(--cc-em) backwards; }
+.cc-loc #empty > :nth-child(2) { animation-delay: .07s; } .cc-loc #empty > :nth-child(3) { animation-delay: .14s; } .cc-loc #empty > :nth-child(4) { animation-delay: .21s; } .cc-loc #empty > :nth-child(n+5) { animation-delay: .28s; }
+.cc-loc #empty h1 { font-weight: 800; letter-spacing: -.025em; text-wrap: balance; font-size: clamp(26px, 4vw, 40px); line-height: 1.2; }
+.cc-loc #empty .lead { font-size: 16px; line-height: 1.7; }
+.cc-loc .step { border-radius: 18px; }
+.cc-loc .step b { font-size: 16px; } .cc-loc .step span { font-size: 14.5px; line-height: 1.6; }
+.cc-loc #empty #btnOpen2, .cc-loc #empty #btnFiles2, .cc-loc #btnQuick { min-height: 52px; border-radius: 15px; }
+.cc-loc .quickbox { border-radius: 18px; } .cc-loc .quickbox span, .cc-loc .fmt { font-size: 14px; }
+.cc-loc .card { border-radius: 14px; }
+@media (hover: hover) { .cc-loc .card { transition: transform .4s var(--cc-em), border-color .2s; } .cc-loc .card:hover { transform: translateY(-3px); } }
+.cc-loc #panel .body { animation: cc-mo .3s ease-out; }
+@media (max-width: 700px) {
+  /* Đầu trang gọn một hàng nút, vuốt ngang được; nút xuất chỉ hiện khi đã có ảnh */
+  .cc-loc header { gap: 8px; }
+  .cc-loc header .actions { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 24px); margin: 0 -12px; padding: 0 12px 2px; scrollbar-width: none; }
+  .cc-loc header .actions::-webkit-scrollbar { display: none; }
+  .cc-loc header .actions > * { flex: none; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; }
+  .cc-loc header .actions > :is(#btnExport:disabled, #btnCsv, [hidden]), .cc-loc header .actions > input { display: none; }
+  body.cc-loc #boba { display: none; }
+  .cc-loc #empty #btnOpen2, .cc-loc #empty #btnFiles2 { width: 100%; margin: 0 0 10px; }
+  .cc-dan .actions > * { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Dàn trang */
+.cc-dan .sec { border-radius: 16px; }
+.cc-dan #empty h1 { font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.cc-dan #empty h1 span { background: none; -webkit-text-fill-color: currentColor; color: #E5B97A; }
+.cc-dan .dropzone { border-radius: 20px; transition: border-color .25s, background-color .25s; }
+.cc-dan #empty > * { animation: cc-len .7s var(--cc-em) backwards; } .cc-dan #empty > :nth-child(2) { animation-delay: .07s; } .cc-dan #empty > :nth-child(3) { animation-delay: .14s; } .cc-dan #empty > :nth-child(4) { animation-delay: .21s; }
+
+/* Design Studio: về tông vàng của tiệm */
+body.cc-tk { --gold: #E5B97A; --gold2: #F0CB95; --cyan: #F6D9A8; --mute: #B9B6B0; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif; background: radial-gradient(900px 520px at 10% -10%, rgba(229,185,122,.17), transparent 62%), radial-gradient(800px 600px at 105% 6%, rgba(120,88,150,.12), transparent 60%), #08090e; }
+.cc-tk :is(h1, h2, h3, .idea h3) { font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; }
+.cc-tk header h1 span, .cc-tk .hero h2 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #E5B97A; }
+.cc-tk header img.logo { padding: 5px; object-fit: contain; background: #13141b; border-color: rgba(229,185,122,.4); box-shadow: none; }
+.cc-tk .badge { background: rgba(229,185,122,.13); border-color: rgba(229,185,122,.32); }
+.cc-tk section:not([hidden]) > * { animation: cc-len .5s var(--cc-em) backwards; }
+@media (hover: hover) { .cc-tk .idea { transition: transform .45s var(--cc-em), border-color .25s; } .cc-tk .idea:hover { transform: translateY(-4px); border-color: rgba(229,185,122,.5); } }
+
+@media (prefers-reduced-motion: reduce) { :is(.cc-loc, .cc-dan, .cc-tk) *, .cc-loc #empty > * { animation: none !important; transition: none !important; } }

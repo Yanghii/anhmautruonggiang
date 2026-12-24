@@ -118,49 +118,28 @@
     .kh.ngang img { aspect-ratio: 3 / 2; }
     .ts figcaption, .kh figcaption { padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #E9E6E0; }
     .kh figcaption { text-align: center; font-weight: 700; }
-    .hoi { margin-top: 20px; border-top: 1px solid rgba(229,185,122,.3); }
-    .hoi details { border-bottom: 1px solid rgba(229,185,122,.3); }
-    .hoi summary { display: flex; justify-content: space-between; gap: 16px; min-height: 56px; align-items: center; padding: 12px 0; cursor: pointer; font-size: 16px; font-weight: 700; color: #fff; list-style: none; }
-    .hoi summary::-webkit-details-marker { display: none; }
-    .hoi summary::after { content: "+"; font-size: 22px; color: #E5B97A; }
-    .hoi details[open] summary::after { content: "–"; }
-    .hoi p { padding: 0 0 16px; font-size: 15px; line-height: 1.65; color: #C9C6C0; max-width: 68ch; }
-    .goi { position: fixed; inset: auto 0 0 0; z-index: 45; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(12,13,22,.96); border-top: 1px solid rgba(229,185,122,.3); }
-    .goi a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 800; border: 1px solid rgba(229,185,122,.5); color: #E5B97A; }
-    .goi a.zl { flex: 1.6; background: #0068FF; border-color: #0068FF; color: #fff; }
     html.light :is(.ts, .kh) figure { background: #fff; border-color: rgba(150,102,42,.35); }
-    html.light :is(.ts, .kh) figcaption, html.light .hoi summary { color: #211A14; }
-    html.light .hoi p { color: #65594C; }
-    html.light .hoi summary::after { color: #80511A; }
-    html.light .goi { background: rgba(253,250,245,.97); }
-    html.light .goi a:not(.zl) { color: #80511A; }
-    @media (max-width: 639px) { body { padding-bottom: 76px; } main { padding-bottom: 40px !important; } header a[href*="zalo.me"] { display: none; } .ts img { aspect-ratio: auto; height: auto; } }
-    @media (min-width: 640px) { .goi { display: none; } .ts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kh { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kh.ngang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    html.light :is(.ts, .kh) figcaption{ color: #211A14; }
+    @media (max-width: 639px) { .ts img { aspect-ratio: auto; height: auto; } }
+    @media (min-width: 640px) { .ts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kh { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kh.ngang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .kh:not(.ngang) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261222" />
   <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224c" />
-  <script src="/lib/hieu-ung.js?v=20261224c" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224e" />
+  <script src="/lib/hieu-ung.js?v=20261224e" defer></script>
+  <link rel="stylesheet" href="/css/trang-con.css?v=20261224e" />
+  <script src="/lib/trang-con.js?v=20261224e" defer></script>
 </head>
 <body class="bg-obsidian text-[#F5F5F7] font-sans antialiased">
-  <header class="sticky top-0 z-40 border-b border-champagne/25 bg-[#0c0d16]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="/" class="flex items-center gap-2.5">
-        <img src="/img/favicon-96.png" alt="Logo Ảnh Màu Trường Giang" width="40" height="40" class="h-10 w-10 rounded-xl border border-champagne/35 bg-surface p-1" />
-        <div>
-          <span class="block text-base font-extrabold text-champagne sm:text-lg">Ảnh Màu Trường Giang</span>
-          <span class="block text-[11px] text-silver">Xã Phước Hải • Zalo 0888 191 504</span>
-        </div>
-      </a>
-      <div class="flex items-center gap-2">
-        <a href="/#bang-gia" class="hidden rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-champagne hover:text-champagne sm:inline-flex">Bảng giá in ảnh</a>
-        <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[40px] items-center rounded-xl bg-zalo px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-500">Gửi ảnh qua Zalo</a>
-      </div>
+  <header class="tc-dau">
+    <div>
+      <a href="/" class="tc-hieu"><img src="/img/favicon-96.png" alt="" width="42" height="42" /><span><b>Ảnh Màu Trường Giang</b><small>Xã Phước Hải • 0888 191 504</small></span></a>
+      <div class="tc-nut"><a href="/#bang-gia">Bảng giá</a><a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a><button type="button" class="tc-sang" data-theme-toggle aria-label="Đổi giao diện sáng / tối" title="Đổi giao diện sáng / tối"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button></div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
+  <main class="tc mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
     <nav aria-label="Breadcrumb" class="text-xs text-silver">
       <a href="/" class="hover:text-champagne">Trang chủ</a>
       <span class="mx-2">/</span>
@@ -172,22 +151,22 @@
       <span>Tiệm nhận đến hết ngày 25/1/2027. Bạn gửi ảnh sớm để gia đình có thời gian xem và góp ý trước khi in.</span>
     </aside>
 
-    <section class="mt-6 grid items-center gap-8 lg:grid-cols-12">
+    <section class="tc-mo mt-6 grid items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <span class="inline-flex items-center gap-2 rounded-full border border-champagne/35 bg-champagne/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-champagne">
           Giữ nét mặt tự nhiên • Duyệt ảnh trước khi in
         </span>
         <h1 class="mt-4 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-          Phục Hồi Ảnh Cũ &amp; Làm Ảnh Thờ tại <span class="text-champagne">Phước Hải</span>
+          Phục Hồi Ảnh Cũ &amp; Làm Ảnh Thờ tại <em>Phước Hải</em>
         </h1>
-        <p class="mt-4 text-sm leading-relaxed text-silver sm:text-base">
+        <p class="mt-4 text-base leading-relaxed text-silver">
           Tiệm nhận phục chế ảnh cũ bị mờ, rách, mốc, ố vàng, lên màu ảnh trắng đen và ghép trang phục trang nghiêm để làm ảnh thờ trọn bộ Hình + Khung tại xã Phước Hải, TP. Hồ Chí Minh (khu vực Phước Hải – Đất Đỏ, Bà Rịa - Vũng Tàu cũ).
         </p>
-        <ul class="mt-5 grid gap-2.5 text-sm text-white/90 sm:grid-cols-2">
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Giữ đúng thần thái, không bị "ảo" AI</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Gửi bản xem trước qua Zalo duyệt kỹ</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Thay áo dài, vest, tách nền trang trọng</li>
-          <li class="rounded-2xl border border-white/10 bg-surface px-4 py-3">✓ Nhiều mẫu khung ảnh thờ trọn bộ 15×21 → 30×45</li>
+        <ul class="tc-y">
+          <li>Giữ đúng thần thái, không bị "ảo" AI</li>
+          <li>Gửi bản xem trước qua Zalo duyệt kỹ</li>
+          <li>Thay áo dài, vest, tách nền trang trọng</li>
+          <li>Nhiều mẫu khung ảnh thờ trọn bộ 15×21 → 30×45</li>
         </ul>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-champagne px-6 py-3 text-sm font-extrabold text-obsidian shadow-goldGlow transition hover:bg-white">
@@ -199,30 +178,23 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 lg:col-span-5">
-        <figure class="overflow-hidden rounded-2xl border border-white/10 bg-surface">
-          <img src="/img/site/ba-restore-before.webp" alt="Ảnh cũ bị mờ ố trước khi phục hồi tại Ảnh Màu Trường Giang" loading="eager" decoding="async" class="aspect-[3/4] w-full object-cover object-top" />
-          <figcaption class="px-3 py-2 text-center text-xs text-silver">Ảnh gốc cũ</figcaption>
-        </figure>
-        <figure class="overflow-hidden rounded-2xl border border-champagne/40 bg-surface shadow-goldGlow">
-          <img src="/img/site/ba-restore-after.webp" alt="Ảnh cũ sau khi phục hồi sắc nét tự nhiên tại Phước Hải" loading="eager" decoding="async" class="aspect-[3/4] w-full object-cover object-top" />
-          <figcaption class="px-3 py-2 text-center text-xs font-bold text-champagne">Sau khi phục hồi</figcaption>
-        </figure>
+      <div class="lg:col-span-5">
+        <div class="tc-ss" style="aspect-ratio:4 / 5"><img src="/img/site/ba-restore-before.webp" alt="Ảnh cũ phục hồi tại Ảnh Màu Trường Giang, Phước Hải, trước khi làm" loading="eager" decoding="async" /><div class="sau"><img src="/img/site/ba-restore-after.webp" alt="Ảnh cũ phục hồi tại Ảnh Màu Trường Giang, Phước Hải, sau khi làm" loading="eager" decoding="async" /></div><span>Trước</span><span>Sau</span><input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh ảnh trước và sau" /></div>
+        <p class="tc-ss-dong">Kéo thanh vàng để xem ảnh trước và sau khi phục hồi.</p>
       </div>
     </section>
 
     <section class="mt-14">
       <h2 class="text-2xl font-extrabold text-white">Ảnh trước và sau khi phục hồi</h2>
-      <div class="ts">
-        <figure><img src="/img/site/svc-phuc-hoi-truoc-sau.webp" alt="Ảnh trước và sau phục hồi: ảnh đen trắng bị ố mốc: làm sạch, lên màu, thay vest" width="1200" height="760" loading="lazy" decoding="async" /><figcaption>Ảnh đen trắng bị ố mốc: làm sạch, lên màu, thay vest</figcaption></figure>
-        <figure><img src="/img/site/svc-phuc-hoi-truoc-sau-2.webp" alt="Ảnh trước và sau phục hồi: ảnh màu bị ngả tông: chỉnh lại màu da, thay nền" width="1200" height="760" loading="lazy" decoding="async" /><figcaption>Ảnh màu bị ngả tông: chỉnh lại màu da, thay nền</figcaption></figure>
-        <figure><img src="/img/site/svc-phuc-hoi-truoc-sau-3.webp" alt="Ảnh trước và sau phục hồi: ảnh đôi bị phai gần hết: dựng lại nét, thay trang phục" width="1020" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh đôi bị phai gần hết: dựng lại nét, thay trang phục</figcaption></figure>
+      <div class="tc-cap">
+        <div><div class="tc-ss" style="aspect-ratio:4 / 5"><img src="/img/site/ba-restore-2-before.webp" alt="Ảnh màu bị ngả tông, trước khi làm" loading="lazy" decoding="async" /><div class="sau"><img src="/img/site/ba-restore-2-after.webp" alt="Ảnh màu bị ngả tông, sau khi làm" loading="lazy" decoding="async" /></div><span>Trước</span><span>Sau</span><input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh ảnh trước và sau" /></div><p class="tc-ss-dong">Ảnh màu bị ngả tông: chỉnh lại màu da, thay nền</p></div>
+        <div><div class="tc-ss" style="aspect-ratio:3 / 2"><img src="/img/site/ba-restore-3-before.webp" alt="Ảnh đôi bị phai, trước khi làm" loading="lazy" decoding="async" /><div class="sau"><img src="/img/site/ba-restore-3-after.webp" alt="Ảnh đôi bị phai, sau khi làm" loading="lazy" decoding="async" /></div><span>Trước</span><span>Sau</span><input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh ảnh trước và sau" /></div><p class="tc-ss-dong">Ảnh đôi bị phai gần hết: dựng lại nét, thay trang phục</p></div>
       </div>
     </section>
 
     <section class="mt-14" id="khung-tho">
       <h2 class="text-2xl font-extrabold text-white">Mẫu khung ảnh thờ bằng gỗ</h2>
-      <p class="mt-2 text-sm leading-relaxed text-silver sm:text-base">Giá báo là trọn bộ Hình + Khung. Bấm vào mẫu để xem lớn, ưng thì nhắn Zalo ngay trong ảnh để tiệm báo giá trước khi làm.</p>
+      <p class="mt-2 text-base leading-relaxed text-silver">Giá báo là trọn bộ Hình + Khung. Bấm vào mẫu để xem lớn, ưng thì nhắn Zalo ngay trong ảnh để tiệm báo giá trước khi làm.</p>
       <div class="kh">
         <figure><img src="/img/vua/svc-khung-anh-tho-02.webp" data-goc="/img/site/svc-khung-anh-tho-02.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 15×21 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 15×21 cm</figcaption></figure>
         <figure><img src="/img/vua/svc-khung-anh-tho-01.webp" data-goc="/img/site/svc-khung-anh-tho-01.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×25 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×25 cm</figcaption></figure>
@@ -237,27 +209,18 @@
       </div>
     </section>
 
-    <section class="mt-12 rounded-3xl border border-champagne/25 bg-surface p-6 sm:p-8">
+    <section class="mt-14">
       <h2 class="text-2xl font-extrabold text-white">Quy trình 3 bước phục hồi ảnh cũ</h2>
-      <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">Bước 1: Gửi ảnh xem trước</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Mang ảnh gốc tới tiệm scan độ phân giải cao, hoặc chụp rõ nét bằng điện thoại gửi Zalo HD 0888 191 504.</p>
-        </div>
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">Bước 2: Phục chế &amp; gửi duyệt</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Tiệm xử lý vết rách, mốc, cân màu, giữ nguyên đường nét gương mặt và gửi bản xem trước để gia đình góp ý chỉnh sửa.</p>
-        </div>
-        <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-champagne">Bước 3: In sắc nét &amp; vào khung</p>
-          <p class="mt-2 text-xs leading-relaxed text-silver">Sau khi bạn duyệt hài lòng, tiệm in ảnh bền màu, ép gỗ hoặc lồng khung ảnh thờ hoàn thiện đúng kích cỡ yêu cầu.</p>
-        </div>
+      <div class="tc-ba">
+        <div><h3>Bước 1: Gửi ảnh xem trước</h3><p>Mang ảnh gốc tới tiệm scan độ phân giải cao, hoặc chụp rõ nét bằng điện thoại gửi Zalo HD 0888 191 504.</p></div>
+        <div><h3>Bước 2: Phục chế &amp; gửi duyệt</h3><p>Tiệm xử lý vết rách, mốc, cân màu, giữ nguyên đường nét gương mặt và gửi bản xem trước để gia đình góp ý chỉnh sửa.</p></div>
+        <div><h3>Bước 3: In sắc nét &amp; vào khung</h3><p>Sau khi bạn duyệt hài lòng, tiệm in ảnh bền màu, ép gỗ hoặc lồng khung ảnh thờ hoàn thiện đúng kích cỡ yêu cầu.</p></div>
       </div>
     </section>
 
     <section class="mt-14">
       <h2 class="text-2xl font-extrabold text-white">Câu hỏi thường gặp</h2>
-      <div class="hoi">
+      <div class="tc-hoi">
         <details><summary>Ở xa có gửi ảnh cũ qua Zalo để phục hồi được không?</summary><p>Được bạn nhé! Bạn đặt tấm ảnh cũ nơi đủ sáng (tránh bóng đèn lóa), chụp thẳng vuông góc rồi gửi Zalo HD 0888 191 504 để tiệm xem trước và báo giá rõ ràng.</p></details>
         <details><summary>Phục hồi ảnh cũ có cho xem trước trước khi in không?</summary><p>Có nhé! Tiệm luôn gửi bản phục hồi qua Zalo để gia đình xem kỹ từng đường nét khuôn mặt, chỉnh sửa đến khi hài lòng rồi mới tiến hành in và vào khung.</p></details>
         <details><summary>Giá khung ảnh thờ tại tiệm đã bao gồm hình in chưa?</summary><p>Tất cả mẫu khung ảnh thờ tại Ảnh Màu Trường Giang đều báo giá trọn bộ Hình + Khung hoàn thiện, không phát sinh phụ phí.</p></details>
@@ -265,27 +228,22 @@
       </div>
     </section>
 
-    <section class="mt-12 rounded-3xl border border-white/10 bg-carbon p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
-      <div>
-        <h2 class="text-xl font-extrabold text-white">Xem thêm dịch vụ khác tại Ảnh Màu Trường Giang</h2>
-        <p class="mt-1 text-sm text-silver">Bảng giá in ảnh &amp; ép gỗ, chụp ảnh thẻ 25.000đ/bộ, in bạt quảng cáo khổ lớn.</p>
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2.5 sm:mt-0">
-        <a href="/" class="rounded-xl bg-champagne px-4 py-2.5 text-xs font-bold text-obsidian hover:bg-white">Trang chủ &amp; Bảng giá</a>
-        <a href="/chup-anh-the-phuoc-hai" class="rounded-xl border border-white/15 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-champagne">Chụp ảnh thẻ 25k</a>
-        <a href="/in-bat-quang-cao-phuoc-hai" class="rounded-xl border border-white/15 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-champagne">In bạt quảng cáo</a>
+    <section class="mt-14">
+      <h2 class="text-2xl font-extrabold text-white">Dịch vụ khác của tiệm</h2>
+      <div class="tc-khac">
+        <a href="/chup-anh-the-phuoc-hai"><img src="/img/vua/svc-anh-the-xanh.webp" alt="" loading="lazy" decoding="async" /><span>Chụp ảnh thẻ<small>25.000đ/bộ</small></span></a>
+        <a href="/#bang-gia"><img src="/img/vua/svc-in-anh-01.webp" alt="" loading="lazy" decoding="async" /><span>In ảnh và ép gỗ<small>Xem bảng giá</small></span></a>
+        <a href="/in-bat-quang-cao-phuoc-hai"><img src="/img/vua/svc-in-bat-hiflex-01.webp" alt="" loading="lazy" decoding="async" /><span>In bạt quảng cáo<small>Từ 50.000đ/m²</small></span></a>
+        <a href="/combo-cuoi"><img src="/img/vua/svc-ep-anh-go-16.webp" alt="" loading="lazy" decoding="async" /><span>Combo ảnh cưới<small>Từ 699.000đ</small></span></a>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 bg-obsidian py-8 text-center text-xs text-silver">
-    <p class="font-semibold text-white">Ảnh Màu Trường Giang — Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</p>
-    <p class="mt-1">Zalo / Điện thoại: <a href="tel:0888191504" class="text-champagne hover:underline">0888 191 504</a> · Thứ 2 – Thứ 7: 7:00 – 19:00</p>
+  <footer class="tc-chan">
+    <p><b>Ảnh Màu Trường Giang</b><br>Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</p>
+    <p>Zalo / Điện thoại: <a href="tel:0888191504">0888 191 504</a> · Thứ 2 – Thứ 7: 7:00 – 19:00</p>
   </footer>
-  <nav class="goi" aria-label="Liên hệ nhanh">
-    <a href="tel:0888191504">Gọi tiệm</a>
-    <a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a>
-  </nav>
+  <nav class="tc-goi" aria-label="Liên hệ nhanh"><a href="tel:0888191504">Gọi tiệm</a><a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a></nav>
   <script>
     // Lời nhắn dịp Tết: qua hạn (giờ Việt Nam) thì tự ẩn. Muốn đổi hạn: sửa data-han và dòng chữ.
     (function () { var t = document.getElementById('tet'); t.hidden = Date.now() >= Date.parse(t.dataset.han + 'T24:00:00+07:00'); })();

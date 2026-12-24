@@ -749,8 +749,8 @@
     }
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261223" />
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224b" />
-  <script src="/lib/hieu-ung.js?v=20261224b" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224c" />
+  <script src="/lib/hieu-ung.js?v=20261224c" defer></script>
   <script src="/lib/uu-dai.js?v=20261224" defer></script>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
@@ -2613,13 +2613,13 @@
       // 3 video đầu trang (22/12/2026): máy Canon in ảnh, ảnh ép gỗ thành phẩm, album cưới in bìa.
       // Video ép gỗ và album là bản cắt 8 giây, bỏ tiếng, nén nhẹ từ video dịch vụ để đầu trang tải nhanh.
       const prints = [
-        ['img/site/svc-in-anh-video-2.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
+        ['img/site/hero-video-in-anh.mp4', 'Video máy Canon tại tiệm đang in ảnh', 'img/site/hero-video-in-anh-poster.webp'],
         ['img/site/hero-video-ep-go.mp4', 'Video ảnh cưới ép gỗ thành phẩm tại tiệm', 'img/site/hero-video-ep-go-poster.webp'],
         ['img/site/hero-video-album.mp4', 'Video album cưới in bìa tại tiệm', 'img/site/hero-video-album-poster.webp'],
       ];
       box.innerHTML = `
         <div class="hv" aria-hidden="true">
-          ${prints.map(([src, , poster], i) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="${i ? 'none' : 'auto'}" disablepictureinpicture draggable="false"></video>`).join('')}
+          ${prints.map(([src, , poster], i) => `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" disablepictureinpicture draggable="false"></video>`).join('')}
         </div>
         <div class="hv-dots" role="group" aria-label="Chọn video">
           ${prints.map(([, label]) => `<button type="button" aria-label="${escapeHtml(label)}"></button>`).join('')}
@@ -2631,7 +2631,7 @@
       const wide = window.matchMedia('(min-width: 1024px)');
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
       let current = 0;
-      let seen = true;
+      let seen = stage.getClientRects().length > 0; // mở thẳng vào một mục thì khỏi tải video đầu trang
       function show(i) {
         current = (i + vids.length) % vids.length;
         vids.forEach((v, k) => {

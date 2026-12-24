@@ -99,8 +99,8 @@
     @view-transition { navigation: auto; }
     ::view-transition-old(root) { animation: tg-trang-ra 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
     ::view-transition-new(root) { animation: tg-trang-vao 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); filter: blur(4px); } }
-    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); } }
+    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); } }
     @media (prefers-reduced-motion: reduce) {
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
@@ -140,8 +140,8 @@
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261222" />
   <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224" />
-  <script src="/hieu-ung.js" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224b" />
+  <script src="/lib/hieu-ung.js?v=20261224b" defer></script>
 </head>
 <body class="bg-obsidian text-[#F5F5F7] font-sans antialiased">
   <header class="sticky top-0 z-40 border-b border-champagne/25 bg-[#0c0d16]/95 backdrop-blur-md">
@@ -224,16 +224,16 @@
       <h2 class="text-2xl font-extrabold text-white">Mẫu khung ảnh thờ bằng gỗ</h2>
       <p class="mt-2 text-sm leading-relaxed text-silver sm:text-base">Giá báo là trọn bộ Hình + Khung. Bấm vào mẫu để xem lớn, ưng thì nhắn Zalo ngay trong ảnh để tiệm báo giá trước khi làm.</p>
       <div class="kh">
-        <figure><img src="/img/site/svc-khung-anh-tho-02.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 15×21 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 15×21 cm</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-01.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×25 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×25 cm</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-05.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×25 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×25 cm</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-04.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×30 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×30 cm</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-07.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×30 cm, có viền lót" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×30 cm, có viền lót</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-08.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 25×35 cm, có viền lót" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 25×35 cm, có viền lót</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-02.webp" data-goc="/img/site/svc-khung-anh-tho-02.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 15×21 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 15×21 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-01.webp" data-goc="/img/site/svc-khung-anh-tho-01.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×25 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×25 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-05.webp" data-goc="/img/site/svc-khung-anh-tho-05.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×25 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×25 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-04.webp" data-goc="/img/site/svc-khung-anh-tho-04.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×30 cm" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×30 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-07.webp" data-goc="/img/site/svc-khung-anh-tho-07.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 20×30 cm, có viền lót" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 20×30 cm, có viền lót</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-08.webp" data-goc="/img/site/svc-khung-anh-tho-08.webp" alt="Khung ảnh thờ bằng gỗ, Ảnh 25×35 cm, có viền lót" width="720" height="960" loading="lazy" decoding="async" /><figcaption>Ảnh 25×35 cm, có viền lót</figcaption></figure>
       </div>
       <div class="kh ngang">
-        <figure><img src="/img/site/svc-khung-anh-tho-03.webp" alt="Khung ảnh thờ bằng gỗ nằm ngang, Khung đôi, 2 ảnh 15×21 cm" width="960" height="640" loading="lazy" decoding="async" /><figcaption>Khung đôi, 2 ảnh 15×21 cm</figcaption></figure>
-        <figure><img src="/img/site/svc-khung-anh-tho-06.webp" alt="Khung ảnh thờ bằng gỗ nằm ngang, Khung ngang, ảnh 25×35 cm" width="960" height="640" loading="lazy" decoding="async" /><figcaption>Khung ngang, ảnh 25×35 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-03.webp" data-goc="/img/site/svc-khung-anh-tho-03.webp" alt="Khung ảnh thờ bằng gỗ nằm ngang, Khung đôi, 2 ảnh 15×21 cm" width="960" height="640" loading="lazy" decoding="async" /><figcaption>Khung đôi, 2 ảnh 15×21 cm</figcaption></figure>
+        <figure><img src="/img/vua/svc-khung-anh-tho-06.webp" data-goc="/img/site/svc-khung-anh-tho-06.webp" alt="Khung ảnh thờ bằng gỗ nằm ngang, Khung ngang, ảnh 25×35 cm" width="960" height="640" loading="lazy" decoding="async" /><figcaption>Khung ngang, ảnh 25×35 cm</figcaption></figure>
       </div>
     </section>
 

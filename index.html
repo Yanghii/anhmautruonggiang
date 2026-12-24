@@ -492,10 +492,9 @@
     .reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
-      filter: blur(6px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
     .reveal.reveal-done { filter: none; }
     .reveal-kids > * {
       opacity: 0;
@@ -743,15 +742,16 @@
     @view-transition { navigation: auto; }
     ::view-transition-old(root) { animation: tg-trang-ra 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
     ::view-transition-new(root) { animation: tg-trang-vao 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); filter: blur(4px); } }
-    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+    @keyframes tg-trang-ra { to { opacity: 0; transform: translateY(-10px); } }
+    @keyframes tg-trang-vao { from { opacity: 0; transform: translateY(14px); } }
     @media (prefers-reduced-motion: reduce) {
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261223" />
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224" />
-  <script src="/hieu-ung.js" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224b" />
+  <script src="/lib/hieu-ung.js?v=20261224b" defer></script>
+  <script src="/lib/uu-dai.js?v=20261224" defer></script>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -3061,6 +3061,8 @@
       boxes.forEach((box) => { box.classList.add('pr-wait'); obs.observe(box); });
     }
 
+    // Thẻ dịch vụ dùng ảnh cỡ vừa cho nhẹ (tools/anh-nho.py tạo ra); chưa có bản vừa thì onerror tự lấy ảnh gốc.
+    const midImage = (src) => String(src).replace(/^(\/?)img\/site\/([^?]+\.webp).*$/, '$1img/vua/$2');
     function renderServices() {
       const grid = document.getElementById('services-grid');
       // Mặc định chỉ hiện 6 dịch vụ chính, bấm "Xem thêm" mới hiện đủ và có nút lọc.
@@ -3106,7 +3108,7 @@
               <div class="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-surface via-carbon to-obsidian sm:aspect-[4/3] sm:rounded-2xl">
                 ${hasPhotos ? `
                   <button type="button" data-lightbox-id="${escapeHtml(item.id)}" class="open-lightbox-btn relative block h-full w-full text-left">
-                    <img src="${cover}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <img src="${midImage(cover)}" data-goc="${cover}" onerror="this.onerror=null;this.src=this.dataset.goc" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     ${previewOf(item) ? `<video class="svc-preview" data-src="${previewOf(item)}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>` : ''}
                     <span class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian/75 via-obsidian/20 to-transparent"></span>
                     ${hasVideo ? `
@@ -4212,7 +4214,7 @@
       if (window.tgXem && window.tgXem({
         title: svc.title,
         price: effectiveServicePrice(svc) || 'Nhắn Zalo để tiệm báo giá',
-        items: svc.images.map((src) => ({ src, name: svc.title })),
+        items: svc.images.map((src) => ({ src, name: svc.title, light: previewOf({ images: [src] }) })),
         index: Math.max(vidIdx, 0),
         from: thumb,
         book: () => openBookingModal(svc.title),

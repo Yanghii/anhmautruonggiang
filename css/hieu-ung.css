@@ -1,0 +1,80 @@
+/* HIỆU ỨNG CHUNG CỦA WEB TIỆM (24/12/2026), đi cùng /hieu-ung.js.
+   1. Phòng xem ảnh: bấm vào sản phẩm, tấm ảnh bay lên từ đúng chỗ bấm, nền ngả theo màu ảnh, có vệt sáng lướt qua.
+   2. Quầng sáng vàng nở ra ở chỗ vừa chạm. 3. Biểu tượng bay lên thành tiêu đề khi mở một mục ở trang chủ. */
+dialog.hu-xem { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0a0a0e; color: #fff; touch-action: none; overscroll-behavior: contain; }
+dialog.hu-xem:not([open]) { display: none; }
+dialog.hu-xem::backdrop { background: transparent; }
+.hu-xem * { box-sizing: border-box; }
+.hu-nen { position: absolute; inset: -12%; pointer-events: none; }
+.hu-nen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(48px) saturate(1.35) brightness(.5); }
+.hu-nen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,10,14,.55), rgba(10,10,14,.12) 28%, rgba(10,10,14,.3) 58%, rgba(10,10,14,.88)); }
+.hu-cot { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom)); }
+.hu-dau { display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+.hu-dau span { margin-right: auto; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hu-xem button { font: inherit; color: inherit; cursor: pointer; }
+.hu-nut { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(10,10,14,.5); font-size: 15px !important; font-weight: 700 !important; }
+.hu-nut svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hu-nut[hidden] { display: none; }
+.hu-khung { position: relative; flex: 1; min-height: 0; margin: 12px 16px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hu-tam { position: absolute; inset: 0; display: grid; place-items: center; }
+.hu-tam > * { max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; border-radius: 14px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.75); -webkit-user-drag: none; transform-origin: 50% 50%; }
+.hu-bay { position: absolute; z-index: 5; overflow: hidden; box-shadow: 0 30px 70px -20px rgba(0,0,0,.75); }
+.hu-bay img { width: 100%; height: 100%; display: block; }
+.hu-sang { position: absolute; z-index: 6; overflow: hidden; border-radius: 14px; pointer-events: none; }
+.hu-sang i { position: absolute; inset: -20% 0; width: 55%; background: linear-gradient(100deg, transparent, rgba(255,240,210,.55) 48%, rgba(255,255,255,.75) 52%, transparent); }
+.hu-lui, .hu-toi { position: absolute; top: calc(50% - 26px); z-index: 7; display: none; width: 52px; height: 52px; padding: 0; }
+.hu-lui { left: 24px; } .hu-toi { right: 24px; }
+.hu-chan { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+.hu-ten { font-size: 21px; line-height: 1.3; font-weight: 800; text-wrap: balance; }
+.hu-gia { margin-top: 3px; font-size: 16px; line-height: 1.45; font-weight: 700; color: #F6D08C; }
+.hu-gia:empty { display: none; }
+.hu-day { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px; margin: 0 -16px; touch-action: pan-x; scrollbar-width: none; }
+.hu-day::-webkit-scrollbar { display: none; }
+.hu-day button { position: relative; flex: none; width: 52px; height: 64px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #22232c; opacity: .55; transition: opacity .25s, transform .35s cubic-bezier(.2,1.3,.4,1); }
+.hu-day button[aria-current] { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 2px #F6D08C; }
+.hu-day img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hu-day b { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); font-size: 18px; }
+.hu-to .hu-chan { visibility: hidden; } /* đang phóng to thì chỉ còn tấm ảnh */
+.hu-viec { display: flex; gap: 10px; }
+.hu-viec > * { flex: 1; display: grid; place-items: center; min-height: 52px; padding: 6px 12px; border-radius: 16px; border: 1px solid #0068FF; background: #0068FF; color: #fff; font-size: 16px !important; font-weight: 800 !important; text-align: center; text-decoration: none; }
+.hu-viec button { border-color: #F6D08C; background: #F6D08C; color: #21150A; }
+.hu-xem :focus-visible { outline: 3px solid #FFE3B3; outline-offset: 2px; }
+.hu-bao { min-height: 20px; font-size: 14px; line-height: 1.4; text-align: center; color: #F1EDE6; }
+@media (min-width: 900px) {
+  .hu-lui, .hu-toi { display: grid; }
+  .hu-chan { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 32px; padding: 0 32px; }
+  .hu-day { grid-column: 1 / -1; grid-row: 1; justify-content: safe center; }
+  .hu-viec { min-width: 360px; } .hu-bao { grid-column: 2; }
+  .hu-ten { font-size: 26px; }
+}
+/* Màn hình thấp (điện thoại nằm ngang): nhường chỗ cho ảnh */
+@media (max-height: 520px) { .hu-day, .hu-bao, .hu-gia { display: none; } .hu-khung { margin-block: 4px; } }
+
+.hu-cham { position: fixed; z-index: 90; width: 0; height: 0; pointer-events: none; }
+.hu-cham i { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; }
+.hu-cham i:first-child { background: radial-gradient(circle, rgba(255,226,170,.75), rgba(229,185,122,.28) 42%, transparent 68%); }
+.hu-cham i:last-child { border: 2px solid rgba(246,208,140,.9); }
+
+main figure img, main a[href*="/img/"] img, main a[href^="img/"] img { cursor: zoom-in; }
+#services-grid article { cursor: pointer; }
+.pick:active, .price-kinds a:active { transform: scale(.94); }
+.pick .pick-ic { transition: transform .45s cubic-bezier(.2,1.6,.4,1); }
+@media (hover: hover) { .pick:hover .pick-ic { transform: translateY(-4px) scale(1.12) rotate(-3deg); } }
+@media (max-width: 639px) {
+  #booking-modal .modal-panel-anim { animation: hu-len .42s cubic-bezier(.2,.95,.3,1) both; }
+  @keyframes hu-len { from { transform: translateY(100%); } }
+}
+
+/* Mở một mục ở trang chủ: đầu trang và thanh dưới đứng yên, biểu tượng bay lên thành tiêu đề */
+html.hu-vt body > header { view-transition-name: hu-dau; }
+html.hu-vt #mobile-dock { view-transition-name: hu-thanh; }
+html.hu-vt::view-transition-group(hu-hinh) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,1.15,.35,1); z-index: 5; }
+html.hu-vt::view-transition-old(root) { animation: hu-mo .16s ease-out both; }
+html.hu-vt::view-transition-new(root) { animation: hu-hien .42s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes hu-mo { to { opacity: 0; } }
+@keyframes hu-hien { from { opacity: 0; transform: translateY(26px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pick .pick-ic, .hu-day button { transition: none; }
+  #booking-modal .modal-panel-anim { animation: none; }
+}

@@ -757,6 +757,8 @@
     }
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261223" />
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224" />
+  <script src="/hieu-ung.js" defer></script>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -4225,6 +4227,16 @@
       const svc = appData.services.find((s) => s.id === serviceId);
       if (!svc || !svc.images || !svc.images.length) return;
       const vidIdx = svc.images.findIndex(isVideoSrc);
+      // Phòng xem ảnh mới (hieu-ung.js); máy cũ không hỗ trợ thì dùng khung xem ảnh bên dưới.
+      const thumb = document.querySelector(`[data-lightbox-id="${CSS.escape(serviceId)}"] > img`);
+      if (window.tgXem && window.tgXem({
+        title: svc.title,
+        price: effectiveServicePrice(svc) || 'Nhắn Zalo để tiệm báo giá',
+        items: svc.images.map((src) => ({ src, name: svc.title })),
+        index: Math.max(vidIdx, 0),
+        from: thumb,
+        book: () => openBookingModal(svc.title),
+      })) return;
       lightboxState = { title: svc.title, images: svc.images, index: vidIdx >= 0 ? vidIdx : 0, mode: 'gallery' };
       updateLightboxUI();
       const modal = document.getElementById('lightbox-modal');
@@ -4544,7 +4556,11 @@
         jumpTop(id === 'uoc-tinh-gia' || id === 'chat-lieu' ? target : null);
         if (!first) document.getElementById('view-title').focus({ preventScroll: true });
       }
-      window.addEventListener('hashchange', () => openView(false));
+      window.addEventListener('hashchange', () => {
+        const id = location.hash.slice(1);
+        const swap = keepY === null && window.tgChuyen && (window.TG_VIEWS[id] || id === 'chon-muc' || id === '');
+        if (swap) window.tgChuyen(() => openView(false)); else openView(false);
+      });
       const viewService = () => appData.services.find((x) => x.id === currentView?.svc);
       document.getElementById('view-samples').addEventListener('click', () => { const v = viewService(); if (v) openLightbox(v.id); });
       document.getElementById('view-order').addEventListener('click', () => { const v = viewService(); if (v) openBookingModal(v.title); });

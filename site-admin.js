@@ -654,7 +654,7 @@
       if (adminModal) adminModal.remove();
       docClone.querySelectorAll('script[data-site-admin]').forEach((s) => s.remove());
       // Trang trí theo mùa (giang-sinh.js, nam-moi.js) thêm vào: không lưu vào tệp xuất, để hết mùa web tự về như cũ
-      docClone.querySelectorAll('[data-noel], [data-nam-moi]').forEach((el) => el.remove());
+      docClone.querySelectorAll('[data-noel], [data-nam-moi], [data-hieu-ung]').forEach((el) => el.remove());
       docClone.classList.remove('noel-cuon', 'nm-cuon');
       const adminCtrls = docClone.querySelector('#admin-session-controls');
       if (adminCtrls) { adminCtrls.classList.add('hidden'); adminCtrls.classList.remove('flex'); }

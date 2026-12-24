@@ -749,9 +749,9 @@
     }
   </style>
   <link rel="stylesheet" href="/css/sang.css?v=20261223" />
-  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224c" />
-  <script src="/lib/hieu-ung.js?v=20261224c" defer></script>
-  <script src="/lib/uu-dai.js?v=20261224b" defer></script>
+  <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224d" />
+  <script src="/lib/hieu-ung.js?v=20261224d" defer></script>
+  <script src="/lib/uu-dai.js?v=20261224d" defer></script>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -4539,9 +4539,37 @@
         jumpTop(id === 'uoc-tinh-gia' || id === 'chat-lieu' ? target : null);
         if (!first) document.getElementById('view-title').focus({ preventScroll: true });
       }
+      // Đang ở trang chủ mà bấm "Bạn cần gì?" / "Chọn mục": tự trượt tới bảng chọn (24/12/2026).
+      // Không để trình duyệt vừa nhảy theo dấu # vừa chạy hiệu ứng chuyển mục, có máy bị trôi xuống tận cuối trang.
+      let glide = 0;
+      const stopGlide = () => { cancelAnimationFrame(glide); };
+      ['touchstart', 'wheel', 'keydown'].forEach((t) => window.addEventListener(t, stopGlide, { passive: true }));
+      function glideTo(el) {
+        stopGlide();
+        const head = document.getElementById('site-header');
+        const goal = () => Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - head.getBoundingClientRect().bottom));
+        const put = (y) => window.scrollTo({ top: y, behavior: 'instant' });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { put(goal()); return; }
+        const from = window.scrollY; let t0 = 0;
+        const step = (t) => {
+          t0 = t0 || t;
+          const k = Math.min(1, (t - t0) / 620); const e = k < 0.5 ? 4 * k * k * k : 1 - ((-2 * k + 2) ** 3) / 2;
+          put(from + (goal() - from) * e);
+          if (k < 1) glide = requestAnimationFrame(step);
+        };
+        glide = requestAnimationFrame(step);
+      }
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest?.('a[href="#chon-muc"]');
+        if (!a || currentView || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        if (location.hash !== '#chon-muc') history.pushState(null, '', '#chon-muc');
+        glideTo(document.getElementById('chon-muc'));
+      });
       window.addEventListener('hashchange', () => {
         const id = location.hash.slice(1);
-        const swap = keepY === null && window.tgChuyen && (window.TG_VIEWS[id] || id === 'chon-muc' || id === '');
+        stopGlide();
+        const swap = keepY === null && (currentView || window.TG_VIEWS[id]) && window.tgChuyen && (window.TG_VIEWS[id] || id === 'chon-muc' || id === '');
         if (swap) window.tgChuyen(() => openView(false)); else openView(false);
       });
       const viewService = () => appData.services.find((x) => x.id === currentView?.svc);

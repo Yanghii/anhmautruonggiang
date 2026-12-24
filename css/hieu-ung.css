@@ -67,7 +67,7 @@ main figure img, main a[href*="/img/"] img, main a[href^="img/"] img { cursor: z
 /* Điện thoại: bỏ làm mờ nền phía sau (tốn sức nhất khi cuộn), thay bằng nền đậm hơn, nhìn gần như nhau */
 @media (max-width: 1023px) {
   body header, body [class*="backdrop-blur"], #hero-section .studio-steps, .trust-stat-card, .hero-next { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  html:not(.light) #site-header { background: rgba(8,9,15,.97); }
+  html:not(.light) #site-header { background: #08090f; }
 }
 
 /* Mở một mục ở trang chủ: đầu trang và thanh dưới đứng yên, biểu tượng bay lên thành tiêu đề */

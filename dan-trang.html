@@ -195,6 +195,76 @@
     #toolbar{position:static}
   }
   @media (max-width:600px){ .zl{display:none} #boba .lbl{display:none} }
+  /* ===== Nâng cấp 24/12/2026: trực quan hơn (mẫu có hình, nút ?, Nâng cao, cuộn giấy mẫu) ===== */
+  :root{color-scheme:dark}
+  *{scrollbar-color:#3a4056 transparent;scrollbar-width:thin}
+  button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+  .row.stack{flex-direction:column;align-items:stretch;gap:5px}
+  .row.stack select{width:100%;flex:none}
+  .row.stack .seg{flex:none}
+  .addbox{grid-template-columns:auto auto}
+  .addbox button{white-space:nowrap;padding:11px 6px;font-size:13.5px}
+  .q{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin-left:6px;border-radius:50%;font-size:11.5px;font-weight:700;line-height:1;color:var(--muted);background:transparent;vertical-align:1px;position:relative;flex:none}
+  .q::after{content:"";position:absolute;inset:-7px}
+  .q:hover,.q[aria-expanded=true]{color:var(--gold2);border-color:var(--gold)}
+  .q[aria-expanded=true]{background:#33290f}
+  .help{display:none}
+  .help.show{display:block;animation:helpIn .28s cubic-bezier(.22,1,.36,1);background:#1c1f2a;border-radius:9px;padding:8px 11px;margin:4px 0 8px}
+  @keyframes helpIn{from{opacity:0;transform:translateY(-5px)}}
+  #tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  #tpls button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px 8px;border-radius:11px;background:var(--card);min-width:0;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+  #tpls .pic{height:54px;display:grid;place-items:center}
+  #tpls .pic>svg{display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  #tpls b{font-size:12.5px;font-weight:600;line-height:1.25}
+  #tpls small{font-size:11px;color:var(--muted);line-height:1.2}
+  #tpls button:hover .pic>svg{transform:translateY(-2px) scale(1.05)}
+  #tpls button.on{border-color:var(--gold);background:#2a2415;box-shadow:0 0 0 1px var(--gold),0 6px 18px rgba(224,173,79,.14)}
+  #tpls button.on b{color:var(--gold2)}
+  .adv{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+  .adv>summary{list-style:none;cursor:pointer;padding:12px 13px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;border-radius:var(--r)}
+  .adv>summary::-webkit-details-marker{display:none}
+  .adv>summary b{font-size:13px}
+  .adv>summary i{font-style:normal;color:var(--muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .adv[open]>summary i{transform:rotate(180deg)}
+  .adv>summary:hover b{color:var(--gold2)}
+  #advNow{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5}
+  .advin{padding:0 13px 12px}
+  .adv[open] .advin{animation:helpIn .32s cubic-bezier(.22,1,.36,1)}
+  .advin h4{margin:0;padding:13px 0 2px;font-size:12.5px;color:var(--gold2);border-top:1px solid var(--line)}
+  .advin h4:not(:first-child){margin-top:12px}
+  .tip{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 2px}
+  .tip b{color:var(--text)}
+
+  #empty{max-width:820px;margin:6px auto 0}
+  #empty h1{font-size:26px;margin:4px 0 6px;text-wrap:balance}
+  #empty .lead{font-size:14.5px;margin:0 0 14px;text-wrap:balance}
+  .dropzone{margin:0 auto;padding:16px 18px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;transition:border-color .25s,background .25s}
+  .dropzone:hover{border-color:var(--gold);background:rgba(224,173,79,.07)}
+  .dropzone .big{font-size:15.5px;margin:0}
+  .dropzone button{padding:10px 18px;font-size:14px;margin:0}
+  #demo{margin:22px 0 6px}
+  .stage{height:470px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .dimw{color:var(--gold2);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:7px;font-variant-numeric:tabular-nums}
+  .dimw::before,.dimw::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
+  .dimw,.cyl{transition:width .42s cubic-bezier(.22,1,.36,1)}
+  .cyl{height:26px;border-radius:7px;position:relative;z-index:1;flex:none;background:linear-gradient(#8d93a3,#f7f8fb 30%,#dfe2ea 58%,#8b90a0);box-shadow:0 6px 10px -3px rgba(0,0,0,.55)}
+  .cyl::before,.cyl::after{content:"";position:absolute;top:5px;bottom:5px;width:13px;background:linear-gradient(#6b5423,var(--gold2) 40%,#7d6129)}
+  .cyl::before{left:-13px;border-radius:4px 0 0 4px}.cyl::after{right:-13px;border-radius:0 4px 4px 0}
+  .paperbox{position:relative;margin-top:-5px}
+  .stage.flat .cyl{display:none}.stage.flat .paperbox{margin-top:0}
+  #demoC{display:block;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5);border-radius:0 0 2px 2px}
+  .dimh{position:absolute;left:calc(100% + 12px);top:5px;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold2);font-size:12.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .dimh::before,.dimh::after{content:"";flex:1;width:1px;background:var(--gold);opacity:.55}
+  .demoOver{margin:120px auto 0;max-width:380px;color:var(--warn);line-height:1.6}
+  #demoCap{margin:8px 0 0;font-size:14px;line-height:1.6;min-height:46px}
+  #demoCap b{color:var(--gold2)}
+  #demoCap small{display:block;color:var(--muted);font-size:12.5px}
+  .fmt summary{cursor:pointer;color:var(--text);font-size:13px}
+  .fmt summary:hover{color:var(--gold2)}
+  .foot{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+  @media (max-width:1000px){ #boba{display:none} }
+  @media (max-width:600px){ .stage{height:auto;min-height:0} header{gap:10px} }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -229,7 +299,7 @@
 <div id="app">
   <!-- CỘT TRÁI: ẢNH -->
   <aside id="left" class="col">
-    <div class="ttl"><h2>🖼 Ảnh cần in</h2><small id="itemCount">chưa có ảnh</small></div>
+    <div class="ttl"><h2 id="hLeft">🖼 Ảnh cần in</h2><small id="itemCount">chưa có ảnh</small></div>
     <div class="addbox">
       <button class="primary" id="btnDir" title="Chọn 1 thư mục. Thư mục con được tách thành nhóm riêng">📁 Thêm thư mục</button>
       <button id="btnFiles" title="Chọn từng ảnh, giữ Ctrl để chọn nhiều">🖼 Thêm ảnh lẻ</button>
@@ -237,8 +307,8 @@
     <input type="file" id="fileInput" multiple hidden accept="image/*,.heic,.heif,.tif,.tiff,.jfif,.avif,.arw,.srf,.sr2,.cr2,.cr3,.crw,.nef,.nrw,.raf,.dng,.orf,.rw2,.pef,.srw,.rwl,.3fr,.iiq,.raw,.x3f,.kdc,.mrw,.erf">
     <input type="file" id="dirInput" webkitdirectory multiple hidden>
     <div id="loadMsg"></div>
-    <div class="hint">Mỗi <b>thư mục là 1 nhóm</b>, mỗi nhóm chọn <b>cỡ in riêng</b> được (VD: thư mục “10x15” và thư mục “13x18”). App xếp chung tất cả lên giấy để <b>đỡ tốn giấy nhất</b>. Có thể bấm thêm nhiều thư mục hoặc kéo thả nhiều thư mục cùng lúc.</div>
-    <div class="row"><label>Thứ tự ảnh</label><select id="sortBy">
+    <div class="hint" data-host="#hLeft">Mỗi <b>thư mục là 1 nhóm</b>, mỗi nhóm chọn <b>cỡ in riêng</b> được (VD: thư mục “10x15” và thư mục “13x18”). App xếp chung tất cả lên giấy để <b>đỡ tốn giấy nhất</b>. Có thể bấm thêm nhiều thư mục hoặc kéo thả nhiều thư mục cùng lúc.</div>
+    <div class="row stack"><label for="sortBy">Thứ tự ảnh</label><select id="sortBy">
       <option value="name">Theo tên file (A → Z)</option><option value="time">Theo thời gian chụp</option>
       <option value="orient">Ảnh dọc trước, ảnh ngang sau</option><option value="added">Theo thứ tự thêm vào</option></select></div>
     <div class="row"><label>Mỗi ảnh in</label><input type="number" id="defQty" min="1" step="1" value="1"><span class="unit">bản</span>
@@ -250,27 +320,30 @@
   <!-- GIỮA: XEM TRƯỚC -->
   <main id="main" class="col">
     <section id="empty">
-      <img src="img/logo-truong-giang.webp" alt="Trường Giang – Zion Print" style="width:min(180px,50vw);display:block;margin:0 auto">
       <h1>Dàn trang ảnh <span>tự động, chính xác từng mm</span></h1>
-      <p class="lead">Thả thư mục ảnh vào, chọn cỡ in. App tự tính cách xếp <b>được nhiều ảnh nhất</b> trên giấy cuộn hoặc tờ A4, có <b>dấu cắt</b>, <b>bo trắng</b>, <b>bo góc</b>,
-        kiểu <b>Polaroid · Instax · Photobooth</b>. Xuất <b>PDF / JPG giữ nguyên điểm ảnh gốc</b>, đúng 100% kích thước thật.</p>
+      <p class="lead">Thả ảnh vào, chọn cỡ in. App tự xếp cho khít giấy rồi xuất file in đúng 100% kích thước.</p>
       <div class="dropzone">
         <div class="big">📥 Kéo thả thư mục / ảnh vào đây</div>
         <button class="primary" id="btnDir2">📁 Chọn thư mục ảnh</button>
         <button id="btnFiles2">🖼 Chọn ảnh lẻ</button>
       </div>
-      <div class="feats">
-        <div class="feat"><b>⚡ Dàn trong vài giây</b><span>Hàng trăm ảnh, nhiều cỡ khác nhau, app tự xoay ngang dọc và ghép cho khít giấy.</span></div>
-        <div class="feat"><b>📏 Đúng từng mm</b><span>Kích thước tính theo mm, có dấu cắt và đường canh cắt mờ để cắt nhanh, cắt thẳng.</span></div>
-        <div class="feat"><b>🔍 Giữ nguyên độ nét</b><span>Mặc định giữ nguyên điểm ảnh gốc, không hạ độ phân giải, in ra đúng 100% kích thước. Cần file nhẹ thì chọn 300 dpi.</span></div>
+      <div id="demo" aria-label="Hình mẫu cách xếp ảnh theo cài đặt đang chọn">
+        <div class="stage" id="stage">
+          <div class="dimw" id="dimW"><span></span></div>
+          <div class="cyl"></div>
+          <div class="paperbox" id="paperBox"><canvas id="demoC" width="10" height="10"></canvas><div class="dimh" id="dimH"><span></span></div></div>
+          <p class="demoOver" id="demoOver" hidden></p>
+        </div>
+        <p id="demoCap" aria-live="polite"></p>
       </div>
-      <p class="fmt"><b>Đọc được:</b> JPG, PNG, WebP, AVIF, BMP, GIF, TIFF, ảnh iPhone (HEIC) và RAW máy ảnh (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG…).<br>
-        File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.<br>
-        🔒 Ảnh xử lý ngay trên máy, <b>không tải lên mạng</b>. Dùng tốt nhất trên máy tính với Chrome / Edge.</p>
+      <p class="fmt">🔒 Ảnh xử lý ngay trên máy, <b>không tải lên mạng</b>. Dùng tốt nhất trên máy tính với Chrome / Edge.</p>
+      <details class="fmt"><summary>Đọc được những loại ảnh nào?</summary>JPG, PNG, WebP, AVIF, BMP, GIF, TIFF, ảnh iPhone (HEIC) và RAW máy ảnh (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG…).<br>File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.</details>
+      <div class="foot">
       <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
-      <p class="shopinfo">Tiệm in ảnh Trường Giang · Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 6h – 18h<br>
+      <p class="shopinfo">Tiệm in ảnh Trường Giang · Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 7h – 19h<br>
         Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a> · Góp ý cho app cũng nhắn Zalo nhé 🫶</p>
       <p class="shopinfo donate">App miễn phí, làm bằng cả tấm lòng 🥹 Thấy có ích thì <a href="#" id="donateLink2">mời em ly cà phê</a> nha ☕</p>
+      </div>
     </section>
 
     <section id="work" hidden>
@@ -313,58 +386,43 @@
 
     <div class="sec">
       <h3>⚡ Mẫu nhanh</h3>
-      <p class="sub">Bấm 1 nút là cài sẵn mọi thứ cho giấy cuộn 24 inch.</p>
+      <p class="sub">Bấm 1 hình là cài sẵn mọi thứ cho giấy cuộn 24 inch.</p>
       <div id="tpls"></div>
     </div>
 
     <div class="sec">
       <h3><span class="n">1</span> Giấy in</h3>
       <div class="row"><span class="seg" id="modeSeg"><button data-m="roll" class="on">🧻 Giấy cuộn</button><button data-m="sheet">📄 Tờ rời (A4…)</button></span></div>
-      <div class="row"><label>Đơn vị đo</label><span class="seg" id="unitSeg"><button data-u="cm" class="on">cm</button><button data-u="in">inch</button></span></div>
-      <div class="hint">Chọn <b>inch</b> thì mọi ô nhập kích thước và số đo hiện theo inch (1 inch = 2,54 cm). Lề, khe hở, bo góc vẫn tính bằng mm.</div>
-      <div class="row" id="rowPaper"><label>Khổ giấy</label><select id="paper"></select></div>
-      <div class="row" id="rowRoll" hidden><label>Khổ cuộn</label><select id="roll"></select></div>
-      <div id="rowTrim" hidden>
-        <div class="row"><label>Bớt khổ</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="rollTrim" data-step="0.1" value="9,6"><span class="unit">mm</span>
-          <span class="qk"><button data-trim="0">0</button><button data-trim="9.6" title="Cuộn 24 inch → file rộng đúng 60 cm">60 cm</button><button data-trim="19.6" title="Cuộn 24 inch → file rộng 59 cm">59 cm</button></span></div>
-        <div class="hint">File in sẽ <b>hẹp hơn khổ cuộn</b> một chút để phần mềm máy in nhận được (không báo lỗi "khổ giấy quá lớn"). Khổ file thật: <b id="trimInfo"></b>.</div>
-      </div>
+      <div class="row stack" id="rowPaper"><label>Khổ giấy</label><select id="paper"></select></div>
+      <div class="row stack" id="rowRoll" hidden><label>Khổ cuộn</label><select id="roll"></select></div>
       <div class="row" id="rowCustomPaper" hidden><label>Kích thước</label>
         <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pW" data-step="0.1"> × <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="pH" data-step="0.1"><span class="unit ulen">cm</span></div>
       <div id="rowCut">
-        <div class="row"><label>Cắt cuộn theo</label><span class="seg" id="cutSeg"><button data-c="count" class="on">Số ảnh</button><button data-c="len">Chiều dài</button></span></div>
+        <div class="row"><label id="hSeg">Cắt cuộn theo</label><span class="seg" id="cutSeg"><button data-c="count" class="on">Số ảnh</button><button data-c="len">Chiều dài</button></span></div>
         <div class="row" id="rowSegCount"><label>Mỗi đoạn</label><input type="number" id="segCount" step="1" min="1" value="20"><span class="unit">ảnh</span>
           <span class="qk"><button data-n="10">10</button><button data-n="15">15</button><button data-n="20">20</button><button data-n="30">30</button></span></div>
         <div class="row" id="rowSeg" hidden><label>Mỗi đoạn dài</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="segLen" data-step="1" value="100"><span class="unit ulen">cm</span></div>
-        <div class="hint">Giấy cuộn dài quá thì cắt thành nhiều <b>đoạn</b> ngắn cho dễ cầm, dễ cắt. VD: 20 ảnh 13×18 một đoạn.</div>
+        <div class="hint" data-host="#hSeg">Giấy cuộn dài quá thì cắt thành nhiều <b>đoạn</b> ngắn cho dễ cầm, dễ cắt. VD: 20 ảnh 13×18 một đoạn.</div>
       </div>
-      <div class="row"><label>Lề giấy</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="margin" data-step="0.5" value="3"><span class="unit">mm</span></div>
-      <div class="hint">Khoảng trắng chừa ở mép giấy, vì máy in không in sát mép được.</div>
-      <div class="row"><label>Khe hở</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="gap" data-step="0.5" value="2"><span class="unit">mm</span>
-        <span class="qk"><button data-gap="0">0</button><button data-gap="2">2</button><button data-gap="3">3</button></span></div>
-      <div class="hint">Khoảng cách giữa 2 ảnh. Để <b>0</b> thì ảnh nằm sát nhau, <b>1 nhát dao cắt tách 2 ảnh</b>, đỡ tốn giấy nhất.</div>
     </div>
 
     <div class="sec">
-      <h3><span class="n">2</span> Kiểu in</h3>
-      <div class="row"><select id="style" style="flex:1"></select></div>
+      <h3><span class="n">2</span> Kiểu và cỡ ảnh</h3>
+      <div class="row stack"><label for="style">Kiểu in</label><select id="style"></select></div>
       <div id="styleOpts" hidden>
         <div class="hint" id="styleHint"></div>
         <div class="row"><label>Chữ trên khung</label><input type="text" id="caption" maxlength="60" placeholder="VD: Trường Giang · 12/2026" style="flex:1;min-width:0"></div>
         <div class="row"><label>Kiểu chữ</label><select id="capFont"><option value="hand">Viết tay</option><option value="print">Chữ in đậm</option><option value="serif">Chữ có chân, sang trọng</option></select></div>
         <div class="row"><label>Màu khung</label><select id="frameColor"><option value="#ffffff">Trắng</option><option value="#f6efe2">Kem</option><option value="#111111">Đen</option><option value="#f4d6dc">Hồng pastel</option><option value="#d9e7f5">Xanh pastel</option></select></div>
       </div>
-    </div>
-
-    <div class="sec">
-      <h3><span class="n">3</span> Cỡ ảnh, bo trắng, bo góc</h3>
-      <div class="row" id="rowDefSize"><label>Cỡ chung</label><select id="defSize"></select></div>
+      <div class="row stack" id="rowDefSize"><label>Cỡ chung</label><select id="defSize"></select></div>
       <div class="hint" id="hintDefSize">Cỡ cho mọi ảnh. Nhóm nào cần cỡ khác thì chọn ở cột bên trái.</div>
       <div class="row" id="rowCustomSize" hidden><label>Tự nhập</label>
         <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="sA" data-step="0.1"> × <input type="text" inputmode="decimal" autocomplete="off" class="dec" id="sB" data-step="0.1"><span class="unit ulen">cm</span></div>
-      <div class="row"><label>Đặt ảnh</label>
-        <span class="seg" id="fitSeg"><button data-f="fill" class="on">Phủ kín khung</button><button data-f="fit">Giữ trọn ảnh</button></span></div>
-      <div class="hint"><b>Phủ kín</b>: ảnh lấp đầy khung, cắt bớt phần dư ở mép. <b>Giữ trọn</b>: không mất phần nào của ảnh, có thể dư khoảng trắng.</div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="n">3</span> Bo trắng, bo góc</h3>
       <div id="rowBorder">
         <div class="row"><label>Bo trắng</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="border" data-step="0.5" value="0"><span class="unit">mm</span>
           <span class="qk"><button data-b="0">Không</button><button data-b="2">2</button><button data-b="3">3</button><button data-b="5">5</button></span></div>
@@ -373,22 +431,38 @@
       <div class="row"><label>Bo góc</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="radius" data-step="0.5" value="0"><span class="unit">mm</span>
         <span class="qk"><button data-rad="0">Vuông</button><button data-rad="2">2</button><button data-rad="4">4</button><button data-rad="8">8</button></span></div>
       <div class="hint">Bo tròn 4 góc ảnh. Số càng lớn góc càng tròn. Cắt theo đường canh cắt mờ, hoặc dùng máy bấm góc.</div>
-      <label class="chk"><input type="checkbox" id="autoRot" checked><span>Tự xoay ảnh cho khớp khung<small>Ảnh chụp ngang tự vào khung ngang, ảnh dọc vào khung dọc.</small></span></label>
     </div>
 
-    <div class="sec">
-      <h3><span class="n">4</span> Cách xếp & đường cắt</h3>
-      <div class="row"><span class="seg" id="orderSeg"><button data-o="save" class="on">Tiết kiệm giấy</button><button data-o="keep">Giữ thứ tự ảnh</button></span></div>
+    <details class="adv" id="adv">
+      <summary><b>🎛 Nâng cao</b><i>▾</i><span id="advNow"></span></summary>
+      <div class="advin">
+      <h4>Khoảng cách trên giấy</h4>
+      <div class="row"><label>Lề giấy</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="margin" data-step="0.5" value="3"><span class="unit">mm</span></div>
+      <div class="hint">Khoảng trắng chừa ở mép giấy, vì máy in không in sát mép được.</div>
+      <div class="row"><label>Khe hở</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="gap" data-step="0.5" value="2"><span class="unit">mm</span>
+        <span class="qk"><button data-gap="0">0</button><button data-gap="2">2</button><button data-gap="3">3</button></span></div>
+      <div class="hint">Khoảng cách giữa 2 ảnh. Để <b>0</b> thì ảnh nằm sát nhau, <b>1 nhát dao cắt tách 2 ảnh</b>, đỡ tốn giấy nhất.</div>
+      <div id="rowTrim" hidden>
+        <div class="row"><label>Bớt khổ</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="rollTrim" data-step="0.1" value="9,6"><span class="unit">mm</span>
+          <span class="qk"><button data-trim="0">0</button><button data-trim="9.6" title="Cuộn 24 inch → file rộng đúng 60 cm">60 cm</button><button data-trim="19.6" title="Cuộn 24 inch → file rộng 59 cm">59 cm</button></span></div>
+        <div class="hint">File in sẽ <b>hẹp hơn khổ cuộn</b> một chút để phần mềm máy in nhận được (không báo lỗi "khổ giấy quá lớn"). Khổ file thật: <b id="trimInfo"></b>.</div>
+      </div>
+      <div class="row"><label>Đơn vị đo</label><span class="seg" id="unitSeg"><button data-u="cm" class="on">cm</button><button data-u="in">inch</button></span></div>
+      <div class="hint">Chọn <b>inch</b> thì mọi ô nhập kích thước và số đo hiện theo inch (1 inch = 2,54 cm). Lề, khe hở, bo góc vẫn tính bằng mm.</div>
+      <h4>Cách xếp</h4>
+      <div class="row stack"><label>Thứ tự trên giấy</label><span class="seg" id="orderSeg"><button data-o="save" class="on">Tiết kiệm giấy</button><button data-o="keep">Giữ thứ tự ảnh</button></span></div>
       <div class="hint"><b>Tiết kiệm giấy</b>: app tự đảo chỗ các ảnh cho khít. <b>Giữ thứ tự</b>: ảnh ra đúng thứ tự trong danh sách.</div>
       <div class="row"><label>Xếp sát mép</label><span class="seg" id="alignSeg"><button data-a="left">Trái</button><button data-a="center">Giữa</button><button data-a="right" class="on">Phải</button></span></div>
       <div class="hint">Chọn mép giấy mà <b>máy in bắt đầu in</b> (máy in từ phải qua thì chọn <b>Mép phải</b>). Giấy thừa dồn hết về bên kia, dễ cắt bỏ / dùng lại.</div>
+      <div class="row"><label>Đặt ảnh</label>
+        <span class="seg" id="fitSeg"><button data-f="fill" class="on">Phủ kín khung</button><button data-f="fit">Giữ trọn ảnh</button></span></div>
+      <div class="hint"><b>Phủ kín</b>: ảnh lấp đầy khung, cắt bớt phần dư ở mép. <b>Giữ trọn</b>: không mất phần nào của ảnh, có thể dư khoảng trắng.</div>
+      <label class="chk"><input type="checkbox" id="autoRot" checked><span>Tự xoay ảnh cho khớp khung<small>Ảnh chụp ngang tự vào khung ngang, ảnh dọc vào khung dọc.</small></span></label>
+      <h4>Đường cắt</h4>
       <label class="chk"><input type="checkbox" id="cutMarks" checked><span>Dấu cắt ở mép giấy<small>Vạch đen nhỏ ngoài mép, chỉ đúng chỗ đặt dao cắt.</small></span></label>
       <label class="chk"><input type="checkbox" id="cutGuide" checked><span>Đường canh cắt mờ<small>Nét xám rất mảnh quanh ảnh có bo trắng, bo góc, khung Polaroid… để canh cắt cho dễ.</small></span></label>
-    </div>
-
-    <div class="sec">
-      <h3>✂️ Máy cắt bế</h3>
-      <div class="row"><label>Máy cắt</label><select id="cutter" style="flex:1">
+      <h4 id="hCut">Máy cắt bế</h4>
+      <div class="row stack"><label for="cutter">Máy cắt</label><select id="cutter">
         <option value="none">Chỉ xuất file SVG đường cắt</option>
         <option value="mimaki">Mimaki (dùng FineCut)</option>
         <option value="graphtec" disabled>Graphtec – sắp có</option>
@@ -403,19 +477,16 @@
       <div class="row" id="rowBleed" hidden><label>Tràn ra</label><input type="text" inputmode="decimal" autocomplete="off" class="dec" id="bleed" data-step="0.5" value="1,5"><span class="unit">mm</span>
         <span class="qk"><button data-bleed="1">1</button><button data-bleed="1.5">1,5</button><button data-bleed="2">2</button></span></div>
       <div class="hint" id="bleedHint" hidden>Khe hở giữa 2 ảnh tự nới ra ít nhất <b id="bleedGap"></b> mm để phần tràn không đè lên ảnh bên cạnh. Ảnh có bo trắng thì phần tràn là màu trắng.</div>
-      <div class="hint">Bấm <b>✂ Xuất file cắt</b> (cạnh nút Xuất JPG) để lấy file <b>SVG đường cắt</b>: cùng khổ, cùng vị trí với file in, có đủ bo góc. Mở bằng phần mềm của máy cắt (Silhouette Studio, Graphtec, CorelDRAW, Illustrator…) và đặt chồng khít lên file in. Các mép trùng nhau chỉ cắt 1 lần.</div>
-    </div>
-
-    <div class="sec">
-      <h3><span class="n">5</span> Chất lượng file</h3>
-      <div class="row"><label>Độ nét</label>
+      <div class="hint" data-host="#hCut">Bấm <b>✂ Xuất file cắt</b> (cạnh nút Xuất JPG) để lấy file <b>SVG đường cắt</b>: cùng khổ, cùng vị trí với file in, có đủ bo góc. Mở bằng phần mềm của máy cắt (Silhouette Studio, Graphtec, CorelDRAW, Illustrator…) và đặt chồng khít lên file in. Các mép trùng nhau chỉ cắt 1 lần.</div>
+      <h4>Chất lượng file</h4>
+      <div class="row stack"><label for="dpi">Độ nét</label>
         <select id="dpi"><option value="auto" selected>Giữ nguyên điểm ảnh gốc (mặc định)</option><option value="300">300 dpi – chuẩn in ảnh, file nhẹ</option><option value="600">600 dpi – rất nét, file nặng</option><option value="200">200 dpi – khổ lớn</option><option value="150">150 dpi – bạt, khổ rất lớn</option></select></div>
       <div class="hint">Mặc định <b>giữ nguyên điểm ảnh gốc</b> (không hạ độ phân giải), in ra <b>đúng 100% kích thước</b>. Xuất <b>PDF</b> giữ đủ 100%; JPG đoạn giấy rất dài có thể bị trình duyệt giới hạn (app sẽ báo). <b>dpi</b> = số chấm mực trên 1 inch (2,54 cm), in ảnh chuẩn là 300 dpi.</div>
-    </div>
-    <div class="sec">
-      <h3>🖨 Khi in</h3>
-      <div class="hint">Mở file PDF → In → chọn <b>“Kích thước thật” / “100%”</b>, <b>tắt “Vừa trang / Fit”</b>, chọn đúng khổ giấy cuộn 24 inch. Như vậy ảnh mới ra đúng từng mm.</div>
-    </div>
+      </div>
+    </details>
+
+    <p class="tip"><span id="hPrint">🖨 Khi in: chọn <b>100%</b>, tắt <b>Fit</b></span></p>
+    <div class="hint" data-host="#hPrint">Mở file PDF → In → chọn <b>“Kích thước thật” / “100%”</b>, <b>tắt “Vừa trang / Fit”</b>, chọn đúng khổ giấy cuộn 24 inch. Như vậy ảnh mới ra đúng từng mm.</div>
   </aside>
 </div>
 
@@ -546,6 +617,7 @@ function opt(k) { return `<option value="${k}">${STYLES[k].name}</option>`; }
 const setNum = (el, v) => { if (document.activeElement === el) return; el.value = String(v).replace('.', ','); };
 const setLen = (el, cm) => setNum(el, Math.round(cm / UF() * 1000) / 1000);   // ô kích thước (lưu cm)
 const numLen = (v, dcm) => num(v, dcm / UF()) * UF();
+let dungXong = false; // thành true khi các hình mẫu đã dựng xong
 function syncUI() {
   $('#paper').value = S.paper; $('#roll').value = S.roll; $('#defSize').value = S.defSize;
   setLen($('#pW'), S.pW); setLen($('#pH'), S.pH); setLen($('#segLen'), S.segLen);
@@ -577,6 +649,7 @@ function syncUI() {
   $('#styleHint').innerHTML = plain ? '' : st.booth
     ? `Mỗi dải ghép <b>${st.booth.n} ảnh liên tiếp</b> theo thứ tự trong danh sách. Số bản của dải = số bản lớn nhất của các ảnh trong dải.`
     : `Mỗi ảnh nằm trong khung ${fmtCm(st.w)}×${fmtCm(st.h)}${UN()}, ô ảnh ${fmtCm(st.cell.w)}×${fmtCm(st.cell.h)}${UN()}, viền dưới dày để ghi chữ.`;
+  if (dungXong) syncVisual();
 }
 const num = (v, d) => { const n = parseFloat(String(v).trim().replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : d; };
 /* Ô số thập phân: gõ được 12,5 hoặc 12.5 · phím ↑ ↓ tăng giảm · gõ xong (rời ô) thì tự làm gọn số */
@@ -630,9 +703,52 @@ const TPLS = [
   ['📸 Polaroid', { style: 'polaroid', gap: 2, radius: 0 }], ['📸 Instax Mini bo góc', { style: 'mini', gap: 2, radius: 3 }], ['🃏 Ảnh bo trắng + bo góc', { style: 'plain', defSize: '6x9', gap: 2, border: 3, radius: 4 }],
   ['🎞 Photobooth dải 4', { style: 'strip4', gap: 0 }], ['🎞 Photobooth 4 ô', { style: 'grid4', gap: 0 }]
 ];
-$('#tpls').innerHTML = TPLS.map((t, i) => `<button data-i="${i}" style="padding:5px 10px;font-size:12px">${t[0]}</button>`).join('');
-$('#tpls').onclick = e => { const b = e.target.closest('button'); if (!b) return; Object.assign(S, { mode: 'roll', roll: 'r24' }, TPLS[+b.dataset.i][1]); syncUI(); save(); relayout(); };
-syncUI();
+// Nhãn ngắn dưới hình của từng mẫu (cùng thứ tự với TPLS)
+const TPL_LB = [['10×15', 'ảnh thường'], ['13×18', '20 ảnh/đoạn'], ['15×21', 'ảnh thường'], ['20×30', 'ảnh lớn'], ['9×12', 'ảnh thường'], ['4×6', 'ảnh thẻ'], ['3×4', 'ảnh thẻ'], ['2×3', 'ảnh thẻ'],
+  ['Polaroid', 'cổ điển'], ['Instax Mini', 'bo góc'], ['6×9', 'viền, bo góc'], ['Photobooth', 'dải 4 ảnh'], ['Photobooth', '4 ô']];
+// Hình minh họa: đúng tỉ lệ dài rộng thật, vẽ từ đúng thông số của mẫu
+function tplSvg(o, i) {
+  const st = STYLES[o.style], z = SIZE_MAP[o.defSize], w = st.w || z[2], h = st.h || z[3];
+  const H = Math.min(52, 51 * Math.pow(h / 300, .32)), k = H / h, f = v => (v * k).toFixed(2);
+  const b = o.border || 0, R = o.radius || 0;
+  const cells = st.booth ? boothCells(st).cells : st.cell ? [st.cell] : [{ x: b, y: b, w: w - 2 * b, h: h - 2 * b }];
+  const pic = (c, n) => `<svg x="${f(c.x)}" y="${f(c.y)}" width="${f(c.w)}" height="${f(c.h)}" viewBox="0 0 30 45" preserveAspectRatio="xMidYMid slice"><use href="#tgc${(i + n) % 3}"/></svg>`;
+  return `<svg width="${f(w)}" height="${f(h)}" aria-hidden="true"><clipPath id="tk${i}"><rect width="${f(w)}" height="${f(h)}" rx="${f(R)}"/></clipPath><g clip-path="url(#tk${i})"><rect width="100%" height="100%" fill="#fff"/>${cells.map(pic).join('')}</g></svg>`;
+}
+const CANH = [['#f9d29d', '#f08a6b', '#fff3d6', '#8c4a5e', '#5a2f4b'], ['#cfeaf5', '#74b3d6', '#fffbe8', '#4c8a78', '#2c5c57'], ['#e6d9f2', '#a48bc9', '#ffe9c9', '#6a5796', '#41386b']]; // trời trên, trời dưới, mặt trời, đồi xa, đồi gần
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${CANH.map((c, i) =>
+  `<linearGradient id="tgg${i}" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
+   <g id="tgc${i}"><rect width="30" height="45" fill="url(#tgg${i})"/><circle cx="${[20, 9, 16][i]}" cy="17" r="4.2" fill="${c[2]}"/><path d="M0 30Q8 22 16 28T30 25V45H0Z" fill="${c[3]}"/><path d="M0 38Q10 30 20 35T30 33V45H0Z" fill="${c[4]}"/></g>`).join('')}</defs></svg>`);
+$('#tpls').innerHTML = TPLS.map((t, i) => `<button data-i="${i}" title="${t[0]}"><span class="pic">${tplSvg(t[1], i)}</span><b>${TPL_LB[i][0]}</b><small>${TPL_LB[i][1]}</small></button>`).join('');
+// Nút "?": giấu lời giải thích, bấm mới hiện
+document.querySelectorAll('#left .hint, #right .hint, #right .chk small').forEach(h => {
+  if (['mimakiHint', 'bleedHint', 'styleHint'].includes(h.id)) return;
+  let host = h.dataset.host ? $(h.dataset.host) : h.tagName === 'SMALL' ? h.parentNode : null;
+  if (!host) { let r = h.previousElementSibling; host = r && (r.querySelector('label') || r); }
+  const q = document.createElement('button'); q.type = 'button'; q.className = 'q'; q.textContent = '?';
+  const nhan = (h.tagName === 'SMALL' ? h.previousSibling.textContent : host.textContent).trim();
+  q.setAttribute('aria-label', 'Giải thích: ' + nhan); q.setAttribute('aria-expanded', 'false');
+  h.classList.add('help');
+  q.onclick = e => { e.preventDefault(); e.stopPropagation(); q.setAttribute('aria-expanded', h.classList.toggle('show')); };
+  h.tagName === 'SMALL' ? host.insertBefore(q, h) : host.appendChild(q);
+});
+// Mục Nâng cao: nhớ đang mở hay đóng, và luôn ghi rõ đang cài gì
+try { $('#adv').open = localStorage.getItem('tg-dantrang-nangcao') === '1'; } catch (e) {}
+$('#adv').addEventListener('toggle', () => { try { localStorage.setItem('tg-dantrang-nangcao', $('#adv').open ? '1' : '0'); } catch (e) {} });
+function syncVisual() {
+  const v = n => String(n).replace('.', ',');
+  document.querySelectorAll('#tpls button').forEach((b, i) => {
+    const on = Object.entries({ mode: 'roll', roll: 'r24', border: 0, radius: 0, ...TPLS[i][1] }).every(([k, x]) => (k === 'border' && S.style !== 'plain') || S[k] === x);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+  const a = [`Khe hở ${v(S.gap)} mm`, `Lề ${v(S.margin)} mm`, 'Sát ' + { left: 'mép trái', center: 'giữa giấy', right: 'mép phải' }[S.align], S.dpi === 'auto' ? 'Nét gốc' : S.dpi + ' dpi'];
+  if (S.order === 'keep') a.push('Giữ thứ tự'); if (S.fit === 'fit') a.push('Giữ trọn ảnh'); if (!S.autoRot) a.push('Không tự xoay');
+  if (!S.cutMarks) a.push('Không dấu cắt'); if (S.unit === 'in') a.push('Đo bằng inch');
+  if (S.cutter === 'mimaki') a.push('Mimaki'); if (S.bleedOn) a.push(`Tràn lề ${v(S.bleed)} mm`);
+  $('#advNow').textContent = a.join(' · ');
+}
+$('#tpls').onclick = e => { const b = e.target.closest('button'); if (!b) return; Object.assign(S, { mode: 'roll', roll: 'r24', border: 0, radius: 0 }, TPLS[+b.dataset.i][1]); syncUI(); save(); relayout(); };
+dungXong = true; syncUI();
 
 function paperMM() {
   if (S.mode === 'roll') {
@@ -961,7 +1077,8 @@ function render() {
   $('#empty').hidden = has; $('#work').hidden = !has; $('#btnClear').disabled = !has;
   layout = has ? computeLayout() : null;
   renderItems();
-  if (!has) return;
+  if (!has) { renderDemo(); return; }
+  demoCur = null;
   const L = layout, P = L.paper;
   const placed = L.sheets.reduce((n, s) => n + s.slots.length, 0);
   const used = L.sheets.reduce((a, s) => a + s.slots.reduce((b, x) => b + x.w * x.h, 0), 0);
@@ -983,7 +1100,7 @@ function render() {
     if (dpi < 180) low.add(c.it);
   })));
   if (low.size) warns.push(`🔍 ${low.size} ảnh có độ phân giải thấp so với cỡ in (dưới 180 dpi), in ra có thể hơi mờ: ${[...low].map(i => esc(i.name)).slice(0, 3).join(', ')}${low.size > 3 ? '…' : ''}`);
-  if (S.cutMarks && S.margin < 2) warns.push('ℹ️ Lề giấy dưới 2 mm thì không đủ chỗ vẽ dấu cắt ở mép giấy. Tăng lề lên 3 mm nếu cần dấu cắt.');
+  if (S.cutMarks && S.margin < 2) warns.push('ℹ️ Lề giấy dưới 2 mm thì không đủ chỗ vẽ dấu cắt ở mép giấy. Tăng lề lên 3 mm (mục Nâng cao) nếu cần dấu cắt.');
   $('#warn').innerHTML = warns.join('<br>');
   // Lấp đầy tờ cuối
   const last = L.sheets[L.sheets.length - 1], empty = L.uniform && last ? L.cap - last.slots.length : 0;
@@ -992,6 +1109,71 @@ function render() {
   $('#btnFill').textContent = `➕ Lấp đầy ${unitName().toLowerCase()} cuối (+${empty} ${unit})`;
   $('#btnFill').dataset.n = empty;
   drawPreviews();
+}
+/* ---------- Cuộn giấy mẫu (khi chưa có ảnh) ----------
+   Dùng đúng hàm xếp giấy và hàm vẽ của app với ảnh minh họa, nên hình mẫu khớp với lúc in thật. */
+let demoCur = null, demoRaf = 0, demoThumbs = null;
+function demoPics() {
+  if (demoThumbs) return demoThumbs;
+  return demoThumbs = [0, 1, 2, 0, 1, 2].map((k, i) => {
+    const c = document.createElement('canvas'), land = i === 4, W = land ? 270 : 180, H = land ? 180 : 270; c.width = W; c.height = H;
+    const x = c.getContext('2d'), C = CANH[k], g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = C[2]; x.beginPath(); x.arc(W * [.68, .3, .52, .28, .7, .74][i], H * .38, 25, 0, 7); x.fill();
+    const doi = (y, d, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, H * y); x.bezierCurveTo(W * .3, H * (y - d), W * .55, H * (y + d * .5), W, H * (y - d * .6)); x.lineTo(W, H); x.lineTo(0, H); x.fill(); };
+    doi(.68, .2, C[3]); doi(.85, .16, C[4]);
+    return c;
+  });
+}
+function demoLayout() {
+  const T = demoPics(), st = STYLES[S.style], n = st.booth ? st.booth.n : 1, P = paperMM();
+  const want = Math.min(P.count || 400, n > 1 ? 100 : 400), giuA = items, giuG = groups;
+  try { // tạm thay danh sách ảnh bằng ảnh minh họa, tính xong trả lại ngay
+    groups = [{ id: -1, size: null }];
+    items = Array.from({ length: want * n }, (_, i) => { const c = T[(i + Math.floor(i / 6)) % T.length]; return { id: -1 - i, seq: i, gid: -1, name: 'm' + i, thumb: c, iw: c.width, ih: c.height, size: null, qty: 1, rot: 0, fit: null, fx: .5, fy: .5, adj: { b: 0, c: 0, s: 0 }, t: i }; });
+    return { L: computeLayout(), want };
+  } finally { items = giuA; groups = giuG; }
+}
+function renderDemo() {
+  const { L, want } = demoLayout(), sh = L.sheets[0], P = L.paper;
+  $('#stage').classList.toggle('flat', !P.roll);
+  $('#dimW').hidden = $('#paperBox').hidden = !sh; document.querySelector('.cyl').hidden = !sh; $('#demoOver').hidden = !!sh;
+  if (!sh) {
+    cancelAnimationFrame(demoRaf); demoCur = null; $('#demoCap').innerHTML = '';
+    $('#demoOver').textContent = 'Cỡ ảnh này lớn hơn khổ giấy đang chọn (đã trừ lề). Chọn khổ giấy lớn hơn, hoặc giảm lề giấy trong mục Nâng cao.'; return;
+  }
+  const boxH = (innerWidth <= 600 ? 400 : 470) - (P.roll ? 62 : 38), boxW = Math.max(150, Math.min(600, $('#empty').clientWidth - 170));
+  const s = Math.min(boxW / sh.w, boxH / sh.h), w = Math.round(sh.w * s);
+  $('#dimW').style.width = w + 'px'; document.querySelector('.cyl').style.width = w + 8 + 'px';
+  $('#dimW').firstChild.textContent = fmtCm(sh.w) + UN(); $('#dimH').firstChild.textContent = fmtCm(sh.h) + UN();
+  const ten = S.style === 'plain' ? 'ảnh' : STYLES[S.style].booth ? 'dải' : 'khung', a = sh.slots[0];
+  const du = L.cap <= want, pt = Math.round(sh.slots.reduce((n, x) => n + x.w * x.h, 0) / (sh.w * sh.h) * 100);
+  $('#demoCap').innerHTML = `Mỗi ${P.roll ? 'đoạn' : 'tờ'} được <b>${L.cap} ${ten}</b> cỡ ${fmtCm(Math.min(a.w, a.h))}×${fmtCm(Math.max(a.w, a.h))}${UN()}${du ? ` · dùng <b>${pt}%</b> diện tích giấy` : ''}` +
+    `<small>${du ? 'Hình mẫu' : `Hình mẫu chỉ vẽ ${sh.slots.length} ${ten} đầu`}, đổi cài đặt là hình đổi theo. Thả ảnh vào để thấy ảnh thật.</small>`;
+  demoGo({ w: sh.w, h: sh.h, s, slots: sh.slots });
+}
+function demoDraw(d) {
+  demoCur = d;
+  const c = $('#demoC'), dpr = Math.min(2, devicePixelRatio || 1);
+  c.width = Math.max(1, Math.round(d.w * d.s * dpr)); c.height = Math.max(1, Math.round(d.h * d.s * dpr));
+  c.style.width = c.width / dpr + 'px'; c.style.height = c.height / dpr + 'px';
+  return drawSheet(c.getContext('2d'), d, d.s * dpr, it => it.thumb, true);
+}
+function demoGo(to) {
+  cancelAnimationFrame(demoRaf);
+  const from = demoCur;
+  if (!from || !from.slots.length || to.slots.length > 120 || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { demoDraw(to); return; }
+  const t0 = performance.now(), mix = (a, b, k) => a + (b - a) * k, last = from.slots[from.slots.length - 1];
+  const step = now => {
+    const t = Math.min(1, Math.max(0, (now - t0) / 460)), k = 1 - Math.pow(1 - t, 3);
+    if (t >= 1) { demoDraw(to); return; }
+    demoDraw({ w: mix(from.w, to.w, k), h: mix(from.h, to.h, k), s: mix(from.s, to.s, k), slots: to.slots.map((b, i) => {
+      const a = from.slots[i] || last, co = b.pc.plain && a.pc.plain;
+      return { ...b, x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: co ? mix(a.w, b.w, k) : b.w, h: co ? mix(a.h, b.h, k) : b.h };
+    }) });
+    demoRaf = requestAnimationFrame(step);
+  };
+  demoRaf = requestAnimationFrame(step);
 }
 function drawPreviews() {
   const L = layout, P = L.paper;

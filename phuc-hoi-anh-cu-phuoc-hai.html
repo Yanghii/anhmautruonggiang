@@ -105,12 +105,11 @@
       ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
     /* ẢNH THỜ TẾT (24/12/2026): dải nhắc hạn tự ẩn khi qua ngày trong data-han */
-    .tet { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; padding: 16px 18px; border-radius: 20px; background: #8E1B22; border: 1px solid #E5B97A; color: #fff; }
+    .tet { margin-top: 20px; padding: 4px 0 4px 16px; border-left: 2px solid #E5B97A; color: #F5EFE4; }
     .tet[hidden] { display: none; }
-    .tet div { flex: 1 1 240px; }
-    .tet strong { display: block; font-size: 18px; line-height: 1.35; font-weight: 800; }
-    .tet span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
-    .tet b { flex: none; padding: 8px 14px; border-radius: 999px; background: #F6D08C; color: #3A1606; font-size: 15px; font-weight: 800; }
+    .tet strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 20px; line-height: 1.35; font-weight: 600; }
+    .tet span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.55; color: #D8C6A8; }
+    html.light .tet { color: #211A14; border-color: #B07F3C; } html.light .tet span { color: #65594C; }
     .ts { display: grid; gap: 16px; margin-top: 20px; }
     .kh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .ts figure, .kh figure { overflow: hidden; border-radius: 18px; border: 1px solid rgba(229,185,122,.3); background: #15161d; }
@@ -169,11 +168,8 @@
     </nav>
 
     <aside id="tet" class="tet" data-han="2027-01-25" aria-label="Nhận làm ảnh thờ Tết" hidden>
-      <div>
-        <strong>Nhận làm ảnh thờ Tết đến hết ngày 25/1/2027</strong>
-        <span>Gửi ảnh sớm để tiệm có thời gian phục hồi, gửi gia đình duyệt rồi mới in và vào khung.</span>
-      </div>
-      <b data-con></b>
+      <strong>Kịp có ảnh ông bà, cha mẹ trong nhà dịp Tết</strong>
+      <span>Tiệm nhận đến hết ngày 25/1/2027. Bạn gửi ảnh sớm để gia đình có thời gian xem và góp ý trước khi in.</span>
     </aside>
 
     <section class="mt-6 grid items-center gap-8 lg:grid-cols-12">
@@ -291,14 +287,8 @@
     <a class="zl" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer">Gửi ảnh qua Zalo</a>
   </nav>
   <script>
-    // Dải ảnh thờ Tết: đếm số ngày theo giờ Việt Nam, qua hạn thì tự ẩn. Muốn đổi hạn: sửa data-han và dòng chữ.
-    (function () {
-      var t = document.getElementById('tet');
-      var left = Math.round(Date.parse(t.dataset.han) / 864e5) - Math.floor((Date.now() + 252e5) / 864e5);
-      if (!(left >= 0)) return;
-      t.querySelector('[data-con]').textContent = left ? 'Còn ' + left + ' ngày' : 'Hôm nay là ngày cuối';
-      t.hidden = false;
-    })();
+    // Lời nhắn dịp Tết: qua hạn (giờ Việt Nam) thì tự ẩn. Muốn đổi hạn: sửa data-han và dòng chữ.
+    (function () { var t = document.getElementById('tet'); t.hidden = Date.now() >= Date.parse(t.dataset.han + 'T24:00:00+07:00'); })();
   </script>
 </body>
 </html>

@@ -553,6 +553,9 @@
         return { basic, wood };
       }
 
+      // Gói 100 tấm khách lẻ lấy giá combo trong app; chưa có thì dùng 399.000đ.
+      const giaTiec100 = () => Number((state.config?.combos || []).find((c) => c.id === 'combo-tiec-100')?.price) || 399000;
+
       function refreshOptions() {
         const tbl = currentTable();
         const { basic, wood } = splitCols(tbl);
@@ -563,7 +566,7 @@
 
         const isDaily = state.customerType === 'daily';
         const p50 = isDaily ? 200000 : 250000;
-        const p100 = isDaily ? 370000 : 399000;
+        const p100 = isDaily ? 370000 : giaTiec100();
         const comboSel = $('combo-select');
         if (comboSel && comboSel.options.length >= 2) {
           comboSel.options[0].textContent = `Gói 50 tấm 13×18 + album in bìa (${vnd(p50)})`;
@@ -592,7 +595,7 @@
         }
         if (state.serviceType === 'combo_album') {
           const is100 = state.comboPack === '100';
-          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? 399000 : 250000);
+          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? giaTiec100() : 250000);
           return {
             itemName: `Combo ${is100 ? '100' : '50'} tấm 13×18 + album in bìa cá nhân hóa`,
             unit,

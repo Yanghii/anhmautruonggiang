@@ -539,6 +539,7 @@
     .music-btn svg { width: 16px; height: 16px; }
     .music-btn:active { transform: scale(.92); }
     .music-btn:hover { border-color: #e5b97a; background: rgba(229,185,122,.14); }
+    html.light .ba-cap { color: #3a2f22; } html.light .ba-cap b { color: #a8783a; } html.light .ba-thumb { border-color: rgba(0,0,0,.12); }
     html.light .music-btn { background: rgba(168,120,58,.06); border-color: rgba(168,120,58,.35); color: #a8783a; }
     html.light .music-btn.is-playing { background: rgba(168,120,58,.14); }
     html.light .music-btn .mz-bars i { background: linear-gradient(to top, #a8783a, #d9a95f); }
@@ -753,6 +754,23 @@
       .pick:hover .pick-ic { transform: translateY(-3px) scale(1.07); filter: drop-shadow(0 6px 12px rgba(229,185,122,.35)); }
       .pick:active { transform: translateY(-2px) scale(.98); }
     }
+    /* Trước & Sau: dãy ảnh nhỏ chọn mẫu (khi có nhiều mẫu) + chuyển ảnh mờ dần */
+    #ba-sample-switcher.ba-thumbs-on { display: block; padding: 10px 0 12px; }
+    .ba-cap { margin: 0 14px 8px; font-size: 12px; line-height: 1.4; color: #E8E2D6; text-align: center; min-height: 17px; }
+    .ba-cap b { color: #E5B97A; font-weight: 800; margin-right: 4px; font-variant-numeric: tabular-nums; }
+    .ba-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 6px; scroll-snap-type: x proximity; scroll-behavior: smooth; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+    .ba-thumbs::-webkit-scrollbar { display: none; }
+    .ba-thumb { flex: none; width: 46px; height: 58px; padding: 0; border-radius: 10px; overflow: hidden; scroll-snap-align: center; border: 1px solid rgba(255,255,255,.14);
+      opacity: .55; filter: saturate(.6); transition: opacity .3s ease, filter .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease; }
+    .ba-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .ba-thumb:hover { opacity: .9; filter: none; transform: translateY(-2px); }
+    .ba-thumb.is-on { opacity: 1; filter: none; border-color: #E5B97A; box-shadow: 0 0 0 2px rgba(229,185,122,.35), 0 8px 18px -8px rgba(229,185,122,.6); transform: translateY(-2px); }
+    .ba-thumb:focus-visible { outline: 2px solid #FFE3B3; outline-offset: 2px; }
+    @media (min-width: 640px) { .ba-thumb { width: 52px; height: 65px; } }
+    #ba-stage-box.ba-swap #ba-after-img, #ba-stage-box.ba-swap #ba-before-img { animation: baSwap .55s cubic-bezier(.2,.8,.2,1); }
+    @keyframes baSwap { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #ba-stage-box.ba-swap img { animation: none; } .ba-thumb { transition: none; } .ba-thumbs { scroll-behavior: auto; } }
     @media (prefers-reduced-motion: reduce) { body.views main > section.view-on { animation: none; } .pick, .pick .pick-ic { transition: none; } .pick:hover, .pick:hover .pick-ic { transform: none; } }
     /* Bảng ép gỗ: đóng băng hàng tên loại (trên) và cột khổ ảnh (trái) khi kéo */
     .freeze-table { overflow: auto; max-height: 62vh; max-height: 62dvh; }
@@ -4126,19 +4144,38 @@
         if (samples && samples.length > 1) {
           switcherEl.classList.remove('hidden');
           switcherEl.classList.add('flex');
-          switcherEl.innerHTML = samples.map((sp, idx) => {
-            const on = idx === activeBaSampleIdx;
-            return `<button type="button" data-ba-sample="${idx}" class="ba-sample-btn rounded-xl border px-3 py-1.5 text-xs transition ${on ? 'border-champagne bg-champagne font-bold text-obsidian shadow' : 'border-white/15 bg-surface font-semibold text-white/85 hover:border-champagne hover:text-white'}">${escapeHtml(sp.label || `Mẫu ${idx + 1}`)}</button>`;
-          }).join('');
+          const useThumbs = samples.length > 4; // nhiều mẫu: dãy ảnh nhỏ cuộn ngang thay cho hàng nút chữ
+          switcherEl.classList.toggle('ba-thumbs-on', useThumbs);
+          const capText = (idx) => escapeHtml(samples[idx].label || `Mẫu ${idx + 1}`);
+          switcherEl.innerHTML = useThumbs
+            ? `<p id="ba-sample-cap" class="ba-cap" aria-live="polite"><b>${activeBaSampleIdx + 1}/${samples.length}</b> ${capText(activeBaSampleIdx).replace(/^Mẫu \d+ · /, '')}</p>
+               <div class="ba-thumbs" role="tablist" aria-label="Chọn mẫu ảnh phục hồi">${samples.map((sp, idx) => {
+                 const on = idx === activeBaSampleIdx;
+                 const src = sp.thumb || sp.after;
+                 return `<button type="button" role="tab" aria-selected="${on}" data-ba-sample="${idx}" class="ba-sample-btn ba-thumb${on ? ' is-on' : ''}" title="${capText(idx)}" aria-label="${capText(idx)}"><img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" width="56" height="70" /></button>`;
+               }).join('')}</div>`
+            : samples.map((sp, idx) => {
+                const on = idx === activeBaSampleIdx;
+                return `<button type="button" data-ba-sample="${idx}" class="ba-sample-btn rounded-xl border px-3 py-1.5 text-xs transition ${on ? 'border-champagne bg-champagne font-bold text-obsidian shadow' : 'border-white/15 bg-surface font-semibold text-white/85 hover:border-champagne hover:text-white'}">${capText(idx)}</button>`;
+              }).join('');
+          if (useThumbs) {
+            const strip = switcherEl.querySelector('.ba-thumbs');
+            const cur = strip && strip.querySelector('.is-on');
+            if (strip && cur) strip.scrollLeft = Math.max(0, cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
+          }
           switcherEl.querySelectorAll('.ba-sample-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              activeBaSampleIdx = Number(btn.getAttribute('data-ba-sample')) || 0;
+              const next = Number(btn.getAttribute('data-ba-sample')) || 0;
+              if (next === activeBaSampleIdx) return;
+              activeBaSampleIdx = next;
               const rng = document.getElementById('ba-range');
               const wrap = document.getElementById('ba-before-wrap');
               const div = document.getElementById('ba-divider');
               if (rng) rng.value = '50';
               if (wrap) wrap.style.clipPath = 'inset(0 50% 0 0)';
               if (div) div.style.left = '50%';
+              const stage = document.getElementById('ba-stage-box');
+              if (stage) { stage.classList.remove('ba-swap'); void stage.offsetWidth; stage.classList.add('ba-swap'); }
               renderBeforeAfter();
             });
           });

@@ -1,5 +1,13 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "anhmautruonggiang.vercel.app" }],
+      "destination": "https://anhmautruonggiang.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/((?!img/|lib/|css/|am-thanh/).*)",

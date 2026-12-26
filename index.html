@@ -780,6 +780,20 @@
     .freeze-table tbody td, .freeze-table tbody th { white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.07); }
     #open-status-text.is-open { color: #6ee7b7; }
     #open-status-text.is-closed { color: #fda4af; }
+    /* Ngoài giờ: dòng nhắn gọi gấp hiện nhẹ dưới chữ "Đã đóng cửa" */
+    .closed-urgent { margin: 6px 0 4px 16px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.82); animation: cuIn .7s cubic-bezier(.2,.8,.2,1) both; }
+    .closed-urgent[hidden] { display: none; }
+    .cu-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .cu-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cu-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; min-height: 36px; border-radius: 999px; border: 1px solid rgba(229,185,122,.45); background: rgba(229,185,122,.1); color: #F3CF98; font-weight: 700; white-space: nowrap; transition: background .25s ease, color .25s ease, transform .25s ease; }
+    .cu-link:hover { background: #E5B97A; color: #0b0f19; transform: translateY(-1px); }
+    .cu-zalo { border-color: rgba(96,165,250,.45); background: rgba(59,130,246,.12); color: #bfdbfe; }
+    .cu-zalo:hover { background: #0068ff; color: #fff; }
+    html.light .closed-urgent { color: #3a2f22; }
+    html.light .cu-link { color: #8a5f24; background: rgba(168,120,58,.08); }
+    html.light .cu-zalo { color: #1d4ed8; background: rgba(59,130,246,.08); }
+    @keyframes cuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .closed-urgent { animation: none; } }
     .hero-links { display: flex; flex-wrap: wrap; column-gap: 20px; }
     .hero-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
     .hero-links a:hover { color: #fff; }
@@ -997,6 +1011,13 @@
                 <span id="open-status-dot" class="inline-flex h-2 w-2 shrink-0 rounded-full bg-silver"></span>
                 <span id="open-status-text">Thứ 2 – Thứ 7, 7:00 – 19:00</span>
               </p>
+              <div id="closed-urgent" class="closed-urgent" hidden>
+                <p>Anh, chị có việc gấp gọi em nhé</p>
+                <div class="cu-acts">
+                  <a href="tel:0888191504" class="cu-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Gọi 0888 191 504</a>
+                  <a href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="cu-link cu-zalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>Nhắn Zalo</a>
+                </div>
+              </div>
               <p class="mt-1.5 flex items-start gap-2 leading-snug text-white/90">
                 <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-champagne"></i>
                 <span id="hero-id-address">Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải, TP. Hồ Chí Minh (kế bên hủ tiếu Út)</span>
@@ -3065,6 +3086,8 @@
       else msg = `Đã đóng cửa · mở lại ${OPEN_H}:00 sáng mai`;
       text.textContent = msg;
       text.className = isOpen ? 'is-open' : 'is-closed';
+      const urgent = document.getElementById('closed-urgent');
+      if (urgent) urgent.hidden = isOpen;
       dot.style.background = isOpen ? '#34d399' : '#fb7185';
       dot.style.boxShadow = isOpen ? '0 0 8px rgba(52,211,153,0.9)' : 'none';
     }

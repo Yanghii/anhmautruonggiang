@@ -531,6 +531,30 @@
     }
   
 
+    /* Nhạc nền: nút nốt nhạc, khi đang phát thì hiện 4 vạch sóng nhạc nhún nhẹ */
+    .music-btn { position: relative; flex: none; margin-left: 10px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 9999px; border: 1px solid rgba(229,185,122,.35); background: rgba(229,185,122,.06); color: #e5b97a; cursor: pointer;
+      transition: background-color .3s ease, border-color .3s ease, box-shadow .4s ease, transform .2s ease; }
+    .music-btn::after { content: ""; position: absolute; inset: -8px; } /* vùng chạm rộng hơn cho ngón tay */
+    .music-btn svg { width: 16px; height: 16px; }
+    .music-btn:active { transform: scale(.92); }
+    .music-btn:hover { border-color: #e5b97a; background: rgba(229,185,122,.14); }
+    html.light .music-btn { background: rgba(168,120,58,.06); border-color: rgba(168,120,58,.35); color: #a8783a; }
+    html.light .music-btn.is-playing { background: rgba(168,120,58,.14); }
+    html.light .music-btn .mz-bars i { background: linear-gradient(to top, #a8783a, #d9a95f); }
+    .music-btn .mz-bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2.5px; opacity: 0; transform: scale(.6); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+    .music-btn .mz-bars i { display: block; width: 2.5px; height: 13px; border-radius: 2px; background: linear-gradient(to top, #c9974f, #ffe9c2); transform-origin: bottom; transform: scaleY(.3); }
+    .music-btn .mz-note { transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+    .music-btn.is-playing { border-color: rgba(229,185,122,.6); background: rgba(229,185,122,.14); box-shadow: 0 0 0 0 rgba(229,185,122,.35); animation: mzGlow 3.2s ease-in-out infinite; }
+    .music-btn.is-playing .mz-note { opacity: 0; transform: scale(.5) rotate(-12deg); }
+    .music-btn.is-playing .mz-bars { opacity: 1; transform: none; }
+    .music-btn.is-playing .mz-bars i { animation: mzBar 1.1s ease-in-out infinite; }
+    .music-btn.is-playing .mz-bars i:nth-child(2) { animation-duration: .9s; animation-delay: -.3s; }
+    .music-btn.is-playing .mz-bars i:nth-child(3) { animation-duration: 1.25s; animation-delay: -.6s; }
+    .music-btn.is-playing .mz-bars i:nth-child(4) { animation-duration: 1s; animation-delay: -.15s; }
+    @keyframes mzBar { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+    @keyframes mzGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(229,185,122,0); } 50% { box-shadow: 0 0 14px 1px rgba(229,185,122,.28); } }
+    @media (prefers-reduced-motion: reduce) { .music-btn.is-playing, .music-btn.is-playing .mz-bars i { animation: none; } .music-btn.is-playing .mz-bars i { transform: scaleY(.7); } }
     /* Lướt tới đâu hiện tới đó (23/12/2026): video xem trước ở thẻ dịch vụ, dòng giá hiện dần */
     .svc-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
     .is-previewing .svc-preview { opacity: 1; }
@@ -823,6 +847,11 @@
           <div class="kt-label"><span>Lời Chúa hôm nay</span><strong id="kt-book">Kinh Thánh</strong></div>
           <div class="kt-viewport" tabindex="0" aria-label="Các câu Kinh Thánh, rê chuột hoặc chạm để dừng"><div id="kt-track" class="kt-track"><span class="kt-verse">Ban đầu Đức Chúa Trời dựng nên trời đất.</span></div></div>
           <span class="kt-credit">Kinh Thánh 1925</span>
+          <!-- Nhạc nền (26/12/2026): thánh ca Amazing Grace bản piano nhẹ, tự soạn từ giai điệu thuộc phạm vi công cộng (am-thanh/NGUON.txt) -->
+          <button id="music-toggle" type="button" aria-pressed="false" aria-label="Bật nhạc nền" title="Nhạc nền" class="music-btn">
+            <svg class="mz-note h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="mz-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
         </div>
       </div>
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-carbon/95 px-4 py-3 backdrop-blur-xl lg:hidden">
@@ -3051,6 +3080,89 @@
       vids.forEach((v) => servicePreviewObserver.observe(v));
     }
 
+    // Nhạc nền nhẹ (chủ tiệm yêu cầu 26/12/2026). Trình duyệt không cho tự phát tiếng khi vừa mở trang, nên nhạc
+    // bắt đầu ở lần chạm / bấm đầu tiên, to dần trong 3 giây ở mức nhỏ. Bấm nút nốt nhạc để tắt; lựa chọn được nhớ.
+    // Chỉ tải file nhạc (0,9 MB) khi phát; không tự phát khi máy bật tiết kiệm dữ liệu; tạm dừng khi chuyển tab
+    // hoặc khi khách mở video có tiếng. Âm lượng chỉnh bằng Web Audio vì iPhone không cho đổi audio.volume.
+    function initBackgroundMusic() {
+      const btn = document.getElementById('music-toggle');
+      if (!btn || !window.Audio) return;
+      const KEY = 'tg-music';
+      const LEVEL = 0.32;
+      const audio = new Audio();
+      audio.loop = true;
+      audio.preload = 'none';
+      let ctx = null; let gain = null;
+      let wanted = localStorage.getItem(KEY) !== 'off';
+      let ducked = false;
+      const setUI = (on) => {
+        btn.classList.toggle('is-playing', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+        btn.title = on ? 'Tắt nhạc nền' : 'Bật nhạc nền';
+      };
+      const ramp = (to, sec) => {
+        if (gain) {
+          const now = ctx.currentTime;
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(gain.gain.value, now);
+          gain.gain.linearRampToValueAtTime(to, now + sec);
+        } else audio.volume = to; // máy cũ không có Web Audio
+      };
+      const start = () => {
+        if (!audio.src) audio.src = '/am-thanh/nhac-nen.m4a';
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !ctx) {
+          try {
+            ctx = new AC();
+            gain = ctx.createGain();
+            gain.gain.value = 0;
+            ctx.createMediaElementSource(audio).connect(gain).connect(ctx.destination);
+          } catch (e) { ctx = null; gain = null; }
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        if (!gain) audio.volume = 0;
+        audio.play().then(() => { ramp(LEVEL, 3); setUI(true); }).catch(() => setUI(false));
+      };
+      const stop = (sec = 0.8) => {
+        setUI(false);
+        ramp(0, sec);
+        setTimeout(() => { if (!btn.classList.contains('is-playing')) audio.pause(); }, sec * 1000 + 60);
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wanted = !btn.classList.contains('is-playing');
+        localStorage.setItem(KEY, wanted ? 'on' : 'off');
+        if (wanted) start(); else stop();
+      });
+      // Lần chạm / bấm / gõ phím đầu tiên trên trang: phát nhạc nếu khách chưa tắt trước đó.
+      const saveData = navigator.connection && navigator.connection.saveData;
+      const kick = (e) => {
+        if (btn.contains(e.target)) return;
+        ['pointerup', 'touchend', 'keydown'].forEach((t) => document.removeEventListener(t, kick, true));
+        if (wanted && !saveData && audio.paused) start();
+      };
+      ['pointerup', 'touchend', 'keydown'].forEach((t) => document.addEventListener(t, kick, true));
+      // Chuyển tab / khoá máy: dừng; quay lại: phát tiếp nếu khách vẫn muốn nghe.
+      document.addEventListener('visibilitychange', () => {
+        if (!audio.src) return;
+        if (document.hidden) { if (!audio.paused) { audio.pause(); } }
+        else if (wanted && !ducked && btn.classList.contains('is-playing')) audio.play().catch(() => {});
+      });
+      // Khách mở video có tiếng (xem video tại tiệm): nhạc nhỏ dần rồi dừng, video dừng thì nhạc trở lại.
+      document.addEventListener('play', (e) => {
+        const v = e.target;
+        if (v instanceof HTMLVideoElement && !v.muted && btn.classList.contains('is-playing')) { ducked = true; ramp(0, 0.6); setTimeout(() => ducked && audio.pause(), 700); }
+      }, true);
+      const unduck = (e) => {
+        if (!(e.target instanceof HTMLVideoElement) || !ducked) return;
+        ducked = false;
+        if (wanted && btn.classList.contains('is-playing')) audio.play().then(() => ramp(LEVEL, 2)).catch(() => {});
+      };
+      document.addEventListener('pause', unduck, true);
+      document.addEventListener('ended', unduck, true);
+    }
+
     // Bảng giá: lướt tới khung giá nào thì các dòng giá trong khung đó hiện dần lên, từ trên xuống.
     function initPriceReveal() {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4430,6 +4542,7 @@
       initScrollReveal();
       initDailyScripture();
       initPriceReveal();
+      initBackgroundMusic();
       initStudioLight();
 
       const progressEl = document.getElementById('scroll-progress');

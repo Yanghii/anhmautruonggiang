@@ -731,7 +731,29 @@
       #view-bar { padding-inline: 24px; }
     }
     @media (min-width: 1024px) { .pick-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-    @media (prefers-reduced-motion: reduce) { body.views main > section.view-on { animation: none; } .pick { transition: none; } }
+    /* Máy tính màn rộng (chủ tiệm 26/12/2026): ô "Bạn cần gì?" to, rộng ra theo màn hình; rê chuột có ánh vàng theo con trỏ,
+       ô nhấc nhẹ, biểu tượng nổi lên. ::before để dành cho trang trí lễ (giang-sinh.js, nam-moi.js) nên ánh sáng dùng ::after. */
+    @media (min-width: 1280px) {
+      #chon-muc { padding-inline: max(32px, calc((100% - 88rem) / 2)); }
+      #chon-muc-heading { font-size: clamp(36px, 2.7vw, 46px); margin-bottom: clamp(24px, 2vw, 36px); letter-spacing: -.01em; }
+      .pick-grid { gap: clamp(18px, 1.4vw, 26px); }
+      .pick { padding: clamp(30px, 2.5vw, 44px) 14px clamp(26px, 2.1vw, 38px); border-radius: 26px; gap: 4px; }
+      .pick-ic { width: clamp(66px, 5vw, 88px); height: clamp(66px, 5vw, 88px); margin-bottom: 12px; }
+      .pick strong { font-size: clamp(19px, 1.45vw, 24px); }
+      .pick span { font-size: clamp(14px, 1.05vw, 16.5px); }
+    }
+    @media (min-width: 768px) and (hover: hover) {
+      .pick { position: relative; isolation: isolate; overflow: hidden;
+        transition: border-color .35s ease, background .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }
+      .pick::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(229,185,122,.2), transparent 65%); }
+      .pick .pick-ic { transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .5s ease; }
+      .pick:hover { transform: translateY(-5px); box-shadow: 0 18px 36px -18px rgba(229,185,122,.45), 0 0 0 1px rgba(229,185,122,.35) inset; }
+      .pick:hover::after { opacity: 1; }
+      .pick:hover .pick-ic { transform: translateY(-3px) scale(1.07); filter: drop-shadow(0 6px 12px rgba(229,185,122,.35)); }
+      .pick:active { transform: translateY(-2px) scale(.98); }
+    }
+    @media (prefers-reduced-motion: reduce) { body.views main > section.view-on { animation: none; } .pick, .pick .pick-ic { transition: none; } .pick:hover, .pick:hover .pick-ic { transform: none; } }
     /* Bảng ép gỗ: đóng băng hàng tên loại (trên) và cột khổ ảnh (trái) khi kéo */
     .freeze-table { overflow: auto; max-height: 62vh; max-height: 62dvh; }
     .freeze-table table { border-collapse: separate; border-spacing: 0; }
@@ -3084,6 +3106,26 @@
     // bắt đầu ở lần chạm / bấm đầu tiên, to dần trong 3 giây ở mức nhỏ. Bấm nút nốt nhạc để tắt; lựa chọn được nhớ.
     // Chỉ tải file nhạc (0,9 MB) khi phát; không tự phát khi máy bật tiết kiệm dữ liệu; tạm dừng khi chuyển tab
     // hoặc khi khách mở video có tiếng. Âm lượng chỉnh bằng Web Audio vì iPhone không cho đổi audio.volume.
+    // Ô "Bạn cần gì?": ánh vàng đi theo con trỏ chuột (chỉ máy tính có chuột; cập nhật mỗi khung hình, rất nhẹ).
+    function initPickGlow() {
+      if (!window.matchMedia('(hover: hover) and (min-width: 768px)').matches) return;
+      const grid = document.querySelector('.pick-grid');
+      if (!grid) return;
+      let raf = 0; let last = null;
+      grid.addEventListener('pointermove', (e) => {
+        last = e;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const card = last.target.closest && last.target.closest('.pick');
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${last.clientX - r.left}px`);
+          card.style.setProperty('--my', `${last.clientY - r.top}px`);
+        });
+      });
+    }
+
     function initBackgroundMusic() {
       const btn = document.getElementById('music-toggle');
       if (!btn || !window.Audio) return;
@@ -4543,6 +4585,7 @@
       initDailyScripture();
       initPriceReveal();
       initBackgroundMusic();
+      initPickGlow();
       initStudioLight();
 
       const progressEl = document.getElementById('scroll-progress');

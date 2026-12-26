@@ -63,7 +63,8 @@ html.light .ic-moon { display: block; }
 .tc-chon button::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--m); border: 1px solid rgba(128,128,128,.6); }
 .tc-chon button[aria-pressed=true] { border-color: var(--tc-vang); background: color-mix(in srgb, var(--tc-vang) 15%, transparent); box-shadow: inset 0 0 0 1px var(--tc-vang); }
 .tc-cap { display: grid; gap: 22px; margin-top: 20px; }
-@media (min-width: 768px) { .tc-cap { grid-template-columns: .8fr 1.5fr; } }
+@media (min-width: 640px) { .tc-cap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tc-cap > .rong, .tc-cap > .tron { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .tc-cap { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tc-cap > .rong { grid-column: span 2; } .tc-cap > .tron { grid-column: 1 / -1; width: 100%; max-width: 760px; justify-self: center; } }
 
 /* Dịch vụ khác: thẻ ảnh thay cho hàng nút nhỏ */
 .tc-khac { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 18px; }

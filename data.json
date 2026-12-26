@@ -354,23 +354,87 @@
         {
           "label": "Mẫu 1 · Ảnh cũ mờ ố",
           "before": "img/site/ba-restore-before.webp?v=2",
-          "after": "img/site/ba-restore-after.webp?v=2"
+          "after": "img/site/ba-restore-after.webp?v=2",
+          "thumb": "img/site/ba-restore-thumb.webp"
         },
         {
           "label": "Mẫu 2 · Ảnh phai màu",
           "before": "img/site/ba-restore-2-before.webp",
-          "after": "img/site/ba-restore-2-after.webp"
+          "after": "img/site/ba-restore-2-after.webp",
+          "thumb": "img/site/ba-restore-2-thumb.webp"
         },
         {
           "label": "Mẫu 3 · Ảnh đôi cháy sáng",
           "before": "img/site/ba-restore-3-before.webp",
           "after": "img/site/ba-restore-3-after.webp",
+          "aspect": "3/2",
+          "thumb": "img/site/ba-restore-3-thumb.webp"
+        },
+        {
+          "label": "Mẫu 4 · Ảnh chân dung mờ, phai màu",
+          "before": "img/site/ba-restore-4-before.webp",
+          "after": "img/site/ba-restore-4-after.webp",
+          "thumb": "img/site/ba-restore-4-thumb.webp"
+        },
+        {
+          "label": "Mẫu 5 · Ảnh thờ ngả xanh: lên lại màu thật",
+          "before": "img/site/ba-restore-5-before.webp",
+          "after": "img/site/ba-restore-5-after.webp",
+          "thumb": "img/site/ba-restore-5-thumb.webp"
+        },
+        {
+          "label": "Mẫu 6 · Ảnh trắng đen nhòe: dựng lại nét kính",
+          "before": "img/site/ba-restore-6-before.webp",
+          "after": "img/site/ba-restore-6-after.webp",
+          "thumb": "img/site/ba-restore-6-thumb.webp"
+        },
+        {
+          "label": "Mẫu 7 · Ảnh toàn thân mờ: dựng lại cả cảnh",
+          "before": "img/site/ba-restore-7-before.webp",
+          "after": "img/site/ba-restore-7-after.webp",
+          "thumb": "img/site/ba-restore-7-thumb.webp"
+        },
+        {
+          "label": "Mẫu 8 · Ảnh trắng đen ố mờ: rõ từng nếp da",
+          "before": "img/site/ba-restore-8-before.webp",
+          "after": "img/site/ba-restore-8-after.webp",
+          "thumb": "img/site/ba-restore-8-thumb.webp"
+        },
+        {
+          "label": "Mẫu 9 · Ảnh ngồi mờ nhòe: dựng lại chi tiết",
+          "before": "img/site/ba-restore-9-before.webp",
+          "after": "img/site/ba-restore-9-after.webp",
+          "thumb": "img/site/ba-restore-9-thumb.webp"
+        },
+        {
+          "label": "Mẫu 10 · Ảnh chụp qua kính khung: hết lóa",
+          "before": "img/site/ba-restore-10-before.webp",
+          "after": "img/site/ba-restore-10-after.webp",
+          "thumb": "img/site/ba-restore-10-thumb.webp"
+        },
+        {
+          "label": "Mẫu 11 · Ảnh ngả tím: trả lại màu da, áo vest",
+          "before": "img/site/ba-restore-11-before.webp",
+          "after": "img/site/ba-restore-11-after.webp",
+          "thumb": "img/site/ba-restore-11-thumb.webp"
+        },
+        {
+          "label": "Mẫu 12 · Ảnh thẻ vỡ hạt: làm nét, mặc vest",
+          "before": "img/site/ba-restore-12-before.webp",
+          "after": "img/site/ba-restore-12-after.webp",
+          "thumb": "img/site/ba-restore-12-thumb.webp"
+        },
+        {
+          "label": "Mẫu 13 · Ghép 2 ảnh riêng thành ảnh đôi",
+          "before": "img/site/ba-restore-13-before.webp",
+          "after": "img/site/ba-restore-13-after.webp",
+          "thumb": "img/site/ba-restore-13-thumb.webp",
           "aspect": "3/2"
         }
       ]
     }
   },
-  "updatedAt": 1797676001475,
+  "updatedAt": 1798261346054,
   "retailPrices": {
     "finishes": [
       "In",

@@ -2,3 +2,5 @@ litert.js, wasm-utils.js: @litertjs/core và @litertjs/wasm-utils 2.6.0 (Google 
 Phần wasm tải từ cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/wasm/ (cùng phiên bản, nâng cấp thì nâng cả hai).
 Mô hình AI tải từ storage.googleapis.com/mediapipe-models: interactive_segmenter_v2/magic_touch, selfie_multiclass_256x256 (Google, Apache License 2.0).
 img/tach-lop/mau.jpg: ảnh "Coffee" trong bộ ảnh mẫu scikit-image (CC0).
+net-tu-nhien.tflite, net-khu-nhieu.tflite: Real-ESRGAN realesr-general-wdn-x4v3 và realesr-general-x4v3 (Xintao Wang, giấy phép BSD 3-Clause, github.com/xinntao/Real-ESRGAN), đổi sang TFLite float16, ô vào 256x256.
+net-anh-that.tflite: 4xNomosWebPhoto_RealPLKSR (Philip Hofmann, giấy phép CC BY 4.0, github.com/Phhofm/models), đã đổi sang TFLite float16, ô vào 256x256, viết lại vài phép tính cho WebGPU.

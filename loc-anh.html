@@ -108,11 +108,6 @@
   .sbar .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.5}
   .sbar .top .t{flex:1;min-width:200px}
   .sbar .top b{color:var(--gold2)}
-  .sline{display:flex;align-items:flex-end;gap:3px;height:58px;margin-top:12px}
-  .sline button{flex:1 1 0;min-width:3px;padding:0;border:none;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold));height:var(--h);transform-origin:bottom;opacity:.85;animation:slen .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--d)}
-  .sline button:hover{opacity:1}
-  .sline button.x{background:var(--reject)}
-  @keyframes slen{from{transform:scaleY(0);opacity:0}}
   #storyNum{width:120px;font:inherit;font-size:26px;font-weight:800;text-align:center;color:var(--gold2);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
   #storyNum:focus{outline:none;border-color:var(--gold)}
   #storyRange{flex:1;min-width:140px;accent-color:var(--gold);height:32px}
@@ -248,40 +243,46 @@
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/cong-cu.css?v=20261224e">
+<link rel="stylesheet" href="/css/loc-anh.css?v=20261227a">
 <script src="/lib/cham.js?v=20261224e" defer></script>
 </head>
 <body class="cc-loc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 5 4"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.2L12 15.3l4.5-4.5M5 19.5h14"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10l6.7 2-6.7 2L12 20.500l-1.800-6.500L3.500 12l6.700-2z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.500"/><path d="M7.500 5v14M16.500 5v14M3 9.700h4.500M3 14.300h4.500M16.500 9.700H21M16.500 14.300H21"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m14.500 5.500-6.500 6.500 6.500 6.500"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol><linearGradient id="troi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5f86"/><stop offset=".55" stop-color="#d99a7c"/><stop offset="1" stop-color="#f6cf94"/></linearGradient>
+<linearGradient id="bien" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d72"/><stop offset="1" stop-color="#3c4f6b"/></linearGradient>
+<filter id="nhoe" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4 1.200"/></filter></defs></svg>
 <header>
   <div class="brand">
     <img class="logoimg" src="img/logo-mark.png" alt="Trường Giang – Zion Print" data-admin-trigger>
-    <div><b>Lọc Ảnh AI</b><small>TRƯỜNG GIANG – ZION PRINT</small></div>
+    <div><b>Lọc Ảnh AI</b><small>Tiệm in ảnh Trường Giang</small></div>
   </div>
   <div class="actions">
-    <button id="btnOpen" class="primary">📁 Chọn thư mục ảnh</button>
-    <button id="btnFiles">🖼 Chọn ảnh lẻ</button>
+    <button id="btnOpen" class="primary"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Chọn thư mục</button>
+    <button id="btnFiles"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg>Chọn ảnh lẻ</button>
     <input type="file" id="dirInput" webkitdirectory multiple hidden>
     <input type="file" id="fileInput" multiple hidden accept="image/*,.heic,.heif,.arw,.srf,.sr2,.cr2,.cr3,.crw,.nef,.nrw,.raf,.dng,.orf,.rw2,.pef,.srw,.rwl,.3fr,.iiq,.raw">
-    <button id="btnExport" disabled>⬇ Xuất ảnh đã chọn</button>
-    <button id="btnCsv" disabled>Tải danh sách (CSV)</button>
-    <a class="btn" id="btnFeedback" href="https://zalo.me/0888191504" target="_blank" rel="noopener" title="Góp ý cho app qua Zalo">💬 Góp ý<span class="zl"> · Zalo 0888 191 504</span></a>
+    <button id="btnExport" disabled><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Xuất ảnh đã chọn</button>
+    <button id="btnCsv" disabled title="Tải bảng kết quả, mở bằng Excel"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Danh sách CSV</button>
+    <a class="btn" id="btnFeedback" href="https://zalo.me/0888191504" target="_blank" rel="noopener" title="Góp ý cho app qua Zalo"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Góp ý qua Zalo</a>
     <button class="donate" id="btnDonate">☕ Mời em cà phê</button>
   </div>
 </header>
 
 <div id="wrap">
   <div class="bar" id="bar" hidden>
+    <div class="tabs">
     <button class="chip on" data-f="all">Tất cả<span class="n" id="cAll">0</span></button>
     <button class="chip" data-f="keep"><span class="dot" style="background:var(--keep)"></span>Giữ<span class="n" id="cKeep">0</span></button>
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
-    <button class="chip dupchip" data-f="dup" title="Xem từng nhóm ảnh trùng / chụp giống nhau, tách riêng để dễ chọn">🔁 Ảnh trùng<span class="n" id="cDup">0</span></button>
-    <button class="chip" data-f="story" id="chipStory" hidden title="Xem các tấm đã chọn theo từng cảnh, đúng thứ tự thời gian">📖 Câu chuyện<span class="n" id="cStory">0</span></button>
-    <button id="btnStory" title="Nhập số tấm muốn lấy, app chọn ảnh đẹp và chia đều các cảnh">🎯 Chọn đúng số tấm</button>
-    <button id="btnAi" hidden title="Đang ở chế độ lọc nhanh. Bấm để AI chấm điểm (mờ, nhắm mắt, ảnh trùng…) cho cả thư mục">🤖 Chấm điểm AI</button>
-    <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó">🔢 Lọc theo mã số</button>
-    <span class="grow"></span>
-    <span id="modeHint" class="hint" style="max-width:340px"></span>
-    <label style="color:var(--muted);font-size:13px" title="Mỗi kiểu ảnh có cách chấm riêng">Kiểu ảnh
+    <button class="chip dupchip" data-f="dup" title="Xem từng nhóm ảnh trùng / chụp giống nhau, tách riêng để dễ chọn">Ảnh trùng<span class="n" id="cDup">0</span></button>
+    <button class="chip" data-f="story" id="chipStory" hidden title="Xem các tấm đã chọn theo từng cảnh, đúng thứ tự thời gian"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Câu chuyện<span class="n" id="cStory">0</span></button>
+    </div>
+    <div class="tools">
+    <button id="btnAi" hidden title="Đang ở chế độ lọc nhanh. Bấm để AI chấm điểm (mờ, nhắm mắt, ảnh trùng…) cho cả thư mục"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Chấm điểm AI</button>
+    <button id="btnStory" title="Nhập số tấm muốn lấy, app chọn ảnh đẹp và chia đều các cảnh"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Chọn đúng số tấm</button>
+    <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg>Lọc theo mã số</button>
+    <details id="tune"><summary><svg class="i" aria-hidden="true"><use href="#i-tune"/></svg>Cách chấm</summary><div class="pop">
+    <label title="Mỗi kiểu ảnh có cách chấm riêng">Kiểu ảnh
       <select id="mode">
         <option value="event">Sự kiện / cưới</option>
         <option value="prewed">Pre-wedding / chân dung</option>
@@ -289,58 +290,80 @@
         <option value="art">Nghệ thuật</option>
       </select>
     </label>
-    <label style="color:var(--muted);font-size:13px">Xếp
+    <label>Thứ tự xem
       <select id="sort">
         <option value="name">Theo thứ tự chụp</option>
         <option value="score">Điểm cao → thấp</option>
       </select>
     </label>
-    <label style="color:var(--muted);font-size:13px">Mức lọc
+    <label>Mức lọc
       <select id="sens">
         <option value="low">Nhẹ tay</option>
         <option value="mid" selected>Vừa</option>
         <option value="high">Khắt khe</option>
       </select>
     </label>
+    <span id="modeHint" class="hint"></span>
+    </div></details>
+    </div>
   </div>
-  <div class="bar" style="padding:6px 18px" id="bar2" hidden>
+  <div class="bar" id="bar2" hidden>
     <span id="status"></span><span class="grow"></span><span id="aiStatus"></span>
   </div>
   <div class="progress"><div id="prog"></div></div>
   <div id="cta">
-    <span class="t">🥺 Lọc xong rồi đó, <b>có in ảnh thì nhớ em nhé</b> 👉👈<br>
-      <b>Tiệm in ảnh Trường Giang</b> in ảnh đẹp, lấy liền nè 💛 Ép gỗ, khung viền, in bạt cũng có luôn ✨</span>
-    <a class="btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener" style="background:var(--gold);color:#1b1406;border:none;font-weight:600">💌 Zalo 0888 191 504</a>
+    <span class="t"><b>Lọc xong rồi đó, có in ảnh thì nhớ em nhé 🥺</b><br>
+      Tiệm in ảnh Trường Giang in đẹp, lấy liền. Ép gỗ, khung viền, in bạt cũng có luôn.</span>
+    <a class="btn" href="https://zalo.me/0888191504" target="_blank" rel="noopener" id="ctaZalo">Nhắn Zalo 0888 191 504</a>
     <button class="donate" id="ctaDonate">☕ Mời em cà phê</button>
-    <button id="ctaClose" title="Ẩn">✕</button>
+    <button id="ctaClose" title="Ẩn" aria-label="Ẩn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
 
   <section id="empty">
-    <img src="img/logo-truong-giang.webp" alt="Trường Giang – Zion Print" style="width:min(220px,55vw);display:block;margin:0 auto">
-    <h1>Lọc ảnh tự động: Giữ · Cân nhắc · Loại</h1>
-    <p class="lead">Chọn thư mục ảnh sự kiện, đám cưới, ảnh khách gửi… App tự tìm ảnh <b>mờ, rung tay</b>, ảnh <b>quá tối / cháy sáng</b>,
-      người <b>nhắm mắt</b>, và gom các <b>tấm chụp liên tiếp</b> để giữ lại tấm đẹp nhất. Mỗi đề xuất đều ghi rõ lý do.</p>
-    <div class="steps">
-      <div class="step"><b>1. Chọn thư mục</b><span>Thẻ nhớ hoặc thư mục ảnh trên máy. Đọc được cả thư mục con (DCIM…).</span></div>
-      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật. Cần đúng 50 hay 100 tấm thì bấm <b>🎯 Chọn đúng số tấm</b>. Khách gửi mã số ảnh thì bấm <b>🔢 Lọc theo mã số</b>.</span></div>
-      <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
+    <div class="hero">
+      <div class="loi">
+        <h1>Lọc cả nghìn tấm, giữ lại tấm đẹp nhất</h1>
+        <p class="lead">Chọn thư mục ảnh cưới, sự kiện hay ảnh khách gửi. App tự lọc ảnh mờ, quá tối, cháy sáng, nhắm mắt và ảnh trùng, tấm nào cũng ghi rõ lý do.</p>
+        <div class="nut">
+          <button class="primary" id="btnOpen2"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Chọn thư mục ảnh</button>
+          <button id="btnFiles2"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg>Chọn ảnh lẻ</button>
+        </div>
+        <p class="kin"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Ảnh xử lý ngay trên máy bạn, không tải lên mạng.</p>
+      </div>
+      <div class="to" role="img" aria-label="Minh hoạ tờ in thử: tấm đẹp được khoanh vàng, tấm mờ, tối, cháy sáng bị gạch đỏ">
+      <figure class=""><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="84" cy="34" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M77 51h14M73 55h20M79 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M19 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(52 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g></svg><figcaption>Trùng cảnh</figcaption></figure>
+      <figure class="ok"><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="84" cy="34" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M77 51h14M73 55h20M79 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M19 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(58 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><path class="sap" pathLength="1" d="M20 14C46 3 98 4 110 24c10 22-8 47-46 50C28 77 6 62 9 38 11 22 32 8 62 7"/></svg><figcaption>Đẹp nhất nhóm</figcaption></figure>
+      <figure class="no"><svg viewBox="0 0 120 80" aria-hidden="true"><g filter="url(#nhoe)"><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="84" cy="34" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M77 51h14M73 55h20M79 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M19 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(64 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><path class="sap" pathLength="1" d="M22 14 98 67"/><path class="sap s2" pathLength="1" d="M97 12 24 69"/></svg><figcaption>Mờ, rung tay</figcaption></figure>
+      <figure class="no"><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="78" cy="38" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M71 51h14M67 55h20M73 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M77 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(36 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><rect width="120" height="80" fill="#050507" opacity=".8"/><path class="sap" pathLength="1" d="M22 14 98 67"/><path class="sap s2" pathLength="1" d="M97 12 24 69"/></svg><figcaption>Quá tối</figcaption></figure>
+      <figure class="ok"><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="76" cy="38" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M69 51h14M65 55h20M71 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M81 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(38 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><path class="sap" pathLength="1" d="M20 14C46 3 98 4 110 24c10 22-8 47-46 50C28 77 6 62 9 38 11 22 32 8 62 7"/></svg><figcaption>Nét, đủ sáng</figcaption></figure>
+      <figure class=""><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="76" cy="38" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M69 51h14M65 55h20M71 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M83 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(43 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g></svg><figcaption>Trùng cảnh</figcaption></figure>
+      <figure class="ok"><svg viewBox="0 0 120 80" aria-hidden="true"><g transform="translate(-34 -34) scale(1.550)"><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="38" cy="42" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M31 51h14M27 55h20M33 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M85 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(70 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><path class="sap" pathLength="1" d="M20 14C46 3 98 4 110 24c10 22-8 47-46 50C28 77 6 62 9 38 11 22 32 8 62 7"/></svg><figcaption>Nét, đủ sáng</figcaption></figure>
+      <figure class="no"><svg viewBox="0 0 120 80" aria-hidden="true"><g ><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="38" cy="42" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M31 51h14M27 55h20M33 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M9 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(80 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g><rect width="120" height="80" fill="#fff" opacity=".78"/><path class="sap" pathLength="1" d="M22 14 98 67"/><path class="sap s2" pathLength="1" d="M97 12 24 69"/></svg><figcaption>Cháy sáng</figcaption></figure>
+      <figure class=""><svg viewBox="0 0 120 80" aria-hidden="true"><g transform="rotate(8 60 40)"><rect x="-20" y="-20" width="160" height="70" fill="url(#troi)"/><circle cx="38" cy="42" r="8" fill="#ffe9bd"/><path d="M-20 48 Q8 30 30 44 T74 45 L74 50 L-20 50Z" fill="#54597a"/><rect x="-20" y="48" width="160" height="60" fill="url(#bien)"/><path d="M31 51h14M27 55h20M33 59h13" stroke="#ffe3ae" stroke-width="1.200" opacity=".7"/><path d="M9 56q11 9 22 0l-1.500-2q-9.500 3-19 0z" fill="#2c2a33"/><path d="M-20 74Q50 62 140 70V110H-20Z" fill="#8a6a58"/><g transform="translate(84 0)"><circle cx="-4" cy="47" r="2.700" fill="#241f28"/><path d="M-8 51q4-3 7 0l.5 21h-7z" fill="#241f28"/><circle cx="4" cy="49" r="2.600" fill="#3a2a2a"/><path d="M2 52h4l1 7 6 14H-1l2-14z" fill="#fbf3e6"/></g></g></svg><figcaption>Cân nhắc</figcaption></figure>
+      </div>
     </div>
-    <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
-    <button id="btnFiles2" style="padding:12px 22px;font-size:15px">🖼 Chọn ảnh lẻ (điện thoại)</button>
+    <ol class="steps">
+      <li class="step"><b>Chọn thư mục</b><span>Thẻ nhớ hay thư mục trên máy đều được, đọc cả thư mục con. Chọn đúng kiểu ảnh trong mục <b>Cách chấm</b>: cưới, chân dung, phong cảnh, nghệ thuật.</span></li>
+      <li class="step"><b>Xem và sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> giữ, <b>S</b> cân nhắc, <b>D</b> loại. Cần đúng 50 hay 100 tấm thì bấm <b>Chọn đúng số tấm</b>.</span></li>
+      <li class="step"><b>Xuất ảnh</b><span>Chép ảnh gốc đã chọn, cả file RAW, sang thư mục mới. Có kèm file .xmp cho Lightroom.</span></li>
+    </ol>
     <div class="quickbox">
-      <button id="btnQuick" style="padding:12px 22px;font-size:15px">⚡ Lọc nhanh theo mã số khách chọn</button>
-      <span>Khách đã chọn ảnh và gửi mã số? Bấm đây: app <b>không chấm điểm AI</b>, chỉ đọc tên file và ảnh nhỏ nên nạp <b>gần như tức thì</b>, kể cả thư mục vài nghìn ảnh RAW.</span>
+      <span><b>Khách đã chọn và gửi mã số?</b> Lọc thẳng theo mã, không cần chấm AI. Vài nghìn ảnh RAW cũng nạp gần như tức thì.</span>
+      <button id="btnQuick"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg>Lọc nhanh theo mã số</button>
     </div>
-    <p class="fmt">
-      <b>Định dạng:</b> JPEG, PNG, WebP, ảnh iPhone (HEIC) và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.<br>
-      File RAW được phân tích qua ảnh xem trước gắn sẵn trong file; file gốc <b>không bị sửa</b>. Có cả RAW lẫn JPEG cùng tên thì app gộp thành một ảnh.<br>
-      🔒 Ảnh được xử lý ngay trên máy, <b>không tải lên mạng</b>. Mạng chỉ dùng lần đầu để tải bộ AI nhận diện mắt.<br>
-      Trên máy tính dùng <b>Chrome / Edge</b> (hoặc <b>Brave</b> đã bật tính năng thư mục) để chép ảnh thẳng vào thư mục; trình duyệt khác và điện thoại thì tải về file <b>.zip</b>.
-    </p>
-    <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
-    <p class="shopinfo">Tiệm in ảnh Trường Giang · Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 7h – 19h<br>
-      Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a> · Góp ý cho app cũng nhắn Zalo nhé 🫶</p>
-    <p class="shopinfo donate" style="justify-content:center">App miễn phí, làm bằng cả tấm lòng 🥹 Thấy có ích thì <a href="#" id="donateLink2">mời em ly cà phê</a> nha ☕</p>
+    <details class="fmt"><summary>Loại ảnh và trình duyệt dùng được</summary>
+      <p><b>Ảnh:</b> JPEG, PNG, WebP, ảnh iPhone (HEIC) và RAW của Sony (ARW), Canon (CR2, CR3), Nikon (NEF), Fujifilm (RAF), Panasonic (RW2), Olympus (ORF), Pentax (PEF), Samsung (SRW), DNG.</p>
+      <p><b>RAW:</b> app xem qua ảnh nhỏ gắn sẵn trong file, file gốc không bị sửa. RAW và JPEG cùng tên được gộp thành một ảnh.</p>
+      <p><b>Trình duyệt:</b> trên máy tính dùng Chrome, Edge hoặc Brave đã bật tính năng thư mục để chép thẳng vào thư mục. Trình duyệt khác và điện thoại thì tải file .zip. Lần đầu cần mạng để tải bộ AI nhận diện mắt.</p>
+    </details>
+    <footer class="chan">
+      <img src="img/logo-truong-giang.webp" alt="Trường Giang – Zion Print" loading="lazy">
+      <div>
+        <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
+        <p class="shopinfo">Tiệm in ảnh Trường Giang, Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út).<br>Mở cửa thứ 2 đến thứ 7, 7h – 19h. Zalo / điện thoại: <a href="https://zalo.me/0888191504" target="_blank" rel="noopener">0888 191 504</a></p>
+        <p class="shopinfo donate">App miễn phí, làm bằng cả tấm lòng. Thấy có ích thì&nbsp;<a href="#" id="donateLink2">mời em ly cà phê</a>&nbsp;nha ☕</p>
+      </div>
+    </footer>
   </section>
 
   <main id="grid" data-filter="all"></main>
@@ -348,10 +371,10 @@
 
 <aside id="panel">
   <div class="top">
-    <button id="pPrev" title="Ảnh trước (←)">←</button>
+    <button id="pPrev" aria-label="Ảnh trước" title="Ảnh trước (←)"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
     <span class="t" id="pTitle"></span>
-    <button id="pNext" title="Ảnh sau (→)">→</button>
-    <button id="pClose" title="Đóng (Esc)">✕</button>
+    <button id="pNext" aria-label="Ảnh sau" title="Ảnh sau (→)"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button id="pClose" aria-label="Đóng" title="Đóng (Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="body">
     <div id="pv"></div>
@@ -364,10 +387,9 @@
     <h4>Lý do</h4>
     <ul class="reasons" id="pReasons"></ul>
     <div id="pEyesWrap"><h4>Mắt (phóng to)</h4><div class="eyes" id="pEyes"></div></div>
-    <h4>Số đo</h4>
+    <details class="so"><summary>Số đo và file gốc</summary>
     <table class="m" id="pMetrics"></table>
-    <h4>File</h4>
-    <div class="hint" id="pFiles"></div>
+    <div class="hint" id="pFiles"></div></details>
   </div>
 </aside>
 
@@ -389,16 +411,19 @@
   </div>
 </div>
 
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"><img alt="">
+  <div class="lb"><button id="lPrev" aria-label="Ảnh trước"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <div class="lbtns"><button class="keep" data-l="keep">Giữ<kbd>A</kbd></button><button class="review" data-l="review">Cân nhắc<kbd>S</kbd></button><button class="reject" data-l="reject">Loại<kbd>D</kbd></button></div>
+    <button id="lNext" aria-label="Ảnh sau"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
 
 <div class="modal" id="codeModal">
   <div class="box">
-    <h3>🔢 Lọc theo mã số khách chọn</h3>
+    <h3>Lọc theo mã số khách chọn</h3>
     <div class="hint">Dán tin nhắn khách gửi vào ô dưới (VD: <b>1234, 1256, DSC01302</b> hoặc <b>1234-1256-1302</b>; muốn lấy cả dãy thì ghi <b>1310 đến 1315</b>), hoặc chọn file <b>.txt</b> / <b>ảnh chụp màn hình</b> tin nhắn – app tự đọc số trong ảnh.
       Có ảnh chụp màn hình trong máy thì bấm <b>Ctrl+V</b> để dán luôn.</div>
     <textarea id="codeText" rows="5" placeholder="VD: 1234, 1256, 1302&#10;1310 đến 1315"></textarea>
     <div class="row" style="justify-content:flex-start;margin-top:8px">
-      <button id="codeFileBtn">📄 Chọn file .txt / ảnh chụp màn hình</button>
+      <button id="codeFileBtn">Chọn file .txt / ảnh chụp màn hình</button>
       <input type="file" id="codeFile" hidden multiple accept=".txt,.csv,text/plain,image/*">
     </div>
     <label><input type="checkbox" id="codeJpgOnly" checked><span>Khi tải .zip chỉ lấy file <b>JPG</b> (nhẹ, để in) – bỏ file RAW nếu có cả hai</span></label>
@@ -407,14 +432,14 @@
       <button id="codeUndo" hidden>↩ Bỏ lọc mã số</button>
       <button id="codeClose">Đóng</button>
       <button id="codeZip" disabled>📦 Tải .zip ảnh khách chọn</button>
-      <button class="primary" id="codeGo">✔ Lọc ảnh</button>
+      <button class="primary" id="codeGo">Lọc ảnh</button>
     </div>
   </div>
 </div>
 
 <div class="modal" id="storyModal">
   <div class="box">
-    <h3>🎯 Bạn muốn lấy bao nhiêu tấm?</h3>
+    <h3>Bạn muốn lấy bao nhiêu tấm?</h3>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <input type="number" id="storyNum" min="1" step="1" inputmode="numeric" aria-label="Số tấm muốn lấy">
       <input type="range" id="storyRange" min="1" aria-label="Kéo để chọn số tấm">
@@ -425,7 +450,7 @@
     <div class="row" style="flex-wrap:wrap">
       <button id="storyUndo" hidden>↩ Bỏ chọn theo số</button>
       <button id="storyClose">Đóng</button>
-      <button class="primary" id="storyGo">✔ Chọn ảnh</button>
+      <button class="primary" id="storyGo">Chọn ảnh</button>
     </div>
   </div>
 </div>
@@ -436,11 +461,11 @@
     <label><input type="checkbox" id="optReview"><span>Gồm cả ảnh <b>Cân nhắc</b></span></label>
     <label><input type="checkbox" id="optXmp" checked><span>Ghi file <b>.xmp</b> cho ảnh RAW (sao + nhãn màu để mở bằng Lightroom)</span></label>
     <div id="saveWhere" hidden>
-      <div style="margin:12px 0 0;font-weight:600">📍 Chép vào đâu?</div>
-      <label style="margin:6px 0"><input type="radio" name="saveTo" value="sub" checked><span>📂 Thư mục con <b>ngay trong thư mục ảnh gốc</b> “<span id="rootName"></span>”</span></label>
+      <div style="margin:12px 0 0;font-weight:600">Chép vào đâu?</div>
+      <label style="margin:6px 0"><input type="radio" name="saveTo" value="sub" checked><span>Thư mục con <b>ngay trong thư mục ảnh gốc</b> “<span id="rootName"></span>”</span></label>
       <div id="subRow" style="display:flex;gap:8px;align-items:center;margin:0 0 6px 26px;flex-wrap:wrap"><span style="font-size:13px">Tên thư mục con:</span>
         <input id="subName" type="text" maxlength="60" style="flex:1;min-width:140px;padding:6px 9px;border-radius:8px;border:1px solid #444;background:#15171c;color:inherit;font:inherit"></div>
-      <label style="margin:6px 0"><input type="radio" name="saveTo" value="pick"><span>📁 Tự chọn thư mục khác</span></label>
+      <label style="margin:6px 0"><input type="radio" name="saveTo" value="pick"><span>Tự chọn thư mục khác</span></label>
     </div>
     <div class="hint" id="expSummary"></div>
     <div id="braveTip"></div>
@@ -492,9 +517,10 @@ const faceReady = (async () => {
   renderAi();
 })();
 function renderAi() {
-  $('#aiStatus').textContent = faceState === 'ready' ? '🟢 AI nhận diện mắt: sẵn sàng'
-    : faceState === 'failed' ? '🔴 AI nhận diện mắt: không tải được (cần mạng lần đầu) – vẫn lọc mờ/sáng/trùng'
-    : '🟡 Đang tải AI nhận diện mắt…';
+  $('#aiStatus').dataset.s = faceState;
+  $('#aiStatus').textContent = faceState === 'ready' ? 'AI nhận diện mắt: sẵn sàng'
+    : faceState === 'failed' ? 'AI nhận diện mắt: không tải được (cần mạng lần đầu) – vẫn lọc mờ/sáng/trùng'
+    : 'Đang tải AI nhận diện mắt…';
 }
 renderAi();
 
@@ -1251,7 +1277,7 @@ function startQuick() {
   $('#btnAi').hidden = false;
   $('#btnExport').disabled = false; $('#btnCsv').disabled = false; $('#prog').style.width = '0';
   state.items.forEach(it => { const b = it.el.querySelector('.badge'); b.textContent = '–'; });
-  $('#status').textContent = `⚡ Đã nạp ${state.items.length} ảnh – lọc nhanh theo mã số (chưa chấm AI). Dán mã số khách chọn để lọc, hoặc bấm 🤖 Chấm điểm AI nếu cần.`;
+  $('#status').textContent = `⚡ Đã nạp ${state.items.length} ảnh – lọc nhanh theo mã số (chưa chấm AI). Dán mã số khách chọn để lọc, hoặc bấm Chấm điểm AI nếu cần.`;
   if (thumbObs) thumbObs.disconnect();
   thumbQ = [];
   thumbObs = new IntersectionObserver(es => {
@@ -1344,14 +1370,19 @@ function buildGrid() {
     const d = document.createElement('div'); d.className = 'card'; d.dataset.id = it.id;
     d.innerHTML = `<div class="ph"><div class="spin"></div></div><span class="badge pending">…</span><span class="tag">${esc(it.kind)}</span>
       <div class="meta"><div class="nm">${esc(it.name)}</div><div class="why"></div></div>`;
-    d.addEventListener('click', () => select(it.id, true));
+    d.addEventListener('click', () => { const bay = document.body.classList.contains('panel-open') ? null : d.querySelector('img'), r0 = bay && bay.getBoundingClientRect(); select(it.id, true); if (r0) bayVao(it, r0); });
     it.el = d; g.appendChild(d);
   }
 }
+const giamHieuUng = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function updateCard(it) {
   const d = it.el; if (!d) return;
-  if (it.thumb && !d.querySelector('img')) d.querySelector('.ph').innerHTML = `<img src="${it.thumb}" alt="" loading="lazy">`;
+  if (it.thumb && !d.querySelector('img')) {
+    d.querySelector('.ph').innerHTML = `<img src="${it.thumb}" alt="" loading="lazy">`;
+    if (!giamHieuUng) d.querySelector('img').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+  }
   const L = labelOf(it), b = d.querySelector('.badge');
+  if (L && d.dataset.label && d.dataset.label !== L && it.manual && !giamHieuUng) b.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.9,.25,1)' });
   if (it.error) { b.className = 'badge reject'; b.textContent = 'Lỗi'; d.querySelector('.ph').innerHTML = '⚠️'; d.querySelector('.why').textContent = it.error; d.dataset.label = 'review'; return; }
   if (!L) return;
   b.className = 'badge ' + L; b.textContent = LABEL_TEXT[L] + (it.manual ? ' ✋' : '');
@@ -1401,6 +1432,18 @@ function select(id, open) {
   if (open) document.body.classList.add('panel-open');
   renderPanel(true);
 }
+/* Ảnh bay từ ô lưới vào khung xem khi mở bảng chi tiết */
+function bayVao(it, a) {
+  if (giamHieuUng || !it.thumb) return;
+  const pv = $('#pv'), p = $('#panel').getBoundingClientRect(), v = pv.getBoundingClientRect();
+  const x = v.left - p.left + innerWidth - p.width, w = v.width, h = v.height;
+  const im = new Image(); im.src = it.thumb; im.alt = '';
+  im.style.cssText = `position:fixed;z-index:45;pointer-events:none;object-fit:contain;left:${x}px;top:${v.top}px;width:${w}px;height:${h}px;transform-origin:0 0`;
+  document.body.appendChild(im); pv.style.opacity = 0;
+  const end = () => { im.remove(); pv.style.opacity = ''; };
+  const an = im.animate([{ transform: `translate(${a.left - x}px,${a.top - v.top}px) scale(${a.width / w},${a.height / h})` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.2,.9,.25,1)' });
+  an.onfinish = an.oncancel = end;
+}
 function closePanel() { document.body.classList.remove('panel-open'); }
 async function renderPanel(reloadImg) {
   const it = state.items[state.sel]; if (!it) return;
@@ -1440,6 +1483,7 @@ async function renderPanel(reloadImg) {
   $('#pFiles').innerHTML = it.files.map(f => esc(f.path)).join('<br>');
   if (!reloadImg) return;
   const tok = ++pvToken;
+  const lb = $('#lightbox').classList.contains('on'); if (lb && it.thumb) $('#lightbox img').src = it.thumb;
   $('#pv').innerHTML = it.thumb ? `<img src="${it.thumb}" alt="">` : '<div class="spin"></div>';
   try {
     const { c } = await loadCanvas(it, 2000);
@@ -1448,6 +1492,7 @@ async function renderPanel(reloadImg) {
     if (tok !== pvToken) { URL.revokeObjectURL(u); return; }
     if (pvUrl) URL.revokeObjectURL(pvUrl); pvUrl = u;
     $('#pv').innerHTML = `<img src="${u}" alt="">`;
+    if ($('#lightbox').classList.contains('on')) $('#lightbox img').src = u;
   } catch (e) { if (!it.thumb) $('#pv').textContent = '⚠️ Không mở được ảnh'; }
 }
 function setLabel(l) {
@@ -1470,7 +1515,12 @@ function move(dir) {
 document.querySelectorAll('.lbtns button').forEach(b => b.addEventListener('click', () => setLabel(b.dataset.l)));
 $('#pPrev').onclick = () => move(-1); $('#pNext').onclick = () => move(1); $('#pClose').onclick = closePanel;
 $('#pv').onclick = () => { const im = $('#pv img'); if (!im) return; $('#lightbox img').src = im.src; $('#lightbox').classList.add('on'); };
-$('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
+$('#lightbox').onclick = e => { if (!e.target.closest('.lb') && !vuot) $('#lightbox').classList.remove('on'); vuot = false; };
+$('#lPrev').onclick = () => move(-1); $('#lNext').onclick = () => move(1);
+let vuot = false, vx = null;       // vuốt ngang trên điện thoại để chuyển ảnh
+$('#lightbox').addEventListener('touchstart', e => { vuot = false; vx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+$('#lightbox').addEventListener('touchend', e => { if (vx == null) return; const d = e.changedTouches[0].clientX - vx; vx = null; if (Math.abs(d) > 55) { vuot = true; move(d < 0 ? 1 : -1); setTimeout(() => vuot = false, 400); } });
+document.addEventListener('click', e => { const t = $('#tune'); if (t.open && !t.contains(e.target)) t.open = false; });
 
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on') || $('#donateModal').classList.contains('on') || $('#codeModal').classList.contains('on') || $('#storyModal').classList.contains('on')) return;
@@ -1792,7 +1842,7 @@ async function ocrImages(files) {
     const codes = parseCodes(all);
     if (codes.size) {
       appendCodeText([...codes].join(', '));
-      msg.innerHTML = `✅ Đọc được <b>${codes.size}</b> mã số từ ảnh và đã đưa vào ô ở trên. Xem lại cho đúng (sửa/xoá số thừa) rồi bấm <b>✔ Lọc ảnh</b>.`;
+      msg.innerHTML = `✅ Đọc được <b>${codes.size}</b> mã số từ ảnh và đã đưa vào ô ở trên. Xem lại cho đúng (sửa/xoá số thừa) rồi bấm <b>Lọc ảnh</b>.`;
     } else msg.textContent = '⚠️ Không đọc được mã số nào trong ảnh. Thử ảnh chụp rõ hơn, hoặc gõ tay vào ô nhé.';
   } catch (e) { console.warn(e); msg.textContent = '⚠️ ' + (e.message || 'Không đọc được ảnh.'); }
   go.disabled = false;
@@ -1801,7 +1851,7 @@ async function takeCodeFiles(files) {
   const imgs = [];
   for (const f of files) {
     if (/^image\//.test(f.type)) imgs.push(f);
-    else { try { appendCodeText(await f.text()); $('#codeMsg').textContent = '📄 Đã đọc file – bấm ✔ Lọc ảnh.'; } catch (e) {} }
+    else { try { appendCodeText(await f.text()); $('#codeMsg').textContent = '📄 Đã đọc file – bấm Lọc ảnh.'; } catch (e) {} }
   }
   if (imgs.length) await ocrImages(imgs);
 }
@@ -1870,7 +1920,7 @@ $('#btnStory').onclick = () => {
   $('#storyLockRow').hidden = !man || !ready; $('#storyLockN').textContent = man; $('#storyLock').checked = !codeSnap;
   $('#storyModal').classList.add('on');
   if (!ready) {
-    box.textContent = state.running ? 'App đang chấm ảnh, đợi xong rồi bấm lại nhé.' : 'Cần AI chấm điểm trước để biết tấm nào đẹp. Đóng ô này rồi bấm 🤖 Chấm điểm AI.';
+    box.textContent = state.running ? 'App đang chấm ảnh, đợi xong rồi bấm lại nhé.' : 'Cần AI chấm điểm trước để biết tấm nào đẹp. Đóng ô này rồi bấm Chấm điểm AI.';
     return;
   }
   const r0 = plan(1, { lock: $('#storyLock').checked }), max = Math.max(1, r0.tong);
@@ -1923,7 +1973,7 @@ function renderStory(g) {
   storyOpen = new Set(); if (!state.pick) return;
   const { res } = state.pick, inScene = new Set(res.scenes.flatMap(s => s.ids));
   const bar = document.createElement('div'); bar.className = 'sbar';
-  bar.innerHTML = '<div class="top"><span class="t" id="storyHead"></span><button id="storyFix" hidden></button><button id="storyEdit">🎯 Đổi số tấm</button></div><div class="sline"></div>';
+  bar.innerHTML = '<div class="top"><span class="t" id="storyHead"></span><button id="storyFix" hidden></button><button id="storyEdit">Đổi số tấm</button></div><div class="sline"></div>';
   g.appendChild(bar); bar.querySelector('#storyFix').onclick = rebalance; bar.querySelector('#storyEdit').onclick = () => $('#btnStory').click();
   const line = bar.querySelector('.sline'), nhieuNgay = res.theoGio && res.scenes.length && new Date(res.scenes[0].t0).toDateString() !== new Date(res.scenes[res.scenes.length - 1].t1).toDateString();
   res.scenes.forEach((s, i) => {
@@ -1938,7 +1988,7 @@ function renderStory(g) {
     const box = sec.querySelector('.gcards'); sceneItems(s).forEach(it => box.appendChild(it.el));
     g.appendChild(sec);
     const b = document.createElement('button'); b.style.setProperty('--d', Math.min(600, i * 25) + 'ms');
-    b.onclick = () => sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); b.setAttribute('aria-label', 'Tới cảnh ' + (i + 1)); line.appendChild(b);
+    b.onclick = () => sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); b.innerHTML = `<span class="o"></span><span class="c">${i + 1}</span>`; line.appendChild(b);
   });
   for (const it of state.items) if (!inScene.has(it.id) && it.el) g.appendChild(it.el);
   updateCounts();
@@ -1946,12 +1996,16 @@ function renderStory(g) {
 function refreshStory(kept) {
   $('#cStory').textContent = kept;
   if (!state.pick || state.filter !== 'story' || !$('#storyHead')) return;
-  const { n, res } = state.pick, cs = res.scenes.map(s => sceneItems(s).filter(it => labelOf(it) === 'keep').length), mx = Math.max(1, ...cs);
+  const { n, res } = state.pick, cs = res.scenes.map(s => sceneItems(s).filter(it => labelOf(it) === 'keep').length);
   const co = cs.filter(Boolean).length;
-  $('#storyHead').innerHTML = `Đang có <b>${kept}</b> tấm (cần ${n}), phủ <b>${co}/${cs.length} cảnh</b>.` + (co < cs.length ? ' Cột đỏ là cảnh chưa có tấm nào.' : '');
+  $('#storyHead').innerHTML = `Đang có <b>${kept}</b> tấm (cần ${n}), phủ <b>${co}/${cs.length} cảnh</b>.` + (co < cs.length ? ' Khung viền đỏ là cảnh chưa có tấm nào.' : '');
   const fix = $('#storyFix'), them = n - kept; fix.hidden = !them || (them > 0 && res.thieu >= them) || (them < 0 && res.khoa > n);
   fix.textContent = them > 0 ? `➕ Bù thêm ${them} tấm` : `⚖ Cân lại còn ${n} tấm`;
-  document.querySelectorAll('.sline button').forEach((b, i) => { b.style.setProperty('--h', cs[i] ? 18 + 82 * Math.sqrt(cs[i] / mx) + '%' : '12%'); b.classList.toggle('x', !cs[i]); b.title = `Cảnh ${i + 1}: ${cs[i]} tấm`; });
+  document.querySelectorAll('.sline button').forEach((b, i) => {
+    const its = sceneItems(res.scenes[i]), rep = its.filter(it => labelOf(it) === 'keep').sort((x, y) => (y.score || 0) - (x.score || 0))[0] || its[0];
+    b.classList.toggle('x', !cs[i]); b.title = `Cảnh ${i + 1}: ${cs[i]} tấm`; b.setAttribute('aria-label', `Tới cảnh ${i + 1}, đang chọn ${cs[i]} tấm`);
+    const o = b.firstChild; o.style.backgroundImage = rep.thumb ? `url("${rep.thumb}")` : ''; o.dataset.n = cs[i] || 'Chưa có';
+  });
   document.querySelectorAll('.ssec').forEach((s, i) => { s.querySelector('.gk').textContent = `Chọn ${cs[i]}`; });
 }
 

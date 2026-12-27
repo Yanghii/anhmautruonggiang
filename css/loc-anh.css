@@ -1,0 +1,172 @@
+/* GIAO DIỆN LỌC ẢNH (27/12/2026): ý tưởng tờ in thử của phòng tối. Nền xám trung tính để nhìn màu ảnh cho đúng, vàng chỉ dùng cho tấm được chọn và nút chính. */
+body.cc-loc { --bg: #181818; --panel: #202020; --card: #2a2a2a; --line: #3b3b3b; --text: #f3f1ed; --muted: #b3b0aa; --gold: #E5B97A; --gold2: #F6D9A8; --keep: #57c46a; --review: #e8bd4c; --reject: #f2685f; background: var(--bg); line-height: 1.5; }
+.cc-loc .i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; margin-right: 8px; }
+.cc-loc :is(button, a.btn) { border-radius: 10px; min-height: 40px; font-weight: 600; }
+.cc-loc :is(#pPrev, #pNext, #pClose, #ctaClose, #lPrev, #lNext) { width: 40px; padding: 0; display: grid; place-items: center; }
+.cc-loc :is(#pPrev, #pNext, #pClose, #ctaClose, #lPrev, #lNext) .i { margin: 0; }
+
+/* Đầu trang: một hàng; có ảnh rồi thì nút xuất thành nút chính */
+.cc-loc header { background: var(--bg); backdrop-filter: none; padding: 10px 24px; min-height: 64px; }
+.cc-loc .brand small { color: var(--muted); font-size: 12.5px; letter-spacing: 0; }
+.cc-loc header .actions :is(button, a.btn) { background-color: transparent; border-color: transparent; padding: 8px 12px; }
+@media (hover: hover) { .cc-loc header .actions :is(button, a.btn):hover:not(:disabled) { background-color: var(--card); } }
+.cc-loc header #btnOpen.primary, .cc-loc:has(#empty:not([hidden])) header :is(#btnExport, #btnCsv) { display: none; }
+.cc-loc:has(#empty[hidden]) header #btnOpen.primary { display: inline-block; background: none; color: inherit; box-shadow: none; font-weight: 600; }
+.cc-loc:has(#empty[hidden]) header #btnExport:not(:disabled) { background: linear-gradient(135deg, #F6D9A8, #E5B97A); color: #21150A; font-weight: 800; order: 9; }
+.cc-loc:has(#empty[hidden]) header #btnDonate, .cc-loc.panel-open header :is(#btnFeedback, #btnCsv, #btnFiles) { display: none; }
+
+/* Thanh lọc */
+.cc-loc .bar { padding: 10px 24px; background: var(--bg); }
+.cc-loc #bar { justify-content: space-between; gap: 10px 20px; border-bottom: none; }
+@media (min-width: 901px) { .cc-loc #bar { position: sticky; top: 64px; z-index: 15; } }
+.cc-loc .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: #101010; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.cc-loc .tabs::-webkit-scrollbar { display: none; }
+.cc-loc .tabs .chip { flex: none; border: none; background: none; border-radius: 10px; min-height: 36px; padding: 6px 13px; color: var(--muted); font-size: 14px; }
+.cc-loc .tabs .chip.on { background: var(--card); color: var(--text); }
+.cc-loc .tabs .chip .n { font-weight: 500; font-variant-numeric: tabular-nums; }
+.cc-loc .tabs .i { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+.cc-loc .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.cc-loc .tools :is(button, summary) { background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-weight: 600; font-size: 14px; padding: 8px 14px; min-height: 42px; }
+.cc-loc .tools #btnStory { border-color: var(--gold); color: var(--gold2); }
+#tune { position: relative; }
+#tune summary { list-style: none; cursor: pointer; display: flex; align-items: center; }
+#tune summary::-webkit-details-marker { display: none; }
+#tune[open] summary, .cc-loc .tools :is(button, summary):hover { background: var(--card); }
+#tune .pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: min(310px, calc(100vw - 32px)); padding: 16px; display: grid; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 44px -12px rgba(0,0,0,.7); transform-origin: 90% 0; animation: la-mo .26s var(--cc-em); }
+#tune .pop label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+#tune .pop select { width: 100%; min-height: 42px; font-size: 14.5px; }
+@keyframes la-mo { from { opacity: 0; transform: scale(.94); } }
+.cc-loc #bar2 { padding: 0 24px 10px; border: none; font-size: 13px; }
+#aiStatus::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: var(--review); }
+#aiStatus[data-s="ready"]::before { background: var(--keep); } #aiStatus[data-s="failed"]::before { background: var(--reject); }
+.cc-loc .progress { background: none; height: 2px; overflow: hidden; }
+.cc-loc #cta { margin: 10px 24px 0; padding: 12px 14px 12px 18px; background: var(--panel); border-color: var(--line); border-radius: 14px; }
+.cc-loc #ctaZalo { background: var(--gold); color: #21150A; border: none; }
+
+/* Lưới ảnh: ảnh là chính */
+.cc-loc #grid { gap: 14px; padding: 18px 24px 96px; }
+.cc-loc .card { border-radius: 10px; background: var(--panel); content-visibility: auto; contain-intrinsic-size: auto 190px; }
+.cc-loc .card .ph { background: #101010; }
+.cc-loc .card .ph .spin { width: 100%; height: 100%; border: none; border-radius: 0; background: #2c2c2c; animation: la-cho 1.5s ease-in-out infinite alternate; }
+@keyframes la-cho { from { opacity: .25; } to { opacity: .8; } }
+.cc-loc .card .nm { font-weight: 600; font-size: 12.5px; }
+.cc-loc .badge { border-radius: 7px; font-size: 11.5px; }
+.cc-loc .tag { background: rgba(0,0,0,.55); }
+.cc-loc #grid .card[data-label="reject"] .ph img { opacity: .38; }
+.cc-loc #grid:not([data-filter="dup"]) .card.ingrp::after { display: none; }
+.cc-loc #grid:not([data-filter="dup"]) .card.gbest:not(.sel) { border-color: transparent; }
+.cc-loc #grid:not([data-filter="dup"]) .grp { background: rgba(0,0,0,.68); color: #eee; font-weight: 500; }
+.cc-loc #grid .card.sel { border-color: var(--gold); }
+.cc-loc .gsec { border-radius: 14px; border-left-width: 1px; }
+.cc-loc .gcards { gap: 14px; padding: 14px; }
+.cc-loc .ghead { padding: 10px 14px; }
+
+/* Cuộn phim câu chuyện */
+.cc-loc .sbar { padding: 0; overflow: hidden; border-radius: 14px; }
+.cc-loc .sbar .top { padding: 14px 18px; font-size: 15px; }
+.sline { display: flex; gap: 6px; overflow-x: auto; padding: 17px 12px; background: #0a0a0a; scrollbar-width: thin; scrollbar-color: #555 transparent; background-image: radial-gradient(#0000 0 0), repeating-linear-gradient(90deg, #333 0 9px, transparent 9px 18px), repeating-linear-gradient(90deg, #333 0 9px, transparent 9px 18px); background-size: 0 0, 100% 6px, 100% 6px; background-position: 0 0, 6px 6px, 6px calc(100% - 6px); background-repeat: no-repeat; }
+.cc-loc .sline button { flex: none; width: 104px; padding: 0; min-height: 0; border: none; background: none; border-radius: 4px; position: relative; animation: la-phim .5s var(--cc-em) backwards; animation-delay: var(--d); }
+@keyframes la-phim { from { opacity: 0; transform: translateX(28px); } }
+.sline .o { display: block; aspect-ratio: 3/2; border-radius: 4px; background: #2c2c2c center/cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.sline .o::after { content: attr(data-n); position: absolute; right: 5px; bottom: 5px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,.75); color: var(--gold2); font-size: 12px; font-weight: 700; }
+.sline .c { position: absolute; left: 5px; top: 5px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,.75); font-size: 12px; font-weight: 700; }
+.sline .x .o { box-shadow: inset 0 0 0 2px var(--reject); } .sline .x .o::after { color: #ffaaa3; }
+@media (hover: hover) { .cc-loc .sline button { transition: transform .3s var(--cc-em); } .cc-loc .sline button:hover { transform: scale(1.06); z-index: 1; } }
+.cc-loc .ssec { border: none; background: none; border-radius: 0; overflow: visible; margin-bottom: 26px; }
+.cc-loc .ssec .ghead { padding: 0 0 10px; border: none; }
+.cc-loc .ssec .ghead b { color: var(--text); font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.cc-loc .ssec .gcards { padding: 0; }
+.cc-loc .ssec .none { padding: 0 0 12px; }
+
+/* Bảng chi tiết */
+.cc-loc #panel { transition: transform .42s var(--cc-em); }
+.cc-loc.panel-open #panel { box-shadow: -24px 0 50px -20px rgba(0,0,0,.6); }
+.cc-loc #panel .body { padding: 14px 16px 24px; }
+.cc-loc #pv { border-radius: 10px; background: #101010; }
+.cc-loc h4 { color: var(--text); text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 700; }
+.cc-loc .reasons li { background: none; border: none; border-radius: 0; margin: 0; padding: 7px 0 7px 20px; position: relative; font-size: 14.5px; }
+.cc-loc .reasons li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--info); }
+.cc-loc .reasons li.good::before { background: var(--keep); } .cc-loc .reasons li.warn::before { background: var(--review); } .cc-loc .reasons li.bad::before { background: var(--reject); }
+.cc-loc .so { margin-top: 18px; border-top: 1px solid var(--line); }
+.cc-loc .so summary, .cc-loc details.fmt summary { cursor: pointer; padding: 13px 0; font-weight: 700; font-size: 15px; color: var(--text); }
+.cc-loc #pFiles { margin-top: 12px; overflow-wrap: anywhere; }
+.cc-loc .lbtns button { min-height: 46px; }
+
+/* Xem toàn màn hình: lọc luôn tại chỗ */
+.cc-loc #lightbox { background: #0c0c0c; grid-template-rows: minmax(0, 1fr) auto; }
+.cc-loc #lightbox.on { animation: cc-mo .22s ease-out; }
+.cc-loc #lightbox img { max-width: 100vw; max-height: 100%; width: 100%; height: 100%; min-height: 0; }
+.cc-loc #lightbox.on > img { animation: la-phong .42s var(--cc-em); }
+@keyframes la-phong { from { transform: scale(.9); } }
+.lb { display: flex; gap: 8px; align-items: center; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); width: min(620px, 100%); cursor: default; }
+.lb .lbtns { flex: 1; margin: 0; }
+
+/* Hộp thoại */
+.cc-loc .modal .box { padding: 24px; max-height: 92vh; overflow: auto; }
+.cc-loc .modal h3 { font-size: 21px; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
+.cc-loc #storyNum { background: #101010; appearance: textfield; -moz-appearance: textfield; font-size: 34px; width: 130px; }
+.cc-loc #storyNum::-webkit-inner-spin-button { appearance: none; }
+.cc-loc #storyQuick .chip { min-height: 38px; font-variant-numeric: tabular-nums; }
+
+/* Nút cà phê: có ảnh rồi thì thu nhỏ, nép góc phải, không che ảnh */
+.cc-loc #boba { left: auto; right: 16px; }
+.cc-loc:has(#empty[hidden]) #boba { width: 46px; height: 46px; min-height: 0; padding: 0; justify-content: center; animation: none; }
+.cc-loc:has(#empty[hidden]) #boba .lbl { display: none; }
+
+/* Màn hình mở đầu */
+.cc-loc #empty { max-width: 1180px; margin: 0 auto; padding: 44px 24px 60px; text-align: left; }
+.cc-loc #empty .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
+.cc-loc #empty h1 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.14; letter-spacing: -.035em; margin: 0 0 18px; }
+.cc-loc #empty .lead { font-size: 17px; max-width: 34em; margin: 0; }
+.cc-loc .nut { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 16px; }
+.cc-loc .nut button { padding: 12px 22px; font-size: 16px; }
+.cc-loc .kin { color: var(--muted); font-size: 14px; margin: 0; }
+.cc-loc .to { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding: 14px; background: #0a0a0a; border-radius: 6px; }
+.to figure { margin: 0; }
+.to svg { display: block; width: 100%; border-radius: 2px; }
+.to figcaption { font-size: 12.5px; padding-top: 6px; color: var(--muted); }
+.to .ok figcaption { color: var(--gold2); } .to .no figcaption { color: #ff9d95; }
+.sap { fill: none; stroke: #ffc552; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; animation: la-sap .55s ease-out .5s backwards; }
+.no .sap { stroke: #ff5b50; animation-duration: .22s; } .no .s2 { animation-delay: .74s !important; }
+.to figure:nth-child(n+4) .sap { animation-delay: .95s; } .to figure:nth-child(n+4) .s2 { animation-delay: 1.17s !important; }
+.to figure:nth-child(n+7) .sap { animation-delay: 1.4s; } .to figure:nth-child(n+7) .s2 { animation-delay: 1.62s !important; }
+@keyframes la-sap { from { stroke-dashoffset: 1; } }
+.cc-loc #empty .steps { list-style: none; counter-reset: b; padding: 0; margin: 60px 0 0; gap: 36px; }
+.cc-loc #empty .step { counter-increment: b; background: none; border: none; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0 0; }
+.cc-loc #empty .step > b { font-size: 18px; color: var(--text); margin-bottom: 6px; }
+.cc-loc #empty .step > b::before { content: counter(b) ". "; color: var(--gold); }
+.cc-loc #empty .step span { font-size: 15px; }
+.cc-loc #empty .quickbox { max-width: none; margin: 44px 0 0; padding: 18px 20px; flex-direction: row; justify-content: space-between; gap: 20px; border: none; background: var(--panel); border-radius: 14px; }
+.cc-loc #empty .quickbox span { font-size: 15px; } .cc-loc #empty .quickbox b { color: var(--text); }
+.cc-loc #empty #btnQuick { flex: none; padding: 10px 18px; background: none; }
+.cc-loc #empty .fmt { margin-top: 14px; border-bottom: 1px solid var(--line); } .cc-loc .fmt p { max-width: 75ch; margin: 0 0 12px; }
+.cc-loc .chan { display: flex; gap: 24px; align-items: center; margin-top: 40px; }
+.cc-loc .chan img { width: 110px; height: auto; } .cc-loc .chan p { margin: 0 0 6px; } .cc-loc .chan .slogan { font-size: 17px; }
+
+@media (max-width: 900px) {
+  .cc-loc #empty .hero { grid-template-columns: 1fr; gap: 32px; }
+  .cc-loc #empty .steps { gap: 24px; margin-top: 40px; }
+}
+@media (max-width: 700px) {
+  .cc-loc header { padding: 8px 14px; min-height: 0; flex-wrap: nowrap; }
+  .cc-loc header .actions { width: auto; margin: 0; padding: 0; gap: 2px; }
+  .cc-loc header .brand small, .cc-loc header #btnFiles, .cc-loc:has(#empty[hidden]) header #btnFeedback, .cc-loc:has(#empty:not([hidden])) header #btnDonate { display: none; }
+  .cc-loc:has(#empty[hidden]) header .brand > div { display: none; }
+  .cc-loc .bar { padding: 8px 14px; } .cc-loc #bar2 { padding: 0 14px 8px; }
+  .cc-loc #bar2 #aiStatus[data-s="ready"], .cc-loc #bar2 .grow { display: none; }
+  .cc-loc .tools { flex-wrap: nowrap; width: 100%; }
+  .cc-loc .tools :is(button, summary) { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
+  .cc-loc .tools .i { width: 16px; margin-right: 5px; }
+  .cc-loc .tools > :is(#btnCodes, #tune) { margin: 0; } .cc-loc #tune summary { font-size: 0; } .cc-loc #tune summary .i { margin: 0; }
+  .cc-loc .tools #btnStory { flex: 1; }
+  .cc-loc #cta { margin: 6px 14px 0; } .cc-loc #cta .t { min-width: 0; flex-basis: 100%; }
+  .cc-loc #grid { padding: 14px 14px 90px; gap: 10px; }
+  .cc-loc .gcards { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .cc-loc .sline button { width: 88px; }
+  .cc-loc #empty { padding: 24px 18px 40px; }
+  .cc-loc .to { padding: 10px; gap: 10px 6px; } .to figcaption { font-size: 12px; }
+  .cc-loc #empty .quickbox { flex-direction: column; align-items: stretch; }
+  .cc-loc .nut { gap: 0; margin-top: 22px; }
+  .cc-loc .chan { align-items: flex-start; gap: 16px; } .cc-loc .chan img { width: 72px; }
+  .cc-loc .lbtns kbd { display: none; } .lb { gap: 6px; padding-inline: 10px; } .lb .lbtns { gap: 5px; } .lb .lbtns button { padding: 8px 4px; font-size: 14px; }
+}

@@ -134,6 +134,12 @@
   .sheet canvas{display:block;width:100%;height:auto;box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:crosshair;background:#fff;border-radius:2px}
   .sheet .cap{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:8px;gap:8px}
   .sheet .cap b{color:var(--text)}
+  .tietkiem{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--muted);font-size:12px}
+  .tietkiem b{color:var(--text)}
+  .tietkiem i{flex:0 0 84px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+  .tietkiem i::before{content:"";display:block;height:100%;width:var(--p);border-radius:4px;background:linear-gradient(90deg,#c9a24a,#f0d58a);transform-origin:left;animation:tkRa .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes tkRa{from{transform:scaleX(0)}}
+  @media (prefers-reduced-motion:reduce){.tietkiem i::before{animation:none}}
   .sheet .cap button{padding:3px 9px;font-size:12px}
 
   #empty{max-width:780px;margin:30px auto;text-align:center}
@@ -857,6 +863,35 @@ function bestPattern(W, H, w, h, rotOK) {
   }
   return best.sort((p, q) => (p.y - q.y) || (p.x - q.x));
 }
+// Giấy cuộn: xếp đúng K miếng cùng cỡ sao cho đoạn giấy NGẮN NHẤT (thử dọc, xoay ngang, ghép 2 khối).
+// Kiểu ghép 2 khối khó cắt hơn nên chỉ dùng khi bớt được ít nhất 1 cm giấy so với lưới đều.
+function shortestPattern(K, W, H, w, h, rotOK) {
+  let best = null;
+  const tryC = c => {
+    if (c.len > H + EPS) return;
+    const s = c.len + (c.mix ? 10 : 0);
+    if (!best || s < best.s - EPS || (Math.abs(s - best.s) < EPS && c.span > best.span + EPS)) best = { ...c, s };
+  };
+  for (const [a, b] of rotOK && Math.abs(w - h) > EPS ? [[w, h], [h, w]] : [[w, h]]) {
+    const c1 = Math.floor(W / a + EPS), c2 = rotOK ? Math.floor(W / b + EPS) : 0; if (!c1) continue;
+    const rows = Math.ceil(K / c1);
+    tryC({ len: rows * b, span: Math.min(K, c1) * a, make: () => gridPos(0, 0, c1 * a, rows * b, a, b) });
+    if (!rotOK || Math.abs(w - h) < EPS) continue;
+    // hàng trên một chiều, hàng dưới chiều kia
+    if (c2) for (let k = 1; k < rows; k++) {
+      const r2 = Math.ceil((K - k * c1) / c2);
+      tryC({ mix: 1, len: k * b + r2 * a, span: c1 * a, make: () => gridPos(0, 0, c1 * a, k * b, a, b).concat(gridPos(0, k * b, c2 * b, r2 * a, b, a)) });
+    }
+    // cột phải một chiều, cột trái chiều kia
+    for (let k = 1; k < c1; k++) {
+      const q = Math.floor((W - k * a) / b + EPS); if (!q) continue;
+      const cnt = L => k * Math.floor(L / b + EPS) + q * Math.floor(L / a + EPS);
+      let L = 0; while (cnt(L) < K) L = Math.min((Math.floor(L / b + EPS) + 1) * b, (Math.floor(L / a + EPS) + 1) * a);
+      tryC({ mix: 1, len: L, span: k * a + q * b, make: () => gridPos(0, 0, k * a, L, a, b).concat(gridPos(k * a, 0, q * b, L, b, a)) });
+    }
+  }
+  return best && best.make().sort((p, q) => (p.y - q.y) || (p.x - q.x)).slice(0, K);
+}
 class MaxRects {
   // mode: bssf (mặc định), blsf, baf, bl – các cách chọn chỗ trống khác nhau
   constructor(W, H, mode) { this.free = [{ x: 0, y: 0, w: W, h: H }]; this.used = []; this.mode = mode || 'bssf'; }
@@ -906,17 +941,13 @@ function computeLayout() {
   if (!ok.length) return res;
   const key = p => Math.min(p.w, p.h) + 'x' + Math.max(p.w, p.h);
   let pattern = null; const N = P.count || 0;
-  if (ok.every(p => key(p) === key(ok[0])) && N) {
-    // Giấy cuộn cắt theo số ảnh: chọn chiều xếp để đoạn giấy ngắn nhất
-    const w = ok[0].w + g, h = ok[0].h + g; let best = null;
-    for (const [a, b] of ok[0].rotOK ? [[w, h], [h, w]] : [[w, h]]) {
-      const cols = Math.min(N, Math.floor(UW / a + EPS)); if (!cols) continue;
-      const len = Math.ceil(N / cols) * b;
-      if (!best || len < best.len - EPS || (Math.abs(len - best.len) < EPS && cols * a > best.cols * best.a)) best = { a, b, cols, len };
-    }
-    pattern = gridPos(0, 0, best.cols * best.a, best.len, best.a, best.b).slice(0, N);
+  const same = ok.every(p => key(p) === key(ok[0]));
+  if (same && N) {
+    // Giấy cuộn cắt theo số ảnh: chọn cách xếp để đoạn giấy ngắn nhất
+    pattern = shortestPattern(N, UW, UH, ok[0].w + g, ok[0].h + g, ok[0].rotOK);
     res.uniform = true; res.cap = N;
-  } else if (ok.every(p => key(p) === key(ok[0]))) {
+  }
+  if (same && !pattern) {
     const w = ok[0].w + g, h = ok[0].h + g, rotOK = ok[0].rotOK;
     pattern = bestPattern(UW, UH, w, h, rotOK);
     const mr = new MaxRects(UW, UH); let n = 0; while (mr.insert(w, h, rotOK)) n++;
@@ -925,7 +956,15 @@ function computeLayout() {
   }
   const bins = [];
   if (pattern) {
-    for (let i = 0; i < ok.length; i += pattern.length) bins.push(ok.slice(i, i + pattern.length).map((p, k) => ({ ...pattern[k], pc: p })));
+    for (let i = 0; i < ok.length; i += pattern.length) {
+      const part = ok.slice(i, i + pattern.length); let pat = pattern;
+      // Đoạn chưa đủ số ảnh (hoặc cắt theo chiều dài): tính lại theo đúng số ảnh đang có, không giữ kiểu xếp của đoạn đầy
+      if (P.roll && (part.length < pattern.length || !N)) {
+        const t = shortestPattern(part.length, UW, UH, ok[0].w + g, ok[0].h + g, ok[0].rotOK);
+        if (t && box(t).h < box(pattern.slice(0, part.length)).h - EPS) pat = t;
+      }
+      bins.push(part.map((p, k) => ({ ...pat[k], pc: p })));
+    }
   } else {
     const pack = (list, mode) => {
       const bs = [], mrs = [];
@@ -961,7 +1000,7 @@ function computeLayout() {
     bins.push(...best);
     bins.forEach(b => b.sort((p, q) => (p.y - q.y) || (p.x - q.x)));
   }
-  const patBox = pattern && !N ? box(pattern) : null;
+  const patBox = pattern && !P.roll ? box(pattern) : null;
   for (const b of bins) {
     const bb = patBox || box(b);
     let dx = m, dy = m;
@@ -969,7 +1008,12 @@ function computeLayout() {
     const slots = b.map(r => ({ x: r.x + dx, y: r.y + dy, w: r.w - g, h: r.h - g, pc: r.pc }));
     if (S.align === 'right') slots.forEach(sl => sl.x = P.w - sl.x - sl.w); // lật ngang: mọi hàng đều sát mép phải
     const H = P.roll ? Math.min(P.h, Math.max(...slots.map(s => s.y + s.h)) + m) : P.h;
-    res.sheets.push({ w: P.w, h: H, slots });
+    let free = 0;
+    if (same && P.roll) { // còn ghép thêm được mấy miếng cùng cỡ mà không tốn thêm giấy
+      const mr = new MaxRects(UW, bb.y + bb.h, 'bl'); b.forEach(r => mr.place(r));
+      while (free < 500 && mr.insert(ok[0].w + g, ok[0].h + g, ok[0].rotOK)) free++;
+    }
+    res.sheets.push({ w: P.w, h: H, slots, free });
   }
   return res;
 }
@@ -1091,7 +1135,7 @@ function render() {
   $('#summary').innerHTML =
     `<div class="stat"><b>${L.sheets.length}</b><span>${P.roll ? 'đoạn giấy cuộn ' + fmtCm(P.w) + UN() : 'tờ giấy ' + fmtCm(P.w) + '×' + fmtCm(P.h) + UN()}</span></div>` +
     `<div class="stat"><b>${placed}</b><span>${unit} được xếp</span></div>` +
-    (L.uniform ? `<div class="stat"><b>${L.cap}</b><span>${unit} mỗi ${P.roll ? 'đoạn' + (P.count ? ' · dài ' + fmtCm(L.sheets[0].h) + UN() : '') : 'tờ'}</span></div>` : '') +
+    (L.uniform ? `<div class="stat"><b>${L.cap}</b><span>${unit} mỗi ${P.roll ? 'đoạn' + (P.count && L.sheets[0].slots.length >= L.cap ? ' · dài ' + fmtCm(L.sheets[0].h) + UN() : '') : 'tờ'}</span></div>` : '') +
     (P.roll ? `<div class="stat"><b>${fmtCm(totalLen)}${UN()}</b><span>tổng giấy cuộn cần dùng</span></div>` : '') +
     `<div class="stat"><b>${paperArea ? Math.round(used / paperArea * 100) : 0}%</b><span>diện tích giấy được dùng</span></div>`;
   // Cảnh báo
@@ -1106,7 +1150,7 @@ function render() {
   if (S.cutMarks && S.margin < 2) warns.push('ℹ️ Lề giấy dưới 2 mm thì không đủ chỗ vẽ dấu cắt ở mép giấy. Tăng lề lên 3 mm (mục Nâng cao) nếu cần dấu cắt.');
   $('#warn').innerHTML = warns.join('<br>');
   // Lấp đầy tờ cuối
-  const last = L.sheets[L.sheets.length - 1], empty = L.uniform && last ? L.cap - last.slots.length : 0;
+  const last = L.sheets[L.sheets.length - 1], empty = L.uniform && last ? (P.roll ? Math.min(last.free, P.count ? P.count - last.slots.length : last.free) : L.cap - last.slots.length) : 0;
   const per = S.style !== 'plain' && STYLES[S.style].booth ? STYLES[S.style].booth.n : 1;
   $('#btnFill').hidden = !(empty > 0 && !L.over.size && per === 1);
   $('#btnFill').textContent = `➕ Lấp đầy ${unitName().toLowerCase()} cuối (+${empty} ${unit})`;
@@ -1207,8 +1251,10 @@ function drawPreviews() {
     const kinds = {};
     sh.slots.forEach(t => { const k = fmtCm(Math.min(t.w, t.h)) + '×' + fmtCm(Math.max(t.w, t.h)); kinds[k] = (kinds[k] || 0) + 1; });
     d.appendChild(c);
+    const pct = Math.round(sh.slots.reduce((n, x) => n + x.w * x.h, 0) / (sh.w * sh.h) * 100), donVi = S.style === 'plain' ? 'ảnh' : STYLES[S.style].booth ? 'dải' : 'khung';
     d.insertAdjacentHTML('beforeend', `<div class="cap"><span><b>${unitName()} ${i + 1}</b> · ${fmtCm(sh.w)}×${fmtCm(sh.h)}${UN()}</span>
-      <span>${Object.entries(kinds).map(([k, n]) => `${n} × ${k}`).join(' · ')} <button title="Phóng to xem kỹ">🔍</button></span></div>`);
+      <span>${Object.entries(kinds).map(([k, n]) => `${n} × ${k}`).join(' · ')} <button title="Phóng to xem kỹ">🔍</button></span></div>
+      <div class="tietkiem"><i style="--p:${pct}%"></i><span>Dùng <b>${pct}%</b> giấy${sh.free ? ` · còn chỗ ghép thêm <b>${sh.free} ${donVi} ${Object.keys(kinds)[0]}</b>, không tốn thêm giấy` : ''}</span></div>`);
     d.querySelector('.cap button').onclick = () => openZoom(i);
     wrap.appendChild(d);
   });

@@ -95,6 +95,30 @@
   .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:12px 14px}
   .gempty{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
   .dupchip.on{border-color:var(--gold)}
+  /* Chọn đúng số tấm + xem theo câu chuyện */
+  #btnStory{border-color:var(--gold);color:var(--gold2);font-weight:700}
+  #grid[data-filter="story"]{display:block}
+  #grid[data-filter="story"]>.card{display:none}
+  .ssec{margin:0 0 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;scroll-margin-top:130px;content-visibility:auto;contain-intrinsic-size:auto 280px}
+  .ssec:not(.all) .card:not([data-label="keep"]){display:none}
+  .ssec.all .card:not([data-label="keep"]){opacity:.5}
+  .ssec .ghead b{color:var(--gold2)}
+  .ssec .none{padding:14px;color:var(--muted);font-size:13px}
+  .sbar{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;margin-bottom:18px}
+  .sbar .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.5}
+  .sbar .top .t{flex:1;min-width:200px}
+  .sbar .top b{color:var(--gold2)}
+  .sline{display:flex;align-items:flex-end;gap:3px;height:58px;margin-top:12px}
+  .sline button{flex:1 1 0;min-width:3px;padding:0;border:none;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold));height:var(--h);transform-origin:bottom;opacity:.85;animation:slen .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--d)}
+  .sline button:hover{opacity:1}
+  .sline button.x{background:var(--reject)}
+  @keyframes slen{from{transform:scaleY(0);opacity:0}}
+  #storyNum{width:120px;font:inherit;font-size:26px;font-weight:800;text-align:center;color:var(--gold2);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+  #storyNum:focus{outline:none;border-color:var(--gold)}
+  #storyRange{flex:1;min-width:140px;accent-color:var(--gold);height:32px}
+  #storyQuick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  #storyInfo{margin-top:12px;font-size:14px;line-height:1.6;min-height:46px}
+  #storyInfo .warn{color:var(--review)}
   .score{position:absolute;bottom:52px;left:7px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
   .score::before{content:"Điểm ";font-weight:400;opacity:.75}
   .score[data-lv="hi"]{color:#7ee787} .score[data-lv="mid"]{color:#f2cc60} .score[data-lv="lo"]{color:#ff9b93}
@@ -251,6 +275,8 @@
     <button class="chip" data-f="review"><span class="dot" style="background:var(--review)"></span>Cân nhắc<span class="n" id="cReview">0</span></button>
     <button class="chip" data-f="reject"><span class="dot" style="background:var(--reject)"></span>Loại<span class="n" id="cReject">0</span></button>
     <button class="chip dupchip" data-f="dup" title="Xem từng nhóm ảnh trùng / chụp giống nhau, tách riêng để dễ chọn">🔁 Ảnh trùng<span class="n" id="cDup">0</span></button>
+    <button class="chip" data-f="story" id="chipStory" hidden title="Xem các tấm đã chọn theo từng cảnh, đúng thứ tự thời gian">📖 Câu chuyện<span class="n" id="cStory">0</span></button>
+    <button id="btnStory" title="Nhập số tấm muốn lấy, app chọn ảnh đẹp và chia đều các cảnh">🎯 Chọn đúng số tấm</button>
     <button id="btnAi" hidden title="Đang ở chế độ lọc nhanh. Bấm để AI chấm điểm (mờ, nhắm mắt, ảnh trùng…) cho cả thư mục">🤖 Chấm điểm AI</button>
     <button id="btnCodes" title="Khách gửi mã số ảnh (tin nhắn, file .txt hoặc ảnh chụp màn hình) → app tự lọc đúng các ảnh đó">🔢 Lọc theo mã số</button>
     <span class="grow"></span>
@@ -296,7 +322,7 @@
       người <b>nhắm mắt</b>, và gom các <b>tấm chụp liên tiếp</b> để giữ lại tấm đẹp nhất. Mỗi đề xuất đều ghi rõ lý do.</p>
     <div class="steps">
       <div class="step"><b>1. Chọn thư mục</b><span>Thẻ nhớ hoặc thư mục ảnh trên máy. Đọc được cả thư mục con (DCIM…).</span></div>
-      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật. Khách gửi mã số ảnh thì bấm <b>🔢 Lọc theo mã số</b>.</span></div>
+      <div class="step"><b>2. Xem & sửa nhanh</b><span>Bấm ảnh để xem lý do. Phím <b>A</b> Giữ, <b>S</b> Cân nhắc, <b>D</b> Loại, ←/→ chuyển ảnh. Bạn quyết định cuối cùng. Chọn đúng <b>Kiểu ảnh</b>: sự kiện, pre-wedding, thiên nhiên hay nghệ thuật. Cần đúng 50 hay 100 tấm thì bấm <b>🎯 Chọn đúng số tấm</b>. Khách gửi mã số ảnh thì bấm <b>🔢 Lọc theo mã số</b>.</span></div>
       <div class="step"><b>3. Xuất ảnh</b><span>Chép ảnh đã chọn (cả file RAW gốc) sang thư mục mới, kèm file .xmp cho Lightroom.</span></div>
     </div>
     <button class="primary" id="btnOpen2" style="padding:12px 22px;font-size:15px">📁 Chọn thư mục ảnh</button>
@@ -386,6 +412,24 @@
   </div>
 </div>
 
+<div class="modal" id="storyModal">
+  <div class="box">
+    <h3>🎯 Bạn muốn lấy bao nhiêu tấm?</h3>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <input type="number" id="storyNum" min="1" step="1" inputmode="numeric" aria-label="Số tấm muốn lấy">
+      <input type="range" id="storyRange" min="1" aria-label="Kéo để chọn số tấm">
+    </div>
+    <div id="storyQuick"></div>
+    <div id="storyInfo" aria-live="polite"></div>
+    <label id="storyLockRow"><input type="checkbox" id="storyLock" checked><span>Giữ nguyên <b id="storyLockN">0</b> ảnh tôi đã tự chọn tay (✋)</span></label>
+    <div class="row" style="flex-wrap:wrap">
+      <button id="storyUndo" hidden>↩ Bỏ chọn theo số</button>
+      <button id="storyClose">Đóng</button>
+      <button class="primary" id="storyGo">✔ Chọn ảnh</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="expModal">
   <div class="box">
     <h3>Xuất ảnh đã chọn</h3>
@@ -410,6 +454,7 @@
 </div>
 
 <script type="module">
+import { chonCauChuyen } from './lib/cau-chuyen.js?v=20261227a';
 /* ================== Cấu hình ================== */
 const RAW_EXT = new Set(['arw','srf','sr2','cr2','cr3','crw','nef','nrw','raf','dng','orf','rw2','pef','srw','rwl','3fr','iiq','raw']);
 const IMG_EXT = new Set(['jpg','jpeg','png','webp','heic','heif']);
@@ -1077,6 +1122,7 @@ function decideAll() {
     }
     g.exact = g.every(it => it === best || it.dupExact);
   }
+  if (state.pick && !state.running) computePick();
   state.items.forEach(updateCard); updateCounts();
   if (!state.running || state.filter === 'dup') applySort();
   if (state.sel >= 0) renderPanel(false);
@@ -1102,13 +1148,15 @@ function groupAct(gid, act) {
   const g = (state.groups || [])[gid - 1]; if (!g) return;
   for (const it of g) {
     const l = act === 'auto' ? null : act === 'all' ? 'keep' : (it === g.best ? 'keep' : 'reject');
-    it.manual = l && l !== it.auto ? l : null; saveManual(it); updateCard(it);
+    it.manual = l && (it.pick || l !== it.auto) ? l : null; saveManual(it); updateCard(it);
   }
   updateCounts(); refreshGroupHead(gid); if (state.sel >= 0) renderPanel(false);
 }
 function applySort() {
   const g = $('#grid');
-  g.querySelectorAll('.gsec,.gempty').forEach(x => x.remove());
+  // Trả thẻ ảnh về lưới trước khi bỏ khung nhóm / khung cảnh
+  g.querySelectorAll('.gsec,.gempty,.ssec,.sbar').forEach(x => x.remove());
+  if (state.filter === 'story') { renderStory(g); return; }
   for (const k in groupHead) delete groupHead[k];
   if (state.filter !== 'dup') { for (const it of ordered()) if (it.el) g.appendChild(it.el); return; }
   for (const it of state.items) if (it.el && !(it.groupSize > 1)) g.appendChild(it.el);
@@ -1132,7 +1180,7 @@ function applySort() {
     g.appendChild(sec);
   }
 }
-const labelOf = it => it.manual || it.auto || null;
+const labelOf = it => it.manual || it.pick || it.auto || null;
 
 /* ================== Nạp thư mục ================== */
 async function walk(dir, prefix, out, depth) {
@@ -1189,7 +1237,7 @@ function load(entries, dirName) {
     try { it.manual = localStorage.getItem('tg-cull:' + dirName + ':' + it.key) || null; } catch (e) { it.manual = null; }
   });
   state.items = items; state.dir = dirName; state.sel = -1; closePanel(); $('#cta').classList.remove('on');
-  resetCodes(); setFilter('all');
+  resetCodes(); clearPick(); setFilter('all');
   $('#empty').hidden = items.length > 0; $('#bar').hidden = false; $('#bar2').hidden = false;
   if (!items.length) { $('#empty').hidden = false; $('#status').textContent = 'Không thấy ảnh nào trong thư mục này.'; return; }
   state.quick = state.nextQuick; state.nextQuick = false;
@@ -1309,7 +1357,7 @@ function updateCard(it) {
   b.className = 'badge ' + L; b.textContent = LABEL_TEXT[L] + (it.manual ? ' ✋' : '');
   d.dataset.label = L;
   const r = (it.reasons || []).find(x => x.c === 'bad') || (it.reasons || []).find(x => x.c === 'warn') || (it.reasons || [])[0];
-  d.querySelector('.why').textContent = it.manual ? 'Bạn đã chọn' : (r ? r.t : '');
+  d.querySelector('.why').textContent = it.manual ? 'Bạn đã chọn' : it.pick === 'keep' ? `🎯 Cảnh ${it.scene}` + (r ? ' · ' + r.t : '') : it.pick === 'review' ? `Dự bị cảnh ${it.scene}: chưa vào số tấm cần lấy` : (r ? r.t : '');
   let sc = d.querySelector('.score');
   if (it.score != null) { if (!sc) { sc = document.createElement('span'); sc.className = 'score'; d.appendChild(sc); } sc.textContent = it.score; sc.dataset.lv = it.score >= 75 ? 'hi' : it.score >= 50 ? 'mid' : 'lo'; }
   let gr = d.querySelector('.grp');
@@ -1326,6 +1374,7 @@ function updateCounts() {
   const c = { keep: 0, review: 0, reject: 0 };
   state.items.forEach(it => { const l = it.error ? 'review' : labelOf(it); if (l) c[l]++; });
   $('#cAll').textContent = state.items.length; $('#cKeep').textContent = c.keep; $('#cReview').textContent = c.review; $('#cReject').textContent = c.reject;
+  refreshStory(c.keep);
   const gs = state.groups || []; $('#cDup').textContent = gs.length ? `${gs.length} nhóm · ${gs.reduce((s, g) => s + g.length, 0)} ảnh` : '0';
 }
 document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
@@ -1341,7 +1390,7 @@ const MODE_HINT = {
 const showHint = () => $('#modeHint').textContent = MODE_HINT[state.mode] || '';
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; applySort(); });
 $('#mode').addEventListener('change', e => { state.mode = e.target.value; showHint(); try { localStorage.setItem('tg-cull-mode', state.mode); } catch (er) {} decideAll(); });
-const visible = () => state.filter === 'dup' ? dupOrder() : ordered().filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
+const visible = () => state.filter === 'story' ? storyOrder() : state.filter === 'dup' ? dupOrder() : ordered().filter(it => state.filter === 'all' || (it.error ? 'review' : labelOf(it)) === state.filter);
 
 /* ================== Bảng chi tiết ================== */
 let pvUrl = null, pvToken = 0;
@@ -1403,12 +1452,12 @@ async function renderPanel(reloadImg) {
 }
 function setLabel(l) {
   const it = state.items[state.sel]; if (!it) return;
-  it.manual = (l === it.auto) ? null : l;
+  it.manual = (l === it.auto && !it.pick) ? null : l;
   if (it.manual === null && !it.auto) it.manual = l;
   try { const k = 'tg-cull:' + state.dir + ':' + it.key; it.manual ? localStorage.setItem(k, it.manual) : localStorage.removeItem(k); } catch (e) {}
   updateCard(it); updateCounts();
   // tự sang ảnh kế tiếp
-  const v = state.filter === 'dup' ? dupOrder() : state.items.filter(x => state.filter === 'all' || x === it || labelOf(x) === state.filter);
+  const v = state.filter === 'story' ? storyOrder(it) : state.filter === 'dup' ? dupOrder() : state.items.filter(x => state.filter === 'all' || x === it || labelOf(x) === state.filter);
   const i = v.indexOf(it); const nx = v[i + 1];
   if (nx) select(nx.id, document.body.classList.contains('panel-open')); else renderPanel(false);
 }
@@ -1424,7 +1473,7 @@ $('#pv').onclick = () => { const im = $('#pv img'); if (!im) return; $('#lightbo
 $('#lightbox').onclick = () => $('#lightbox').classList.remove('on');
 
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on') || $('#donateModal').classList.contains('on') || $('#codeModal').classList.contains('on')) return;
+  if (e.target.matches('input,select,textarea') || $('#expModal').classList.contains('on') || $('#donateModal').classList.contains('on') || $('#codeModal').classList.contains('on') || $('#storyModal').classList.contains('on')) return;
   const k = e.key.toLowerCase();
   if (k === 'escape') { if ($('#lightbox').classList.contains('on')) $('#lightbox').classList.remove('on'); else closePanel(); return; }
   if (!state.items.length) return;
@@ -1679,7 +1728,7 @@ function saveManual(it) {
 function setFilter(f) {
   document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.f === f));
   const was = state.filter; state.filter = f; $('#grid').dataset.filter = f;
-  if (was === 'dup' || f === 'dup') applySort();
+  if (was !== f && [was, f].some(x => x === 'dup' || x === 'story')) applySort();
 }
 function resetCodes() {
   codeSnap = null; codePicked = [];
@@ -1694,6 +1743,7 @@ function applyCodes() {
   if (!state.items.length) { msg.textContent = 'Chọn thư mục ảnh trước đã nhé.'; return; }
   const codes = parseCodes($('#codeText').value);
   if (!codes.size) { msg.innerHTML = '⚠️ Chưa thấy mã số nào .'; return; }
+  clearPick(); if (state.filter === 'story') setFilter('all');
   if (!codeSnap) codeSnap = state.items.map(it => it.manual);
   const found = new Set(), per = new Map(); codePicked = [];
   for (const it of state.items) {
@@ -1768,6 +1818,142 @@ document.addEventListener('paste', e => {
 $('#codeGo').onclick = applyCodes;
 $('#codeUndo').onclick = undoCodes;
 $('#codeZip').onclick = () => makeZip(codePicked, { xmp: false, jpgOnly: $('#codeJpgOnly').checked, prefix: 'anh-khach-chon', msg: $('#codeMsg'), btns: [$('#codeZip'), $('#codeGo')] });
+
+/* ================== Chọn đúng số tấm, giữ đủ câu chuyện ================== */
+let pickSnap = null;               // lựa chọn tay trước khi bỏ khoá, để hoàn tác
+const hhmm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+function storyInput(opt) {
+  return state.items.filter(it => it.m || it.manual === 'keep').map(it => {
+    const m = it.m || {}, f = m.faces, man = opt.lock ? it.manual : null;
+    return { id: it.id, time: it.time || null, col: m.sig ? m.sig.col : null, dir: it.path.split('/').slice(0, -1).join('/'),
+      score: it.score || 0, auto: it.auto, group: it.group || 0, dupExact: !!it.dupExact, faces: f ? f.length : null, fw: f && f[0] ? f[0].fw : 0,
+      lock: man ? (man === 'keep' ? 'keep' : 'reject') : opt.soft && it.pick === 'keep' ? 'keep' : null };
+  });
+}
+const plan = (n, opt) => chonCauChuyen(storyInput(opt), n);
+function setPick(res) {
+  state.pick.res = res;
+  state.items.forEach(it => { it.pick = null; it.scene = 0; });
+  res.scenes.forEach((s, i) => s.ids.forEach(id => {
+    const it = state.items[id]; it.scene = i + 1;
+    it.pick = res.picked.has(id) ? 'keep' : it.auto === 'reject' ? 'reject' : 'review';
+  }));
+}
+function computePick() { setPick(plan(state.pick.n, { lock: true })); }
+function clearPick() {
+  state.pick = null; pickSnap = null;
+  state.items.forEach(it => { it.pick = null; it.scene = 0; });
+  $('#chipStory').hidden = true; $('#storyUndo').hidden = true;
+}
+function planText(n, res) {
+  const k = res.scenes.filter(s => s.dungDuoc).length, out = [];
+  if (res.khoa > n) out.push(`<span class="warn">⚠️ Bạn đã tự chọn tay ${res.khoa} tấm, nhiều hơn ${n}. App giữ đủ ${res.khoa} tấm đó.</span>`);
+  else if (res.gop) out.push(`<span class="warn">⚠️ Bộ ảnh có ${k} cảnh, lấy ${n} tấm thì phải bỏ bớt cảnh. Muốn đủ câu chuyện nên lấy từ <b>${k}</b> tấm trở lên.</span>`);
+  else out.push(`✅ <b>${k} cảnh</b>, ${res.trong ? "cảnh nào có ảnh dùng được" : "cảnh nào"} cũng có ít nhất 1 tấm.`);
+  if (res.thieu) out.push(`<span class="warn">Chỉ có ${res.picked.size} tấm dùng được, app không lấy ảnh lỗi hay bản sao để bù cho đủ ${n}.</span>`);
+  if (res.trong) out.push(`<span class="warn">Có ${res.trong} cảnh toàn ảnh lỗi, nên xem lại bằng mắt.</span>`);
+  if (!res.theoGio) out.push('<span class="warn">Ảnh không có giờ chụp nên app chia cảnh theo thứ tự tên file và màu sắc, kém chính xác hơn.</span>');
+  return out.join('<br>');
+}
+let storyTimer = 0;
+function previewStory() {
+  const n = Math.floor(+$('#storyNum').value); $('#storyGo').disabled = !(n >= 1);
+  if (!(n >= 1)) { $('#storyInfo').textContent = 'Nhập số tấm muốn lấy.'; return; }
+  $('#storyInfo').innerHTML = planText(n, plan(n, { lock: $('#storyLock').checked }));
+}
+function setStoryNum(n) { $('#storyNum').value = n; $('#storyRange').value = n; clearTimeout(storyTimer); storyTimer = setTimeout(previewStory, 120); }
+$('#btnStory').onclick = () => {
+  const box = $('#storyInfo'), ready = state.items.some(i => i.m) && !state.running;
+  ['#storyNum', '#storyRange', '#storyGo'].forEach(s => $(s).disabled = !ready);
+  $('#storyQuick').innerHTML = ''; $('#storyUndo').hidden = !state.pick;
+  const man = state.items.filter(i => i.manual).length;
+  $('#storyLockRow').hidden = !man || !ready; $('#storyLockN').textContent = man; $('#storyLock').checked = !codeSnap;
+  $('#storyModal').classList.add('on');
+  if (!ready) {
+    box.textContent = state.running ? 'App đang chấm ảnh, đợi xong rồi bấm lại nhé.' : 'Cần AI chấm điểm trước để biết tấm nào đẹp. Đóng ô này rồi bấm 🤖 Chấm điểm AI.';
+    return;
+  }
+  const r0 = plan(1, { lock: $('#storyLock').checked }), max = Math.max(1, r0.tong);
+  $('#storyRange').max = max;
+  const opts = [...new Set([r0.goiY, ...[30, 50, 100, 200, 300, 500].filter(v => v < max)])];
+  opts.forEach((v, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = i ? v : `Gợi ý: ${v}`; b.onclick = () => setStoryNum(v); $('#storyQuick').appendChild(b); });
+  $('#storyNum').value = $('#storyRange').value = state.pick ? state.pick.n : r0.goiY; previewStory();
+  setTimeout(() => $('#storyNum').select(), 50);
+};
+$('#storyNum').addEventListener('input', () => { $('#storyRange').value = $('#storyNum').value; clearTimeout(storyTimer); storyTimer = setTimeout(previewStory, 150); });
+$('#storyNum').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#storyGo').disabled) $('#storyGo').click(); });
+$('#storyRange').addEventListener('input', () => setStoryNum($('#storyRange').value));
+$('#storyLock').addEventListener('change', previewStory);
+$('#storyClose').onclick = () => $('#storyModal').classList.remove('on');
+$('#storyModal').addEventListener('click', e => { if (e.target.id === 'storyModal') $('#storyModal').classList.remove('on'); });
+function showPick() {
+  state.items.forEach(updateCard);
+  $('#chipStory').hidden = false; updateCounts();
+  if (state.filter === 'story') applySort(); else setFilter('story');
+  if (state.sel >= 0) renderPanel(false);
+}
+$('#storyGo').onclick = () => {
+  const n = Math.floor(+$('#storyNum').value); if (!(n >= 1)) return;
+  if (!$('#storyLock').checked) {
+    if (!pickSnap) pickSnap = state.items.map(it => it.manual);
+    state.items.forEach(it => { if (it.manual) { it.manual = null; saveManual(it); } });
+  }
+  resetCodes();
+  state.pick = { n }; computePick(); showPick();
+  $('#storyModal').classList.remove('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+$('#storyUndo').onclick = () => {
+  if (pickSnap) state.items.forEach((it, i) => { if (!it.manual && pickSnap[i]) { it.manual = pickSnap[i]; saveManual(it); } });
+  clearPick(); state.items.forEach(updateCard); updateCounts(); setFilter('all');
+  if (state.sel >= 0) renderPanel(false);
+  $('#storyModal').classList.remove('on');
+};
+/* Bớt / thêm tay làm lệch số → bù hoặc cân lại cho đúng */
+function rebalance() {
+  const kept = state.items.filter(it => labelOf(it) === 'keep').length;
+  setPick(plan(state.pick.n, { lock: true, soft: kept < state.pick.n })); showPick();
+}
+const sceneItems = s => s.ids.map(id => state.items[id]);
+let storyOpen = new Set();
+function storyOrder(extra) {
+  if (!state.pick) return [];
+  return state.pick.res.scenes.flatMap((s, i) => sceneItems(s).filter(it => storyOpen.has(i) || it === extra || labelOf(it) === 'keep'));
+}
+function renderStory(g) {
+  storyOpen = new Set(); if (!state.pick) return;
+  const { res } = state.pick, inScene = new Set(res.scenes.flatMap(s => s.ids));
+  const bar = document.createElement('div'); bar.className = 'sbar';
+  bar.innerHTML = '<div class="top"><span class="t" id="storyHead"></span><button id="storyFix" hidden></button><button id="storyEdit">🎯 Đổi số tấm</button></div><div class="sline"></div>';
+  g.appendChild(bar); bar.querySelector('#storyFix').onclick = rebalance; bar.querySelector('#storyEdit').onclick = () => $('#btnStory').click();
+  const line = bar.querySelector('.sline'), nhieuNgay = res.theoGio && res.scenes.length && new Date(res.scenes[0].t0).toDateString() !== new Date(res.scenes[res.scenes.length - 1].t1).toDateString();
+  res.scenes.forEach((s, i) => {
+    const gio = s.t0 ? (nhieuNgay ? new Date(s.t0).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }) + ' · ' : '') + hhmm(s.t0) + (hhmm(s.t0) !== hhmm(s.t1) ? ' – ' + hhmm(s.t1) : '') : '';
+    const sec = document.createElement('section'); sec.className = 'ssec'; sec.id = 'scene-' + i;
+    sec.innerHTML = `<div class="ghead"><b>Cảnh ${i + 1}</b><span class="gtype">${gio}</span><span class="gsum"><span class="gk"></span></span><span class="sp"></span>
+      <button aria-expanded="false">Xem cả cảnh (${s.ids.length})</button></div>${s.dungDuoc ? '' : '<div class="none">⚠️ Cảnh này app thấy ảnh nào cũng lỗi. Bấm “Xem cả cảnh” để tự chọn nếu có khoảnh khắc quan trọng.</div>'}<div class="gcards"></div>`;
+    sec.querySelector('button').onclick = e => {
+      const on = sec.classList.toggle('all'); on ? storyOpen.add(i) : storyOpen.delete(i);
+      e.currentTarget.textContent = on ? 'Chỉ xem ảnh đã chọn' : `Xem cả cảnh (${s.ids.length})`; e.currentTarget.setAttribute('aria-expanded', on);
+    };
+    const box = sec.querySelector('.gcards'); sceneItems(s).forEach(it => box.appendChild(it.el));
+    g.appendChild(sec);
+    const b = document.createElement('button'); b.style.setProperty('--d', Math.min(600, i * 25) + 'ms');
+    b.onclick = () => sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); b.setAttribute('aria-label', 'Tới cảnh ' + (i + 1)); line.appendChild(b);
+  });
+  for (const it of state.items) if (!inScene.has(it.id) && it.el) g.appendChild(it.el);
+  updateCounts();
+}
+function refreshStory(kept) {
+  $('#cStory').textContent = kept;
+  if (!state.pick || state.filter !== 'story' || !$('#storyHead')) return;
+  const { n, res } = state.pick, cs = res.scenes.map(s => sceneItems(s).filter(it => labelOf(it) === 'keep').length), mx = Math.max(1, ...cs);
+  const co = cs.filter(Boolean).length;
+  $('#storyHead').innerHTML = `Đang có <b>${kept}</b> tấm (cần ${n}), phủ <b>${co}/${cs.length} cảnh</b>.` + (co < cs.length ? ' Cột đỏ là cảnh chưa có tấm nào.' : '');
+  const fix = $('#storyFix'), them = n - kept; fix.hidden = !them || (them > 0 && res.thieu >= them) || (them < 0 && res.khoa > n);
+  fix.textContent = them > 0 ? `➕ Bù thêm ${them} tấm` : `⚖ Cân lại còn ${n} tấm`;
+  document.querySelectorAll('.sline button').forEach((b, i) => { b.style.setProperty('--h', cs[i] ? 18 + 82 * Math.sqrt(cs[i] / mx) + '%' : '12%'); b.classList.toggle('x', !cs[i]); b.title = `Cảnh ${i + 1}: ${cs[i]} tấm`; });
+  document.querySelectorAll('.ssec').forEach((s, i) => { s.querySelector('.gk').textContent = `Chọn ${cs[i]}`; });
+}
 
 /* CSV */
 $('#btnCsv').onclick = () => {

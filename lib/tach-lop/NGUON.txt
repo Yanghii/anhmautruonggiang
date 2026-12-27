@@ -1,0 +1,4 @@
+litert.js, wasm-utils.js: @litertjs/core và @litertjs/wasm-utils 2.6.0 (Google LLC, Apache License 2.0). Chỉ đổi đường dẫn import trong litert.js.
+Phần wasm tải từ cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/wasm/ (cùng phiên bản, nâng cấp thì nâng cả hai).
+Mô hình AI tải từ storage.googleapis.com/mediapipe-models: interactive_segmenter_v2/magic_touch, selfie_multiclass_256x256 (Google, Apache License 2.0).
+img/tach-lop/mau.jpg: ảnh "Coffee" trong bộ ảnh mẫu scikit-image (CC0).

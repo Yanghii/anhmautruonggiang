@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tách Lớp Ảnh AI – Trường Giang</title>
+<link rel="canonical" href="https://anhmautruonggiang.com/tach-lop">
+<meta name="description" content="Tách ảnh thành từng lớp bằng AI, miễn phí: người, tóc, trang phục, đồ vật, nền. Tải từng lớp về làm nét rồi ghép lại liền như ảnh gốc. Ảnh xử lý ngay trên máy, không tải lên mạng.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
+<meta property="og:title" content="Tách Lớp Ảnh AI – làm nét từng lớp, ghép lại như gốc">
+<meta property="og:description" content="Tách ảnh thành từng lớp bằng AI, miễn phí: người, tóc, trang phục, đồ vật, nền. Tải từng lớp về làm nét rồi ghép lại liền như ảnh gốc. Ảnh xử lý ngay trên máy, không tải lên mạng.">
+<meta property="og:url" content="https://anhmautruonggiang.com/tach-lop">
+<meta property="og:image" content="https://anhmautruonggiang.com/img/tach-lop/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15161d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tach-lop.css?v=20261227a">
+<script src="/lib/cham.js?v=20261224e" defer></script>
+</head>
+<body>
+<header>
+  <button id="home" class="brand" title="Về màn hình chọn ảnh">
+    <img src="/img/logo-mark.png" alt="" width="42" height="42"><span>Tách Lớp Ảnh<small>Tiệm in ảnh Trường Giang</small></span>
+  </button>
+  <nav id="steps" aria-label="Các bước" hidden>
+    <button data-step="1">Tách lớp</button><button data-step="2">Xuất lớp</button><button data-step="3">Ghép lại</button>
+  </nav>
+</header>
+
+<main id="start">
+  <section class="pitch">
+    <h1>Tách ảnh thành từng lớp, làm nét, ghép lại liền như gốc</h1>
+    <p>Mỗi lớp là một file riêng để bạn làm nét bằng phần mềm mình thích. Khi xong, thả các file vào đây: từng lớp tự về đúng chỗ, kể cả khi đã được phóng to 2x hay 4x.</p>
+    <div class="row">
+      <button class="go" id="pick">Chọn ảnh</button>
+      <button id="sample">Thử ảnh mẫu</button>
+      <button id="resume" hidden></button>
+    </div>
+    <p class="fine">Kéo thả hoặc dán ảnh (Ctrl+V) cũng được. Mở lại việc cũ bằng cách thả gói ZIP đã xuất. Đọc được cả ảnh iPhone. Ảnh được xử lý ngay trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 60 MB dữ liệu AI.</p>
+  </section>
+  <div class="hero" aria-hidden="true"><div class="stack3d" id="heroStack"></div></div>
+</main>
+
+<main id="work" hidden>
+  <section id="stage" aria-label="Khung ảnh">
+    <canvas id="view"></canvas>
+    <div id="explode" class="hero" hidden><div class="stack3d" id="stack"></div></div>
+    <div id="split" hidden><i></i><b>Gốc</b><b>Đã ghép</b></div>
+    <div id="busy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
+    <div id="zoom"><button data-z="out" aria-label="Thu nhỏ">−</button><button data-z="fit">Vừa khung</button><button data-z="one">100%</button><button data-z="in" aria-label="Phóng to">+</button></div>
+  </section>
+  <aside>
+    <section data-panel="1">
+      <button class="go wide" id="auto">Tự động tách lớp</button>
+      <div class="seg" id="tools" role="group" aria-label="Công cụ">
+        <button data-tool="tap" title="Phím 1">Chạm chọn</button><button data-tool="lasso" title="Phím 2">Khoanh</button><button data-tool="brush" title="Phím 3">Cọ</button><button data-tool="pan" title="Phím 4 hoặc giữ Space">Di chuyển</button>
+      </div>
+      <div class="seg" id="ops" role="group" aria-label="Kết quả đi vào đâu">
+        <button data-op="new">Lớp mới</button><button data-op="add">Thêm vào</button><button data-op="sub">Bớt ra</button>
+      </div>
+      <p class="hint" id="hint"></p>
+      <label class="slide" id="brushRow">Cỡ cọ <input type="range" id="brush" min="4" max="200" value="40"><output></output></label>
+      <div class="row tight"><button id="undo" title="Ctrl+Z">Hoàn tác</button><button id="redo" title="Ctrl+Shift+Z">Làm lại</button><label class="check"><input type="checkbox" id="tint" checked> Tô màu lớp</label></div>
+      <ul id="layers" class="list"></ul>
+      <div class="row tight" id="layerActs"><button id="mergeBtn">Gộp với lớp khác…</button><button id="delBtn">Xoá lớp</button></div>
+      <div id="mergePick" hidden></div>
+      <button class="go wide next" id="to2">Tiếp: xuất các lớp</button>
+    </section>
+    <section data-panel="2" hidden>
+      <h2>Xuất các lớp</h2>
+      <p class="hint warn" id="stale" hidden>Bạn đã sửa lớp sau lần xuất trước. Hãy xuất lại và làm nét bộ file mới.</p>
+      <fieldset><legend>Phần trống quanh lớp</legend>
+        <div class="seg" id="bg"><button data-bg="grey">Nền xám</button><button data-bg="trans">Trong suốt</button><button data-bg="ctx">Giữ cảnh</button></div>
+        <p class="hint" id="bgHint"></p>
+      </fieldset>
+      <label class="slide">Viền an toàn <input type="range" id="margin" min="4" max="80" value="16"><output></output></label>
+      <label class="check"><input type="checkbox" id="fullsize"> Giữ nguyên khổ ảnh cho mọi lớp</label>
+      <button class="go wide" id="zipBtn">Tải tất cả (ZIP)</button>
+      <p class="hint">Hoặc tải từng lớp:</p>
+      <ul id="outs" class="list"></ul>
+      <p class="hint">Khi làm nét, giữ mã ở đầu tên file (ví dụ <code id="codeEx"></code>). Đừng cắt hay xoay ảnh. Phóng to 2x, 4x thoải mái.</p>
+      <button class="go wide next" id="to3">Tiếp: ghép lại</button>
+    </section>
+    <section data-panel="3" hidden>
+      <h2>Ghép lại</h2>
+      <button class="drop" id="back"><b>Thả các lớp đã làm nét vào đây</b><span>hoặc bấm để chọn nhiều file, nhận cả ZIP</span></button>
+      <ul id="ins" class="list"></ul>
+      <label class="check"><input type="checkbox" id="match" checked> Giữ màu và độ sáng như gốc</label>
+      <label class="slide">Độ mềm mép ghép <input type="range" id="soft" min="0" max="8" value="1"><output></output></label>
+      <fieldset><legend>Cỡ ảnh hoàn chỉnh</legend>
+        <div class="seg" id="size"><button data-s="0">Tự động</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-s="4">4x</button></div>
+        <p class="hint" id="sizeHint"></p>
+      </fieldset>
+      <div class="row tight"><button class="go" id="savePng">Lưu PNG</button><button id="saveJpg">Lưu JPG</button></div>
+    </section>
+  </aside>
+</main>
+
+<div id="over" hidden>Thả vào đây</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileImg" accept="image/*,.heic,.heif,.zip" hidden>
+<input type="file" id="fileBack" accept="image/*,.zip" multiple hidden>
+<script src="/lib/tach-lop/files.js?v=20261227a"></script>
+<script src="/lib/tach-lop/app.js?v=20261227a"></script>
+<script src="/brave-ho-tro.js"></script>
+</body>
+</html>

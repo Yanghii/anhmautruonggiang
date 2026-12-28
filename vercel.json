@@ -1,8 +1,11 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/duyet-api/:path*", "destination": "https://duyet-mau.anhmautruonggiang.workers.dev/:path*" }
+  ],
   "headers": [
     {
-      "source": "/((?!img/|lib/|css/|am-thanh/).*)",
+      "source": "/((?!img/|lib/|css/|am-thanh/|duyet-api/).*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache" }
       ]

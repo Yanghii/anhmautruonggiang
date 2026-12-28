@@ -2078,6 +2078,7 @@
     #tools-box h2 { font-size: 20px; font-weight: 800; }
     #tools-box .top button { min-height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); font-weight: 600; }
     #tools-box a { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; overflow: hidden; transition: background-color .2s, transform .35s cubic-bezier(.2,.9,.25,1); }
+    #tools-box a[hidden] { display: none; }
     #tools-box a svg { width: 28px; height: 28px; flex: none; color: #E5B97A; transition: transform .45s cubic-bezier(.2,.9,.25,1); }
     #tools-box b { display: block; font-size: 17px; } #tools-box small { display: block; font-size: 14px; color: #B4B0AA; }
     #tools-box a:active { transform: scale(.97); } #tools-box :focus-visible { outline: 2px solid #E5B97A; outline-offset: 2px; }
@@ -2094,6 +2095,7 @@
   <dialog id="tools-box" aria-label="Công cụ của tiệm">
     <div class="top"><h2>Công cụ làm ảnh</h2><button type="button" id="tools-close">Đóng</button></div>
     <nav aria-label="Công cụ">
+      <a href="/gui-duyet" id="tool-duyet" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-4 4v-4H4z"/><path d="m8.500 10 2.500 2.500L15.500 8"/></svg><span><b>Gửi khách duyệt mẫu</b><small>Chỉ hiện trên máy của tiệm</small></span></a>
       <a href="/uom-tuong" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="9" rx="1"/><path d="M4 21v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M4 18.500h16"/></svg><span><b>Ướm ảnh lên tường</b><small>Xem đúng cỡ trên tường nhà, giá hiện ngay</small></span></a>
       <a href="/bang-cuoi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v12H6zM9 15l-2.500 6M15 15l2.500 6M12 15v4"/><path d="M12 11.500c-3-2-2.600-4.500-1-4.500.7 0 1 .6 1 1 0-.4.3-1 1-1 1.600 0 2 2.500-1 4.500z"/></svg><span><b>Bảng chào mừng, ảnh cổng cưới</b><small>Nhập tên, chọn mẫu, tải file in</small></span></a>
       <a href="/gia-bat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v10H3zM6 15v5M18 15v5M7 9h6M7 12h4"/></svg><span><b>Tính giá in bạt</b><small>Ra giá ngay, kiểm tra file có nét không</small></span></a>
@@ -2109,6 +2111,7 @@
   <script>
     (function () {
       var d = document.getElementById('tools-box');
+      try { document.getElementById('tool-duyet').hidden = !localStorage.getItem('tg-duyet-khoa'); } catch (e) { /* không đọc được thì để ẩn */ }
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-tools]')) { e.preventDefault(); if (!d.open) d.showModal(); } });
       document.getElementById('tools-close').addEventListener('click', function () { d.close(); });
       d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('a')) d.close(); });

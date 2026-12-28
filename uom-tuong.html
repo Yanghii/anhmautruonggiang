@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
 <meta property="og:title" content="Ướm ảnh lên tường nhà bạn trước khi in">
-<meta property="og:description" content="Xem ảnh ép gỗ, tráng gương, gọng Titan treo lên to hay nhỏ, giá bao nhiêu.">
+<meta property="og:description" content="Xoay 3D, xem ảnh ép gỗ, tráng gương, gọng Titan treo lên to hay nhỏ, giá bao nhiêu.">
 <meta property="og:url" content="https://anhmautruonggiang.com/uom-tuong">
 <meta property="og:image" content="https://anhmautruonggiang.com/img/uom-tuong-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tach-lop.css?v=20261227c">
 <link rel="stylesheet" href="/css/chan-dung.css?v=20261228v">
-<link rel="stylesheet" href="/css/uom-tuong.css?v=20261228a">
+<link rel="stylesheet" href="/css/uom-tuong.css?v=20261228c">
 <script src="/lib/cham.js?v=20261224e" defer></script>
 </head>
 <body class="uom">
@@ -35,6 +35,9 @@
 <main id="work">
   <section id="stage" aria-label="Xem thử ảnh treo tường">
     <canvas id="scene"></canvas>
+    <canvas id="scene3" hidden></canvas>
+    <div id="kieuNhin"></div>
+    <div id="gocBa" class="chips" hidden></div>
     <div id="busy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
     <div id="doBox" hidden></div>
   </section>
@@ -52,7 +55,7 @@
 <script src="/lib/cat-be/goc.js?v=20261228f"></script>
 <script src="/lib/chan-dung/chung.js?v=20261228p"></script>
 <script src="/lib/uom-tuong/phong.js?v=20261228a"></script>
-<script src="/lib/uom-tuong/app.js?v=20261228a"></script>
+<script src="/lib/uom-tuong/app.js?v=20261228c"></script>
 <script src="/brave-ho-tro.js"></script>
 </body>
 </html>

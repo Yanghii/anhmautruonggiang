@@ -23,3 +23,6 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;
 .xuat{display:grid;gap:8px}.xuat button{text-align:left;font-weight:600}.xuat small{display:block;font-weight:400;font-size:14px;color:var(--dim)}.xuat .go small{color:#4c3515}
 .so{background:var(--soft);border-radius:10px;padding:10px 13px;font-size:15px}
 @media(max-width:820px){#work{display:block}.slide{grid-template-columns:104px minmax(0,1fr) 56px}nav button{font-size:14px!important}}
+
+#stage.trong{background:repeating-conic-gradient(#d9dade 0 25%,#f3f3f5 0 50%) 0 0/22px 22px}
+#line.net path{stroke:#0a9be0}

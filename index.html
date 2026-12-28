@@ -879,6 +879,10 @@
             <span class="hidden sm:inline">Thoát</span>
           </button>
         </div>
+        <button id="open-tools" type="button" aria-haspopup="dialog" aria-controls="tools-box" title="Công cụ làm ảnh của tiệm" data-open-tools class="btn-shine tool-head h-10 items-center gap-1.5 rounded-xl border border-champagne/50 bg-champagne/15 px-3 text-sm font-bold text-champagne transition active:scale-95 hover:bg-champagne hover:text-obsidian">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.300a4 4 0 0 0-5.400 5.200L3.500 17.300a2 2 0 0 0 3 3l5.900-5.900a4 4 0 0 0 5.200-5.400l-2.700 2.700-2.600-.4-.4-2.600z"/></svg>
+          <span>Tool</span>
+        </button>
         <button id="open-booking-header" type="button" class="btn-shine hidden h-10 items-center gap-1.5 rounded-xl bg-champagne px-4 text-sm font-bold text-obsidian shadow-goldGlow transition hover:-translate-y-0.5 hover:bg-white sm:inline-flex">
           <i data-lucide="send" class="h-4 w-4"></i>
           <span>Đặt hình ngay</span>
@@ -910,6 +914,10 @@
       </div>
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-carbon/95 px-4 py-3 backdrop-blur-xl lg:hidden">
       <div class="flex flex-col gap-1 text-sm font-medium text-white/85">
+        <button type="button" data-open-tools class="mobile-nav-link flex items-center justify-between rounded-xl px-3.5 py-3 text-left font-bold text-champagne active:bg-white/10 hover:bg-white/10">
+          <span>Tool: dàn album, lọc ảnh, tách lớp</span>
+          <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
+        </button>
         <a href="#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl bg-champagne/10 px-3.5 py-3 font-bold text-champagne active:bg-champagne/20 hover:bg-champagne/20">
           <span>Bảng giá in ảnh &amp; ép gỗ</span>
           <i data-lucide="chevron-right" class="h-4 w-4 text-champagne"></i>
@@ -1026,6 +1034,7 @@
                 <a id="hero-id-phone" href="tel:0888191504">Gọi <span>0888 191 504</span></a>
                 <a id="hero-id-maps-btn" href="https://maps.app.goo.gl/YCxyvg6FzA5wdrzU8" target="_blank" rel="noopener noreferrer">Chỉ đường</a>
                 <a href="#bang-gia">Bảng giá đầy đủ</a>
+                <a href="#" role="button" data-open-tools class="md:hidden">Tool làm ảnh</a>
               </p>
             </div>
             <a href="#chon-muc" class="hero-next">Bạn cần gì? <span aria-hidden="true">↓</span></a>
@@ -2060,8 +2069,49 @@
   </footer>
 
   <!-- Thanh nhanh dưới điện thoại: hiện khi khách đã cuộn qua 2 nút chính ở đầu trang -->
+  <!-- Hộp Tool (28/12/2026): thêm công cụ mới thì thêm một thẻ <a> -->
+  <style>
+    #tools-box { border: 1px solid rgba(229,185,122,.35); border-radius: 20px; padding: 18px; width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: #15161d; color: #F5F1EA; }
+    #tools-box::backdrop { background: rgba(6,6,10,.7); }
+    #tools-box[open] { animation: tool-mo .42s cubic-bezier(.2,.9,.25,1); }
+    #tools-box .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    #tools-box h2 { font-size: 20px; font-weight: 800; }
+    #tools-box .top button { min-height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); font-weight: 600; }
+    #tools-box a { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; overflow: hidden; transition: background-color .2s, transform .35s cubic-bezier(.2,.9,.25,1); }
+    #tools-box a svg { width: 28px; height: 28px; flex: none; color: #E5B97A; transition: transform .45s cubic-bezier(.2,.9,.25,1); }
+    #tools-box b { display: block; font-size: 17px; } #tools-box small { display: block; font-size: 14px; color: #B4B0AA; }
+    #tools-box a:active { transform: scale(.97); } #tools-box :focus-visible { outline: 2px solid #E5B97A; outline-offset: 2px; }
+    @media (hover: hover) { #tools-box a:hover { background: rgba(229,185,122,.12); } #tools-box a:hover svg { transform: scale(1.14) rotate(-5deg); } }
+    html.light #tools-box { background: #FFFDF9; color: #2A2119; } html.light #tools-box small { color: #6B5F52; } html.light #tools-box a svg { color: #A06F22; } html.light #tools-box .top button { border-color: rgba(60,40,20,.22); }
+    @keyframes tool-mo { from { opacity: 0; transform: translateY(-16px) scale(.97); } }
+    @media (prefers-reduced-motion: reduce) { #tools-box, #tools-box * { animation: none !important; transition: none !important; } }
+    /* Đầu trang: đủ chỗ cho tên tiệm và nút Tool; điện thoại thì nút Tool nằm ở thanh dưới */
+    .tool-head { display: none; white-space: nowrap; } #open-booking-header { white-space: nowrap; }
+    @media (min-width: 768px) { .tool-head { display: inline-flex; } }
+    @media (min-width: 1024px) { #site-header > div:first-child { max-width: 1400px; } }
+    @media (min-width: 1024px) and (max-width: 1279px) { .tool-head svg { display: none; } #site-header .nav-pill-link { padding-left: 8px; padding-right: 8px; } #site-header #header-store-name { font-size: 22px; } }
+  </style>
+  <dialog id="tools-box" aria-label="Công cụ của tiệm">
+    <div class="top"><h2>Công cụ làm ảnh</h2><button type="button" id="tools-close">Đóng</button></div>
+    <nav aria-label="Công cụ">
+      <a href="/album-cuoi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v15c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v15"/></svg><span><b>Dàn album cưới</b><small>16 phong cách, chỉnh từng trang, xuất file in</small></span></a>
+      <a href="/dan-trang" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="11" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="16" width="8" height="5" rx="1"/></svg><span><b>Dàn trang in ảnh</b><small>Xếp nhiều ảnh lên giấy cuộn, tiết kiệm giấy</small></span></a>
+      <a href="/loc-anh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.500V20l-4-2v-4.500z"/></svg><span><b>Lọc ảnh AI</b><small>Bỏ ảnh mờ, nhắm mắt, trùng nhau</small></span></a>
+      <a href="/tach-lop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/></svg><span><b>Tách lớp ảnh</b><small>Tách người, tóc, nền rồi làm nét từng lớp</small></span></a>
+      <a href="/thiet-ke" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg><span><b>Design Studio</b><small>Viết câu lệnh làm banner, poster, ảnh thẻ</small></span></a>
+    </nav>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.getElementById('tools-box');
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-tools]')) { e.preventDefault(); if (!d.open) d.showModal(); } });
+      document.getElementById('tools-close').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('a')) d.close(); });
+    })();
+  </script>
+
   <nav id="mobile-dock" aria-label="Điều hướng nhanh điện thoại" class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-carbon/95 px-2.5 pt-2 shadow-bottomBar backdrop-blur-xl md:hidden">
-    <div class="mx-auto grid max-w-md items-center gap-1" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <div class="mx-auto grid max-w-md items-center gap-1" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
       <a href="#chon-muc" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-champagne active:bg-white/10 hover:text-white">
         <i data-lucide="layout-grid" class="h-4 w-4 text-champagne"></i>
         <span>Chọn mục</span>
@@ -2070,11 +2120,15 @@
         <i data-lucide="gift" class="h-4 w-4 text-champagne"></i>
         <span>Ưu đãi</span>
       </a>
+      <button type="button" data-open-tools aria-haspopup="dialog" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-champagne active:bg-white/10 hover:text-white">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.300a4 4 0 0 0-5.400 5.200L3.500 17.300a2 2 0 0 0 3 3l5.900-5.900a4 4 0 0 0 5.200-5.400l-2.700 2.700-2.600-.4-.4-2.600z"/></svg>
+        <span>Tool</span>
+      </button>
       <a id="bottom-zalo-link" href="https://zalo.me/0888191504" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-blue-300 active:bg-white/10 hover:text-white">
         <i data-lucide="message-circle" class="h-4 w-4 text-blue-400"></i>
         <span>Zalo</span>
       </a>
-      <a href="/dat-in" class="btn-shine inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-champagne px-2.5 py-2 text-xs font-bold text-obsidian shadow-goldGlow active:scale-95">
+      <a href="/dat-in" style="white-space:nowrap;padding-left:4px;padding-right:4px" class="btn-shine inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-champagne px-2.5 py-2 text-xs font-bold text-obsidian shadow-goldGlow active:scale-95">
         <i data-lucide="upload-cloud" class="h-3.5 w-3.5"></i>
         <span>Đặt in</span>
       </a>

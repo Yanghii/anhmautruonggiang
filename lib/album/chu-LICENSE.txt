@@ -1,0 +1,36 @@
+Các phông chữ trong thư mục chu/ theo giấy phép SIL Open Font License 1.1.
+Nguồn: Google Fonts, đóng gói bởi Fontsource (https://fontsource.org). Toàn văn: https://openfontlicense.org
+
+Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+Copyright (c) 2015, Christian Thalmann and the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+Copyright 2004-2021 The Ephesis Project Authors (https://github.com/googlefonts/ephesis)
+Copyright 2009 The Italianno Project Authors (https://github.com/googlefonts/italianno)
+Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
+Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name "Josefin Sans".
+Copyright 2011 The Alex Brush Project Authors (https://github.com/googlefonts/alex-brush)
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Copyright 2011 The Old Standard Project Authors (amkryukov@gmail.com)
+Copyright 2011 The Philosopher Project Authors (https://github.com/alexeiva/philosopher)
+Copyright 2011 The Prata Project Authors (https://github.com/cyrealtype/Prata)
+Copyright 2012 Google Inc. All Rights Reserved.
+Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name "Yeseva".
+Copyright 2013 The WindSong Project Authors (https://github.com/googlefonts/windsong)
+Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+Copyright 2015-2021 The Luxurious Project Authors (https://github.com/googlefonts/luxurious)
+Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)
+Copyright 2018 The Charm Project Authors (https://github.com/cadsondemak/charm)
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Copyright 2020 The Ballet Project Authors (https://github.com/Omnibus-Type/Ballet)
+Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro),
+Copyright 2022 The Phudu Project Authors (https://github.com/duongtrtype/DTPhudu)
+Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
+Copyright 2026 The Cousine Project Authors (https://github.com/googlefonts/cousine)

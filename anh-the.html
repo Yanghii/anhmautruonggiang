@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm Ảnh Thẻ 3x4, 4x6 Tại Nhà – Trường Giang</title>
+<link rel="canonical" href="https://anhmautruonggiang.com/anh-the">
+<meta name="description" content="Làm ảnh thẻ từ ảnh điện thoại: tự tách nền, đổi nền xanh hoặc trắng, canh khuôn mặt đúng cỡ 3x4, 4x6, 2x3, hộ chiếu, xếp kín giấy 10x15 rồi tải file in 300 dpi. Ảnh xử lý ngay trên máy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
+<meta property="og:title" content="Làm ảnh thẻ 3x4, 4x6 từ ảnh điện thoại">
+<meta property="og:description" content="Tự đổi nền xanh, trắng, canh khuôn mặt đúng cỡ và xếp kín một vỉ để in.">
+<meta property="og:url" content="https://anhmautruonggiang.com/anh-the">
+<meta property="og:image" content="https://anhmautruonggiang.com/img/anh-the-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15161d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tach-lop.css?v=20261227c">
+<link rel="stylesheet" href="/css/chan-dung.css?v=20261228a">
+<script src="/lib/cham.js?v=20261224e" defer></script>
+</head>
+<body class="the">
+<header>
+  <button id="home" class="brand" title="Về màn hình đầu"><img src="/img/logo-mark.png" alt="" width="42" height="42"><span>Ảnh thẻ<small>Tiệm in ảnh Trường Giang</small></span></button>
+  <button id="again" hidden>Đổi ảnh</button>
+</header>
+<main id="start">
+  <section class="pitch">
+    <h1>Một tấm ảnh điện thoại, thành cả vỉ ảnh thẻ</h1>
+    <p>Đứng trước tường, nhờ người chụp ngang mặt. Phần còn lại để máy lo: tách nền, đổi nền xanh hoặc trắng, canh khuôn mặt đúng cỡ rồi xếp kín tờ giấy in.</p>
+    <div class="row"><label class="nut go">Chọn ảnh<input type="file" data-in accept="image/*,.heic,.heif,.pdf,application/pdf"></label><label class="nut cam">Chụp ngay<input type="file" data-in accept="image/*" capture="user"></label><button id="sample">Thử ảnh mẫu</button></div>
+    <p class="fine">Lần đầu dùng cần tải bộ AI khoảng 50 MB. Ảnh xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+  </section>
+  <div class="hero" aria-hidden="true"><div id="heroSheet"></div></div>
+</main>
+<main id="work" hidden>
+  <section id="stage" aria-label="Khung làm việc">
+    <figure id="oneBox"><canvas id="one" aria-label="Ảnh thẻ, kéo để canh lại"></canvas><i class="hd"></i><i class="ch"></i></figure>
+    <div id="sheets" aria-label="Vỉ ảnh"></div>
+    <div id="busy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<div id="over" hidden>Thả ảnh vào đây</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/lib/tach-lop/files.js?v=20261227a"></script>
+<script src="/lib/doc-pdf.js?v=20261228b"></script>
+<script src="/lib/cat-be/hinh.js?v=20261228e"></script>
+<script src="/lib/cat-be/xuat.js?v=20261228f"></script>
+<script src="/lib/cat-be/goc.js?v=20261228f"></script>
+<script src="/lib/chan-dung/chung.js?v=20261228a"></script>
+<script src="/lib/chan-dung/xep.js?v=20261228a"></script>
+<script src="/lib/chan-dung/anh-the.js?v=20261228a"></script>
+<script src="/brave-ho-tro.js"></script>
+</body>
+</html>

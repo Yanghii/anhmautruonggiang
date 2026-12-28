@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghép Ảnh Thờ, Xem Thử Trong Khung Gỗ – Trường Giang</title>
+<link rel="canonical" href="https://anhmautruonggiang.com/anh-tho">
+<meta name="description" content="Ghép ảnh thờ từ ảnh cũ: tách người, thay nền trang trọng, thêm tên và năm sinh, năm mất, xem thử trong khung gỗ của tiệm rồi xuất file in 300 dpi khổ 15x21 đến 25x35.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
+<meta property="og:title" content="Ghép ảnh thờ, xem thử trong khung gỗ">
+<meta property="og:description" content="Thay nền trang trọng, thêm tên tuổi, xem trước trong khung gỗ rồi xuất file in.">
+<meta property="og:url" content="https://anhmautruonggiang.com/anh-tho">
+<meta property="og:image" content="https://anhmautruonggiang.com/img/anh-tho-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15161d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lib/album/chu.css?v=20261228b">
+<link rel="stylesheet" href="/css/tach-lop.css?v=20261227c">
+<link rel="stylesheet" href="/css/chan-dung.css?v=20261228a">
+<script src="/lib/cham.js?v=20261224e" defer></script>
+</head>
+<body class="tho">
+<header>
+  <button id="home" class="brand" title="Về màn hình đầu"><img src="/img/logo-mark.png" alt="" width="42" height="42"><span>Ảnh thờ<small>Tiệm in ảnh Trường Giang</small></span></button>
+  <button id="again" hidden>Đổi ảnh</button>
+</header>
+<main id="start">
+  <section class="pitch">
+    <h1>Giữ lại dung mạo người thân</h1>
+    <p>Chọn một tấm ảnh rõ mặt nhất, chụp riêng hay chụp chung đều được. Công cụ tách riêng người thân, thay nền trang trọng, thêm tên tuổi và cho xem trước trong khung gỗ.</p>
+    <div class="row"><label class="nut go">Chọn ảnh<input type="file" data-in accept="image/*,.heic,.heif,.pdf,application/pdf"></label><button id="sample">Xem tranh mẫu</button></div>
+    <p class="fine">Lần đầu dùng cần tải bộ AI khoảng 50 MB. Ảnh xử lý ngay trên máy bạn, không gửi đi đâu. Ảnh quá cũ, rách hoặc mờ thì <a href="/phuc-hoi-anh-cu-phuoc-hai">nhờ tiệm phục hồi</a> trước sẽ đẹp hơn.</p>
+  </section>
+  <div class="hero" aria-hidden="true"><div id="heroFrame"></div></div>
+</main>
+<main id="work" hidden>
+  <section id="stage" aria-label="Khung làm việc">
+    <div id="room"><div id="khung"><img alt=""><canvas id="one" aria-label="Ảnh thờ, kéo để canh lại"></canvas></div></div>
+    <div id="busy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<div id="over" hidden>Thả ảnh vào đây</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="aoFile" accept="image/png,image/webp" hidden>
+<script src="/lib/tach-lop/files.js?v=20261227a"></script>
+<script src="/lib/doc-pdf.js?v=20261228b"></script>
+<script src="/lib/cat-be/hinh.js?v=20261228e"></script>
+<script src="/lib/cat-be/xuat.js?v=20261228f"></script>
+<script src="/lib/cat-be/goc.js?v=20261228f"></script>
+<script src="/lib/chan-dung/chung.js?v=20261228a"></script>
+<script src="/lib/chan-dung/nen.js?v=20261228a"></script>
+<script src="/lib/chan-dung/anh-tho.js?v=20261228a"></script>
+<script src="/brave-ho-tro.js"></script>
+</body>
+</html>

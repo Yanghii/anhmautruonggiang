@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo File Cắt Bế Và Viền Chủ Thể – Trường Giang</title>
+<link rel="canonical" href="https://anhmautruonggiang.com/cat-be">
+<meta name="description" content="Tách chủ thể bằng AI, tạo viền sticker, viền kép, neon, giấy xé và đường cắt bế vector. Xếp tờ theo đúng dáng, xuất PDF có nét CutContour, SVG, DXF, PNG nền trong. Miễn phí, ảnh xử lý ngay trên máy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
+<meta property="og:title" content="Tạo file cắt bế và viền chủ thể">
+<meta property="og:description" content="Tách chủ thể, thêm viền, lấy đường cắt vector, xếp tờ và xuất file cho máy bế.">
+<meta property="og:url" content="https://anhmautruonggiang.com/cat-be">
+<meta property="og:image" content="https://anhmautruonggiang.com/img/cat-be-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15161d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tach-lop.css?v=20261227c">
+<link rel="stylesheet" href="/css/cat-be.css?v=20261228a">
+<script src="/lib/cham.js?v=20261224e" defer></script>
+</head>
+<body>
+<header>
+  <button id="home" class="brand" title="Về màn hình đầu"><img src="/img/logo-mark.png" alt="" width="42" height="42"><span>Cắt bế và viền<small>Tiệm in ảnh Trường Giang</small></span></button>
+  <nav id="steps" aria-label="Các bước" hidden><button data-step="1">Tách chủ thể</button><button data-step="2">Viền, đường cắt</button><button data-step="3">Xếp tờ, xuất file</button></nav>
+</header>
+<main id="start">
+  <section class="pitch">
+    <h1>Từ một tấm ảnh ra file cắt bế</h1>
+    <p>Tách chủ thể, thêm viền, lấy đường cắt vector ôm sát dáng rồi xếp kín tờ. Dùng cho sticker, tem nhãn, móc khoá, standee, hoặc chỉ lấy ảnh có viền đẹp để đăng.</p>
+    <div class="row"><button class="go" id="pick">Chọn ảnh</button><button id="sample">Thử hình mẫu</button></div>
+    <p class="fine">Chọn nhiều ảnh một lần cũng được. Logo PNG nền trong hoặc nền trơn được nhận ngay. Ảnh chụp dùng AI, lần đầu tải khoảng 47 MB. Ảnh xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+  </section>
+  <div class="hero" aria-hidden="true"><div id="heroMat"></div></div>
+</main>
+<main id="work" hidden>
+  <section id="stage" aria-label="Khung làm việc">
+    <canvas id="view"></canvas><svg id="line" aria-hidden="true"></svg>
+    <div id="busy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
+    <div id="zoom"><button data-z="out" aria-label="Thu nhỏ">−</button><button data-z="fit">Vừa khung</button><button data-z="in" aria-label="Phóng to">+</button></div>
+    <div id="pager" hidden><button id="pgPrev" aria-label="Tờ trước">‹</button><span></span><button id="pgNext" aria-label="Tờ sau">›</button></div>
+  </section>
+  <aside><div id="items" aria-label="Các hình"></div><div id="panel"></div></aside>
+</main>
+<div id="over" hidden>Thả ảnh vào đây</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="files" accept="image/*,.heic,.heif" multiple hidden>
+<script src="/lib/tach-lop/files.js?v=20261227a"></script>
+<script src="/lib/cat-be/hinh.js?v=20261228a"></script>
+<script src="/lib/cat-be/xuat.js?v=20261228a"></script>
+<script src="/lib/cat-be/app.js?v=20261228a"></script>
+<script src="/brave-ho-tro.js"></script>
+</body>
+</html>

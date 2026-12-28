@@ -556,8 +556,8 @@ textarea:focus,select:focus,.field:focus{outline:none;box-shadow:3px 3px 0 var(-
   <button class="shutter" id="mbShoot" type="button" aria-label="Mở camera để chụp"><span></span></button>
   <button class="btn mb primary" id="mbExport" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>Tải về</button>
 </nav>
-<input type="file" id="file" accept="image/*" multiple hidden>
-<input type="file" id="file1" accept="image/*" hidden>
+<input type="file" id="file" accept="image/*,.psd,.psb" multiple hidden>
+<input type="file" id="file1" accept="image/*,.psd,.psb" hidden>
 <div id="modal" hidden><div class="box">
   <b>Ảnh của bạn đã sẵn sàng</b>
   <img id="modalImg" alt="Ảnh photobooth đã xuất">
@@ -1023,7 +1023,8 @@ function samplePhoto(i) {
   x.fillStyle = 'rgba(255,255,255,.88)'; x.font = '800 40px "Be Vietnam Pro", sans-serif'; x.textAlign = 'center'; x.fillText('ẢNH MẪU ' + (i + 1), 450, 86);
   return makePhoto(c, true);
 }
-function loadFile(file) {
+async function loadFile(file) {
+  if (window.docPsd?.isPsd(file)) { toast('Đang đọc file PSD…'); return makePhoto((await docPsd.open(file, { side: 4000 })).canvas, false); }
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), im = new Image();
     im.onload = () => { const k = Math.min(1, 4000 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
@@ -1032,7 +1033,7 @@ function loadFile(file) {
   });
 }
 async function addFiles(files, slotIndex = null) {
-  files = [...files].filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|avif)$/i.test(f.name)); if (!files.length) return;
+  files = [...files].filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|avif|ps[db])$/i.test(f.name)); if (!files.length) return;
   let ok = [], bad = 0;
   for (const f of files) { try { ok.push(await loadFile(f)); } catch (e) { bad++; } }
   if (ok.length) {
@@ -1044,7 +1045,7 @@ async function addFiles(files, slotIndex = null) {
     }
     toast(`Đã thêm ${ok.length} ảnh`);
   }
-  if (bad) toast(`${bad} ảnh không mở được. Hãy dùng JPG hoặc PNG.`);
+  if (bad) toast(`${bad} ảnh không mở được. Hãy dùng JPG, PNG hoặc PSD.`);
   renderThumbs(); buildSelbar(); draw();
 }
 
@@ -1588,5 +1589,6 @@ window.addEventListener('resize', draw);
 <style>/* Hiệu ứng 24/12/2026: nút nhún, mẫu nhấc lên khi chạm */
 button{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:no-preference){button{transition:transform .32s cubic-bezier(.2,1.5,.4,1),background-color .2s,box-shadow .2s}button:active:not(:disabled){scale:.95}}</style>
+<script src="/lib/doc-psd.js?v=20261228p"></script>
 <script src="/lib/cham.js?v=20261224e" data-mau="255,79,160" defer></script>
 </body></html>

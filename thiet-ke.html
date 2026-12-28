@@ -47,6 +47,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/cong-cu.css?v=20261224e">
 <script src="/lib/cham.js?v=20261224e" defer></script>
+<script src="/lib/doc-psd.js?v=20261228p"></script>
 </head>
 <body class="cc-tk">
 
@@ -391,7 +392,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:32px}
 <div id="toast"></div>
 <div id="busy"><div id="busyTxt">Đang xử lý…</div></div>
 <div id="modal"><div><img id="mImg" alt="Ảnh xem lớn"><p>Nếu chưa tự tải: nhấn giữ ảnh (điện thoại) hoặc chuột phải → Lưu ảnh.</p><div class="row" style="justify-content:center"><button type="button" id="mClose" style="background:#fff;color:#16181d">Đóng</button></div></div></div>
-<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="file" accept="image/*,.psd,.psb" multiple hidden>
 
 <style id="future">
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07080c;--ink:#eef0f5;--mute:#9399a8;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--gold:#e8b54d;--gold2:#ff8a3d;--cyan:#5ee7df;--goldbg:rgba(232,181,77,.12);--head:rgba(7,8,12,.72)}
@@ -704,7 +705,7 @@ const ctx=c=>c.getContext('2d',{willReadFrequently:true});
 const clone=c=>{const n=mk(c.width,c.height);n.getContext('2d').drawImage(c,0,0);return n};
 function fileToCanvas(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,6000/Math.max(im.width,im.height)),c=mk(im.width*k,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c)};im.onerror=()=>rej(new Error('Không đọc được ảnh'));im.src=u})}
 const S={img:null,layers:[],act:0,hist:[],cut:null,tap:false,gal:[]};
-async function addFiles(files){for(const f of files){if(!f.type.startsWith('image/'))continue;try{const c=await fileToCanvas(f);S.gal.unshift({c,name:f.name||'anh-dan.png'})}catch(e){toast(e.message)}}renderGal();const first=S.gal[0];if(!first)return;if(!S.img||$('#p-anh-the').classList.contains('on'))setWork(first.c,first.name);if($('#p-anh-the').classList.contains('on'))idSet(first.c)}
+async function addFiles(files){for(const f of files){const ps=docPsd.isPsd(f);if(!ps&&!f.type.startsWith('image/'))continue;try{if(ps)toast('Đang đọc file PSD…');const c=ps?(await docPsd.open(f,{clear:true,side:6000})).canvas:await fileToCanvas(f);S.gal.unshift({c,name:f.name||'anh-dan.png'})}catch(e){toast(e.message)}}renderGal();const first=S.gal[0];if(!first)return;if(!S.img||$('#p-anh-the').classList.contains('on'))setWork(first.c,first.name);if($('#p-anh-the').classList.contains('on'))idSet(first.c)}
 function dpiTxt(c){const d=dims();if(d.u==='px')return`${c.width}×${c.height} px`;const cm=d.u==='m'?d.w*100:d.w;const dpi=Math.round(c.width/(cm/2.54));return`${c.width}×${c.height} px · in ${sizeTxt(d)} ≈ ${dpi} dpi${dpi<(cm>100?30:150)?' — nên phóng to ở bước 4':''}`}
 function renderGal(){$('#gal').innerHTML=S.gal.map((g,i)=>`<figure><img alt="" data-i="${i}"><figcaption><div class="note">${dpiTxt(g.c)}</div><div class="row" style="margin-top:6px"><button type="button" data-use="${i}" class="pri">Dùng ảnh này</button><button type="button" data-big="${i}">Xem lớn</button></div><div class="row" style="margin-top:6px"><button type="button" data-max="${i}">Tải bản in lớn nhất</button></div></figcaption></figure>`).join('');
  $$('#gal img').forEach(im=>{const g=S.gal[+im.dataset.i];const t=mk(Math.min(500,g.c.width),Math.min(500,g.c.width)*g.c.height/g.c.width);t.getContext('2d').drawImage(g.c,0,0,t.width,t.height);im.src=t.toDataURL('image/jpeg',.85)})}

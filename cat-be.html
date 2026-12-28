@@ -35,8 +35,8 @@
   <section class="pitch">
     <h1>Từ một tấm ảnh ra file cắt bế</h1>
     <p>Tách chủ thể, thêm viền, lấy đường cắt vector ôm sát dáng rồi xếp kín tờ. Dùng cho sticker, tem nhãn, móc khoá, standee, hoặc chỉ lấy ảnh có viền đẹp để đăng.</p>
-    <div class="row"><button class="go" id="pick">Chọn ảnh hoặc PDF</button><button id="sample">Thử hình mẫu</button></div>
-    <p class="fine">Nhận PDF, AI, SVG, JPG, PNG, ảnh iPhone, nhiều file một lần. PDF giữ đúng khổ thật trong file. Logo PNG nền trong hoặc nền trơn được nhận ngay. Ảnh chụp dùng AI, lần đầu tải khoảng 47 MB. Ảnh xử lý ngay trên máy bạn, không gửi đi đâu.</p>
+    <div class="row"><button class="go" id="pick">Chọn ảnh, PDF, PSD</button><button id="sample">Thử hình mẫu</button></div>
+    <p class="fine">Nhận PSD, PDF, AI, SVG, JPG, PNG, ảnh iPhone, nhiều file một lần. PDF giữ đúng khổ thật trong file. Logo PNG nền trong hoặc nền trơn được nhận ngay. Ảnh chụp dùng AI, lần đầu tải khoảng 47 MB. Ảnh xử lý ngay trên máy bạn, không gửi đi đâu.</p>
   </section>
   <div class="hero" aria-hidden="true"><div id="heroMat"></div></div>
 </main>
@@ -49,15 +49,16 @@
   </section>
   <aside><div id="items" aria-label="Các hình"></div><div id="panel"></div></aside>
 </main>
-<div id="over" hidden>Thả ảnh hoặc PDF vào đây</div>
+<div id="over" hidden>Thả ảnh, PDF, PSD vào đây</div>
 <div id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="files" accept="image/*,.heic,.heif,.svg,.pdf,.ai,application/pdf" multiple hidden>
+<input type="file" id="files" accept="image/*,.heic,.heif,.psd,.psb,.svg,.pdf,.ai,application/pdf" multiple hidden>
 <script src="/lib/tach-lop/files.js?v=20261227a"></script>
-<script src="/lib/doc-pdf.js?v=20261228b"></script>
+<script src="/lib/doc-psd.js?v=20261228p"></script>
+<script src="/lib/doc-pdf.js?v=20261228p"></script>
 <script src="/lib/cat-be/hinh.js?v=20261228e"></script>
 <script src="/lib/cat-be/xuat.js?v=20261228f"></script>
 <script src="/lib/cat-be/goc.js?v=20261228f"></script>
-<script src="/lib/cat-be/app.js?v=20261228f"></script>
+<script src="/lib/cat-be/app.js?v=20261228p"></script>
 <script src="/brave-ho-tro.js"></script>
 </body>
 </html>

@@ -313,7 +313,7 @@
       <button class="primary" id="btnDir" title="Chọn 1 thư mục. Thư mục con được tách thành nhóm riêng">📁 Thêm thư mục</button>
       <button id="btnFiles" title="Chọn từng ảnh, giữ Ctrl để chọn nhiều">🖼 Thêm ảnh lẻ</button>
     </div>
-    <input type="file" id="fileInput" multiple hidden accept="image/*,.pdf,application/pdf,.heic,.heif,.tif,.tiff,.jfif,.avif,.arw,.srf,.sr2,.cr2,.cr3,.crw,.nef,.nrw,.raf,.dng,.orf,.rw2,.pef,.srw,.rwl,.3fr,.iiq,.raw,.x3f,.kdc,.mrw,.erf">
+    <input type="file" id="fileInput" multiple hidden accept="image/*,.pdf,application/pdf,.heic,.heif,.psd,.psb,.tif,.tiff,.jfif,.avif,.arw,.srf,.sr2,.cr2,.cr3,.crw,.nef,.nrw,.raf,.dng,.orf,.rw2,.pef,.srw,.rwl,.3fr,.iiq,.raw,.x3f,.kdc,.mrw,.erf">
     <input type="file" id="dirInput" webkitdirectory multiple hidden>
     <div id="loadMsg"></div>
     <div class="hint" data-host="#hLeft">Mỗi <b>thư mục là 1 nhóm</b>, mỗi nhóm chọn <b>cỡ in riêng</b> được (VD: thư mục “10x15” và thư mục “13x18”). App xếp chung tất cả lên giấy để <b>đỡ tốn giấy nhất</b>. Có thể bấm thêm nhiều thư mục hoặc kéo thả nhiều thư mục cùng lúc.</div>
@@ -332,7 +332,7 @@
       <h1>Dàn trang ảnh <span>tự động, chính xác từng mm</span></h1>
       <p class="lead">Thả ảnh vào, chọn cỡ in. App tự xếp cho khít giấy rồi xuất file in đúng 100% kích thước.</p>
       <div class="dropzone">
-        <div class="big">📥 Kéo thả thư mục / ảnh / PDF vào đây</div>
+        <div class="big">📥 Kéo thả thư mục / ảnh / PDF / PSD vào đây</div>
         <button class="primary" id="btnDir2">📁 Chọn thư mục ảnh</button>
         <button id="btnFiles2">🖼 Chọn ảnh lẻ</button>
       </div>
@@ -346,7 +346,7 @@
         <p id="demoCap" aria-live="polite"></p>
       </div>
       <p class="fmt">🔒 Ảnh xử lý ngay trên máy, <b>không tải lên mạng</b>. Dùng tốt nhất trên máy tính với Chrome / Edge.</p>
-      <details class="fmt"><summary>Đọc được những loại ảnh nào?</summary>JPG, PNG, WebP, AVIF, BMP, GIF, TIFF, ảnh iPhone (HEIC) và RAW máy ảnh (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG…).<br>File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.</details>
+      <details class="fmt"><summary>Đọc được những loại ảnh nào?</summary>JPG, PNG, WebP, AVIF, BMP, GIF, TIFF, Photoshop (PSD, PSB), ảnh iPhone (HEIC) và RAW máy ảnh (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG…).<br>File RAW dùng ảnh JPEG cỡ lớn máy ảnh gắn sẵn trong file. Có cả RAW và JPG cùng tên thì app dùng JPG.</details>
       <div class="foot">
       <p class="slogan">“In một tấm hình – lưu nghìn kỉ niệm”</p>
       <p class="shopinfo">Tiệm in ảnh Trường Giang · Đường Võ Thị Sáu, Tổ 13, ấp Long Mỹ, xã Phước Hải (kế bên hủ tiếu Út) · Mở cửa Thứ 2 – Thứ 7, 7h – 19h<br>
@@ -1463,7 +1463,7 @@ async function readImage(f) {
 // Mỗi lần thêm = 1 nhóm (thư mục). Thư mục có thư mục con thì mỗi thư mục con thành 1 nhóm.
 async function addFiles(list, folderMode) {
   if (window.docPdf && [...list].some(docPdf.isPdf)) { // PDF: mỗi trang thành một ảnh
-    const box = $('#expMsg'), say = t => { if (box) box.textContent = t; };
+    const box = $('#expMsg'), say = t => { if (box) box.textContent = t; }; say('Đang mở file…');
     list = await docPdf.expand(list, { tell: (i, n) => say(`Đang đọc PDF, trang ${i}/${n}…`), warn: t => alert(t) }); say('');
     if (!list.length) return;
   }
@@ -1931,7 +1931,8 @@ window.__dt = { S, get items() { return items; }, get layout() { return layout; 
 render();
 
 </script>
-<script src="/lib/doc-pdf.js?v=20261228b"></script>
+<script src="/lib/doc-psd.js?v=20261228p"></script>
+<script src="/lib/doc-pdf.js?v=20261228p"></script>
 <script src="admin.js"></script>
 <script src="brave-ho-tro.js" data-thu-muc></script>
 <script>try { updateSaveBox(); } catch (e) {}</script>

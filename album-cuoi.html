@@ -40,7 +40,7 @@
     <h1>Thả ảnh vào,<br>album tự dàn trang</h1>
     <p>Ảnh được xếp theo giờ chụp, chọn bố cục ít cắt nhất và tránh để khuôn mặt nằm ngay gáy. Đổi phong cách, đổi chữ, kéo ảnh qua lại tới khi vừa ý rồi xuất file in.</p>
     <div class="row"><button class="go" id="pick">Chọn ảnh</button><button id="pickDir">Chọn cả thư mục</button><button id="sample">Thử ảnh mẫu</button></div>
-    <p class="fine">Kéo thả ảnh hoặc gói album đã lưu (.zip) vào đây cũng được. Đọc được ảnh iPhone và PDF. Ảnh nằm trên máy bạn, không gửi đi đâu.</p>
+    <p class="fine">Kéo thả ảnh hoặc gói album đã lưu (.zip) vào đây cũng được. Đọc được ảnh iPhone, PDF và PSD. Ảnh nằm trên máy bạn, không gửi đi đâu.</p>
     <div id="recent" hidden><h2>Album đang làm</h2><ul></ul></div>
   </section>
   <div class="table"><div id="hero" aria-hidden="true"></div><p id="heroName"></p></div>
@@ -89,10 +89,11 @@
 <div id="over" hidden>Thả vào đây</div>
 <div id="ghost" hidden></div>
 <div id="toast" role="status" aria-live="polite"><span></span><button hidden></button></div>
-<input type="file" id="files" accept="image/*,.heic,.heif,.zip,.pdf,application/pdf" multiple hidden>
+<input type="file" id="files" accept="image/*,.heic,.heif,.psd,.psb,.zip,.pdf,application/pdf" multiple hidden>
 <input type="file" id="folder" webkitdirectory multiple hidden>
 <script src="/lib/tach-lop/files.js?v=20261227a"></script>
-<script src="/lib/doc-pdf.js?v=20261228b"></script>
+<script src="/lib/doc-psd.js?v=20261228p"></script>
+<script src="/lib/doc-pdf.js?v=20261228p"></script>
 <script src="/lib/album/mau.js?v=20261228e"></script>
 <script src="/lib/album/ve.js?v=20261228e"></script>
 <script src="/lib/album/dan.js?v=20261228e"></script>
@@ -100,7 +101,7 @@
 <script src="/lib/album/kho.js?v=20261228b"></script>
 <script src="/lib/album/xuat.js?v=20261228b"></script>
 <script src="/lib/album/sach.js?v=20261228b"></script>
-<script src="/lib/album/app.js?v=20261228e"></script>
+<script src="/lib/album/app.js?v=20261228p"></script>
 <script src="/brave-ho-tro.js" data-thu-muc></script>
 </body>
 </html>

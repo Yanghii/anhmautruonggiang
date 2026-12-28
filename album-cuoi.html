@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dàn Trang Album Cưới – Trường Giang</title>
 <link rel="canonical" href="https://anhmautruonggiang.com/album-cuoi">
-<meta name="description" content="Dàn trang album cưới tự động: 16 phong cách, 20 cặp chữ có dấu tiếng Việt, hàng trăm bố cục. Thả ảnh vào là có album, chỉnh từng trang, xem lật như sách thật, xuất JPG và PDF 300 dpi đúng khổ in.">
+<meta name="description" content="Dàn trang album cưới tự động: 30 phong cách, 30 cặp chữ có dấu tiếng Việt, hàng nghìn bố cục, tự động hoặc tự chọn. Thả ảnh vào là có album, chỉnh từng trang, xem lật như sách thật, xuất JPG và PDF 300 dpi đúng khổ in.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiệm in ảnh Trường Giang">
 <meta property="og:title" content="Dàn Trang Album Cưới – thả ảnh vào là có album">
-<meta property="og:description" content="16 phong cách, 20 cặp chữ có dấu tiếng Việt, hàng trăm bố cục. Xem lật như sách thật, xuất file in 300 dpi đúng khổ.">
+<meta property="og:description" content="30 phong cách, 30 cặp chữ có dấu tiếng Việt, hàng nghìn bố cục, tự động hoặc tự chọn. Xem lật như sách thật, xuất file in 300 dpi đúng khổ.">
 <meta property="og:url" content="https://anhmautruonggiang.com/album-cuoi">
 <meta property="og:image" content="https://anhmautruonggiang.com/img/album-cuoi-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/lib/album/chu.css?v=20261228a">
-<link rel="stylesheet" href="/css/album-cuoi.css?v=20261228a">
+<link rel="stylesheet" href="/lib/album/chu.css?v=20261228b">
+<link rel="stylesheet" href="/css/album-cuoi.css?v=20261228b">
 <script src="/lib/cham.js?v=20261224e" defer></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <div id="panel" role="tabpanel"></div>
   </aside>
   <section id="center">
-    <div id="stage"><canvas id="view" aria-label="Trang album đang sửa"></canvas><div id="sel" hidden></div><div id="fold" hidden></div>
+    <div id="stage"><canvas id="view" aria-label="Trang album đang sửa"></canvas><div id="sel" hidden><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div><div id="fold" hidden></div>
       <button class="nav" id="prev" aria-label="Trang trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="nav" id="next" aria-label="Trang sau"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <div id="ctx"></div>
     <div id="strip" aria-label="Các trang"></div>
@@ -66,6 +66,7 @@
     <div class="two"><label>Chú rể<input id="fA" maxlength="40" autocomplete="off" placeholder="Minh Khang"></label><label>Cô dâu<input id="fB" maxlength="40" autocomplete="off" placeholder="Thu Hà"></label></div>
     <div class="two"><label>Ngày cưới<input id="fDate" type="date"></label><label>Nơi tổ chức<input id="fPlace" maxlength="60" autocomplete="off" placeholder="Phước Hải"></label></div>
     <fieldset><legend>Khổ một trang (cm)</legend><div id="sizes" class="sizes"></div><div class="two" id="custom" hidden><label>Rộng<input id="cW" type="number" min="10" max="60" step=".1"></label><label>Cao<input id="cH" type="number" min="10" max="60" step=".1"></label></div></fieldset>
+    <fieldset id="modeRow"><legend>Cách dàn</legend><div id="mode"></div><p class="hint" id="modeHint" style="margin-top:6px"></p></fieldset>
     <label class="slide">Số trang đôi<input type="range" id="fPages" min="1" max="40"><output></output></label>
     <label id="orderRow">Xếp ảnh theo<select id="fOrder"><option value="time">Giờ chụp</option><option value="name">Tên file</option></select></label>
   </div><fieldset class="pickstyle"><legend>Phong cách</legend><div id="styles1" class="styles"></div></fieldset></div>
@@ -91,14 +92,14 @@
 <input type="file" id="files" accept="image/*,.heic,.heif,.zip" multiple hidden>
 <input type="file" id="folder" webkitdirectory multiple hidden>
 <script src="/lib/tach-lop/files.js?v=20261227a"></script>
-<script src="/lib/album/mau.js?v=20261228a"></script>
-<script src="/lib/album/ve.js?v=20261228a"></script>
-<script src="/lib/album/dan.js?v=20261228a"></script>
-<script src="/lib/album/anh-mau.js?v=20261228a"></script>
-<script src="/lib/album/kho.js?v=20261228a"></script>
-<script src="/lib/album/xuat.js?v=20261228a"></script>
-<script src="/lib/album/sach.js?v=20261228a"></script>
-<script src="/lib/album/app.js?v=20261228a"></script>
+<script src="/lib/album/mau.js?v=20261228b"></script>
+<script src="/lib/album/ve.js?v=20261228b"></script>
+<script src="/lib/album/dan.js?v=20261228b"></script>
+<script src="/lib/album/anh-mau.js?v=20261228b"></script>
+<script src="/lib/album/kho.js?v=20261228b"></script>
+<script src="/lib/album/xuat.js?v=20261228b"></script>
+<script src="/lib/album/sach.js?v=20261228b"></script>
+<script src="/lib/album/app.js?v=20261228b"></script>
 <script src="/brave-ho-tro.js" data-thu-muc></script>
 </body>
 </html>

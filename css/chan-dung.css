@@ -4,7 +4,7 @@
 .cam{display:none}@media(pointer:coarse){.cam{display:inline-flex}}
 .fine a{color:var(--hot)}
 #work{grid-template-columns:minmax(0,1fr) 392px}
-aside{display:grid;align-content:start;gap:16px}aside h2{font-size:18px}
+aside{display:grid;align-content:start;grid-auto-rows:max-content;gap:16px}aside h2{font-size:18px}
 fieldset{animation:len .4s var(--em)}legend{font-weight:600}
 .slide{grid-template-columns:104px minmax(0,1fr) 56px}
 .seg{flex-wrap:wrap}.seg button{min-height:44px}
@@ -39,6 +39,8 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;
 .nen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nen button{padding:4px 4px 6px;font-size:13px;line-height:1.25;display:grid;gap:4px}.nen canvas{width:100%;aspect-ratio:4/5;border-radius:7px;display:block}.nen [aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot);background:var(--soft)}
 
 /* ---- Giá bạt ---- */
+/* Nút đơn vị: ô sáng trượt êm sang đơn vị đang chọn */
+.dv{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}.dv::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100%/3);background:var(--ink);border-radius:9px;transform:translateX(calc(var(--at,0)*100%));transition:transform .42s var(--em)}.dv button,.dv button:hover,.dv button[aria-pressed=true]{position:relative;background:none!important;border:0!important;transition:color .3s;font-weight:600}
 #wall{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 33px,#0000001c 33px 35px),repeating-linear-gradient(90deg,transparent 0 78px,#00000012 78px 80px),linear-gradient(#8f8a80,#6e6a62)}
 #san{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#4b4a47,#34332f);box-shadow:0 -3px 0 #59574f}
 #nguoi{position:absolute;bottom:10%;fill:#23252c;opacity:.88;transition:height .7s var(--em),left .7s var(--em);filter:drop-shadow(0 10px 8px #0005)}

@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Ảnh Màu Trường Giang">
   <meta property="og:url" content="https://anhmautruonggiang.com/combo-cuoi">
   <meta property="og:title" content="Combo ảnh cổng từ 699.000đ, tặng bảng chào cưới 50×75 cm">
-  <meta property="og:description" content="Chọn 1 trong 6 mẫu bảng chào cho ngày vui. Sau tiệc, in 100 ảnh kèm album bìa riêng chỉ 399.000đ (200 ảnh 699.000đ) tại Ảnh Màu Trường Giang, Phước Hải.">
+  <meta property="og:description" content="Chọn 1 trong 19 mẫu bảng chào cho ngày vui. Sau tiệc, in 100 ảnh kèm album bìa riêng chỉ 399.000đ (200 ảnh 699.000đ) tại Ảnh Màu Trường Giang, Phước Hải.">
   <meta property="og:image" content="https://anhmautruonggiang.com/img/site/svc-ep-anh-go-16.webp">
   <meta property="og:image:alt" content="Ảnh cưới để bàn tại Ảnh Màu Trường Giang">
   <meta name="twitter:card" content="summary_large_image">
@@ -58,10 +58,11 @@
     .still img + img { width: 42%; position: absolute; bottom: -3%; right: 0; transform: rotate(6deg); box-shadow: 0 15px 30px #0008 }
     .gifts { padding-block: clamp(2.5rem,5vw,4rem); text-align: center }
     .gifts p { max-width: 43rem; margin-inline: auto }
-    .samples { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(.5rem,1.4vw,1.25rem); margin-top: 2rem }
-    .samples a { color: var(--cream); font-size: .9rem; font-weight: 600; text-decoration: none }
-    .samples img { aspect-ratio: 2/3; border-radius: .36rem; margin-bottom: .55rem }
-    .samples a:hover { color: var(--gold); text-decoration: underline }
+    .gifts h3.nhom { margin: 2.4rem 0 0; font-size: 1.05rem; font-weight: 800; color: var(--gold) }
+    .samples { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: clamp(.6rem,1.3vw,1.1rem); margin-top: 1rem }
+    .samples a { color: var(--cream); font-size: .9rem; font-weight: 600; line-height: 1.4; text-decoration: none }
+    .samples img { aspect-ratio: 2/3; object-fit: cover; border-radius: .36rem; margin-bottom: .55rem; box-shadow: 0 10px 24px #0005 }
+    .samples a:hover { color: var(--gold) }
     .album { border-top: 1px solid var(--line); grid-template-columns: .83fr 1.17fr }
     .album img { border-radius: .85rem }
     .price { display: block; font-size: clamp(2rem,4.1vw,3rem); margin-top: .8rem }
@@ -74,7 +75,9 @@
       .split { grid-template-columns: 1fr; gap: 2rem }
       .still,.album img { max-width: 24rem; margin-inline: auto }
       .album img { order: 2 }
-      .samples { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 1.3rem }
+      .samples { grid-auto-columns: 9.2rem; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -5vw; padding: .5rem 5vw 1rem; scroll-padding-inline: 5vw; scrollbar-width: none }
+      .samples::-webkit-scrollbar { display: none }
+      .samples a { scroll-snap-align: start }
     }
     @media(max-width: 540px) {
       body,.lead { font-size: 1rem }
@@ -84,7 +87,6 @@
       .actions .btn { width: 100% }
       .actions { justify-content: center }
       dt { font-size: .94rem }
-      .samples a { font-size: .81rem }
     }
     @media(max-width: 370px) { .logo img { display: none } }
   </style>
@@ -143,27 +145,75 @@
       <section class="wrap gifts" aria-labelledby="qua">
         <p class="overline">Quà tặng cho cả hai gói ảnh cổng</p>
         <h2 id="qua">“Nhà có hỷ” hay “Chốt đơn trọn đời!”?</h2>
-        <p>Sáu mẫu bảng chào dưới đây là <strong>mẫu tham khảo</strong> — bạn có thể giữ nguyên hoặc nhờ tiệm đổi màu, chữ, hình ảnh theo ý thích riêng, <strong>hoàn toàn miễn phí</strong>. Gửi tên cô dâu, chú rể và ngày cưới cho tiệm là xong. Chạm vào mẫu bạn thích để xem ảnh lớn.</p>
+        <p>Có 19 mẫu bảng chào để chọn. <strong>Chạm vào mẫu bạn thích</strong>, gõ tên hai bạn và ngày cưới là thấy ngay bảng của mình. Muốn đổi màu, chữ hay hình ảnh theo ý riêng, tiệm làm giúp <strong>hoàn toàn miễn phí</strong>.</p>
+        <!-- MAU-BANG: đoạn này do tools/mau-bang.py tạo từ lib/bang-cuoi/mau.js, đừng sửa tay -->
+        <h3 class="nhom">Mẫu tranh vẽ</h3>
         <div class="samples">
-            <a href="/img/site/fomex-mau-01.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 1, Đôi mèo chibi">
-              <img src="/img/vua/fomex-mau-01.webp" width="511" height="766" loading="lazy" alt="">Đôi mèo chibi
+            <a href="/bang-cuoi?mau=meo" aria-label="Thử tên hai bạn trên mẫu Đôi mèo chibi">
+              <img src="/img/bang-cuoi/mau/meo.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Đôi mèo chibi
             </a>
-            <a href="/img/site/fomex-mau-02.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 2, Song hỷ">
-              <img src="/img/vua/fomex-mau-02.webp" width="510" height="766" loading="lazy" alt="">Song hỷ
+            <a href="/bang-cuoi?mau=maudon" aria-label="Thử tên hai bạn trên mẫu Song hỷ mẫu đơn">
+              <img src="/img/bang-cuoi/mau/maudon.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Song hỷ mẫu đơn
             </a>
-            <a href="/img/site/fomex-mau-03.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 3, Nơ lụa">
-              <img src="/img/vua/fomex-mau-03.webp" width="511" height="766" loading="lazy" alt="">Nơ lụa
+            <a href="/bang-cuoi?mau=nolua" aria-label="Thử tên hai bạn trên mẫu Nơ lụa">
+              <img src="/img/bang-cuoi/mau/nolua.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Nơ lụa
             </a>
-            <a href="/img/site/fomex-mau-04.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 4, Ngày bên biển">
-              <img src="/img/vua/fomex-mau-04.webp" width="510" height="766" loading="lazy" alt="">Ngày bên biển
+            <a href="/bang-cuoi?mau=bien" aria-label="Thử tên hai bạn trên mẫu Ngày bên biển">
+              <img src="/img/bang-cuoi/mau/bien.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Ngày bên biển
             </a>
-            <a href="/img/site/fomex-mau-05.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 5, Hoa rum">
-              <img src="/img/vua/fomex-mau-05.webp" width="511" height="766" loading="lazy" alt="">Hoa rum
+            <a href="/bang-cuoi?mau=hoarum" aria-label="Thử tên hai bạn trên mẫu Hoa rum">
+              <img src="/img/bang-cuoi/mau/hoarum.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Hoa rum
             </a>
-            <a href="/img/site/fomex-mau-06.webp" target="_blank" rel="noopener" aria-label="Xem lớn mẫu 6, Nâng ly">
-              <img src="/img/vua/fomex-mau-06.webp" width="510" height="766" loading="lazy" alt="">Nâng ly
+            <a href="/bang-cuoi?mau=nangly" aria-label="Thử tên hai bạn trên mẫu Nâng ly">
+              <img src="/img/bang-cuoi/mau/nangly.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Nâng ly
             </a>
         </div>
+        <h3 class="nhom">Mẫu hoa và chữ</h3>
+        <div class="samples">
+            <a href="/bang-cuoi?mau=vom" aria-label="Thử tên hai bạn trên mẫu Vòm hoa">
+              <img src="/img/bang-cuoi/mau/vom.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Vòm hoa
+            </a>
+            <a href="/bang-cuoi?mau=la" aria-label="Thử tên hai bạn trên mẫu Lá xanh">
+              <img src="/img/bang-cuoi/mau/la.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Lá xanh
+            </a>
+            <a href="/bang-cuoi?mau=goc" aria-label="Thử tên hai bạn trên mẫu Hoa màu nước">
+              <img src="/img/bang-cuoi/mau/goc.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Hoa màu nước
+            </a>
+            <a href="/bang-cuoi?mau=toi" aria-label="Thử tên hai bạn trên mẫu Tối giản">
+              <img src="/img/bang-cuoi/mau/toi.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Tối giản
+            </a>
+            <a href="/bang-cuoi?mau=hy" aria-label="Thử tên hai bạn trên mẫu Song hỷ">
+              <img src="/img/bang-cuoi/mau/hy.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Song hỷ
+            </a>
+            <a href="/bang-cuoi?mau=sao" aria-label="Thử tên hai bạn trên mẫu Đêm sao">
+              <img src="/img/bang-cuoi/mau/sao.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Đêm sao
+            </a>
+            <a href="/bang-cuoi?mau=long" aria-label="Thử tên hai bạn trên mẫu Chữ lồng">
+              <img src="/img/bang-cuoi/mau/long.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Chữ lồng
+            </a>
+        </div>
+        <h3 class="nhom">Mẫu có ảnh cưới của hai bạn</h3>
+        <div class="samples">
+            <a href="/bang-cuoi?mau=tran" aria-label="Thử tên hai bạn trên mẫu Ảnh tràn">
+              <img src="/img/bang-cuoi/mau/tran.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Ảnh tràn
+            </a>
+            <a href="/bang-cuoi?mau=anhvom" aria-label="Thử tên hai bạn trên mẫu Ảnh vòm">
+              <img src="/img/bang-cuoi/mau/anhvom.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Ảnh vòm
+            </a>
+            <a href="/bang-cuoi?mau=tapchi" aria-label="Thử tên hai bạn trên mẫu Bìa tạp chí">
+              <img src="/img/bang-cuoi/mau/tapchi.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Bìa tạp chí
+            </a>
+            <a href="/bang-cuoi?mau=giay" aria-label="Thử tên hai bạn trên mẫu Khung trắng">
+              <img src="/img/bang-cuoi/mau/giay.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Khung trắng
+            </a>
+            <a href="/bang-cuoi?mau=nua" aria-label="Thử tên hai bạn trên mẫu Nửa ảnh">
+              <img src="/img/bang-cuoi/mau/nua.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Nửa ảnh
+            </a>
+            <a href="/bang-cuoi?mau=lich" aria-label="Thử tên hai bạn trên mẫu Tờ lịch">
+              <img src="/img/bang-cuoi/mau/lich.webp?v=20261229" width="480" height="720" loading="lazy" decoding="async" alt="">Tờ lịch
+            </a>
+        </div>
+        <!-- /MAU-BANG -->
         <!-- 21/12/2026: gói gọng Titan tặng thêm 4 hashtag cầm tay -->
         <h3 style="margin-top:2.5rem">Gói gọng Titan tặng thêm 04 hashtag cầm tay chụp ảnh</h3>
         <p>In giấy PP, cán màng, dán Fomex 5 mm, cắt theo hình, khổ 20×30 cm. Miễn phí thay tên cô dâu, chú rể theo mẫu.</p>

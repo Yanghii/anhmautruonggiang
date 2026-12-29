@@ -457,33 +457,33 @@
       const API_BASE = (qs.get('api') || 'https://quanly.anhmautruonggiang.com').replace(/\/+$/, '');
 
       const FALLBACK_RETAIL = {
-        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Tráng gương khung gỗ', 'Titan 834', 'Titan 007', 'Titan 403'],
         rows: [
           { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
           { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
           { size: '7x10', prices: [1500, 2500, null, null, null, null, null, null, null] },
           { size: '9x12', prices: [2000, 3000, null, null, null, null, null, null, null] },
           { size: '10x15', prices: [2500, 3500, null, null, null, null, null, null, null] },
-          { size: '13x18', prices: [3000, 4000, 30000, 45000, 50000, 80000, 60000, 60000, 80000] },
-          { size: '15x21', prices: [5000, 8000, 40000, 55000, 65000, 90000, 80000, 80000, 90000] },
+          { size: '13x18', prices: [3000, 4000, 30000, 45000, 50000, 80000, 70000, 60000, 80000] },
+          { size: '15x21', prices: [5000, 8000, 40000, 55000, 65000, 90000, 85000, 80000, 90000] },
           { size: '20x25', prices: [15000, 25000, 50000, 75000, 80000, null, null, null, null] },
           { size: '20x30', prices: [20000, 30000, 60000, 85000, 95000, 150000, null, 120000, 180000] },
           { size: '25x35', prices: [30000, 40000, 80000, 110000, 125000, 180000, null, 150000, 260000] },
           { size: '30x40', prices: [35000, 50000, 100000, 130000, 145000, null, null, null, null] },
           { size: '30x45', prices: [45000, 60000, 120000, 150000, 155000, 230000, null, 180000, 360000] },
           { size: '35x50', prices: [70000, 90000, 170000, 190000, 230000, 270000, null, 250000, 400000] },
-          { size: '40x60', prices: [80000, 100000, 210000, 240000, 270000, 320000, 360000, 350000, 440000] },
+          { size: '40x60', prices: [80000, 100000, 210000, 240000, 270000, 370000, 360000, 350000, 440000] },
           { size: '50x70', prices: [100000, 130000, 250000, 300000, 320000, null, null, 400000, null] },
-          { size: '50x75', prices: [120000, 150000, 280000, 330000, 360000, 420000, 370000, 450000, 440000] },
+          { size: '50x75', prices: [120000, 150000, 280000, 330000, 360000, 480000, 460000, 450000, 520000] },
           { size: '60x80', prices: [130000, 180000, null, null, null, null, null, null, null] },
-          { size: '60x90', prices: [150000, 200000, 380000, 430000, 460000, 550000, 410000, 600000, 520000] },
-          { size: '60x120', prices: [null, null, 390000, 460000, 520000, 600000, 550000, 690000, 700000] },
-          { size: '70x110', prices: [200000, 280000, 480000, 550000, 600000, 770000, null, 790000, 860000] },
+          { size: '60x90', prices: [150000, 200000, 380000, 430000, 460000, 640000, 620000, 600000, 690000] },
+          { size: '60x120', prices: [null, null, 390000, 460000, 520000, 740000, 710000, 690000, 800000] },
+          { size: '70x110', prices: [200000, 280000, 480000, 550000, 600000, 850000, null, 790000, 920000] },
           { size: '80x120', prices: [250000, 300000, 600000, 650000, 700000, null, null, null, null] },
         ],
       };
       const FALLBACK_AGENT = {
-        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Ép 5K', 'Titan 834', 'Titan 007', 'Titan 403'],
+        finishes: ['In', 'Ép plastic', 'Ép gỗ', 'Ép gỗ viền', 'Tráng gương chống trầy bọc viền', 'Tráng gương khung gỗ', 'Titan 834', 'Titan 007', 'Titan 403'],
         rows: [
           { size: '4x6', prices: [500, 1000, null, null, null, null, null, null, null] },
           { size: '6x9', prices: [1000, 2000, null, null, null, null, null, null, null] },
@@ -526,9 +526,9 @@
       const vnd = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
       const sizeMb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
 
-      // Bảng giá khách lẻ còn 6 loại (chủ tiệm yêu cầu 23/12/2026): bỏ Ép 5K, Titan 834, Titan 403. Bảng đại lý không đổi.
+      // Bảng giá khách lẻ bỏ Titan 834, Titan 403 (chủ tiệm yêu cầu 23/12/2026). 29/12/2026: Ép 5K đổi tên thành Tráng gương khung gỗ và hiện lại. Bảng đại lý đủ các loại.
       const onlyMainFinishes = (rp) => {
-        const keep = rp.finishes.map((n) => !/(\b5k\b|titan\s*(834|403))/i.test(n));
+        const keep = rp.finishes.map((n) => !/titan\s*(834|403)/i.test(n));
         return { ...rp, finishes: rp.finishes.filter((_, i) => keep[i]), rows: rp.rows.map((r) => ({ ...r, prices: r.prices.filter((_, i) => keep[i]) })) };
       };
       function currentTable() {
@@ -539,7 +539,7 @@
       }
 
       // Đổi chữ "HD" trong tên loại ép gỗ thành "tráng gương" (theo yêu cầu chủ tiệm 12/2026).
-      const hdToTrangGuong = (n) => String(n || '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương').replace(/chống trầy$/i, 'chống trầy bọc viền');
+      const hdToTrangGuong = (n) => String(n || '').replace(/^HD(?=\s|$)/i, 'Tráng gương').replace(/\sHD(?=\s|$)/gi, ' tráng gương').replace(/chống trầy$/i, 'chống trầy bọc viền').replace(/^Ép 5K$/i, 'Tráng gương khung gỗ');
       const relabel = (tbl) => ({ ...tbl, finishes: (tbl.finishes || []).map(hdToTrangGuong) });
       function splitCols(tbl) {
         const finishes = tbl.finishes || [];

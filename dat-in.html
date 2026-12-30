@@ -554,7 +554,7 @@
       }
 
       // Gói ảnh tiệc: khách lẻ lấy giá combo trong app, chưa có thì dùng giá ghi sẵn (30/12/2026). Đại lý chỉ có gói 50 và 100 tấm.
-      const GOI_LE = { 50: 299000, 100: 399000, 150: 549000, 200: 699000, 250: 849000, 300: 999000 };
+      const GOI_LE = { 50: 299000, 100: 399000, 150: 549000, 200: 699000, 250: 849000 };
       const GOI_DAILY = { 50: 200000, 100: 370000 };
       const giaGoi = (n) => state.customerType === 'daily' ? GOI_DAILY[n]
         : Number((state.config?.combos || []).find((c) => c.id === `combo-tiec-${n}`)?.price) || GOI_LE[n];

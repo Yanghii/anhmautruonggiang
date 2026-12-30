@@ -552,9 +552,9 @@
         return { basic, wood };
       }
 
-      // Gói ảnh tiệc: khách lẻ lấy giá combo trong app, chưa có thì dùng giá ghi sẵn (30/12/2026). Đại lý chỉ có gói 50 và 100 tấm.
+      // Gói ảnh tiệc: khách lẻ lấy giá combo trong app, chưa có thì dùng giá ghi sẵn (30/12/2026). Đại lý có giá riêng, khớp trang /daily.
       const GOI_LE = { 100: 399000, 160: 579000, 200: 699000, 260: 879000 };
-      const GOI_DAILY = { 50: 200000, 100: 370000 };
+      const GOI_DAILY = { 100: 370000, 160: 550000, 200: 670000, 260: 850000 };
       const giaGoi = (n) => state.customerType === 'daily' ? GOI_DAILY[n]
         : Number((state.config?.combos || []).find((c) => c.id === `combo-tiec-${n}`)?.price) || GOI_LE[n];
 

@@ -593,6 +593,11 @@
       border-color: #f3c98b80;
       box-shadow: 0 10px 28px #00000040;
     }
+    /* 30/12/2026: 4 gói 100-260 tấm trên một hàng, dòng "thêm mỗi tấm" trọn hàng dưới. */
+    .combo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+    .combo-item { padding: 24px 20px }
+    .combo-price { white-space: nowrap }
+    .combo-them { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap }
     .combo-name {
       font-size: clamp(19px, 1.5vw, 23px);
       font-weight: 800;
@@ -600,7 +605,7 @@
       line-height: 1.3;
     }
     .combo-price {
-      font-size: clamp(32px, 3vw, 44px);
+      font-size: clamp(26px, 2.3vw, 36px);
       font-weight: 850;
       color: var(--gold-bright);
       letter-spacing: -.02em;
@@ -893,6 +898,8 @@
         padding: 18px 20px;
       }
       .combo-desc { flex-basis: 100%; order: 3 }
+      .combo-item .combo-name { flex: 1 1 0; min-width: 0; font-size: 18px }
+      .combo-item .combo-price { font-size: 24px }
     }
     @media (hover: none), (max-width: 920px) {
       .hover-hint { display: none }
@@ -961,7 +968,7 @@
       #go table { min-width: 0 }
       thead th { font-size: 10pt }
       td, th, .split-grid th, .split-grid td, #go th, #go td { padding: 4pt 6pt; font-size: 10pt; white-space: normal }
-      .combo-grid { grid-template-columns: repeat(3, 1fr) }
+      .combo-grid { grid-template-columns: repeat(4, 1fr) }
       .combo-price { font-size: 14pt }
     }
     /* 21/12/2026: bảng Fomex / hashtag tên dài — cho tên xuống dòng để cột giá luôn thấy trên điện thoại. */
@@ -1076,8 +1083,8 @@
           <div class="pillar-body">
             <span class="pillar-tag">★ Nổi bật</span>
             <strong class="pillar-title">In album bìa cá nhân hóa</strong>
-            <span class="pillar-price">Từ 200.000đ / combo</span>
-            <span class="pillar-sub">50–100 tấm + album bìa riêng · Miễn phí lọc, xếp &amp; ship (BR-VT cũ)</span>
+            <span class="pillar-price">Từ 370.000đ / combo</span>
+            <span class="pillar-sub">100–260 tấm + album bìa riêng · Miễn phí lọc, xếp &amp; ship (BR-VT cũ)</span>
           </div>
         </a>
         <a href="#go" class="pillar" data-pillar-tab="go">
@@ -1242,18 +1249,28 @@
       <div class="combo-card">
         <div class="combo-grid">
           <div class="combo-item">
-            <span class="combo-name">50 tấm + album</span>
-            <strong class="combo-price">200.000đ</strong>
-            <span class="combo-desc">Bao gồm in 50 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
-          </div>
-          <div class="combo-item featured">
             <span class="combo-name">100 tấm + album</span>
-            <strong class="combo-price">370.000đ</strong>
+            <strong class="combo-price" data-album="1">370.000đ</strong>
             <span class="combo-desc">Bao gồm in 100 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
           </div>
           <div class="combo-item">
+            <span class="combo-name">160 tấm + album</span>
+            <strong class="combo-price">550.000đ</strong>
+            <span class="combo-desc">Bao gồm in 160 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item featured">
+            <span class="combo-name">200 tấm + album</span>
+            <strong class="combo-price">670.000đ</strong>
+            <span class="combo-desc">Bao gồm in 200 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item">
+            <span class="combo-name">260 tấm + album</span>
+            <strong class="combo-price">850.000đ</strong>
+            <span class="combo-desc">Bao gồm in 260 tấm 13×18 &amp; album in bìa cá nhân hóa</span>
+          </div>
+          <div class="combo-item combo-them">
             <span class="combo-name">Thêm mỗi tấm chứa trong album</span>
-            <strong class="combo-price">+500đ</strong>
+            <strong class="combo-price" data-album="2">+500đ</strong>
             <span class="combo-desc">Tính theo số tấm chứa tăng thêm trong album (chưa gồm tiền in hình)</span>
           </div>
         </div>
@@ -1295,7 +1312,7 @@
         </div>
       </div>
       <div class="table-foot">
-        <span>Giá gói 50 tấm &amp; 100 tấm đã bao gồm in ảnh khổ 13×18 cm và album in bìa thiết kế riêng. Mức +500đ là phụ thu tăng số tấm chứa trong album (không phải giá in hình).</span>
+        <span>Giá các gói 100, 160, 200 và 260 tấm đã bao gồm in ảnh khổ 13×18 cm và album in bìa thiết kế riêng. Mức +500đ là phụ thu tăng số tấm chứa trong album (không phải giá in hình).</span>
         <button type="button" class="sample-quick-btn" data-open-sample="In bìa album">▶ Xem ảnh &amp; video mẫu Album</button>
       </div>
     </section>
@@ -1583,7 +1600,8 @@
         const snapshot = await fetch('/shop-prices.json', { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null).catch(() => null);
         if (snapshot?.album?.length === 3 && snapshot.album.every(v => Number.isSafeInteger(v) && v > 0)) {
-          document.querySelectorAll('#combo .combo-price').forEach((cell, i) => {
+          document.querySelectorAll('#combo .combo-price[data-album]').forEach((cell) => {
+            const i = Number(cell.dataset.album); // 1 = gói 100 tấm, 2 = mỗi tấm thêm
             cell.textContent = (i === 2 ? '+' : '') + money(snapshot.album[i]) + 'đ';
           });
         }

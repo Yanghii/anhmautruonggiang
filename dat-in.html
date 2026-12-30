@@ -553,8 +553,11 @@
         return { basic, wood };
       }
 
-      // Gói 100 tấm khách lẻ lấy giá combo trong app; chưa có thì dùng 399.000đ.
-      const giaTiec100 = () => Number((state.config?.combos || []).find((c) => c.id === 'combo-tiec-100')?.price) || 399000;
+      // Gói ảnh tiệc: khách lẻ lấy giá combo trong app, chưa có thì dùng giá ghi sẵn (30/12/2026). Đại lý chỉ có gói 50 và 100 tấm.
+      const GOI_LE = { 50: 299000, 100: 399000, 150: 549000, 200: 699000, 250: 849000, 300: 999000 };
+      const GOI_DAILY = { 50: 200000, 100: 370000 };
+      const giaGoi = (n) => state.customerType === 'daily' ? GOI_DAILY[n]
+        : Number((state.config?.combos || []).find((c) => c.id === `combo-tiec-${n}`)?.price) || GOI_LE[n];
 
       function refreshOptions() {
         const tbl = currentTable();
@@ -564,14 +567,11 @@
         $('combo-row').classList.toggle('hidden', state.serviceType !== 'combo_album');
         $('size-col').classList.toggle('hidden', state.serviceType === 'anh_the' || state.serviceType === 'combo_album');
 
-        const isDaily = state.customerType === 'daily';
-        const p50 = isDaily ? 200000 : 250000;
-        const p100 = isDaily ? 370000 : giaTiec100();
+        const goi = Object.keys(state.customerType === 'daily' ? GOI_DAILY : GOI_LE);
+        if (!goi.includes(state.comboPack)) state.comboPack = '100';
         const comboSel = $('combo-select');
-        if (comboSel && comboSel.options.length >= 2) {
-          comboSel.options[0].textContent = `Gói 50 tấm 13×18 + album in bìa (${vnd(p50)})`;
-          comboSel.options[1].textContent = `Gói 100 tấm 13×18 + album in bìa (${vnd(p100)})`;
-        }
+        comboSel.innerHTML = goi.map((n) => `<option value="${n}">Gói ${n} tấm 13×18 + album in bìa (${vnd(giaGoi(n))})</option>`).join('');
+        comboSel.value = state.comboPack;
 
         const woodSel = $('wood-select');
         woodSel.innerHTML = woodNames.map((n) => `<option value="${n}">${n}</option>`).join('');
@@ -594,10 +594,9 @@
           return { itemName: 'In ảnh thẻ lấy liền', unit, qty, discount: 0, total: unit * qty, hint: '' };
         }
         if (state.serviceType === 'combo_album') {
-          const is100 = state.comboPack === '100';
-          const unit = state.customerType === 'daily' ? (is100 ? 370000 : 200000) : (is100 ? giaTiec100() : 250000);
+          const unit = giaGoi(state.comboPack);
           return {
-            itemName: `Combo ${is100 ? '100' : '50'} tấm 13×18 + album in bìa cá nhân hóa`,
+            itemName: `Combo ${state.comboPack} tấm 13×18 + album in bìa cá nhân hóa`,
             unit,
             qty,
             discount: 0,

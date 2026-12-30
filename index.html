@@ -812,6 +812,21 @@
     .wedding-card{padding-top:3.25rem}
     .wedding-card .mt-auto{margin-top:auto}
     .wedding-price-sm{font-size:1.875rem;line-height:1.1}
+    /* Gói ảnh tiệc 50–300 tấm (30/12/2026): 2 cột trên điện thoại, 3 cột màn lớn; hiệu ứng chỉ dùng transform/opacity cho nhẹ. */
+    .goi-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .goi-tiec{position:relative;display:flex;flex-direction:column;padding:16px 12px 12px;border:1px solid rgba(229,185,122,.4);border-radius:1rem;background:rgba(11,15,25,.7);text-align:center;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+    .goi-gia{margin:4px 0 12px;font-size:1.375rem;line-height:1.15}
+    .goi-nut{margin-top:auto;min-height:44px;border-radius:.75rem;background:linear-gradient(90deg,#FFE3B3,#E5B97A);color:#0b0f19;font-size:14px;font-weight:800;transition:transform .2s}
+    .goi-nut:active{transform:scale(.96)}
+    .goi-nut:focus-visible{outline:3px solid #FFE3B3;outline-offset:2px}
+    .goi-noi{border:2px solid #E5B97A}
+    .goi-noi::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 26px rgba(229,185,122,.5);opacity:.35;pointer-events:none;animation:goi-sang 3.6s ease-in-out infinite}
+    .goi-nhan{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:99px;background:#FFE3B3;color:#0b0f19;font-size:11px;font-weight:800;white-space:nowrap}
+    @keyframes goi-sang{50%{opacity:1}}
+    @media (min-width:640px){.goi-luoi{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.goi-gia{font-size:1.625rem}}
+    @media (hover:hover){.goi-tiec:hover{transform:translateY(-4px);border-color:#FFE3B3}}
+    html.light .goi-tiec{background:#fff;border-color:rgba(126,79,22,.35)}html.light .goi-tiec .text-white{color:#2a1c0c}html.light .goi-tiec .text-champagne{color:#7E4F16}html.light .goi-noi{border-color:#B27A36}
+    @media (prefers-reduced-motion:reduce){.goi-tiec,.goi-nut{transition:none}.goi-noi::after{animation:none}}
     .wedding-price{font-size:2.5rem;line-height:1}
     @media (min-width:640px){.wedding-price{font-size:3.75rem}}
 </style>
@@ -830,7 +845,7 @@
   <link rel="stylesheet" href="/css/hieu-ung.css?v=20261224d" />
   <script src="/lib/hieu-ung.js?v=20261224d" defer></script>
   <script src="/lib/gia-combo.js?v=20261225a" defer></script>
-  <script src="/lib/uu-dai.js?v=20261224d" defer></script>
+  <script src="/lib/uu-dai.js?v=20261230b" defer></script>
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-white">
 
@@ -1057,7 +1072,7 @@
         <a href="#gia-phuc-hoi" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-phuc-hoi"/></svg><strong>Phục hồi ảnh</strong><span>Ảnh cũ, mờ, rách</span></a>
         <a href="#khung-anh" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-khung"/></svg><strong>Khung ảnh</strong><span>Ảnh thờ, trang trí</span></a>
         <a href="#gia-in-bat" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-in-bat"/></svg><strong>In bạt</strong><span>Từ 50.000đ/m²</span></a>
-        <a href="#combo-cuoi" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-combo-cuoi"/></svg><strong>Combo cưới</strong><span>Từ <span data-gia-combo="combo-cuoi-bv combo-cuoi-titan combo-tiec-100 combo-tiec-200">399.000đ</span></span></a>
+        <a href="#combo-cuoi" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-combo-cuoi"/></svg><strong>Combo cưới</strong><span>Từ <span data-gia-combo="combo-cuoi-bv combo-cuoi-titan combo-tiec-50 combo-tiec-100 combo-tiec-150 combo-tiec-200 combo-tiec-250 combo-tiec-300">299.000đ</span></span></a>
         <a href="#gia-fomex" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-fomex"/></svg><strong>Fomex</strong><span>Bảng, hashtag</span></a>
         <a href="#khuyen-mai" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-khuyen-mai"/></svg><strong>Khuyến mãi</strong><span>Giảm đến 20%</span></a>
         <a href="#dich-vu" class="pick"><svg class="pick-ic" aria-hidden="true"><use href="#ic-dich-vu"/></svg><strong>Dịch vụ khác</strong><span>Xem tất cả</span></a>
@@ -1435,7 +1450,7 @@
       </div>
     </section>
 
-    <!-- Combo mùa cưới (12/2026). Pre-wedding theo giá khách lẻ làm tròn đuôi 9 + tặng 1 tấm fomex 50x75: tráng gương bọc viền = 60x90 460k + 5 x 13x18 50k = 710k -> 699k; tráng gương gọng Titan (Titan 007) = 600k + 5 x 60k = 900k -> 899k. Ảnh tiệc = 100 tấm 13x18 + album bìa cá nhân hoá: 399k; 200 tấm 13x18 (2.500đ/tấm = 500k) + album 200k = 700k -> 699k (thêm 21/12/2026). -->
+    <!-- Combo mùa cưới (12/2026). Pre-wedding theo giá khách lẻ làm tròn đuôi 9 + tặng 1 tấm fomex 50x75: tráng gương bọc viền = 60x90 460k + 5 x 13x18 50k = 710k -> 699k; tráng gương gọng Titan (Titan 007) = 600k + 5 x 60k = 900k -> 899k. Ảnh tiệc = 100 tấm 13x18 + album bìa cá nhân hoá: 399k; 200 tấm 13x18 (2.500đ/tấm = 500k) + album 200k = 700k -> 699k (thêm 21/12/2026). 30/12/2026: đủ 6 gói 50/100/150/200/250/300 tấm = 299/399/549/699/849/999k. -->
     <section id="combo-cuoi" aria-labelledby="combo-cuoi-heading" class="wedding-combo relative scroll-mt-24 overflow-hidden border-b border-champagne/30 py-14 sm:py-20">
       <div aria-hidden="true" class="wedding-glow pointer-events-none absolute"></div>
       <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -1455,7 +1470,7 @@
 
         <div class="sub-tabs" role="group" aria-label="Chọn combo" data-sub="combo">
           <button type="button" data-pane="prewedding" aria-pressed="true">Ảnh cổng cưới<small>từ <span data-gia-combo="combo-cuoi-bv combo-cuoi-titan">699.000đ</span></small></button>
-          <button type="button" data-pane="tiec" aria-pressed="false">Ảnh tiệc + album<small>từ <span data-gia-combo="combo-tiec-100 combo-tiec-200">399.000đ</span></small></button>
+          <button type="button" data-pane="tiec" aria-pressed="false">Ảnh tiệc + album<small>từ <span data-gia-combo="combo-tiec-50 combo-tiec-100 combo-tiec-150 combo-tiec-200 combo-tiec-250 combo-tiec-300">299.000đ</span></small></button>
           <button type="button" data-pane="album" aria-pressed="false">Album dịp khác<small>thôi nôi, sinh nhật</small></button>
         </div>
         <div class="combo-panes mt-5 grid gap-5">
@@ -1604,29 +1619,44 @@
             </figure>
             <h3 class="text-gradient-gold mt-5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">Combo In Ảnh Tiệc</h3>
             <p class="mt-1.5 text-sm text-silver">In ảnh ngày cưới kèm <strong class="text-white">album in bìa thiết kế riêng</strong> theo ảnh &amp; tên cô dâu chú rể</p>
-            <p class="mt-1.5 text-sm text-silver">Có 2 gói để chọn:</p>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
-              <div class="rounded-2xl border border-champagne/40 bg-obsidian/70 p-4">
-                <p class="text-sm font-bold text-white">100 tấm 13×18 + album</p>
-                <p data-gia-combo="combo-tiec-100" class="wedding-price-sm mt-1 font-extrabold tracking-tight text-champagne">399.000đ</p>
-                <button id="combo-tiec-order-btn" type="button" class="btn-shine mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2.5 text-sm font-extrabold text-obsidian transition active:scale-95">
-                  <i data-lucide="send" class="h-4 w-4"></i>
-                  <span>Đặt gói 100 tấm</span>
-                </button>
+            <p class="mt-1.5 text-sm text-silver">Có 6 gói ảnh 13×18 để chọn:</p>
+            <div class="goi-luoi mt-5">
+              <div class="goi-tiec">
+                <p class="text-sm font-bold text-white">50 tấm + album</p>
+                <p data-gia-combo="combo-tiec-50" class="goi-gia font-extrabold tracking-tight text-champagne">299.000đ</p>
+                <button id="combo-tiec-50-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 50 tấm">Đặt gói này</button>
               </div>
-              <div class="rounded-2xl border-2 border-champagne bg-obsidian/70 p-4">
-                <p class="text-sm font-bold text-white">200 tấm 13×18 + album</p>
-                <p data-gia-combo="combo-tiec-200" class="wedding-price-sm mt-1 font-extrabold tracking-tight text-champagne">699.000đ</p>
-                <button id="combo-tiec-200-order-btn" type="button" class="btn-shine mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFE3B3] via-champagne to-champagneDark px-4 py-2.5 text-sm font-extrabold text-obsidian transition active:scale-95">
-                  <i data-lucide="send" class="h-4 w-4"></i>
-                  <span>Đặt gói 200 tấm</span>
-                </button>
+              <div class="goi-tiec">
+                <p class="text-sm font-bold text-white">100 tấm + album</p>
+                <p data-gia-combo="combo-tiec-100" class="goi-gia font-extrabold tracking-tight text-champagne">399.000đ</p>
+                <button id="combo-tiec-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 100 tấm">Đặt gói này</button>
+              </div>
+              <div class="goi-tiec">
+                <p class="text-sm font-bold text-white">150 tấm + album</p>
+                <p data-gia-combo="combo-tiec-150" class="goi-gia font-extrabold tracking-tight text-champagne">549.000đ</p>
+                <button id="combo-tiec-150-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 150 tấm">Đặt gói này</button>
+              </div>
+              <div class="goi-tiec goi-noi">
+                <span class="goi-nhan">Đáng tiền nhất</span><p class="text-sm font-bold text-white">200 tấm + album</p>
+                <p data-gia-combo="combo-tiec-200" class="goi-gia font-extrabold tracking-tight text-champagne">699.000đ</p>
+                <button id="combo-tiec-200-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 200 tấm">Đặt gói này</button>
+              </div>
+              <div class="goi-tiec">
+                <p class="text-sm font-bold text-white">250 tấm + album</p>
+                <p data-gia-combo="combo-tiec-250" class="goi-gia font-extrabold tracking-tight text-champagne">849.000đ</p>
+                <button id="combo-tiec-250-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 250 tấm">Đặt gói này</button>
+              </div>
+              <div class="goi-tiec">
+                <p class="text-sm font-bold text-white">300 tấm + album</p>
+                <p data-gia-combo="combo-tiec-300" class="goi-gia font-extrabold tracking-tight text-champagne">999.000đ</p>
+                <button id="combo-tiec-300-order-btn" type="button" class="btn-shine goi-nut" aria-label="Đặt gói 300 tấm">Đặt gói này</button>
               </div>
             </div>
+            <p class="mt-3 text-center text-xs text-silver">Cần số tấm khác? Thêm lẻ <strong class="text-champagne">3.000đ/tấm</strong>.</p>
             <ul class="mt-4 grid gap-3">
               <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-obsidian"><i data-lucide="images" class="h-4 w-4"></i></span>
-                <div><p class="font-bold text-white">In 100 hoặc 200 tấm 13×18 cm</p><p class="mt-0.5 text-xs text-silver">Miễn phí lọc ảnh từ mã số và xếp ảnh vào album</p></div>
+                <div><p class="font-bold text-white">In từ 50 đến 300 tấm 13×18 cm</p><p class="mt-0.5 text-xs text-silver">Miễn phí lọc ảnh từ mã số và xếp ảnh vào album</p></div>
               </li>
               <li class="flex items-start gap-3 rounded-2xl border border-champagne/25 bg-obsidian/70 p-3.5">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-champagne text-sm font-extrabold text-obsidian">1</span>
@@ -3740,7 +3770,7 @@
           await fetch('https://quanly.anhmautruonggiang.com/api/public-combos', { credentials: 'omit' })
             .then(r => r.ok ? r.json() : {});
         if (!Array.isArray(combos) || !combos.length) return;
-        // 4 combo cưới (có mã) nằm nhóm riêng "Combo mùa cưới", giá theo app.
+        // Combo cưới (có mã) nằm nhóm riêng "Combo mùa cưới", giá theo app.
         window.combosTiem = combos;
         combos.forEach((c) => { const k = WEDDING_COMBO_IDS[c.id]; if (k && Number(c.price) > 0) WEDDING_COMBO_LABELS[k] = WEDDING_COMBO_LABELS[k].replace(/ — .*/, ' — ' + formatVnd(c.price)); });
         publicCombos = combos.filter((c) => !WEDDING_COMBO_IDS[c.id]);
@@ -3751,8 +3781,8 @@
       }
     }
 
-    const WEDDING_COMBO_IDS = { 'combo-cuoi-bv': 'preweddingBv', 'combo-cuoi-titan': 'preweddingTitan', 'combo-tiec-100': 'tiec', 'combo-tiec-200': 'tiec200' };
-    const WEDDING_COMBO_LABELS = { preweddingBv: 'Combo Pre-wedding tráng gương bọc viền — 699.000đ', preweddingTitan: 'Combo Pre-wedding tráng gương gọng Titan — 899.000đ', tiec: 'Combo In Ảnh Tiệc 100 tấm — 399.000đ', tiec200: 'Combo In Ảnh Tiệc 200 tấm — 699.000đ' };
+    const WEDDING_COMBO_IDS = { 'combo-cuoi-bv': 'preweddingBv', 'combo-cuoi-titan': 'preweddingTitan', 'combo-tiec-50': 'tiec50', 'combo-tiec-100': 'tiec', 'combo-tiec-150': 'tiec150', 'combo-tiec-200': 'tiec200', 'combo-tiec-250': 'tiec250', 'combo-tiec-300': 'tiec300' };
+    const WEDDING_COMBO_LABELS = { preweddingBv: 'Combo Pre-wedding tráng gương bọc viền — 699.000đ', preweddingTitan: 'Combo Pre-wedding tráng gương gọng Titan — 899.000đ', tiec50: 'Combo In Ảnh Tiệc 50 tấm — 299.000đ', tiec: 'Combo In Ảnh Tiệc 100 tấm — 399.000đ', tiec150: 'Combo In Ảnh Tiệc 150 tấm — 549.000đ', tiec200: 'Combo In Ảnh Tiệc 200 tấm — 699.000đ', tiec250: 'Combo In Ảnh Tiệc 250 tấm — 849.000đ', tiec300: 'Combo In Ảnh Tiệc 300 tấm — 999.000đ' };
 
     function renderSelectOptions() {
       const optionsHtml = appData.services
@@ -5099,8 +5129,12 @@
       [
         ['combo-prewedding-bv-order-btn', 'preweddingBv', 'Combo Pre-wedding: 1 ảnh cổng cưới 60x90 + 5 ảnh để bàn 13x18, tráng gương bọc viền, tặng 1 tấm fomex 50x75'],
         ['combo-prewedding-titan-order-btn', 'preweddingTitan', 'Combo Pre-wedding: 1 ảnh cổng cưới 60x90 + 5 ảnh để bàn 13x18, tráng gương gọng Titan, tặng 1 tấm fomex 50x75'],
+        ['combo-tiec-50-order-btn', 'tiec50', 'Combo In Ảnh Tiệc: in 50 tấm 13x18 + album bìa cá nhân hoá'],
         ['combo-tiec-order-btn', 'tiec', 'Combo In Ảnh Tiệc: in 100 tấm 13x18 + album bìa cá nhân hoá'],
+        ['combo-tiec-150-order-btn', 'tiec150', 'Combo In Ảnh Tiệc: in 150 tấm 13x18 + album bìa cá nhân hoá'],
         ['combo-tiec-200-order-btn', 'tiec200', 'Combo In Ảnh Tiệc: in 200 tấm 13x18 + album bìa cá nhân hoá'],
+        ['combo-tiec-250-order-btn', 'tiec250', 'Combo In Ảnh Tiệc: in 250 tấm 13x18 + album bìa cá nhân hoá'],
+        ['combo-tiec-300-order-btn', 'tiec300', 'Combo In Ảnh Tiệc: in 300 tấm 13x18 + album bìa cá nhân hoá'],
       ].forEach(([id, key, note]) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', () => openBookingModalWithDetails(WEDDING_COMBO_LABELS[key], '', note));
